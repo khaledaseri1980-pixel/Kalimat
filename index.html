@@ -2479,13 +2479,14 @@ function numSeg(act,presets,cur,min,max){
   return `<div class="seg numseg" style="grid-template-columns:repeat(${presets.length},1fr) 1.3fr">${presets.map(n=>`<button data-act="${act}" data-v="${n}" aria-pressed="${cur===n}">${n}</button>`).join('')}
    <input type="number" inputmode="numeric" class="numin${custom?' on':''}" data-num="${act}" min="${min}" max="${max}" placeholder="عدد آخر" value="${custom?cur:''}" aria-label="عدد آخر"></div>`;
 }
+function swhOn(k,t){return `<button class="sw" role="switch" aria-checked="${S.set[k]!==false}" data-act="toggleOn" data-k="${k}"><span>${t}</span><i></i></button>`}
 function swh(k,t){return `<button class="sw" role="switch" aria-checked="${S.set[k]}" data-act="toggle" data-k="${k}"><span>${t}</span><i></i></button>`}
 function themeSeg(){return `<div class="seg">${[['system','تلقائي'],['light','فاتح'],['dark','داكن']].map(([v,t])=>`<button data-act="theme" data-v="${v}" aria-pressed="${S.set.theme===v}">${t}</button>`).join('')}</div>`}
 function rSettings(m){
   rstArmed=false;
   m.innerHTML=`<header class="top"><h1 class="pg">الإعدادات</h1></header>
   <section class="set-sec" id="accsec">${ACC.html()}</section>
-  <section class="set-sec"><h2>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
+  <section class="set-sec"><h2>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
    <div class="lab">لهجة النطق</div>${accentSeg()}</section>
   <section class="set-sec"><h2>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
    <div class="lab">مستوى الكلمات في البطاقات</div>
@@ -2546,7 +2547,7 @@ function loadSentence(){
   $('#stext').innerHTML=sentenceHTML(T.target);
   T.tr=s[1];applyHelp();
   paint();stats();focusInp();
-  if(S.set.dict)setTimeout(()=>{if(V==='lesson'&&!T.typed)say(T.target)},250);
+  if(S.set.dict||S.set.autoplay!==false){const t0=T.target;setTimeout(()=>{if(V==='lesson'&&!T.typed&&T.target===t0&&!sheetOpen)say(T.target)},250)}
 }
 function applyHelp(){
   const se=$('#sentence');if(se)se.classList.toggle('dict',!!S.set.dict);
@@ -2879,7 +2880,7 @@ function openSheet(title,body){
 }
 function closeSheet(){stopRead();if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}$('#host').innerHTML='';sheetOpen=false;if(V==='lesson')focusInp()}
 function settingsHTML(){
-  return `${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
+  return `${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
    <div class="lab">لهجة النطق</div>${accentSeg()}<div class="lab">المظهر</div>${themeSeg()}`;
 }
 function sentsHTML(){
@@ -3660,6 +3661,7 @@ function act(a,el){
   case 'gen':genStory();break;
   case 'genlv':{const t=$('#gentopic');genTopic=t?t.value:'';genLv=el.dataset.v;render();break}
   case 'accsync':ACC.syncNow();break;
+  case 'toggleOn':{const k=el.dataset.k;S.set[k]=S.set[k]===false;save();el.setAttribute('aria-checked',S.set[k]!==false);if(V==='lesson'&&!sheetOpen)focusInp();break}
   case 'genmode':{const t=$('#pastetxt');if(t)pasteTxt=t.value;const g=$('#gentopic');if(g)genTopic=g.value;genMode=el.dataset.v;render();break}
   case 'pastelv':{const t=$('#pastetxt');if(t)pasteTxt=t.value;pasteLv=el.dataset.v;render();break}
   case 'paste':pasteLesson();break;
