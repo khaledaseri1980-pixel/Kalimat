@@ -123,6 +123,19 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .c.bad{color:var(--bad);text-decoration:underline;text-decoration-color:var(--bad)}
 .c.bad.sp{background:var(--bad-soft)}
 .c.cur{box-shadow:inset 2px 0 0 var(--accent);color:var(--dim)}
+.sentence.dict .c:not(.ok):not(.bad):not(.sp){color:transparent;border-bottom:2px solid var(--line)}
+.sentence.dict .w.u{text-decoration:none}
+.why p{margin:8px 0;line-height:1.8}
+.gen h3{display:flex;align-items:center;gap:8px;color:var(--accent)}
+.gin{display:block;width:100%;margin-top:10px;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:0 14px}
+.gin:focus{outline:2px solid var(--accent);border-color:transparent}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.badge{display:grid;gap:2px;padding:12px;border-radius:14px;border:1px dashed var(--line);color:var(--mute);text-align:center}
+.badge .bi{font-size:1.6rem;filter:grayscale(1);opacity:.4}
+.badge b{font-size:.92rem}.badge span:last-child{font-size:.78rem}
+.badge.on{border-style:solid;border-color:transparent;background:var(--accent-soft);color:var(--fg)}
+.badge.on .bi{filter:none;opacity:1}
+.tag.ai{background:var(--accent-soft);color:var(--accent)}
 .bubble{position:absolute;z-index:2;direction:rtl;background:var(--accent);color:var(--accent-ink);font:600 .92rem/1.2 var(--ui);
   padding:6px 12px;border-radius:10px;white-space:nowrap;pointer-events:none;transform:translate(-50%,-100%);letter-spacing:0}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
@@ -823,10 +836,10 @@ const MISSING=[...new Set(LESSONS.flatMap(l=>l.s.flatMap(s=>s[0].split(' ').map(
 
 /* ---------- state ---------- */
 const KEY='icanstart.v1';
-const DEF={boxes:{},added:{},rev:{},boxSort:{by:'story',dir:1},streak:{},done:{},threshold:2,log:{days:{},quizzes:[]},set:{ignoreCase:true,trans:true,bubble:true,speak:false,theme:'system',cardsMax:8,auto:true,sound:true,fx:true,goal:10}};
+const DEF={boxes:{},added:{},rev:{},boxSort:{by:'story',dir:1},streak:{},done:{},threshold:2,log:{days:{},quizzes:[]},set:{ignoreCase:true,trans:true,bubble:true,speak:false,theme:'system',cardsMax:8,auto:true,sound:true,fx:true,goal:10,dict:false,slow:false}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S=Object.assign(S,p);S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{})}}catch(e){}
-function save(quiet){if(!quiet)S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ()}
+function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges()}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ()}
 function applyTheme(){const r=document.documentElement;if(S.set.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme)}
 applyTheme();
 
@@ -841,7 +854,6 @@ const I={x:svg('<path d="M6 6l12 12M18 6L6 18"/>'),list:svg('<path d="M9 6h11M9 
  dot:svg('<circle cx="12" cy="12" r="4" fill="currentColor"/>'),ring:svg('<circle cx="12" cy="12" r="4"/>'),
  spark:svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>')};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 /* ---------- feedback: sound, confetti, shake, toast ---------- */
 const ltr=s=>'\u2066'+s+'\u2069';
 const FX=(()=>{
@@ -1007,9 +1019,9 @@ const openLv={};
 function lLessons(m){
   const LV=[['A1','المستوى A1 · مبتدئ'],['A2','المستوى A2 · أساسي'],['B1','المستوى B1 · متوسط'],['B2','المستوى B2 · فوق المتوسط'],['C1','المستوى C1 · متقدم']];
   const row=(l,i)=>{const d=S.done[l.id];return `<button class="lrow" data-act="open" data-i="${i}"><span class="num">${LNUM[l.id]}</span>
-   <span class="t"><b>${l.ar}</b><span class="en">${l.en}</span><span>${l.s.length} جمل · مستوى ${l.lv} · ${l.focus.length} كلمات مستهدفة</span></span>
+   <span class="t"><b>${l.ar}</b><span class="en">${l.en}</span><span>${l.ai?'<i class="tag ai" style="font-style:normal">Claude</i> ':''}${l.s.length} جمل · مستوى ${l.lv} · ${l.focus.length} كلمات مستهدفة</span></span>
    <span class="tag ${d?'done':''}">${d?'أنجزته · <bdi>'+d.acc+'%</bdi>':'لم يبدأ'}</span></button>`};
-  m.innerHTML=LV.map(([k,t])=>{
+  m.innerHTML=genHTML()+LV.map(([k,t])=>{
     const items=LESSONS.map((l,i)=>[l,i]).filter(([l])=>l.lv.replace('+','')===k);
     const op=!!openLv[k];
     return `<section class="sec" style="margin-top:14px"><button class="lvh" data-act="lvtoggle" data-v="${k}" aria-expanded="${op}"><span>${t} <bdi>(${items.length})</bdi></span><i aria-hidden="true">${op?'▴':'▾'}</i></button>${op?(items.length?`<div class="lessons" style="margin-top:10px">${items.map(([l,i])=>row(l,i)).join('')}</div>`:'<div class="empty" style="margin-top:10px">قريبًا: قصص هذا المستوى لم تُضف بعد.</div>'):''}</section>`}).join('');
@@ -1036,6 +1048,143 @@ const WSRC=(()=>{const m={},foc={};
     l.s.forEach(s=>s[0].split(' ').forEach(w=>{const k=lemma(w);if(seen[k]!==undefined)return;seen[k]=o++;if(!m[k])m[k]={li,o:seen[k]}}));
     (l.focus||[]).forEach(k=>{if(seen[k]!==undefined&&!foc[k])foc[k]={li,o:seen[k]}})});
   for(const k in foc)m[k]=foc[k];return m})();
+/* ---------- Claude voice (tts) with browser speech fallback ---------- */
+let TTS=null;
+function say(t,rate){
+  const r=rate||(S.set.slow?.75:.95);
+  if(TTS){TTS.speak(String(t),{language:'en',rate:r}).catch(e=>{if(e&&e.code==='not_granted'){TTS=null;say(t,rate)}});return}
+  try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r*.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+/* ---------- ask Claude (sample) ---------- */
+let SAMPLE=null;
+const lvName={A1:'A1 (beginner)',A2:'A2 (elementary)',B1:'B1 (intermediate)',B2:'B2 (upper intermediate)',C1:'C1 (advanced)'};
+/* ----- #5 grammar explanation for the current sentence ----- */
+let WHY={};try{WHY=JSON.parse(localStorage.getItem('icanstart.why')||'{}')}catch(e){}
+function whyText(el,txt){el.innerHTML='';String(txt).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(line=>{const p=document.createElement('p');p.textContent=line;el.appendChild(p)})}
+async function explain(){
+  const les=LESSONS[L.li],s=les.s[T.done?L.si-1:L.si]||les.s[L.si];if(!s)return;
+  openSheet('القاعدة في هذه الجملة',`<p class="en" dir="ltr" style="font-weight:600">${esc(s[0])}</p><p class="hintp">${esc(s[1])}</p><div class="why" id="why"><p class="hintp">Claude يكتب الشرح…</p></div>`);
+  const box=$('#why');
+  if(WHY[s[0]]){whyText(box,WHY[s[0]]);return}
+  if(!SAMPLE){box.innerHTML='<p class="hintp">شرح القواعد يعمل فقط عند فتح الصفحة من رابطها على Claude.</p>';return}
+  const prompt=`You are an English teacher for Arabic speakers. The learner is at CEFR level ${les.lv.replace('+','')}.
+Explain the grammar of this English sentence IN ARABIC, simply and briefly (at most 120 Arabic words):
+"${s[0]}"  (Arabic translation: "${s[1]}")
+Cover: the tense and why it is used, the sentence structure, and any notable pattern (e.g. passive, relative clause, phrasal verb, conditional) if present.
+End with one new short example sentence using the same pattern, in English followed by its Arabic translation.
+Format: plain text only, no markdown, no asterisks or headings. Put each point on its own line starting with "• ". Keep English words in English.`;
+  try{
+    const r=await SAMPLE(prompt,{modelTier:'quick',onText:({text})=>{if($('#why')===box)whyText(box,text)}});
+    whyText(box,r.text);WHY[s[0]]=r.text;try{localStorage.setItem('icanstart.why',JSON.stringify(WHY))}catch(e){}
+  }catch(e){if($('#why')===box)box.innerHTML=`<p class="hintp">${e&&e.code==='rate_limited'?'طلبات كثيرة، حاول بعد قليل.':e&&e.code==='not_granted'?'سؤال Claude غير مفعّل لهذه الصفحة.':'تعذّر الحصول على الشرح، حاول مرة أخرى.'}</p>`;if(e&&e.code==='not_granted')SAMPLE=null}
+}
+/* ----- #2 new stories written by Claude ----- */
+function addLesson(l){
+  if(LESSONS.some(x=>x.id===l.id))return;
+  Object.assign(DICT,l.dict||{});
+  const li=LESSONS.push(l)-1,k=l.lv.replace('+','');
+  LNUM[l.id]=LESSONS.filter(x=>x.lv.replace('+','')===k).length;LBL[l.id]=k+'-'+LNUM[l.id];
+  let o=0;const seen={};
+  l.s.forEach(s=>s[0].split(' ').forEach(w=>{const x=lemma(w);if(seen[x]!==undefined)return;seen[x]=o++;if(!WSRC[x])WSRC[x]={li,o:seen[x]}}));
+}
+const integrateCustom=()=>(S.custom||[]).forEach(addLesson);
+let genLv=null,genBusy=false,genTopic='';
+function cleanEn(t){return String(t).replace(/[“”"«»]/g,'').replace(/[‘’ʼ`´]/g,"'").replace(/\s*[—–]\s*/g,', ').replace(/…/g,'...').replace(/[^A-Za-z0-9' .,!?;:-]/g,'').replace(/\s+/g,' ').trim()}
+function suggestLv(){const d=LESSONS.filter(l=>S.done[l.id]).map(l=>l.lv.replace('+',''));const o=['A1','A2','B1','B2','C1'];return d.length?o[Math.max(...d.map(x=>o.indexOf(x)))]:'A1'}
+function genHTML(){
+  const lv=genLv||suggestLv();
+  if(!SAMPLE)return '';
+  return `<section class="card2 gen"><h3>${I.spark} قصة جديدة من Claude</h3>
+   <p class="hintp">يكتب Claude قصة على مستواك، يكرر فيها كلمات «أتعلمها» ويضيف كلمات جديدة قليلة.</p>
+   <div class="seg" style="grid-template-columns:repeat(5,1fr);margin-top:10px">${['A1','A2','B1','B2','C1'].map(v=>`<button data-act="genlv" data-v="${v}" aria-pressed="${lv===v}">${v}</button>`).join('')}</div>
+   <input id="gentopic" class="gin" placeholder="موضوع القصة (اختياري): مثلًا السفر، العمل، الطبخ" maxlength="80" value="${esc(genTopic)}">
+   <button class="btn primary" data-act="gen" ${genBusy?'disabled':''} style="margin-top:10px;width:100%">${genBusy?'Claude يكتب القصة…':'اكتب لي قصة'}</button>
+   <p class="hintp" id="genmsg" role="status"></p></section>`;
+}
+async function genStory(){
+  if(!SAMPLE||genBusy)return;
+  const lv=genLv||suggestLv(),topic=($('#gentopic')||{}).value||'';
+  const learning=Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn').slice(-15);
+  const known=Object.keys(S.boxes).filter(w=>S.boxes[w]==='know').slice(-60);
+  const spec={A1:'6 sentences of 5-9 words, present simple only, very common words',A2:'7 sentences of 6-11 words, present and past simple, common words',
+    B1:'8 sentences of 8-14 words, mixed tenses, some linking words',B2:'8 sentences of 10-18 words, past perfect, passive, relative clauses, concession',
+    C1:'8 sentences of 12-22 words, advanced structures (inversion, cleft sentences, mixed conditionals), precise vocabulary'}[lv];
+  const prompt=`Write a short, cohesive English story for an Arabic-speaking learner at CEFR level ${lv}. ${spec}.
+${topic.trim()?'Topic: '+topic.trim().slice(0,80)+'.':'Pick a fresh everyday topic.'}
+${learning.length?'Reuse as many of these words the learner is learning as fit naturally: '+learning.join(', ')+'.':''}
+${known.length?'The learner already knows: '+known.join(', ')+'.':''}
+Introduce exactly 6 to 8 new target words suited to the level. Names of people may be Arabic (e.g. Sara, Yusuf).
+Use only plain ASCII letters, digits, spaces, apostrophes and . , ? ! in the English sentences (no quotes, dashes or other symbols).
+Return JSON only, in this exact shape:
+{"title_en":"...","title_ar":"...","sentences":[["English sentence.","الترجمة العربية."]],"focus":["exact word as it appears in the story, lowercase"]}`;
+  genTopic=topic;genBusy=true;render();
+  const msg=t=>{const e=$('#genmsg');if(e)e.textContent=t};
+  try{
+    const r=await SAMPLE.json(prompt,{modelTier:'default'});
+    const sents=(r&&Array.isArray(r.sentences)?r.sentences:[]).map(x=>[cleanEn(x[0]||''),String(x[1]||'').trim()]).filter(x=>x[0].split(' ').length>=3&&x[1]);
+    if(sents.length<4)throw{code:'bad'};
+    msg('Claude يجهّز معاني الكلمات…');
+    const forms=[...new Set(sents.flatMap(s=>s[0].replace(/[.,!?;:]/g,'').split(' ').map(norm)).filter(Boolean))];
+    const missing=forms.filter(w=>!DICT[lemma(w)]);
+    let dict={};
+    if(missing.length){
+      const d=await SAMPLE.json(`For each English word below (as used in this story: ${JSON.stringify(sents.map(s=>s[0]).join(' '))}), give its Arabic meaning in context, its pronunciation written in Arabic letters, its part of speech in Arabic (اسم، فعل، صفة، ظرف، حرف، ضمير، رابط، اسم علم...), and its difficulty for a learner from 1 (very common) to 3 (advanced).
+Words: ${missing.join(', ')}
+Return JSON only: {"word":["meaning","pronunciation","part of speech",difficulty]} with every word above as a key, lowercase.`,{modelTier:'quick'});
+      for(const w of missing){const e=d&&d[w];if(Array.isArray(e)&&e[0])dict[w]=[String(e[0]),String(e[1]||''),String(e[2]||''),Math.min(3,Math.max(1,+e[3]||2))]}
+    }
+    const id=1000+((S.custom||[]).reduce((a,l)=>Math.max(a,l.id-1000),0))+1;
+    const focus=[...new Set((r.focus||[]).map(norm))].filter(w=>forms.includes(w)&&(DICT[lemma(w)]||dict[w])).map(w=>DICT[lemma(w)]?lemma(w):w).slice(0,8);
+    const l={id,ai:true,ar:String(r.title_ar||'قصة جديدة').slice(0,60),en:cleanEn(r.title_en||'A New Story').slice(0,60),lv,focus,s:sents,dict};
+    (S.custom||(S.custom=[])).push(l);addLesson(l);bump('ai');save();
+    genBusy=false;FX.good(null,{big:true,msg:'قصتك الجديدة جاهزة ✨'});openLesson(LESSONS.length-1,0);
+  }catch(e){
+    genBusy=false;render();
+    msg(e&&e.code==='rate_limited'?'طلبات كثيرة، حاول بعد قليل.':e&&e.code==='not_granted'?'سؤال Claude غير مفعّل لهذه الصفحة.':'تعذّر إنشاء القصة، حاول مرة أخرى.');
+    if(e&&e.code==='not_granted'){SAMPLE=null;render()}
+  }
+}
+/* ----- #8 achievements ----- */
+const BADGES=[
+ ['s1','✍️','أول جملة','اكتب أول جملة',x=>x.sents>=1],
+ ['s100','📝','١٠٠ جملة','اكتب ١٠٠ جملة',x=>x.sents>=100],
+ ['s500','📚','٥٠٠ جملة','اكتب ٥٠٠ جملة',x=>x.sents>=500],
+ ['l1','🎉','أول قصة','أنهِ أول قصة',x=>x.done>=1],
+ ['a1','🌱','أنهيت A1','أنهِ كل قصص المستوى A1',x=>x.a1],
+ ['l10','🏆','١٠ قصص','أنهِ ١٠ قصص',x=>x.done>=10],
+ ['st3','🔥','٣ أيام متتالية','تعلّم ٣ أيام متتالية',x=>x.streak>=3],
+ ['st7','⚡','أسبوع كامل','تعلّم ٧ أيام متتالية',x=>x.streak>=7],
+ ['st30','👑','شهر كامل','تعلّم ٣٠ يومًا متتاليًا',x=>x.streak>=30],
+ ['g7','🎯','الهدف ٧ مرات','حقق الهدف اليومي في ٧ أيام',x=>x.goals>=7],
+ ['k25','💡','٢٥ كلمة','ضع ٢٥ كلمة في «أعرفها»',x=>x.known>=25],
+ ['k100','🧠','١٠٠ كلمة','ضع ١٠٠ كلمة في «أعرفها»',x=>x.known>=100],
+ ['q1','💯','اختبار كامل','أجب صحيحًا على كل أسئلة اختبار من ٥ أسئلة أو أكثر',x=>x.perfect],
+ ['ai1','✨','قصة من Claude','أنهِ قصة كتبها لك Claude',x=>x.ai]];
+function badgeFacts(){
+  const v=Object.values(S.log.days),done=LESSONS.filter(l=>S.done[l.id]);
+  return{sents:v.reduce((a,d)=>a+(d.sents||0),0),done:done.length,a1:LESSONS.filter(l=>l.lv.startsWith('A1')).every(l=>S.done[l.id]),
+    streak:streak(),goals:v.filter(d=>(d.sents||0)>=(S.set.goal||10)).length,known:counts().k,
+    perfect:S.log.quizzes.some(q=>q.n>=5&&q.ok===q.n),ai:done.some(l=>l.ai)};
+}
+function checkBadges(silent){
+  if(!S.badges)S.badges={};
+  const f=badgeFacts(),fresh=BADGES.filter(b=>!S.badges[b[0]]&&b[4](f));
+  if(!fresh.length)return;
+  fresh.forEach(b=>S.badges[b[0]]=Date.now());save(true);
+  if(!silent)setTimeout(()=>{FX.good(null,{big:true,msg:'🏅 إنجاز جديد: '+fresh[0][2]+(fresh.length>1?' (+'+(fresh.length-1)+')':'')})},2300);
+}
+function badgesHTML(){
+  const b=S.badges||{},n=BADGES.filter(x=>b[x[0]]).length;
+  return `<section class="card2 sec"><h3>الإنجازات</h3><p class="hintp"><bdi>${n}</bdi> من <bdi>${BADGES.length}</bdi></p>
+   <div class="badges">${BADGES.map(([id,ic,t,d])=>`<div class="badge ${b[id]?'on':''}" title="${esc(d)}"><span class="bi" aria-hidden="true">${ic}</span><b>${t}</b><span>${b[id]?fmtDate(b[id]):esc(d)}</span></div>`).join('')}</div></section>`;
+}
+/* light up Claude features once the viewer answers */
+if(window.claude&&window.claude.use){
+  window.claude.use('tts').then(t=>{TTS=t||null}).catch(()=>{});
+  window.claude.use('sample').then(s=>{SAMPLE=s||null;if(SAMPLE&&V==='learn')render()}).catch(()=>{});
+}
+integrateCustom();checkBadges(true);
+
 function lBoxes(m){
   const c=counts(),all0=Object.keys(S.boxes),ord={};all0.forEach((w,i)=>ord[w]=i);
   const bs=S.boxSort,dir=bs.dir===-1?-1:1,story=(a,b)=>{const x=WSRC[a],y=WSRC[b];return (x?x.li:99)-(y?y.li:99)||(x?x.o:0)-(y?y.o:0)||a.localeCompare(b)};
@@ -1092,6 +1241,7 @@ function rStats(m){
    <div class="stackbar" role="img" aria-label="أعرفها ${c.k} وأتعلمها ${c.l}"><i class="k" style="width:${tot?c.k/tot*100:0}%"></i><i class="l" style="width:${tot?c.l/tot*100:0}%"></i></div>
    <div class="legend"><span><i style="background:var(--accent)"></i>أعرفها <bdi>${c.k}</bdi></span><span><i style="background:var(--warn)"></i>أتعلمها <bdi>${c.l}</bdi></span></div>
    <p class="hintp" style="margin-top:12px">عرفت <bdi>${tk}</bdi> من <bdi>${targets.length}</bdi> كلمة مستهدفة في الدروس.</p></section>
+  ${badgesHTML()}
   <section class="sec"><h2>الدروس</h2><div class="lessons">${LESSONS.map(l=>{const d=S.done[l.id];return `<div class="lrow qlog"><span class="num">${LBL[l.id]}</span><span class="t"><b>${l.ar}</b><span>${d?'دقة <bdi>'+d.acc+'%</bdi> · '+fmtDate(d.at):'لم يبدأ'}</span></span></div>`}).join('')}</div></section>`;
 }
 
@@ -1102,7 +1252,7 @@ function rSettings(m){
   rstArmed=false;
   m.innerHTML=`<header class="top"><h1 class="pg">الإعدادات</h1></header>
   <section class="set-sec" id="accsec">${ACC.html()}</section>
-  <section class="set-sec"><h2>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}</section>
+  <section class="set-sec"><h2>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}</section>
   <section class="set-sec"><h2>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
    <div class="lab">مستوى الكلمات في البطاقات</div>
    <div class="seg">${[[1,'سهل'],[2,'متوسط'],[3,'صعب']].map(([v,t])=>`<button data-act="level" data-v="${v}" aria-pressed="${S.threshold===v}">${t}</button>`).join('')}</div>
@@ -1141,9 +1291,10 @@ function rLesson(m){
   <div class="toolbar">
    <button class="icon" data-act="sents" aria-label="قائمة الجمل">${I.list}</button>
    <button class="chip" data-act="full">القصة كاملة ${I.book}</button>
+   <button class="chip" data-act="why" aria-label="اشرح قاعدة الجملة">لماذا؟</button>
    <button class="icon play" data-act="play" aria-label="استمع للجملة">${I.play}</button>
    <button class="icon" data-act="settings" aria-label="الإعدادات">${I.set}</button></div>
-  <div class="helprow"><div class="tg"><button class="tgl" data-act="toggle" data-k="bubble" aria-pressed="true" title="إظهار معنى الكلمة فوقها أثناء الكتابة">المعنى</button><button class="tgl" data-act="toggle" data-k="trans" aria-pressed="true" title="إظهار ترجمة الجملة تحتها">الترجمة</button><button class="tgl" data-act="toggle" data-k="sound" aria-pressed="true" title="صوت النجاح والخطأ">الصوت</button></div><div id="nextrow"></div></div>
+  <div class="helprow"><div class="tg"><button class="tgl" data-act="toggle" data-k="bubble" aria-pressed="true" title="إظهار معنى الكلمة فوقها أثناء الكتابة">المعنى</button><button class="tgl" data-act="toggle" data-k="trans" aria-pressed="true" title="إظهار ترجمة الجملة تحتها">الترجمة</button><button class="tgl" data-act="toggle" data-k="sound" aria-pressed="true" title="صوت النجاح والخطأ">الصوت</button><button class="tgl" data-act="toggle" data-k="dict" aria-pressed="false" title="استمع للجملة واكتبها دون أن تراها">إملاء</button><button class="tgl" data-act="toggle" data-k="slow" aria-pressed="false" title="نطق أبطأ">بطيء</button></div><div id="nextrow"></div></div>
   <div class="stage" id="stage"><div class="sentence" id="sentence"><span class="bubble" id="bubble" hidden></span><span id="stext"></span></div>
    <div class="trans" id="trans"></div><div id="fin"></div><div class="hint" id="hint"></div></div>
   <div class="pill"><span id="count"></span><span class="a" id="acc"></span><span id="dgoal"></span></div>`;
@@ -1160,8 +1311,10 @@ function loadSentence(){
   $('#stext').innerHTML=sentenceHTML(T.target);
   T.tr=s[1];applyHelp();
   paint();stats();focusInp();
+  if(S.set.dict)setTimeout(()=>{if(V==='lesson'&&!T.typed)say(T.target)},250);
 }
 function applyHelp(){
+  const se=$('#sentence');if(se)se.classList.toggle('dict',!!S.set.dict);
   const t=$('#trans');if(t)t.textContent=S.set.trans?T.tr:'';
   $$('.tgl').forEach(b=>b.setAttribute('aria-pressed',S.set[b.dataset.k]?'true':'false'));
   paint();
@@ -1523,7 +1676,7 @@ function act(a,el){
   case 'toggle':{const k=el.dataset.k;S.set[k]=!S.set[k];save();
     if(k==='sound'||k==='fx'){syncFx();if(k==='sound'&&S.set.sound){FX.unlock();FX.sound('ok')}}
     if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else if(V==='settings')render();
-    if(V==='lesson'){applyHelp();if(!sheetOpen)focusInp()}break}
+    if(V==='lesson'){applyHelp();if(k==='dict'&&S.set.dict&&!T.done)say(T.target);if(!sheetOpen)focusInp()}break}
   case 'theme':S.set.theme=el.dataset.v;save();applyTheme();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();break;
   case 'reset':if(!rstArmed){rstArmed=true;el.textContent='اضغط مرة أخرى لتأكيد المسح';}else{S=JSON.parse(JSON.stringify(DEF));save();applyTheme();rstArmed=false;go('home')}break;
   case 'play':say(T.target);focusInp();break;
@@ -1549,6 +1702,9 @@ function act(a,el){
   case 'check':answerTyped();break;
   case 'answer':answer(+el.dataset.i);break;
   case 'qnext':Q.i++;render();break;
+  case 'why':explain();break;
+  case 'gen':genStory();break;
+  case 'genlv':{const t=$('#gentopic');genTopic=t?t.value:'';genLv=el.dataset.v;render();break}
   case 'accsync':ACC.syncNow();break;
   }
 }
@@ -1585,7 +1741,7 @@ const ACC=(()=>{
   function load(o){
     const p=JSON.parse(JSON.stringify(o));S=Object.assign(JSON.parse(JSON.stringify(DEF)),p);
     S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{});
-    save(true);applyTheme();
+    integrateCustom();checkBadges(true);save(true);applyTheme();
   }
   async function push(){
     if(!doc)return;if(busy){queue();return}
