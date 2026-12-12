@@ -435,7 +435,7 @@ body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
  #view.lview{display:flex;flex-direction:column}
  #view.lview>.lhead{order:0}#view.lview>.band{order:1}
  #view.lview>.toolbar{order:2;margin-top:0}
- #view.lview>.stage{order:4;min-height:0;margin-top:4px}
+ #view.lview>.stage{order:4;min-height:0;margin-top:0}
  #view.lview .sentence{min-height:0;padding-top:2.6rem}
  #view.lview .trans{margin-top:6px;min-height:0}
  #view.lview .hint{min-height:0}
@@ -444,6 +444,12 @@ body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
  #view.lview #nextrow{order:3;display:flex;justify-content:center;gap:8px;margin-top:10px;min-height:0}
  #view.lview .helprow .tg{order:6;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
  #view.lview .toolbar .chip{white-space:nowrap;padding:0 12px}
+ .app:has(#view.lview){padding-top:4px}
+ #view.lview>.lhead{min-height:38px}
+ #view.lview>.band{margin-block:2px 8px}
+ #view.lview .toolbar .icon{width:40px;height:40px}#view.lview .toolbar .chip{height:40px}
+ #view.lview #nextrow{margin-top:6px}
+ #view.lview .sentence{padding-top:2.2rem}
 }
 </style>
 
