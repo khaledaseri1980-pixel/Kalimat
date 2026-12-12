@@ -140,6 +140,11 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .addrow{display:flex;gap:8px;align-items:center}.addrow .gin{flex:1;text-align:left;font-family:var(--en)}.addrow .speak{flex:none;margin-top:10px}
 .addinfo{min-height:1.6em;margin-top:8px}.addm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.addm b{font-size:1.2rem}.addm span{color:var(--mute);font-size:.9rem}
 .addinfo .note{color:var(--warn);font-size:.9rem}
+.addsug{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}.addsug::-webkit-scrollbar{display:none}
+.sg{flex:none;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 .88rem var(--en)}
+.sg:hover{border-color:var(--accent);color:var(--accent)}
+.synrow{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:.85rem;color:var(--mute)}
+.sg.link{height:auto;padding:0;border:0;background:none;color:var(--accent);text-decoration:underline;font-size:.88rem}
 .ws.mine{background:var(--accent-soft);color:var(--accent)}
 .bubble{position:absolute;z-index:2;direction:rtl;background:var(--accent);color:var(--accent-ink);font:600 .92rem/1.2 var(--ui);
   padding:6px 12px;border-radius:10px;white-space:nowrap;pointer-events:none;transform:translate(-50%,-100%);letter-spacing:0}
@@ -1629,45 +1634,71 @@ if(window.claude&&window.claude.use){
 /* ----- my own words: added from the words tab, meaning shown while typing ----- */
 const wkey=w=>{const n=String(w).toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim();if(!n)return '';if(DICT[n])return n;const l=lemma(n);return DICT[l]?l:n};
 let ADD={w:'',info:null,busy:false,t:0,edited:false,cache:{}};
+try{ADD.cache=JSON.parse(localStorage.getItem('icanstart.wcache')||'{}')}catch(e){}
 function addHTML(){
   return `<section class="card2 addw"><h3>أضف كلمة من عندك</h3>
    <div class="addrow"><input id="addw" class="gin" dir="ltr" placeholder="English word" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(ADD.w)}">
    <button class="speak" data-act="addsay" aria-label="استمع">${I.vol}</button></div>
+   <div id="addsug" class="addsug" dir="ltr" aria-label="اقتراحات"></div>
    <div id="addinfo" class="addinfo" aria-live="polite"></div>
    <input id="addm" class="gin" placeholder="المعنى بالعربية" maxlength="60">
    <button class="btn primary" data-act="addword" style="margin-top:10px;width:100%">أضف إلى «أتعلمها»</button></section>`;
 }
+/* closest words: dictionary words that start with what was typed, then Claude's suggestions */
+function localSug(k){
+  if(k.length<2)return [];
+  return Object.keys(DICT).filter(w=>w!==k&&w.startsWith(k)&&/^[a-z' -]+$/.test(w)&&DICT[w][2]!=='اسم علم').sort((a,b)=>a.length-b.length||a.localeCompare(b)).slice(0,6);
+}
+const chip=(w,cls)=>{const b=document.createElement('button');b.type='button';b.className=cls||'sg';b.dataset.act='addpick';b.dataset.w=w;b.textContent=w;return b};
 function addPaint(){
-  const box=$('#addinfo'),mi=$('#addm');if(!box)return;
-  const k=wkey(ADD.w),i=ADD.info;
-  if(!k){box.textContent='';if(!ADD.edited)mi.value='';return}
-  if(S.boxes[k]){box.innerHTML=`<span class="note">هذه الكلمة موجودة في «${S.boxes[k]==='know'?'أعرفها':'أتعلمها'}».</span>`}
-  else if(ADD.busy){box.innerHTML='<span class="hintp">Claude يترجم…</span>'}
-  else if(i&&i.bad){box.innerHTML='<span class="note">لا تبدو كلمة إنجليزية. تأكد من كتابتها.</span>'}
-  else if(!i){box.innerHTML=`<span class="hintp">${SAMPLE?'':'اكتب المعنى بنفسك.'}</span>`}
+  const box=$('#addinfo'),mi=$('#addm'),sg=$('#addsug');if(!box)return;
+  const k=wkey(ADD.w),c=ADD.cache[k],i=ADD.info;
+  const sug=[...new Set([...localSug(k),...((c&&c.sug)||[])])].filter(w=>w!==k).slice(0,6);
+  sg.innerHTML='';sug.forEach(w=>sg.appendChild(chip(w)));sg.hidden=!sug.length;
+  box.innerHTML='';
+  if(!k){if(!ADD.edited)mi.value='';return}
+  if(S.boxes[k]){const n=document.createElement('div');n.className='note';n.textContent='هذه الكلمة موجودة في «'+(S.boxes[k]==='know'?'أعرفها':'أتعلمها')+'».';box.appendChild(n)}
   if(i&&!i.bad){
     const t=document.createElement('div');t.className='addm';
     const b=document.createElement('b');b.textContent=i.d[0];const sp=document.createElement('span');sp.textContent=[i.d[1],i.d[2]].filter(Boolean).join(' · ');
-    t.append(b,sp);if(!S.boxes[k])box.innerHTML='';box.appendChild(t);
+    t.append(b,sp);box.appendChild(t);
     if(!ADD.edited)mi.value=i.d[0];
-  }else if(!ADD.edited)mi.value='';
+  }else{
+    const n=document.createElement('div');n.className=i&&i.bad?'note':'hintp';
+    n.textContent=ADD.busy?'Claude يترجم…':i&&i.bad?(sug.length?'اختر الكلمة المقصودة من الاقتراحات.':'لا تبدو كلمة إنجليزية. تأكد من كتابتها.'):(SAMPLE?'':'اكتب المعنى بنفسك.');
+    box.appendChild(n);if(!ADD.edited)mi.value='';
+  }
+  /* synonym and antonym, one short line */
+  if(c&&(c.syn||c.ant)){
+    const r=document.createElement('div');r.className='synrow';
+    [['مرادف',c.syn],['ضد',c.ant]].forEach(([lab,w])=>{if(!w)return;const s=document.createElement('span');s.textContent=lab+': ';s.appendChild(chip(w,'sg link'));r.appendChild(s)});
+    box.appendChild(r);
+  }else if(ADD.busy&&i&&!i.bad){const n=document.createElement('div');n.className='hintp synrow';n.textContent='Claude يبحث عن المرادف والضد…';box.appendChild(n)}
 }
 function addLookup(){
   const k=wkey(ADD.w);clearTimeout(ADD.t);ADD.busy=false;
   if(!k){ADD.info=null;addPaint();return}
-  if(DICT[k]){ADD.info={k,d:DICT[k]};addPaint();return}
-  if(ADD.cache[k]){ADD.info=ADD.cache[k];addPaint();return}
-  ADD.info=null;
-  if(!SAMPLE){addPaint();return}
+  const c=ADD.cache[k];
+  ADD.info=DICT[k]?{k,d:DICT[k]}:c?(c.bad?{k,bad:true}:{k,d:c.d}):null;
+  if(c||!SAMPLE||k.length<2){addPaint();return}
   ADD.busy=true;addPaint();
   ADD.t=setTimeout(async()=>{
     try{
-      const r=await SAMPLE.json(`An Arabic-speaking learner wants to learn the English word or phrase "${k}".
-Return JSON only: {"valid":true or false (false if it is not a real English word or phrase),"meaning":"its most common Arabic meaning, short; at most two meanings separated by /","pron":"its pronunciation written in Arabic letters","pos":"part of speech in Arabic, e.g. اسم، فعل، صفة، ظرف","level":1, 2 or 3 (1 very common, 3 advanced)}`,{modelTier:'quick'});
-      const info=r&&r.valid!==false&&r.meaning?{k,d:[String(r.meaning).slice(0,60),String(r.pron||'').slice(0,30),String(r.pos||'').slice(0,20),Math.min(3,Math.max(1,+r.level||2))]}:{k,bad:true};
-      ADD.cache[k]=info;if(wkey(ADD.w)===k){ADD.info=info;ADD.busy=false;addPaint()}
-    }catch(e){if(wkey(ADD.w)===k){ADD.busy=false;ADD.info=null;addPaint()}if(e&&e.code==='not_granted')SAMPLE=null}
-  },500);
+      const r=await SAMPLE.json(`An Arabic-speaking learner typed "${k}" while adding an English word to learn. It may be complete, unfinished or misspelled.
+Return JSON only:
+{"valid":true if "${k}" itself is a real English word or phrase, else false,
+"meaning":"its most common Arabic meaning, short; at most two meanings separated by /",
+"pron":"its pronunciation written in Arabic letters","pos":"part of speech in Arabic, e.g. اسم، فعل، صفة، ظرف","level":1, 2 or 3 (1 very common, 3 advanced),
+"synonym":"one common English synonym, or empty","antonym":"one common English antonym, or empty",
+"suggestions":["up to 4 common English words that start with or are closest to \\"${k}\\", most likely first, lowercase"]}`,{modelTier:'quick'});
+      const ok=r&&r.valid!==false&&r.meaning;
+      const clean=w=>String(w||'').toLowerCase().replace(/[^a-z' -]/g,'').trim().slice(0,30);
+      const entry={sug:(Array.isArray(r&&r.sug||r&&r.suggestions)?(r.suggestions||r.sug):[]).map(clean).filter(Boolean).slice(0,4),syn:ok?clean(r.synonym):'',ant:ok?clean(r.antonym):''};
+      if(ok)entry.d=[String(r.meaning).slice(0,60),String(r.pron||'').slice(0,30),String(r.pos||'').slice(0,20),Math.min(3,Math.max(1,+r.level||2))];else entry.bad=true;
+      ADD.cache[k]=entry;try{const ks=Object.keys(ADD.cache);if(ks.length>400)delete ADD.cache[ks[0]];localStorage.setItem('icanstart.wcache',JSON.stringify(ADD.cache))}catch(e){}
+      if(wkey(ADD.w)===k){ADD.busy=false;ADD.info=DICT[k]?{k,d:DICT[k]}:ok?{k,d:entry.d}:{k,bad:true};addPaint()}
+    }catch(e){if(wkey(ADD.w)===k){ADD.busy=false;addPaint()}if(e&&e.code==='not_granted')SAMPLE=null}
+  },550);
 }
 function addWord(){
   const k=wkey(ADD.w),m=($('#addm').value||'').trim();
@@ -2213,6 +2244,7 @@ function act(a,el){
   case 'qnext':Q.i++;render();break;
   case 'why':explain();break;
   case 'addword':addWord();break;
+  case 'addpick':{ADD.w=el.dataset.w;ADD.edited=false;const i=$('#addw');i.value=ADD.w;addLookup();i.focus();break}
   case 'addsay':{const k=wkey(ADD.w);if(k)say(k);break}
   case 'delword':delWord(el.dataset.w);break;
   case 'gen':genStory();break;
