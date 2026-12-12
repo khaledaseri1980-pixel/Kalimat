@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>أستطيع أن أبدأ</title>
+<title>أستطيع أن أبدأ</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short stories sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
 <meta name="claude:search" content="موقع لتعلّم الإنجليزية للمتحدثين بالعربية. تكتب قصة قصيرة جملة بجملة وتضغط على أي كلمة لترى معناها ونطقها، ثم تفرز بطاقات الكلمات الجديدة في صندوقين: أعرفها وأتعلمها، وتراجع كلمات صندوق التعلّم باختبار قصير. فيه أقسام للدروس والاختبار والإحصائيات والإعدادات. تصميم داكن بشريط زخرفة تراثي يمتلئ مع التقدم. يشبه تطبيقات تعلّم اللغة وتمارين الكتابة السريعة.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap">
@@ -231,15 +231,9 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .seg button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
 .danger{margin-top:14px;color:var(--bad);border-color:var(--bad)}
 .lab{margin-top:16px;color:var(--mute);font-size:.9rem}
-.acc-f{display:grid;gap:10px}
-.acc-f label{display:grid;gap:6px;color:var(--mute);font-size:.9rem}
-.acc-f input{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:0 14px;direction:ltr;text-align:left}
-.acc-f input:focus{outline:2px solid var(--accent);border-color:transparent}
-.acc-err{color:var(--bad);font-size:.9rem;min-height:1.2em;margin:0}
 .acc-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-top:8px}
 .acc-card .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700;flex:none}
 .acc-card .em{direction:ltr;font-family:var(--en);overflow-wrap:anywhere}
-.linkb{background:none;border:0;color:var(--accent);font:inherit;padding:4px 0;cursor:pointer;text-decoration:underline}
 .pg{font-size:1.6rem;font-weight:700;margin:6px 0 0}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--surface);border-top:1px solid var(--line);
   padding:6px max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px))}
@@ -1118,7 +1112,7 @@ function rSettings(m){
   <section class="set-sec"><h2>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الجمل في اليوم</div>
    <div class="seg" style="grid-template-columns:repeat(4,1fr)">${[5,10,15,20].map(n=>`<button data-act="goal" data-v="${n}" aria-pressed="${(S.set.goal||10)===n}">${n}</button>`).join('')}</div></section>
   <section class="set-sec"><h2>المظهر</h2>${themeSeg()}</section>
-  <section class="set-sec"><h2>بياناتك</h2><p class="hintp">${ACC.user?'تقدمك محفوظ في هذا الجهاز ومتزامن مع حسابك. المسح يشمل نسخة الحساب أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط. أنشئ حسابًا لتحفظها وتزامنها بين أجهزتك.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button></section>`;
+  <section class="set-sec"><h2>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button></section>`;
 }
 
 /* ---------- lesson (typing) ---------- */
@@ -1555,11 +1549,7 @@ function act(a,el){
   case 'check':answerTyped();break;
   case 'answer':answer(+el.dataset.i);break;
   case 'qnext':Q.i++;render();break;
-  case 'acc':ACC.open(el.dataset.v);break;
-  case 'accsubmit':ACC.submit(el.dataset.v);break;
-  case 'accout':ACC.signOut();break;
   case 'accsync':ACC.syncNow();break;
-  case 'accpick':ACC.pick(el.dataset.v);break;
   }
 }
 document.addEventListener('click',e=>{
@@ -1573,7 +1563,6 @@ document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.close
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');if(g&&V==='stats')$('#chrd').textContent=g.dataset.t});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&sheetOpen){closeSheet();return}
-  if(e.key==='Enter'&&sheetOpen&&e.target.closest('.acc-f input')){e.preventDefault();const b=$('.acc-f [data-act=accsubmit]');if(b)b.click();return}
   if(sheetOpen)return;
   if(V==='lesson'){if(e.key==='Enter'&&!e.isComposing&&!e.target.closest('button')){e.preventDefault();onEnter();return}const inp=$('#inp');if(inp&&document.activeElement!==inp&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('button'))focusInp()}
   else if(V==='cards'&&L.cards[L.ci]){if(e.key==='Enter'&&!CARD.rev&&!e.target.closest('button')){e.preventDefault();act('reveal')}else if(e.key==='ArrowRight'){e.preventDefault();sortCard('know')}else if(e.key==='ArrowLeft'){e.preventDefault();sortCard('learn')}else if(e.key===' '&&!CARD.rev&&document.activeElement===document.body){e.preventDefault();act('reveal')}}
@@ -1584,113 +1573,63 @@ document.addEventListener('keydown',e=>{
     else if(q.picked===null&&e.key==='Enter'){e.preventDefault();if(q.sel!=null)answer(q.sel);else{Q.i++;render()}}
     else if(q.picked!==null&&e.key==='Enter'){e.preventDefault();Q.i++;render()}}
 });
-/* ---------- accounts (Firebase Auth + Firestore sync) ----------
-   Paste your Firebase web config here (Firebase console > Project settings > Your apps > Web app).
-   While it is null the app works as before, saving only on this device. Setup steps are in README.md. */
-const FIREBASE_CONFIG=null;
-const FB_VER='10.12.2';
+/* ---------- cloud save (Claude artifact db) ----------
+   When this page runs as a private Claude artifact, progress is saved to the owner's Claude account
+   (db document "progress/main", readable and writable by the owner only) and loads on any device.
+   Opened anywhere else, it falls back to this browser's localStorage only. */
 const ACC=(()=>{
-  let auth=null,db=null,F=null,user=null,ready=false,pushT=0,pending=null,syncing=false,lastSync=0,failed=false;
-  const ERR={'auth/email-already-in-use':'هذا البريد مسجّل بالفعل. سجّل الدخول بدلًا من ذلك.','auth/invalid-email':'البريد الإلكتروني غير صحيح.',
-    'auth/weak-password':'كلمة المرور قصيرة. استخدم ٦ أحرف على الأقل.','auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.',
-    'auth/wrong-password':'البريد أو كلمة المرور غير صحيحة.','auth/user-not-found':'لا يوجد حساب بهذا البريد.',
-    'auth/too-many-requests':'محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.','auth/network-request-failed':'لا يوجد اتصال بالإنترنت.',
-    'auth/missing-password':'اكتب كلمة المرور.','auth/missing-email':'اكتب البريد الإلكتروني.'};
-  const msg=e=>ERR[e&&e.code]||'حدث خطأ، حاول مرة أخرى.';
-  const hasData=o=>!!o&&(Object.keys(o.done||{}).length>0||Object.keys(o.boxes||{}).length>0||Object.keys((o.log||{}).days||{}).length>0);
+  let db=null,doc=null,state='local',pushT=0,busy=false,lastSync=0;
   const refresh=()=>{const s=$('#accsec');if(s)s.innerHTML=html()};
-  const ref=()=>F.doc(db,'users',user.uid);
+  const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+  const hasData=o=>!!o&&(Object.keys(o.done||{}).length>0||Object.keys(o.boxes||{}).length>0||Object.keys((o.log||{}).days||{}).length>0);
   function load(o){
     const p=JSON.parse(JSON.stringify(o));S=Object.assign(JSON.parse(JSON.stringify(DEF)),p);
-    S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{});
+    S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{});
     save(true);applyTheme();
   }
   async function push(){
-    if(!user||syncing)return;syncing=true;clearTimeout(pushT);
-    try{S.uid=user.uid;save(true);await F.setDoc(ref(),{data:JSON.stringify(S),ts:S.ts||Date.now(),email:user.email||''});lastSync=Date.now();failed=false}
-    catch(e){failed=true}
-    syncing=false;refresh();
+    if(!doc)return;if(busy){queue();return}
+    busy=true;clearTimeout(pushT);
+    try{await withTimeout(doc.set({data:JSON.stringify(S),ts:S.ts||Date.now()}),10000);lastSync=Date.now();state='ok'}catch(e){state='err'}
+    busy=false;refresh();
   }
-  function queue(){if(user){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
-  async function reconcile(){
-    let remote=null;
-    try{const d=await F.getDoc(ref());if(d.exists())remote=JSON.parse(d.data().data)}catch(e){failed=true;refresh();return}
-    if(!remote){await push();return}
-    if(S.uid===user.uid||!hasData(S)){
-      if((remote.ts||0)>(S.ts||0)){load(remote);render()}else if((S.ts||0)>(remote.ts||0))await push();
-      lastSync=Date.now();refresh();return}
-    /* this device holds guest (or another account's) progress and the account has its own: let the learner choose */
-    pending=remote;
-    openSheet('أي تقدّم تريد الاحتفاظ به؟',`<p>في هذا الجهاز تقدّم غير محفوظ في حسابك، وفي حسابك تقدّم آخر.</p>
-     <div class="stack" style="flex-direction:column;margin-top:12px">
-      <button class="btn primary" data-act="accpick" data-v="remote">استخدم تقدّم الحساب</button>
-      <button class="btn" data-act="accpick" data-v="local">احفظ تقدّم هذا الجهاز في الحساب</button></div>
-     <p class="hintp">الخيار الثاني يستبدل التقدّم المحفوظ في الحساب.</p>`);
-  }
-  async function pick(v){
-    if(!pending)return closeSheet();
-    if(v==='remote'){load(pending);pending=null;closeSheet();go(V);FX.good(null,{msg:'تم تحميل تقدّم حسابك'})}
-    else{pending=null;closeSheet();await push();FX.good(null,{msg:'تم حفظ تقدّمك في الحساب'})}
+  function queue(){if(doc){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
+  async function pull(manual){
+    if(!doc||busy)return;
+    let snap;
+    try{snap=await withTimeout(doc.get(),10000)}catch(e){state='err';refresh();return}
+    if(snap.exists){
+      const d=snap.data();let remote=null;try{remote=JSON.parse(d.data)}catch(e){}
+      const rt=d.ts||0,lt=S.ts||0;
+      if(remote&&rt>lt){const was=V;load(remote);if(was!=='lesson'&&was!=='quiz'&&was!=='cards')render();else if(manual)go('home')}
+      else if(lt>rt)await push();
+    }else if(!(snap.metadata&&snap.metadata.fromCache)&&hasData(S))await push();
+    if(state!=='err'){state='ok';lastSync=Date.now()}
+    refresh();
   }
   async function init(){
-    if(!FIREBASE_CONFIG)return;
-    try{
-      const base='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
-      const [app,au,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
-      F=Object.assign({},au,fs);const a=app.initializeApp(FIREBASE_CONFIG);auth=au.getAuth(a);db=fs.getFirestore(a);
-      au.useDeviceLanguage(auth);
-      au.onAuthStateChanged(auth,u=>{user=u;ready=true;refresh();if(u)reconcile()});
-    }catch(e){failed=true;ready=true;refresh()}
+    if(!window.claude||!window.claude.use)return;
+    state='wait';refresh();
+    try{db=await window.claude.use('db')}catch(e){db=null}
+    if(!db){state='local';refresh();return}
+    doc=db.doc('progress/main');
+    await pull();
+    /* coming back to the tab (e.g. after studying on the phone) picks up the newer copy */
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
+    addEventListener('online',()=>{if(state==='err')push()});
   }
   function html(){
-    const h='<h2>الحساب</h2>';
-    if(!FIREBASE_CONFIG)return h+'<p class="hintp">الحسابات غير مفعّلة بعد: يلزم ربط التطبيق بمشروع Firebase (الخطوات في ملف README).</p>';
-    if(!ready)return h+(failed?'<p class="hintp">تعذّر الاتصال بخدمة الحسابات. تأكد من الإنترنت ثم أعد تحميل الصفحة.</p>':'<p class="hintp">جارٍ التحميل…</p>');
-    if(!user)return h+`<p class="hintp">أنشئ حسابًا ليُحفظ تقدّمك وتتابع من أي جهاز.</p>
-      <div class="stack" style="margin-top:10px"><button class="btn primary" data-act="acc" data-v="up">إنشاء حساب</button><button class="btn" data-act="acc" data-v="in">تسجيل الدخول</button></div>`;
-    const st=failed?'<span style="color:var(--bad)">لم تكتمل المزامنة الأخيرة</span>':syncing?'جارٍ المزامنة…':lastSync?'تمت المزامنة':'متصل';
-    return h+`<div class="acc-card"><span class="av">${esc((user.email||'?')[0].toUpperCase())}</span><div style="flex:1;min-width:0"><div class="em">${esc(user.email||'')}</div><div class="hintp" style="margin:2px 0 0">${st}</div></div></div>
-      <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="accsync">زامن الآن</button><button class="btn sm" data-act="accout">تسجيل الخروج</button></div>`;
+    const h='<h2>الحفظ</h2>';
+    if(state==='local')return h+'<p class="hintp">تقدمك محفوظ في هذا المتصفح فقط. افتح الصفحة من رابطها على Claude ليُحفظ في حسابك ويظهر على كل أجهزتك.</p>';
+    if(state==='wait')return h+'<p class="hintp">جارٍ الاتصال بحسابك…</p>';
+    const st=state==='err'?'<span style="color:var(--bad)">تعذّر الحفظ في حسابك، سنحاول مرة أخرى</span>':busy?'جارٍ الحفظ…':'محفوظ في حسابك';
+    return h+`<div class="acc-card"><span class="av">${I.check}</span><div style="flex:1;min-width:0"><b>حسابك على Claude</b><div class="hintp" style="margin:2px 0 0">${st}</div></div></div>
+      <p class="hintp">الصفحة خاصة بك وحدك، وتقدمك يظهر على أي جهاز تفتحها منه وأنت مسجّل الدخول.</p>
+      <div class="stack" style="margin-top:6px"><button class="btn sm" data-act="accsync">زامن الآن</button></div>`;
   }
-  function form(v){
-    const up=v==='up',re=v==='reset';
-    return `<div class="acc-f">
-      <label>البريد الإلكتروني<input id="acc-em" type="email" autocomplete="email" inputmode="email" dir="ltr"></label>
-      ${re?'':`<label>كلمة المرور<input id="acc-pw" type="password" autocomplete="${up?'new-password':'current-password'}" dir="ltr"></label>`}
-      ${up?'<label>تأكيد كلمة المرور<input id="acc-pw2" type="password" autocomplete="new-password" dir="ltr"></label>':''}
-      <p class="acc-err" id="acc-err" role="alert"></p>
-      <button class="btn primary" data-act="accsubmit" data-v="${v}">${up?'إنشاء الحساب':re?'أرسل رابط الاستعادة':'دخول'}</button>
-      ${up?'<button class="linkb" data-act="acc" data-v="in">لديك حساب؟ سجّل الدخول</button>':re?'<button class="linkb" data-act="acc" data-v="in">رجوع لتسجيل الدخول</button>':'<button class="linkb" data-act="acc" data-v="up">ليس لديك حساب؟ أنشئ حسابًا</button><button class="linkb" data-act="acc" data-v="reset">نسيت كلمة المرور؟</button>'}
-    </div>`;
-  }
-  function open(v){
-    if(!auth)return FX.warn('الحسابات غير متاحة الآن');
-    const em=$('#acc-em')?$('#acc-em').value:'';
-    openSheet(v==='up'?'إنشاء حساب':v==='reset'?'استعادة كلمة المرور':'تسجيل الدخول',form(v));
-    const e=$('#acc-em');e.value=em;setTimeout(()=>e.focus(),30);
-  }
-  async function submit(v){
-    const em=$('#acc-em').value.trim(),pw=$('#acc-pw')?$('#acc-pw').value:'',err=$('#acc-err'),btn=$('.acc-f [data-act=accsubmit]');
-    err.textContent='';
-    if(v==='up'&&pw!==$('#acc-pw2').value){err.textContent='كلمتا المرور غير متطابقتين.';return}
-    btn.disabled=true;
-    try{
-      if(v==='up')await F.createUserWithEmailAndPassword(auth,em,pw);
-      else if(v==='in')await F.signInWithEmailAndPassword(auth,em,pw);
-      else{await F.sendPasswordResetEmail(auth,em);closeSheet();FX.good(null,{msg:'أرسلنا رابط الاستعادة إلى بريدك'});return}
-      if(!pending)closeSheet();FX.good(null,{msg:v==='up'?'تم إنشاء حسابك':'أهلًا بعودتك'});
-    }catch(e){err.textContent=msg(e);btn.disabled=false}
-  }
-  async function signOut(){
-    if(user)await push();
-    try{await F.signOut(auth)}catch(e){}
-    /* the progress belongs to the account: clear it from this device so the next person starts fresh */
-    S=JSON.parse(JSON.stringify(DEF));save(true);applyTheme();lastSync=0;go(V);FX.warn('تم تسجيل الخروج. تقدّمك محفوظ في حسابك.');
-  }
-  async function syncNow(){if(!user)return;await reconcile();if(!failed)FX.good(null,{msg:'تمت المزامنة'})}
-  addEventListener('online',()=>{if(user&&failed)push()});
+  async function syncNow(){if(!doc)return;await pull(true);if(state==='ok')FX.good(null,{msg:'تمت المزامنة'});else FX.bad(null,'تعذّرت المزامنة')}
   window.ACCQ=queue;
-  return{init,html,open,submit,signOut,syncNow,pick,queue,get user(){return user}};
+  return{init,html,syncNow,queue,get cloud(){return !!doc}};
 })();
 
 const inpEl=$('#inp');
