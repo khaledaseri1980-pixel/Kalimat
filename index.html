@@ -434,13 +434,15 @@ body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
 @media (max-width:640px){
  #view.lview{display:flex;flex-direction:column}
  #view.lview>.lhead{order:0}#view.lview>.band{order:1}
- #view.lview>.stage{order:2;min-height:0;margin-top:0}
+ #view.lview>.toolbar{order:2;margin-top:0}
+ #view.lview>.stage{order:4;min-height:0;margin-top:4px}
  #view.lview .sentence{min-height:0;padding-top:2.6rem}
  #view.lview .trans{margin-top:6px;min-height:0}
  #view.lview .hint{min-height:0}
- #view.lview>.pill{order:3;margin-top:8px}
- #view.lview>.helprow{order:4;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
- #view.lview>.toolbar{order:5;margin-top:12px}
+ #view.lview>.pill{order:5;margin-top:8px}
+ #view.lview>.helprow{display:contents}
+ #view.lview #nextrow{order:3;display:flex;justify-content:center;gap:8px;margin-top:10px;min-height:0}
+ #view.lview .helprow .tg{order:6;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
  #view.lview .toolbar .chip{white-space:nowrap;padding:0 12px}
 }
 </style>
