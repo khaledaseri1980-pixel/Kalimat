@@ -475,7 +475,15 @@ body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
 .lsban{position:relative;display:grid;align-content:end;gap:2px;min-height:170px;margin-top:8px;padding:14px;border-radius:20px;overflow:hidden;color:#fff;background:#1f2a24 center/cover no-repeat}
 .lsban::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.75))}.lsban>*{position:relative}.lsban b{font:600 1.3rem var(--en);text-align:left}
 .lss .n{border-radius:10px;min-height:36px}.lss .n:hover{background:var(--surface2)}
+.lbars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:118px;margin-top:10px}.lbars>div{display:grid;justify-items:center;align-content:end;gap:3px;font-size:.75rem;color:var(--mute)}.lbars i{width:70%;max-width:30px;border-radius:6px 6px 2px 2px;background:var(--accent);opacity:.75}.lbars .td i{opacity:1}.lbars .td span{color:var(--ink);font-weight:700}
 .lw{cursor:pointer;border-radius:4px}.lw:hover{background:var(--accent-soft)}
+.lw.lwl{background:rgba(245,180,0,.28);box-shadow:0 1px 0 rgba(200,140,0,.6)}.lw.lwn{color:#2f7de1}
+.lstext.nocol .lw.lwl{background:none;box-shadow:none}.lstext.nocol .lw.lwn{color:inherit}
+.lsleg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:6px;font-size:.82rem;color:var(--mute)}.lsleg i{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-1px;margin-inline-end:4px}
+.lsspd{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.lsspd button{min-height:36px;padding:0 12px;font:600 .9rem var(--en);border-radius:0}.lsspd button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.lsback{font:700 .8rem var(--en);display:grid;place-items:center;line-height:1}.lsback small{font-size:.62rem;font-weight:600}
+.lslv button{position:relative}.lvnew{position:absolute;top:-6px;inset-inline-start:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#e0412c;color:#fff;font:700 .72rem/20px var(--en);font-style:normal}
+.lscard .new{position:absolute;bottom:10px;inset-inline-start:10px;padding:3px 11px;border-radius:99px;background:#e0412c;color:#fff;font-size:.8rem;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .lslist .pst{margin-top:14px}
 .lstext{margin-top:12px;padding:18px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
 .lpara+.lpara{margin-top:20px}
@@ -2079,7 +2087,7 @@ const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart
 const blank=()=>({sents:0,keys:0,wrong:0,ms:0,sorted:0,quiz:0});
 function bump(f,n){const k=dayKey();const d=S.log.days[k]||(S.log.days[k]=blank());d[f]=(d[f]||0)+(n===undefined?1:n)}
 const today=()=>S.log.days[dayKey()]||blank();
-const active=d=>!!d&&(d.sents>0||d.sorted>0||d.quiz>0||d.ex>0||d.pron>0||d.blitz>0);
+const active=d=>!!d&&(d.sents>0||d.sorted>0||d.quiz>0||d.ex>0||d.pron>0||d.blitz>0||d.lsec>=60);
 const fmtDate=t=>{const d=new Date(t);return WL[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)};
 function nextLessonIdx(){if(S.placed){const k=['A1','A2','B1','B2','C1'].indexOf(S.placed.lv),j=LESSONS.findIndex(l=>['A1','A2','B1','B2','C1'].indexOf(l.lv.replace('+',''))>=k&&!S.done[l.id]);if(j>=0)return j}const i=LESSONS.findIndex(l=>!S.done[l.id]);return i<0?0:i}
 /* where the learner stopped: an unfinished lesson in progress, else the next undone lesson */
@@ -2479,6 +2487,15 @@ function chartSVG(days){
   }).join('');
   return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="عدد الجمل المكتوبة في آخر ٧ أيام">${grid}${bars}</svg>`;
 }
+const lmin=off=>{const d=new Date();d.setDate(d.getDate()-off);const v=S.log.days[dayKey(d)];return Math.round(((v&&v.lsec)||0)/60)};
+function listenStatsHTML(){
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({m:lmin(i),l:WS[d.getDay()],full:WL[d.getDay()],today:i===0})}
+  const wk=days.reduce((a,d)=>a+d.m,0),mx=Math.max(10,...days.map(d=>d.m)),tot=Math.round(Object.values(S.log.days).reduce((a,x)=>a+(x.lsec||0),0)/60);
+  const P=S.listen||{},heard=LSN.filter(t=>P[t.id]&&P[t.id].done).length;
+  return `<section class="card2 sec"><h3>🎧 الاستماع</h3><p class="hintp">اليوم <bdi>${days[6].m}</bdi> د · هذا الأسبوع <bdi>${wk}</bdi> د · المجموع <bdi>${tot}</bdi> د · سمعت <bdi>${heard}</bdi> من <bdi>${LSN.length}</bdi> نصوص</p>
+   <div class="lbars" role="img" aria-label="دقائق الاستماع في آخر ٧ أيام">${days.map(d=>`<div class="${d.today?'td':''}"><bdi>${d.m||''}</bdi><i style="height:${Math.max(3,d.m/mx*80)}px"></i><span>${d.l}</span></div>`).join('')}</div>
+   <details class="tv"><summary>عرض الأرقام</summary><table><tbody>${days.slice().reverse().map(d=>`<tr><th scope="row">${d.full}</th><td><bdi>${d.m}</bdi> د</td></tr>`).join('')}</tbody></table></details></section>`;
+}
 function rStats(m){
   const days=[];
   for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=S.log.days[dayKey(d)];days.push({n:v?v.sents:0,label:WS[d.getDay()],full:WL[d.getDay()],today:i===0})}
@@ -2502,6 +2519,7 @@ function rStats(m){
    <div class="stackbar" role="img" aria-label="أعرفها ${c.k} وأتعلمها ${c.l}"><i class="k" style="width:${tot?c.k/tot*100:0}%"></i><i class="l" style="width:${tot?c.l/tot*100:0}%"></i></div>
    <div class="legend"><span><i style="background:var(--accent)"></i>أعرفها <bdi>${c.k}</bdi></span><span><i style="background:var(--warn)"></i>أتعلمها <bdi>${c.l}</bdi></span></div>
    <p class="hintp" style="margin-top:12px">عرفت <bdi>${tk}</bdi> من <bdi>${targets.length}</bdi> كلمة مستهدفة في الدروس.</p></section>
+  ${listenStatsHTML()}
   ${xpHTML()}
   ${heatHTML()}
   ${weekHTML()}
@@ -3164,8 +3182,9 @@ function prMic(){
 
 /* ----- listening: hear the whole lesson, sentence by sentence ----- */
 /* one sentence, spoken to the end; Claude's voice first, then the browser's own voice */
+const LRATES=[.75,1,1.25],lrate=()=>LRATES.includes(S.set.lrate)?S.set.lrate:1;
 function speakOnce(t){
-  const rate=S.set.slow?.75:.95;
+  const rate=V==='lplay'?+(.95*lrate()).toFixed(2):S.set.slow?.75:.95;
   const browser=()=>new Promise(ok=>{
     try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=rate*.95;
       let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);ok()}};const tm=setTimeout(end,1500+t.length*110);
@@ -3188,7 +3207,7 @@ const LSN=[
 ];
 const LTYPES=[['mind','العقل والدماغ','🧠'],['body','جسم الإنسان','🫀'],['sci','العلوم والفضاء','🔭'],['tech','التقنية','💻'],['hist','التاريخ','🏛️'],['story','قصص','📖'],['learn','تعلّم اللغات','🗣️']];
 let LS=null,LTF='all',LTP='all';
-function stopRead(){if(AU&&!AU.paused)AU.pause();if(!LS||!LS.playing)return;LS.playing=false;LS.tok++;try{if(TTS)TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}lsPaint()}
+function stopRead(){if(AU&&!AU.paused)AU.pause();if(!LS||!LS.playing){lsClock(false);return}LS.playing=false;LS.tok++;try{if(TTS)TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}lsPaint()}
 function lsNew(src,i){return{src,i,playing:false,tok:0,rep:false,tr:true,hide:!!S.set.lhide,ans:[],from:V}}
 /* a typing lesson read aloud (from the full-text sheet and the results page) */
 function openListen(li){closeSheet();const l=LESSONS[li];LS=lsNew({key:null,li,lbl:LBL[l.id],en:l.en,ar:l.ar,s:l.s},0);go('lplay')}
@@ -3201,7 +3220,7 @@ const lsMin=t=>Math.max(1,Math.round(t.s.reduce((a,s)=>a+s[0].split(' ').length,
 function lsRow(t){const p=(S.listen||{})[t.id],n=t.s.length,ty=LTYPES.find(x=>x[0]===t.tp)||LTYPES[0];
   const st=p&&p.i>0?'توقفت عند <bdi>'+(p.i+1)+'</bdi> من <bdi>'+n+'</bdi>':p&&p.done?'سمعته ✓'+(p.q!=null&&t.q?' · الفهم <bdi>'+p.q+'/'+t.q.length+'</bdi>':''):'لم تسمعه';
   return `<button class="lscard" data-act="lstrack" data-id="${t.id}">
-   <span class="pic ${t.img?'':'noimg'}" style="${t.img?`background-image:url('${esc(t.img)}')`:''}">${t.img?'':`<span aria-hidden="true">${ty[2]}</span>`}</span>
+   <span class="pic ${t.img?'':'noimg'}" style="${t.img?`background-image:url('${esc(t.img)}')`:''}">${t.img?'':`<span aria-hidden="true">${ty[2]}</span>`}${p?'':'<span class="new">جديد</span>'}</span>
    <span class="t"><b dir="ltr">${esc(t.en)}</b><span>${esc(t.ar)}</span><span class="mt">${ty[2]} ${ty[1]} · <bdi>${n}</bdi> جملة · ${st}</span>
    <i class="lsbar"><i style="width:${p?(p.i>0?p.i/n*100:p.done?100:0):0}%"></i></i></span></button>`}
 const LVLS=['A1','A2','B1','B2','C1'];
@@ -3214,10 +3233,10 @@ function rListenTab(m){
   const cont=LSN.map(t=>({t,p:P[t.id]})).filter(x=>x.p&&x.p.i>0).sort((a,b)=>(b.p.t||0)-(a.p.t||0))[0];
   const heard=LSN.filter(t=>P[t.id]&&P[t.id].done).length;
   m.innerHTML=`<header class="top"><h1 class="pg">الاستماع</h1></header>
-  <p class="hintp">نصوص طويلة للاستماع، منفصلة عن الدروس. اسمعها بالنطق ${S.set.accent==='gb'?'البريطاني':'الأمريكي'}، واضغط على أي كلمة لترى معناها، ثم أجب عن أسئلة الفهم.${LSN.length?' سمعت <bdi>'+heard+'</bdi> من <bdi>'+LSN.length+'</bdi>.':''}</p>
+  <p class="hintp">نصوص طويلة للاستماع، منفصلة عن الدروس. اسمعها بالنطق ${S.set.accent==='gb'?'البريطاني':'الأمريكي'}، واضغط على أي كلمة لترى معناها، ثم أجب عن أسئلة الفهم.${LSN.length?' سمعت <bdi>'+heard+'</bdi> من <bdi>'+LSN.length+'</bdi>.':''}${lmin(0)?' استمعت اليوم <bdi>'+lmin(0)+'</bdi> د.':''}</p>
   ${cont?`<section class="card2 sec"><h3>🎧 تابع الاستماع</h3><p class="hintp"><bdi dir="ltr">${esc(cont.t.en)}</bdi> · الجملة <bdi>${cont.p.i+1}</bdi> من <bdi>${cont.t.s.length}</bdi></p><button class="btn primary" data-act="lstrack" data-id="${cont.t.id}" style="margin-top:8px">▶ تابع</button></section>`:''}
   <h2 class="lsh">المستويات</h2>
-  <div class="seg lslv">${LVLS.map(v=>{const n=LSN.filter(t=>t.lv===v).length;return `<button data-act="ltf" data-v="${v}" aria-pressed="${LTF===v}"><b>${v}</b><small>${n===1?'نص واحد':n===2?'نصّان':n?n+' نصوص':'قريبًا'}</small></button>`}).join('')}</div>
+  <div class="seg lslv">${LVLS.map(v=>{const n=LSN.filter(t=>t.lv===v).length;return `<button data-act="ltf" data-v="${v}" aria-pressed="${LTF===v}"><b>${v}</b><small>${n===1?'نص واحد':n===2?'نصّان':n?n+' نصوص':'قريبًا'}</small>${(k=>k?'<i class="lvnew" aria-label="'+k+' جديد">'+k+'</i>':'')(LSN.filter(t=>t.lv===v&&!P[t.id]).length)}</button>`}).join('')}</div>
   ${tps.length>1?`<div class="sortbar" style="margin-top:10px"><div class="sortchips">${[['all','كل المواضيع'],...tps.map(t=>[t[0],t[2]+' '+t[1]])].map(([v,t])=>`<button data-act="ltp" data-v="${v}" aria-pressed="${LTP===v}">${t}</button>`).join('')}</div></div>`:''}
   <div class="lscards">${rows.length?rows.map(lsRow).join(''):`<div class="empty">لا توجد نصوص في المستوى <bdi>${LTF}</bdi> بعد.</div>`}</div>`;
 }
@@ -3237,7 +3256,13 @@ function lsAnswer(k,j){
   if(LS.ans.filter(x=>x!=null).length===q.length){const ok=q.filter((x,i)=>LS.ans[i]===x[2]).length;S.listen=S.listen||{};const o=S.listen[LS.src.key]||{};S.listen[LS.src.key]=Object.assign({},o,{q:Math.max(ok,o.q||0)});bump('quiz');save()}
   $('#lsq').innerHTML=lsQuizHTML();
 }
-function lsWords(t){return esc(t).split(/(\s+)/).map(w=>/[a-z]/i.test(w)?`<span class="lw" data-act="lsw" data-w="${w}">${w}</span>`:w).join('')}
+/* like LingQ: yellow = a word you are learning, blue = a new word you have not sorted yet */
+const LWCOM=new Set('okay yeah yes thing things little again yourself myself himself herself itself ourselves themselves easy mean person people point time times take takes took make makes made thank thanks really very much many more most also just only still even every each other another some something someone anything nothing everything always never often sometimes maybe perhaps actually really pretty super lot lots kind sort way ways right left last next first second next same different good great best better bad worse worst big small long short high low new old young real true sure okay video videos funny laugh happy sad fine nice today tomorrow yesterday week weeks year years month months day days morning night home house school work word words reason case course'.split(' '));
+const lwVar=k=>[k,k.replace(/(ies)$/,'y'),k.replace(/(es|s|ed|ing|ly)$/,''),k.replace(/(ed|ing)$/,'e'),k.replace(/(.)\1(ed|ing)$/,'$1')];
+function lwCls(w){const k=lemma(w);if(!k||k.length<4||/'/.test(w))return '';const vs=lwVar(k);
+  if(vs.some(v=>S.boxes[v]==='learn'))return ' lwl';if(vs.some(v=>S.boxes[v]==='know'||LWCOM.has(v)||(DICT[v]&&DICT[v][3]<3)))return '';return ' lwn'}
+function lsWords(t){return esc(t).split(/(\s+)/).map(w=>/[a-z]/i.test(w)?`<span class="lw${LS&&LS.src.key?lwCls(w):''}" data-act="lsw" data-w="${w}">${w}</span>`:w).join('')}
+function lsColor(){if(V!=='lplay'||!LS||!LS.src.key)return;$$('#lslist .lw').forEach(e=>{e.className='lw'+lwCls(e.dataset.w)})}
 const LWC={};
 async function lsWord(raw,ctx,si){
   const from=()=>{const b=$('#sbody');if(b&&si>=0&&LS&&LS.src.key&&!$('#lsfrom'))b.insertAdjacentHTML('beforeend',`<button class="btn" id="lsfrom" data-act="lsfrom" data-i="${si}" style="width:100%;margin-top:4px">▶ استمع للنص من هذه الجملة</button>`)};
@@ -3258,7 +3283,8 @@ Return JSON only: {"meaning":"its Arabic meaning in this sentence, short; at mos
 function lsTextHTML(src){
   const paras=[];src.s.forEach((s,i)=>{if(!paras.length||s[2])paras.push([]);paras[paras.length-1].push(i)});
   return `<p class="hintp" style="text-align:center;margin-top:10px">اضغط على أي كلمة لترى ترجمتها، أو لتسمع النص من جملتها.</p>
-   <div class="lstext" id="lslist">${paras.map(ix=>`<div class="lpara"><p class="en" dir="ltr">${ix.map(i=>`<span class="lsx" data-si="${i}">${lsWords(src.s[i][0])}</span>`).join(' ')}</p><p class="ar">${ix.map(i=>`<span class="lsa" data-si="${i}">${esc(src.s[i][1])}</span>`).join(' ')}</p></div>`).join('')}</div>`;
+   <div class="lsleg" id="lsleg" ${S.set.lcolor===false?'hidden':''}><span><i style="background:rgba(245,180,0,.45)"></i>أتعلمها</span><span><i style="background:#2f7de1"></i>جديدة</span><span><i style="background:var(--line)"></i>أعرفها أو شائعة</span></div>
+   <div class="lstext${S.set.lcolor===false?' nocol':''}" id="lslist">${paras.map(ix=>`<div class="lpara"><p class="en" dir="ltr">${ix.map(i=>`<span class="lsx" data-si="${i}">${lsWords(src.s[i][0])}</span>`).join(' ')}</p><p class="ar">${ix.map(i=>`<span class="lsa" data-si="${i}">${esc(src.s[i][1])}</span>`).join(' ')}</p></div>`).join('')}</div>`;
 }
 function rListen(m){
   const src=LS.src;
@@ -3268,6 +3294,7 @@ function rListen(m){
    ${band(0)}
    <div class="lsctl">
     <button class="icon" data-act="lsprev" aria-label="الجملة السابقة">⏮</button>
+    <button class="icon lsback" data-act="lsback" aria-label="ارجع ٥ ثوانٍ">↺<small>٥ث</small></button>
     <button class="lsplay" id="lsplay" data-act="lsplay" aria-label="تشغيل">▶</button>
     <button class="icon" data-act="lsnext" aria-label="الجملة التالية">⏭</button></div>
    <p class="hintp" id="lsst" style="text-align:center;min-height:1.4em" aria-live="polite"></p>
@@ -3275,13 +3302,19 @@ function rListen(m){
     <button class="tgl" data-act="lsrep" aria-pressed="${LS.rep}">كرّر كل جملة مرتين</button>
     <button class="tgl" data-act="lstr" aria-pressed="${LS.tr}">الترجمة</button>
     <button class="tgl" data-act="lshide" aria-pressed="${LS.hide}">أخفِ النص</button>
-    <button class="tgl" data-act="toggle" data-k="slow" aria-pressed="${!!S.set.slow}">بطيء</button></div>
+    <button class="tgl" data-act="lscol" aria-pressed="${S.set.lcolor!==false}">تلوين الكلمات</button>
+    <span class="lsspd" role="group" aria-label="السرعة">${LRATES.map(r=>`<button data-act="lsrate" data-v="${r}" aria-pressed="${lrate()===r}"><bdi dir="ltr">${r}×</bdi></button>`).join('')}</span></div>
    ${src.key?lsTextHTML(src):`<p class="hintp" style="text-align:center;margin-top:10px">اضغط على أي كلمة لترى ترجمتها، وعلى رقم الجملة لتسمعها.</p>
    <ol class="lslist" id="lslist">${src.s.map((s,i)=>`<li class="${s[2]?'pst':''}"><div class="lss" data-si="${i}"><button class="n" data-act="lsjump" data-i="${i}" aria-label="شغّل الجملة ${i+1}"><bdi>${i+1}</bdi></button><span><span class="en" dir="ltr">${lsWords(s[0])}</span><span class="ar">${esc(s[1])}</span></span></div></li>`).join('')}</ol>`}
    ${src.q?`<section class="card2 sec" id="lsq">${lsQuizHTML()}</section>`:src.key?`<section class="card2 sec" id="lsq"></section>`:`<div class="stack" style="margin-top:16px"><button class="btn" data-act="exstart" data-i="${src.li}">✏️ تمارين على الدرس</button><button class="btn" data-act="open" data-i="${src.li}">اكتب الدرس</button></div>`}`;
   lsPaint();
 }
+let LCLK=0;
+function lsClock(on){const t=Date.now();
+  if(LCLK&&(!on||t-LCLK>30000)){bump('lsec',Math.min(3600,Math.round((t-LCLK)/1000)));save(true);LCLK=on?t:0}
+  else if(on&&!LCLK)LCLK=t}
 function lsPaint(){
+  lsClock(!!(LS&&LS.playing));
   if(!LS||V!=='lplay')return;
   const n=LS.src.s.length;
   $$('#lslist [data-si]').forEach(b=>{const i=+b.dataset.si;b.classList.toggle('cur',i===LS.i&&!LS.ended);b.classList.toggle('done',i<LS.i||!!LS.ended)});
@@ -3329,7 +3362,7 @@ function auPlay(){
   if(LS.ended){LS.i=0;LS.ended=false}
   if(!a.src||!a.src.endsWith(LS.src.audio)){a.src=LS.src.audio;auSeek(at[LS.i])}
   else if(auIdx(a.currentTime)!==LS.i)auSeek(at[LS.i]);
-  a.playbackRate=S.set.slow?.8:1;
+  a.playbackRate=lrate();
   LS.playing=true;LS.repDone=false;LS.msg='';lsPaint();auSession();
   a.play().catch(()=>{LS.playing=false;LS.msg='تعذّر تشغيل الصوت، اضغط ▶ مرة أخرى.';lsPaint()});
 }
@@ -3349,6 +3382,10 @@ async function lsPlay(){
     if(LS.i>=n-1){LS.playing=false;LS.ended=true;bump('listen');lsMark(true);lsPaint();if(LS.src.key){const q=$('#lsq');if(q)q.innerHTML=lsQuizHTML();if(q)try{q.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}}return}
     LS.i++;lsMark(false);
   }
+}
+function lsBack(){
+  if(LS.src.audio&&AU&&AU.src&&AU.src.endsWith(LS.src.audio)){AU.currentTime=Math.max(0,AU.currentTime-5);LS.repDone=false;LS.ended=false;LS.msg='';LS.i=auIdx(AU.currentTime);lsMark(false);lsPaint();if(!LS.playing)auPlay();return}
+  lsJump(LS.i);
 }
 function lsJump(i){const n=LS.src.s.length;i=Math.max(0,Math.min(n-1,i));
   if(LS.src.audio){LS.i=i;LS.ended=false;LS.msg='';LS.repDone=false;lsMark(false);const a=auEl();if(a.src&&a.src.endsWith(LS.src.audio))auSeek(LS.src.at[i]);if(LS.playing)lsPaint();else auPlay();return}
@@ -3435,17 +3472,17 @@ function blitzCardHTML(){
 
 /* ----- #7 weekly report ----- */
 function weekSum(off){
-  const r={sents:0,sorted:0,quiz:0,keys:0,wrong:0,ms:0,ex:0,pron:0,days:0};
+  const r={sents:0,sorted:0,quiz:0,keys:0,wrong:0,ms:0,ex:0,pron:0,lsec:0,days:0};
   const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-6-off*7);const t0=+start,t1=t0+7*864e5;
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];if(!v)continue;for(const k in r)if(k!=='days')r[k]+=v[k]||0;if(active(v))r.days++}
-  r.acc=r.keys?Math.round((r.keys-r.wrong)/r.keys*100):null;r.min=Math.round(r.ms/60000);
+  r.acc=r.keys?Math.round((r.keys-r.wrong)/r.keys*100):null;r.min=Math.round(r.ms/60000);r.lmin=Math.round(r.lsec/60);
   r.lessons=Object.values(S.done).filter(x=>x.at>=t0&&x.at<t1).length;
   r.known=Object.keys(S.boxes).filter(w=>S.boxes[w]==='know'&&S.added[w]>=t0&&S.added[w]<t1).length;
   r.t0=t0;return r;
 }
 function weekHTML(){
   const a=weekSum(0),b=weekSum(1);
-  const rows=[['days','أيام نشطة'],['sents','جمل كتبتها'],['acc','دقة الكتابة','%'],['min','دقائق الكتابة'],['lessons','دروس أنجزتها'],['sorted','كلمات فرزتها'],['known','كلمات صارت «أعرفها»'],['quiz','إجابات الاختبارات'],['ex','تمارين الدروس'],['pron','محاولات النطق']];
+  const rows=[['days','أيام نشطة'],['sents','جمل كتبتها'],['acc','دقة الكتابة','%'],['min','دقائق الكتابة'],['lmin','دقائق الاستماع'],['lessons','دروس أنجزتها'],['sorted','كلمات فرزتها'],['known','كلمات صارت «أعرفها»'],['quiz','إجابات الاختبارات'],['ex','تمارين الدروس'],['pron','محاولات النطق']];
   const fmt=(v,u)=>v===null?'—':v+(u||'');
   const delta=(x,y)=>{if(x===null||y===null||x===y)return '<i class="dl eq">—</i>';return x>y?'<i class="dl up">▲</i>':'<i class="dl dn">▼</i>'};
   const better=rows.filter(([k])=>a[k]!==null&&b[k]!==null&&a[k]>b[k]).length,worse=rows.filter(([k])=>a[k]!==null&&b[k]!==null&&a[k]<b[k]).length;
@@ -3756,7 +3793,7 @@ function xpHTML(){const x=xpLevel(xpTotal());
 function weekStart(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-x.getDay());return x}/* the week starts on Sunday */
 const weekKey=()=>dayKey(weekStart());
 function weekData(){
-  const t0=+weekStart(),t1=t0+7*864e5,r={sents:0,quiz:0,ex:0,pron:0,blitz:0,conf:0,sorted:0,days:0};
+  const t0=+weekStart(),t1=t0+7*864e5,r={sents:0,quiz:0,ex:0,pron:0,blitz:0,conf:0,sorted:0,lsec:0,listen:0,days:0};
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];if(!v)continue;for(const k in r)if(k!=='days')r[k]+=v[k]||0;if(active(v))r.days++}
   const doneL=LESSONS.filter(l=>S.done[l.id]&&S.done[l.id].at>=t0&&S.done[l.id].at<t1);
   r.lessons=doneL.length;r.topic=k=>doneL.filter(l=>topicOf(l)===k).length;
@@ -3771,10 +3808,12 @@ const WCH=[
  [w=>w.bbest,10,'اكتب ١٠ كلمات في تحدّي الدقيقة','⏱️'],[w=>w.conf,2,'أنهِ تمرينين من الكلمات المتشابهة','🔀'],[w=>w.pron,10,'تمرّن على نطق ١٠ جمل','🎤'],
  ...['body','med','sci','tech','hist','lit'].map(k=>{const t=TOPICS.find(x=>x[0]===k);return [w=>w.topic(k),1,'أنهِ درسًا في «'+t[1]+'»',t[2]]})
 ];
+const LWCH=[[w=>Math.floor(w.lsec/60),30,'استمع ٣٠ دقيقة هذا الأسبوع','🎧'],[w=>Math.floor(w.lsec/60),45,'استمع ٤٥ دقيقة هذا الأسبوع','🎧'],[w=>w.listen,1,'اسمع نصًا كاملًا حتى نهايته','📻']];
 function weekChallenges(){
   const ws=weekStart(),seed=Math.floor(+ws/(7*864e5));let s=seed*9301+49297;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
   const pool=WCH.filter(c=>!(c[2].includes('نطق')&&!MIC));const pick=[];
   while(pick.length<3&&pool.length){const i=Math.floor(rnd()*pool.length);const c=pool.splice(i,1)[0];if(c[2].startsWith('أنهِ درسًا في')&&pick.some(x=>x[2].startsWith('أنهِ درسًا في')))continue;pick.push(c)}
+  if(LSN.length)pick.push(LWCH[Math.floor(rnd()*LWCH.length)]);
   const w=weekData();return pick.map(([f,n,t,ic])=>({t,ic,n,v:Math.min(n,f(w))}));
 }
 function checkWeekly(){
@@ -3819,7 +3858,7 @@ function act(a,el){
   case 'sortby':S.boxSort={by:el.dataset.v,dir:1};save();render();break;
   case 'sortdir':S.boxSort.dir=S.boxSort.dir===-1?1:-1;save();render();break;
   case 'chip':wordSheet(el.dataset.w);break;
-  case 'setbox':{const w=el.dataset.w;if(!S.boxes[w])bump('sorted');S.boxes[w]=el.dataset.k;S.added[w]=Date.now();delete S.streak[w];save();closeSheet();break}
+  case 'setbox':{const w=el.dataset.w;if(!S.boxes[w])bump('sorted');S.boxes[w]=el.dataset.k;S.added[w]=Date.now();delete S.streak[w];save();closeSheet();lsColor();break}
   case 'move':{const w=el.dataset.w;S.boxes[w]=S.boxes[w]==='know'?'learn':'know';S.added[w]=Date.now();delete S.streak[w];save();closeSheet();render();break}
   case 'settings':rstArmed=false;openSheet('الإعدادات',settingsHTML());break;
   case 'sents':openSheet('جمل الدرس',sentsHTML());break;
@@ -3893,6 +3932,9 @@ function act(a,el){
   case 'listenclose':{stopRead();const f=LS&&LS.from,li=LS&&LS.src.li;if(f==='lesson'&&L&&L.li===li)go('lesson');else if(f==='results'||f==='cards')go('home');else go(f&&TOP.includes(f)?f:'listen');break}
   case 'lsplay':lsPlay();break;
   case 'lsprev':lsJump(LS.i-1);break;
+  case 'lsback':lsBack();break;
+  case 'lsrate':{S.set.lrate=+el.dataset.v;save(true);if(AU)AU.playbackRate=lrate();$$('.lsspd button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===lrate()));break}
+  case 'lscol':{S.set.lcolor=S.set.lcolor===false;save(true);el.setAttribute('aria-pressed',S.set.lcolor);const l=$('#lslist');if(l)l.classList.toggle('nocol',!S.set.lcolor);const g=$('#lsleg');if(g)g.hidden=!S.set.lcolor;break}
   case 'lsnext':lsJump(LS.i+1);break;
   case 'lsjump':lsJump(+el.dataset.i);break;
   case 'lsrep':LS.rep=!LS.rep;el.setAttribute('aria-pressed',LS.rep);break;
