@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>أستطيع أن أبدأ</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short stories sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
-<meta name="claude:search" content="موقع لتعلّم الإنجليزية للمتحدثين بالعربية. تكتب قصة قصيرة جملة بجملة وتضغط على أي كلمة لترى معناها ونطقها، ثم تفرز بطاقات الكلمات الجديدة في صندوقين: أعرفها وأتعلمها، وتراجع كلمات صندوق التعلّم باختبار قصير. فيه أقسام للدروس والاختبار والإحصائيات والإعدادات. تصميم داكن بشريط زخرفة تراثي يمتلئ مع التقدم. يشبه تطبيقات تعلّم اللغة وتمارين الكتابة السريعة.">
+<title>أستطيع أن أبدأ</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
+<meta name="claude:search" content="موقع لتعلّم الإنجليزية للمتحدثين بالعربية. تكتب درسًا قصيرًا جملة بجملة وتضغط على أي كلمة لترى معناها ونطقها، ثم تفرز بطاقات الكلمات الجديدة في صندوقين: أعرفها وأتعلمها، وتراجع كلمات صندوق التعلّم باختبار قصير. فيه أقسام للدروس والاختبار والإحصائيات والإعدادات. تصميم داكن بشريط زخرفة تراثي يمتلئ مع التقدم. يشبه تطبيقات تعلّم اللغة وتمارين الكتابة السريعة.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap">
 <style>
@@ -527,7 +527,75 @@ const LESSONS=[
   ["Nearby, students examined a lung model.","وبالقرب منه، فحص الطلاب نموذجًا للرئة."],
   ["It expanded during breathing.","كان يتمدد أثناء التنفس."],
   ["Adam later joined a short activity.","لاحقًا شارك آدم في نشاط قصير."],
-  ["It was about brain and memory.","كان عن الدماغ والذاكرة."]]}
+  ["It was about brain and memory.","كان عن الدماغ والذاكرة."]]},
+ /* Lessons 18-27: two per level (A1 30-40 words, +10-20 per level), topics: body, science, devices, history, literature */
+ {id:18,ar:"قلبك",en:"Your Heart",lv:'A1',focus:["heart", "muscle", "size", "fist", "pump", "blood", "beat", "chest"],s:[
+  ["Your heart is a strong muscle.","قلبك عضلة قوية."],
+  ["It is about the size of your fist.","حجمه تقريبًا بحجم قبضة يدك."],
+  ["It pumps blood to every part of your body.","يضخ الدم إلى كل جزء من جسمك."],
+  ["When you run, your heart beats fast.","عندما تركض، ينبض قلبك بسرعة."],
+  ["You can feel it in your chest.","تستطيع أن تشعر به في صدرك."]]},
+ {id:19,ar:"الشمس",en:"The Sun",lv:'A1',focus:["star", "far", "earth", "light", "heat", "plant", "without", "planet"],s:[
+  ["The sun is a big star.","الشمس نجم كبير."],
+  ["It is very far from the Earth.","إنها بعيدة جدًا عن الأرض."],
+  ["The sun gives us light and heat.","تعطينا الشمس الضوء والحرارة."],
+  ["Plants need its light to grow.","تحتاج النباتات إلى ضوئها لتنمو."],
+  ["Without the sun, there is no life on our planet.","بدون الشمس، لا توجد حياة على كوكبنا."]]},
+ {id:20,ar:"أول هاتف",en:"The First Telephone",lv:'A2',focus:["telephone", "call", "assistant", "room", "early", "heavy", "smart", "camera"],s:[
+  ["In 1876, Alexander Graham Bell made the first telephone call.","في عام ١٨٧٦، أجرى ألكسندر غراهام بيل أول مكالمة هاتفية."],
+  ["He spoke to his assistant in the next room.","تحدّث إلى مساعده في الغرفة المجاورة."],
+  ["His first words were simple: Mr Watson, come here.","كانت كلماته الأولى بسيطة: سيد واتسون، تعال إلى هنا."],
+  ["Early telephones were big and heavy.","كانت الهواتف الأولى كبيرة وثقيلة."],
+  ["Today our phones are smaller, faster and much smarter.","اليوم هواتفنا أصغر وأسرع وأذكى بكثير."],
+  ["They are also cameras, maps and computers.","وهي أيضًا كاميرات وخرائط وحواسيب."]]},
+ {id:21,ar:"عظامنا",en:"Our Bones",lv:'A2',focus:["adult", "bone", "baby", "join", "ear", "leg", "protect", "brain"],s:[
+  ["An adult body has 206 bones.","جسم الإنسان البالغ فيه ٢٠٦ عظمة."],
+  ["A baby has about 300, but some bones join together as the baby grows.","للرضيع نحو ٣٠٠ عظمة، لكن بعضها يلتحم معًا كلما كبر."],
+  ["The smallest bone is in the ear.","أصغر عظمة موجودة في الأذن."],
+  ["The longest bone is in the leg.","أطول عظمة موجودة في الساق."],
+  ["Bones protect our heart and brain.","العظام تحمي قلبنا ودماغنا."],
+  ["Milk and exercise help them stay strong.","الحليب والرياضة يساعدانها على البقاء قوية."]]},
+ {id:22,ar:"النوم والدماغ",en:"Sleep and the Brain",lv:'B1',focus:["scientist", "discover", "waste", "memory", "store", "remove", "concentrate", "recommend"],s:[
+  ["Scientists have discovered that sleep is not a waste of time.","اكتشف العلماء أن النوم ليس مضيعة للوقت."],
+  ["While we sleep, the brain sorts the memories that were made during the day.","أثناء نومنا، يرتّب الدماغ الذكريات التي تكوّنت خلال النهار."],
+  ["Important information is stored, and the rest is removed.","تُخزَّن المعلومات المهمة، ويُحذف الباقي."],
+  ["If you do not sleep enough, you will find it harder to concentrate.","إذا لم تنم بما يكفي، فسيصعب عليك التركيز."],
+  ["That is why doctors recommend seven to nine hours of sleep for adults.","لهذا يوصي الأطباء البالغين بالنوم من سبع إلى تسع ساعات."]]},
+ {id:23,ar:"آلة الطباعة",en:"The Printing Press",lv:'B1',focus:["century", "copy", "own", "machine", "print", "billion", "spread", "invention"],s:[
+  ["Before the fifteenth century, books were copied by hand.","قبل القرن الخامس عشر، كانت الكتب تُنسخ باليد."],
+  ["This was slow, so only rich people could own them.","كان ذلك بطيئًا، لذا لم يكن يمتلكها إلا الأغنياء."],
+  ["Around 1450, Johannes Gutenberg built a machine which could print pages quickly.","نحو عام ١٤٥٠، صنع يوهانس غوتنبرغ آلة تستطيع طباعة الصفحات بسرعة."],
+  ["Since then, billions of books have been printed.","منذ ذلك الحين، طُبعت مليارات الكتب."],
+  ["Ideas spread faster, and many more people learned to read.","انتشرت الأفكار أسرع، وتعلّم القراءة عدد أكبر بكثير من الناس."],
+  ["Some historians say it changed the world more than any other invention.","يقول بعض المؤرخين إنها غيّرت العالم أكثر من أي اختراع آخر."]]},
+ {id:24,ar:"اكتشاف بالصدفة",en:"An Accidental Discovery",lv:'B2',focus:["laboratory", "mold", "uncovered", "bacteria", "destroy", "substance", "germ", "potential"],s:[
+  ["In 1928, Alexander Fleming returned from a vacation and noticed something strange in his laboratory.","في عام ١٩٢٨، عاد ألكسندر فليمنغ من إجازة ولاحظ شيئًا غريبًا في مختبره."],
+  ["A mold had grown on one of the dishes he had left uncovered.","كان عفن قد نما على أحد الأطباق التي تركها مكشوفة."],
+  ["Surprisingly, the bacteria around it had been destroyed.","والمدهش أن البكتيريا من حوله كانت قد تدمّرت."],
+  ["Fleming realized that the mold was producing a substance capable of killing germs.","أدرك فليمنغ أن العفن كان يفرز مادة قادرة على قتل الجراثيم."],
+  ["Despite its potential, penicillin was not mass produced until the Second World War.","ورغم إمكاناته، لم يُنتَج البنسلين بكميات كبيرة حتى الحرب العالمية الثانية."],
+  ["If he had cleaned his dishes before leaving, millions of lives might not have been saved.","لو أنه نظّف أطباقه قبل أن يغادر، لربما لم تُنقذ ملايين الأرواح."]]},
+ {id:25,ar:"الصيف الذي صنع وحشًا",en:"The Summer That Created a Monster",lv:'B2',focus:["volcano", "erupt", "ash", "trapped", "constant", "competition", "ghost", "novel"],s:[
+  ["In 1815, a huge volcano erupted in Indonesia, and its ash darkened skies across the world.","في عام ١٨١٥، ثار بركان ضخم في إندونيسيا، وأظلم رماده السماء في أنحاء العالم."],
+  ["As a result, the following year became known as the year without a summer.","ونتيجة لذلك، عُرفت السنة التالية بالسنة التي بلا صيف."],
+  ["Trapped indoors by constant storms, a group of writers staying near Lake Geneva decided to hold a competition.","حبست العواصف المستمرة مجموعة من الكتّاب في الداخل قرب بحيرة جنيف، فقرروا إقامة مسابقة."],
+  ["Each of them was asked to write a ghost story.","طُلب من كل واحد منهم أن يكتب قصة أشباح."],
+  ["Mary Shelley, who was only eighteen, came up with the idea for Frankenstein.","ماري شيلي، التي كانت في الثامنة عشرة فقط، توصّلت إلى فكرة فرانكنشتاين."],
+  ["Her novel is now regarded as one of the first works of science fiction.","تُعدّ روايتها اليوم من أوائل أعمال الخيال العلمي."]]},
+ {id:26,ar:"ذاكرة جهاز المناعة",en:"The Memory of the Immune System",lv:'C1',focus:["immune", "countless", "invader", "remarkable", "retain", "recognize", "mechanism", "vaccine"],s:[
+  ["Every day, your immune system fights off countless invaders without your ever noticing.","كل يوم، يصدّ جهازك المناعي غزاة لا يُحصون دون أن تلاحظ ذلك أبدًا."],
+  ["What makes it remarkable is not only its strength but its ability to remember.","ما يجعله مذهلًا ليس قوته فحسب، بل قدرته على التذكّر."],
+  ["Once a particular virus has been defeated, specialized cells retain a record of it for years.","حين يُهزم فيروس معيّن، تحتفظ خلايا متخصصة بسجلّ عنه لسنوات."],
+  ["Should the same virus return, the body recognizes it and responds far more rapidly.","فإن عاد الفيروس نفسه، تعرّف عليه الجسم واستجاب بسرعة أكبر بكثير."],
+  ["It is precisely this mechanism that vaccines exploit: they expose the body to a harmless version of a threat.","هذه الآلية بالذات هي ما تستغله اللقاحات: فهي تعرّض الجسم لنسخة غير ضارة من الخطر."],
+  ["Had this principle not been understood, diseases such as smallpox would still be killing millions today.","لولا فهم هذا المبدأ، لظلت أمراض مثل الجدري تقتل الملايين حتى اليوم."]]},
+ {id:27,ar:"خطوة صغيرة",en:"One Small Step",lv:'C1',focus:["estimate", "triumph", "engineering", "courage", "spacecraft", "crew", "boulder", "manual"],s:[
+  ["On July 20, 1969, Neil Armstrong became the first human to set foot on the Moon.","في ٢٠ يوليو ١٩٦٩، أصبح نيل آرمسترونغ أول إنسان تطأ قدمه سطح القمر."],
+  ["Watched live by an estimated 600 million people, the landing was a triumph of engineering and courage.","شاهد الهبوط مباشرة نحو ٦٠٠ مليون شخص، وكان انتصارًا للهندسة والشجاعة."],
+  ["Remarkably, the computer that guided the spacecraft was far less powerful than the phone in your pocket.","والمثير أن الحاسوب الذي وجّه المركبة كان أضعف بكثير من الهاتف الذي في جيبك."],
+  ["Not until the final minutes did the crew realize they were heading toward a field of boulders.","لم يدرك الطاقم إلا في الدقائق الأخيرة أنهم يتجهون نحو حقل من الصخور الضخمة."],
+  ["Armstrong took manual control and landed with only seconds of fuel to spare.","تولّى آرمسترونغ القيادة يدويًا وهبط ولم يتبقَّ من الوقود إلا ثوانٍ."],
+  ["His words, one small step for man, one giant leap for mankind, are still quoted today.","كلماته: خطوة صغيرة لإنسان، قفزة عملاقة للبشرية، ما زالت تُقتبس حتى اليوم."]]}
 ];
 const LNUM={},LBL={};(()=>{const c={};LESSONS.forEach(l=>{const k=l.lv.replace('+','');c[k]=(c[k]||0)+1;LNUM[l.id]=c[k];LBL[l.id]=k+'-'+c[k]})})();
 /* lemma: [meaning, pronunciation in Arabic letters, part of speech, difficulty 1-3] */
@@ -827,9 +895,208 @@ const DICT={
 ,
 "this":["هذا","ذِس","ضمير",1],
 "also":["أيضًا","أولسو","ظرف",1],
-"idea":["فكرة","آيديا","اسم",2]
+"idea":["فكرة","آيديا","اسم",2],
+"ability":["قدرة", "أبيليتي", "اسم", 2],
+"adult":["بالغ", "أدَلت", "اسم", 2],
+"alexander":["ألكسندر", "ألكساندر", "اسم علم", 1],
+"any":["أي", "إني", "محدِّد", 1],
+"armstrong":["آرمسترونغ", "آرمسترونغ", "اسم علم", 1],
+"around":["حول / نحو", "أراوند", "حرف", 1],
+"ash":["رماد", "آش", "اسم", 3],
+"assistant":["مساعد", "أسِستنت", "اسم", 2],
+"baby":["رضيع", "بيبي", "اسم", 1],
+"bacteria":["بكتيريا", "باكتيريا", "اسم", 3],
+"be":["يكون", "بي", "فعل", 1],
+"beat":["ينبض", "بيت", "فعل", 2],
+"bell":["بيل", "بِل", "اسم علم", 1],
+"big":["كبير", "بِغ", "صفة", 1],
+"billion":["مليار", "بِليَن", "عدد", 2],
+"bone":["عظمة", "بون", "اسم", 2],
+"boulder":["صخرة ضخمة", "بولدر", "اسم", 3],
+"build":["يبني / يصنع", "بِلد", "فعل", 1],
+"call":["مكالمة", "كول", "اسم", 1],
+"camera":["كاميرا", "كاميرا", "اسم", 1],
+"capable":["قادر", "كيبَبِل", "صفة", 3],
+"cell":["خلية", "سِل", "اسم", 2],
+"century":["قرن", "سِنتشري", "اسم", 2],
+"chest":["صدر", "تشِست", "اسم", 2],
+"competition":["مسابقة", "كومبِتِشن", "اسم", 3],
+"computer":["حاسوب", "كمبيوتر", "اسم", 1],
+"concentrate":["يركّز", "كونسِنتريت", "فعل", 3],
+"constant":["مستمر", "كونستَنت", "صفة", 3],
+"control":["تحكّم / قيادة", "كنترول", "اسم", 2],
+"copy":["ينسخ", "كوبي", "فعل", 2],
+"countless":["لا يُحصى", "كاونتلِس", "صفة", 3],
+"courage":["شجاعة", "كَرِدج", "اسم", 3],
+"crew":["طاقم", "كرو", "اسم", 3],
+"darken":["يُظلم", "داركِن", "فعل", 3],
+"decide":["يقرر", "ديسايد", "فعل", 2],
+"defeat":["يهزم", "ديفيت", "فعل", 3],
+"destroy":["يدمّر", "ديستروي", "فعل", 2],
+"discover":["يكتشف", "ديسكَفر", "فعل", 2],
+"disease":["مرض", "ديزيز", "اسم", 2],
+"dish":["طبق", "دِش", "اسم", 1],
+"doctor":["طبيب", "دوكتر", "اسم", 1],
+"ear":["أذن", "إير", "اسم", 1],
+"earth":["الأرض", "إرث", "اسم", 1],
+"eighteen":["ثمانية عشر", "إيتين", "عدد", 1],
+"engineering":["الهندسة", "إنجِنيرينغ", "اسم", 3],
+"enough":["بما يكفي", "إنَف", "ظرف", 2],
+"erupt":["يثور (بركان)", "إرَبت", "فعل", 3],
+"estimate":["يقدّر", "إستِميت", "فعل", 3],
+"ever":["أبدًا / في أي وقت", "إيفر", "ظرف", 2],
+"exploit":["يستغل", "إكسبلويت", "فعل", 3],
+"expose":["يعرّض", "إكسبوز", "فعل", 3],
+"far":["بعيد / بكثير", "فار", "ظرف", 1],
+"fiction":["خيال (أدبي)", "فِكشن", "اسم", 3],
+"field":["حقل", "فيلد", "اسم", 2],
+"fifteenth":["الخامس عشر", "فِفتينث", "عدد", 2],
+"fight":["يقاتل / يصدّ", "فايت", "فعل", 1],
+"fist":["قبضة اليد", "فِست", "اسم", 2],
+"fleming":["فليمنغ", "فليمِنغ", "اسم علم", 1],
+"foot":["قدم", "فُت", "اسم", 1],
+"frankenstein":["فرانكنشتاين", "فرانكنستاين", "اسم علم", 1],
+"fuel":["وقود", "فيوِل", "اسم", 2],
+"geneva":["جنيف", "جنيفا", "اسم علم", 1],
+"germ":["جرثومة", "جِرم", "اسم", 3],
+"ghost":["شبح", "غوست", "اسم", 2],
+"giant":["عملاق", "جايَنت", "صفة", 2],
+"graham":["غراهام", "غرايَم", "اسم علم", 1],
+"gutenberg":["غوتنبرغ", "غوتنبيرغ", "اسم علم", 1],
+"hand":["يد", "هاند", "اسم", 1],
+"hard":["صعب", "هارد", "صفة", 1],
+"harmless":["غير ضار", "هارملِس", "صفة", 3],
+"head":["يتجه", "هِد", "فعل", 2],
+"heat":["حرارة", "هيت", "اسم", 2],
+"heavy":["ثقيل", "هِفي", "صفة", 1],
+"here":["هنا", "هير", "ظرف", 1],
+"historian":["مؤرّخ", "هِستوريَن", "اسم", 3],
+"hold":["يقيم / يمسك", "هولد", "فعل", 1],
+"huge":["ضخم", "هيوج", "صفة", 2],
+"immune":["مناعي", "إميون", "صفة", 3],
+"important":["مهم", "إمبورتَنت", "صفة", 1],
+"indonesia":["إندونيسيا", "إندونيجا", "اسم علم", 1],
+"indoors":["في الداخل", "إندورز", "ظرف", 2],
+"information":["معلومات", "إنفورميشن", "اسم", 2],
+"invader":["غازٍ / دخيل", "إنفيدر", "اسم", 3],
+"invention":["اختراع", "إنفِنشن", "اسم", 2],
+"its":["ـه / ـها (لغير العاقل)", "إتس", "ضمير", 1],
+"johannes":["يوهانس", "يوهانِس", "اسم علم", 1],
+"july":["يوليو", "جولاي", "اسم", 1],
+"kill":["يقتل", "كِل", "فعل", 1],
+"laboratory":["مختبر", "لابوراتوري", "اسم", 3],
+"lake":["بحيرة", "ليك", "اسم", 1],
+"land":["يهبط", "لاند", "فعل", 2],
+"landing":["الهبوط", "لاندِنغ", "اسم", 2],
+"leap":["قفزة", "ليب", "اسم", 3],
+"leg":["ساق", "لِغ", "اسم", 1],
+"less":["أقل", "لِس", "ظرف", 1],
+"life":["حياة", "لايف", "اسم", 1],
+"light":["ضوء", "لايت", "اسم", 1],
+"machine":["آلة", "ماشين", "اسم", 2],
+"mankind":["البشرية", "مانكايند", "اسم", 3],
+"manual":["يدوي", "مانيوَل", "صفة", 3],
+"many":["كثير", "ميني", "كمّية", 1],
+"map":["خريطة", "ماب", "اسم", 1],
+"mary":["ماري", "ميري", "اسم علم", 1],
+"mass":["بكميات كبيرة / كتلة", "ماس", "صفة", 3],
+"mechanism":["آلية", "ميكانِزم", "اسم", 3],
+"might":["قد / ربما", "مايت", "فعل مساعد", 2],
+"milk":["حليب", "مِلك", "اسم", 1],
+"million":["مليون", "مِليَن", "عدد", 1],
+"mold":["عفن", "مولد", "اسم", 3],
+"moon":["القمر", "مون", "اسم", 1],
+"more":["أكثر", "مور", "ظرف", 1],
+"muscle":["عضلة", "مَسِل", "اسم", 2],
+"neil":["نيل", "نيل", "اسم علم", 1],
+"nine":["تسعة", "ناين", "عدد", 1],
+"no":["لا / لا يوجد", "نو", "محدِّد", 1],
+"novel":["رواية", "نوفِل", "اسم", 3],
+"only":["فقط", "أونلي", "ظرف", 1],
+"own":["يمتلك", "أون", "فعل", 2],
+"page":["صفحة", "بيج", "اسم", 1],
+"particular":["معيّن", "بارتِكيولر", "صفة", 3],
+"penicillin":["البنسلين", "بِنِسِلين", "اسم", 3],
+"phone":["هاتف", "فون", "اسم", 1],
+"planet":["كوكب", "بلانِت", "اسم", 2],
+"pocket":["جيب", "بوكِت", "اسم", 2],
+"potential":["إمكانات", "بوتِنشَل", "اسم", 3],
+"powerful":["قوي", "باورفُل", "صفة", 2],
+"precisely":["بالضبط", "بريسايسلي", "ظرف", 3],
+"principle":["مبدأ", "برِنسِبَل", "اسم", 3],
+"print":["يطبع", "برِنت", "فعل", 2],
+"produce":["ينتج / يفرز", "برودْيوس", "فعل", 2],
+"protect":["يحمي", "بروتِكت", "فعل", 2],
+"quickly":["بسرعة", "كوِكلي", "ظرف", 1],
+"quote":["يقتبس", "كوت", "فعل", 3],
+"rapidly":["بسرعة", "رابِدلي", "ظرف", 3],
+"realize":["يدرك", "ريَلايز", "فعل", 2],
+"recognize":["يتعرّف على", "ريكَغنايز", "فعل", 3],
+"recommend":["يوصي", "ريكَمِند", "فعل", 3],
+"regard":["يَعُدّ / يعتبر", "ريغارد", "فعل", 3],
+"remarkable":["مذهل", "ريماركَبل", "صفة", 3],
+"remarkably":["بشكل لافت", "ريماركَبلي", "ظرف", 3],
+"remember":["يتذكّر", "ريمِمبر", "فعل", 1],
+"remove":["يزيل / يحذف", "ريموف", "فعل", 2],
+"respond":["يستجيب", "ريسبوند", "فعل", 3],
+"rest":["الباقي", "رِست", "اسم", 2],
+"retain":["يحتفظ بـ", "ريتين", "فعل", 3],
+"return":["يعود", "ريتِرن", "فعل", 2],
+"rich":["غني", "رِتش", "صفة", 1],
+"run":["يركض", "رَن", "فعل", 1],
+"same":["نفس", "سيم", "صفة", 1],
+"save":["ينقذ", "سيف", "فعل", 2],
+"scientist":["عالِم", "سايَنتِست", "اسم", 2],
+"second":["ثانية / ثاني", "سِكَند", "اسم", 1],
+"set":["يضع", "سِت", "فعل", 2],
+"shelley":["شيلي", "شِلي", "اسم علم", 1],
+"should":["إن / ينبغي", "شُد", "فعل مساعد", 2],
+"since":["منذ", "سِنس", "حرف", 2],
+"size":["حجم", "سايز", "اسم", 2],
+"sky":["سماء", "سكاي", "اسم", 1],
+"sleep":["ينام / النوم", "سليب", "فعل", 1],
+"slow":["بطيء", "سلو", "صفة", 1],
+"smallpox":["الجدري", "سمولبوكس", "اسم", 3],
+"smart":["ذكي", "سمارت", "صفة", 1],
+"something":["شيء ما", "سَمثِنغ", "ضمير", 1],
+"sort":["يرتّب", "سورت", "فعل", 2],
+"spacecraft":["مركبة فضائية", "سبيسكرافت", "اسم", 3],
+"spare":["متبقٍّ / فائض", "سبير", "فعل", 3],
+"specialized":["متخصص", "سبِشَلايزد", "صفة", 3],
+"star":["نجم", "ستار", "اسم", 1],
+"storm":["عاصفة", "ستورم", "اسم", 2],
+"strange":["غريب", "سترينج", "صفة", 2],
+"strength":["قوة", "سترِنث", "اسم", 2],
+"strong":["قوي", "سترونغ", "صفة", 1],
+"substance":["مادة", "سَبستَنس", "اسم", 3],
+"such":["مثل (such as)", "سَتش", "محدِّد", 2],
+"surprisingly":["من المدهش", "سربرايزِنغلي", "ظرف", 3],
+"system":["جهاز / نظام", "سِستِم", "اسم", 2],
+"telephone":["هاتف", "تِلِفون", "اسم", 1],
+"threat":["خطر / تهديد", "ثرِت", "اسم", 3],
+"toward":["نحو", "تُوورد", "حرف", 2],
+"trapped":["محبوس", "ترابت", "صفة", 3],
+"triumph":["انتصار", "ترايَمف", "اسم", 3],
+"uncovered":["مكشوف", "أنكَفرد", "صفة", 3],
+"until":["حتى", "أنتِل", "حرف", 1],
+"us":["لنا / نا", "أس", "ضمير", 1],
+"vacation":["إجازة", "فيكيشن", "اسم", 2],
+"vaccine":["لقاح", "فاكسين", "اسم", 3],
+"version":["نسخة", "فِرجن", "اسم", 2],
+"very":["جدًا", "فيري", "ظرف", 1],
+"virus":["فيروس", "فايرَس", "اسم", 2],
+"volcano":["بركان", "فولكينو", "اسم", 3],
+"war":["حرب", "وور", "اسم", 1],
+"waste":["مضيعة", "ويست", "اسم", 2],
+"watson":["واتسون", "واتسن", "اسم علم", 1],
+"which":["التي / الذي", "وِتش", "اسم موصول", 1],
+"why":["لماذا", "واي", "أداة استفهام", 1],
+"world":["العالم", "وورلد", "اسم", 1],
+"writer":["كاتب", "رايتر", "اسم", 1],
+"you":["أنت", "يو", "ضمير", 1],
+"your":["ـك (ملكية)", "يور", "ضمير", 1]
 };
-const FORMS={words:'word',sentences:'sentence',starts:'start',smiles:'smile',says:'say',costs:'cost',likes:'like',speaks:'speak',mistakes:'mistake',teams:'team',riyals:'riyal',getting:'get',hours:'hour',answered:'answer',apologized:'apologize',arrived:'arrive',asked:'ask',changed:'change',delayed:'delay',explained:'explain',feeling:'feel',given:'give',happened:'happen',prepared:'prepare',received:'receive',seemed:'seem',growing:'grow',learned:'learn',shaped:'shape',worked:'work',jobs:'job',skipped:'skip',meals:'meal',children:'child',kept:'keep',rising:'rise',wages:'wage',improved:'improve',stopped:'stop',believing:'believe',helps:'help',students:'student',families:'family',did:'do',fed:'feed',understands:'understand',made:'make',grew:'grow',hoped:'hope',years:'year',became:'become',lived:'live',started:'start',groups:'group',picked:'pick',talked:'talk',discussed:'discuss',needed:'need',visited:'visit',"answers":"answer","assembling":"assemble","associated":"associate","began":"begin","boxes":"box","compared":"compare","cupboards":"cupboard","discussing":"discuss","examined":"examine","expanded":"expand","explored":"explore","finished":"finish","identified":"identify","included":"include","joined":"join","notes":"note","occupied":"occupy","ordered":"order","panels":"panel","participants'":"participant","plans":"plan","pumps":"pump","putting":"put","questions":"question","recorded":"record","records":"record","researchers":"researcher","results":"result","reviewing":"review","screws":"screw","spent":"spend","stayed":"stay","steps":"step","stood":"stand","suggested":"suggest","walking":"walk","watched":"watch","wider":"wide","wore":"wear","workers":"worker","younger":"young","instructions":"instruction","friends":"friend","nora's":"nora","breathing":"breathe","carried":"carry","moving":"move",gave:'give',arriving:"arrive",books:"book",bought:"buy",buying:"buy",came:"come",carrying:"carry",checked:"check",cleaned:"clean",continued:"continue",cups:"cup",filled:"fill",found:"find",got:"get",left:"leave",liked:"like",looked:"look",looking:"look",met:"meet",minutes:"minute",moved:"move",noticed:"notice",passengers:"passenger",planted:"plant",plants:"plant",platforms:"platform",pots:"pot",showed:"show",streets:"street",subjects:"subject",talking:"talk",thanked:"thank",tickets:"ticket",told:"tell",took:"take",tomatoes:"tomato",used:"use",waited:"wait",waiting:"wait",watered:"water",weeks:"week",went:"go","building's":"building",named:"name",shopping:"shop",others:"other"};
+const FORMS={words:'word',sentences:'sentence',starts:'start',smiles:'smile',says:'say',costs:'cost',likes:'like',speaks:'speak',mistakes:'mistake',teams:'team',riyals:'riyal',getting:'get',hours:'hour',answered:'answer',apologized:'apologize',arrived:'arrive',asked:'ask',changed:'change',delayed:'delay',explained:'explain',feeling:'feel',given:'give',happened:'happen',prepared:'prepare',received:'receive',seemed:'seem',growing:'grow',learned:'learn',shaped:'shape',worked:'work',jobs:'job',skipped:'skip',meals:'meal',children:'child',kept:'keep',rising:'rise',wages:'wage',improved:'improve',stopped:'stop',believing:'believe',helps:'help',students:'student',families:'family',did:'do',fed:'feed',understands:'understand',made:'make',grew:'grow',hoped:'hope',years:'year',became:'become',lived:'live',started:'start',groups:'group',picked:'pick',talked:'talk',discussed:'discuss',needed:'need',visited:'visit',"answers":"answer","assembling":"assemble","associated":"associate","began":"begin","boxes":"box","compared":"compare","cupboards":"cupboard","discussing":"discuss","examined":"examine","expanded":"expand","explored":"explore","finished":"finish","identified":"identify","included":"include","joined":"join","notes":"note","occupied":"occupy","ordered":"order","panels":"panel","participants'":"participant","plans":"plan","pumps":"pump","putting":"put","questions":"question","recorded":"record","records":"record","researchers":"researcher","results":"result","reviewing":"review","screws":"screw","spent":"spend","stayed":"stay","steps":"step","stood":"stand","suggested":"suggest","walking":"walk","watched":"watch","wider":"wide","wore":"wear","workers":"worker","younger":"young","instructions":"instruction","friends":"friend","nora's":"nora","breathing":"breathe","carried":"carry","moving":"move",gave:'give',arriving:"arrive",books:"book",bought:"buy",buying:"buy",came:"come",carrying:"carry",checked:"check",cleaned:"clean",continued:"continue",cups:"cup",filled:"fill",found:"find",got:"get",left:"leave",liked:"like",looked:"look",looking:"look",met:"meet",minutes:"minute",moved:"move",noticed:"notice",passengers:"passenger",planted:"plant",plants:"plant",platforms:"platform",pots:"pot",showed:"show",streets:"street",subjects:"subject",talking:"talk",thanked:"thank",tickets:"ticket",told:"tell",took:"take",tomatoes:"tomato",used:"use",waited:"wait",waiting:"wait",watered:"water",weeks:"week",went:"go","building's":"building",named:"name",shopping:"shop",others:"other",adults:'adult',beats:'beat',billions:'billion',bones:'bone',boulders:'boulder',built:'build',cameras:'camera',cells:'cell',computers:'computer',copied:'copy',darkened:'darken',decided:'decide',defeated:'defeat',destroyed:'destroy',discovered:'discover',diseases:'disease',dishes:'dish',doctors:'doctor',erupted:'erupt',estimated:'estimate',fights:'fight',germs:'germ',gives:'give',grown:'grow',grows:'grow',guided:'guide',harder:'hard',heading:'head',historians:'historian',ideas:'idea',invaders:'invader',killing:'kill',known:'know',landed:'land',leaving:'leave',lives:'life',longest:'long',makes:'make',maps:'map',memories:'memory',millions:'million',noticing:'notice',pages:'page',phones:'phone',printed:'print',produced:'produce',producing:'produce',quoted:'quote',realized:'realize',recognizes:'recognize',regarded:'regard',removed:'remove',responds:'respond',returned:'return',saved:'save',scientists:'scientist',seconds:'second',skies:'sky',smaller:'small',smallest:'small',smarter:'smart',sorts:'sort',spoke:'speak',staying:'stay',stored:'store',storms:'storm',telephones:'telephone',understood:'understand',vaccines:'vaccine',works:'work',writers:'writer',faster:'fast'};
 const norm=w=>w.toLowerCase().replace(/[^a-z']/g,'');
 const lemma=w=>{const n=norm(w);return FORMS[n]||n};
 const MISSING=[...new Set(LESSONS.flatMap(l=>l.s.flatMap(s=>s[0].split(' ').map(lemma))))].filter(w=>!DICT[w]);
@@ -972,6 +1239,7 @@ function nextLessonIdx(){const i=LESSONS.findIndex(l=>!S.done[l.id]);return i<0?
 /* where the learner stopped: an unfinished lesson in progress, else the next undone lesson */
 function resumePoint(){
   const p=S.last;
+  if(p&&p.id){const i=LESSONS.findIndex(l=>l.id===p.id);if(i>=0)p.li=i}
   if(p&&LESSONS[p.li]&&!S.done[LESSONS[p.li].id]&&p.si>0&&p.si<LESSONS[p.li].s.length)return{li:p.li,si:p.si,mid:true};
   if(p&&LESSONS[p.li]&&!S.done[LESSONS[p.li].id])return{li:p.li,si:0,mid:false,started:true};
   return{li:nextLessonIdx(),si:0,mid:false};
@@ -986,8 +1254,8 @@ function rHome(m){
   <header class="top"><div class="brand"><b>أستطيع أن أبدأ</b><span class="en">I Can Start</span></div></header>
   ${band(doneN/LESSONS.length)}
   <section class="hero">
-   <h1>اكتب القصة. اعرف كلماتك.</h1>
-   <p>قصة إنجليزية قصيرة تكتبها جملة بجملة. بعد كل درس تفرز الكلمات الجديدة بين «أعرفها» و«أتعلمها»، ويضبط الموقع الدرس القادم على ما فرزته.</p>
+   <h1>اكتب الدرس. اعرف كلماتك.</h1>
+   <p>درس إنجليزي قصير تكتبه جملة بجملة، عن جسم الإنسان والعلوم والأجهزة والتاريخ والأدب. بعد كل درس تفرز الكلمات الجديدة بين «أعرفها» و«أتعلمها»، ويضبط الموقع الدرس القادم على ما فرزته.</p>
    <button class="btn primary" data-act="open" data-i="${ni}" data-s="${rp.si}">${allDone&&!S.last?'أعد الدرس الأول':((doneN||S.last)?'تابع: '+LBL[nl.id]+' · '+nl.ar:'ابدأ الدرس الأول')}</button>
   </section>
   <section class="sec"><h2>اليوم</h2><div class="tiles">
@@ -998,7 +1266,7 @@ function rHome(m){
    <div class="stackbar" role="progressbar" aria-valuemin="0" aria-valuemax="${S.set.goal||10}" aria-valuenow="${Math.min(t.sents,S.set.goal||10)}"><i class="k" style="width:${Math.min(1,t.sents/(S.set.goal||10))*100}%"></i></div></section>
   ${c.l?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>مراجعة اليوم</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} من «أتعلمها» تنتظر مراجعتك اليوم.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">راجعت كل كلمات «أتعلمها» اليوم ✓</p>'}</section>`})():''}
   <ol class="steps">
-   <li><span class="n">1</span><div><b>اكتب</b><span>تكتب جمل القصة حرفًا بحرف، وتضغط على أي كلمة لترى معناها وتسمع نطقها.</span></div></li>
+   <li><span class="n">1</span><div><b>اكتب</b><span>تكتب جمل الدرس حرفًا بحرف، وتضغط على أي كلمة لترى معناها وتسمع نطقها.</span></div></li>
    <li><span class="n">2</span><div><b>افرز</b><span>بعد الدرس تظهر بطاقات للكلمات التي يتوقع الموقع أنها جديدة عليك، وتضعها في «أعرفها» أو «أتعلمها».</span></div></li>
    <li><span class="n">3</span><div><b>راجع</b><span>كلمات «أتعلمها» تعود في اختبار قصير، وبعد ٣ إجابات صحيحة تنتقل إلى «أعرفها».</span></div></li>
   </ol>
@@ -1024,7 +1292,7 @@ function lLessons(m){
   m.innerHTML=genHTML()+LV.map(([k,t])=>{
     const items=LESSONS.map((l,i)=>[l,i]).filter(([l])=>l.lv.replace('+','')===k);
     const op=!!openLv[k];
-    return `<section class="sec" style="margin-top:14px"><button class="lvh" data-act="lvtoggle" data-v="${k}" aria-expanded="${op}"><span>${t} <bdi>(${items.length})</bdi></span><i aria-hidden="true">${op?'▴':'▾'}</i></button>${op?(items.length?`<div class="lessons" style="margin-top:10px">${items.map(([l,i])=>row(l,i)).join('')}</div>`:'<div class="empty" style="margin-top:10px">قريبًا: قصص هذا المستوى لم تُضف بعد.</div>'):''}</section>`}).join('');
+    return `<section class="sec" style="margin-top:14px"><button class="lvh" data-act="lvtoggle" data-v="${k}" aria-expanded="${op}"><span>${t} <bdi>(${items.length})</bdi></span><i aria-hidden="true">${op?'▴':'▾'}</i></button>${op?(items.length?`<div class="lessons" style="margin-top:10px">${items.map(([l,i])=>row(l,i)).join('')}</div>`:'<div class="empty" style="margin-top:10px">قريبًا: دروس هذا المستوى لم تُضف بعد.</div>'):''}</section>`}).join('');
 }
 function lTest(m){
   const c=counts(),all=c.k+c.l,pool=testSrc==='all'?all:(testSrc==='know'?c.k:c.l);
@@ -1094,11 +1362,11 @@ function suggestLv(){const d=LESSONS.filter(l=>S.done[l.id]).map(l=>l.lv.replace
 function genHTML(){
   const lv=genLv||suggestLv();
   if(!SAMPLE)return '';
-  return `<section class="card2 gen"><h3>${I.spark} قصة جديدة من Claude</h3>
-   <p class="hintp">يكتب Claude قصة على مستواك، يكرر فيها كلمات «أتعلمها» ويضيف كلمات جديدة قليلة.</p>
+  return `<section class="card2 gen"><h3>${I.spark} درس جديد من Claude</h3>
+   <p class="hintp">يكتب Claude درسًا على مستواك، يكرر فيه كلمات «أتعلمها» ويضيف كلمات جديدة قليلة.</p>
    <div class="seg" style="grid-template-columns:repeat(5,1fr);margin-top:10px">${['A1','A2','B1','B2','C1'].map(v=>`<button data-act="genlv" data-v="${v}" aria-pressed="${lv===v}">${v}</button>`).join('')}</div>
-   <input id="gentopic" class="gin" placeholder="موضوع القصة (اختياري): مثلًا السفر، العمل، الطبخ" maxlength="80" value="${esc(genTopic)}">
-   <button class="btn primary" data-act="gen" ${genBusy?'disabled':''} style="margin-top:10px;width:100%">${genBusy?'Claude يكتب القصة…':'اكتب لي قصة'}</button>
+   <input id="gentopic" class="gin" placeholder="موضوع الدرس (اختياري): مثلًا الدماغ، البراكين، الذكاء الاصطناعي" maxlength="80" value="${esc(genTopic)}">
+   <button class="btn primary" data-act="gen" ${genBusy?'disabled':''} style="margin-top:10px;width:100%">${genBusy?'Claude يكتب الدرس…':'اكتب لي درسًا'}</button>
    <p class="hintp" id="genmsg" role="status"></p></section>`;
 }
 async function genStory(){
@@ -1106,11 +1374,11 @@ async function genStory(){
   const lv=genLv||suggestLv(),topic=($('#gentopic')||{}).value||'';
   const learning=Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn').slice(-15);
   const known=Object.keys(S.boxes).filter(w=>S.boxes[w]==='know').slice(-60);
-  const spec={A1:'6 sentences of 5-9 words, present simple only, very common words',A2:'7 sentences of 6-11 words, present and past simple, common words',
-    B1:'8 sentences of 8-14 words, mixed tenses, some linking words',B2:'8 sentences of 10-18 words, past perfect, passive, relative clauses, concession',
-    C1:'8 sentences of 12-22 words, advanced structures (inversion, cleft sentences, mixed conditionals), precise vocabulary'}[lv];
-  const prompt=`Write a short, cohesive English story for an Arabic-speaking learner at CEFR level ${lv}. ${spec}.
-${topic.trim()?'Topic: '+topic.trim().slice(0,80)+'.':'Pick a fresh everyday topic.'}
+  const spec={A1:'5 to 6 sentences, 30 to 40 words in total, present simple, there is/are, can, very common words',A2:'6 sentences, 45 to 55 words in total, past simple, comparatives and superlatives, common words',
+    B1:'5 to 6 sentences, 55 to 70 words in total, present perfect, simple passive, relative clauses, first conditional',B2:'6 sentences, 70 to 90 words in total, past perfect, passive, reduced clauses, concession, third conditional',
+    C1:'6 sentences, 85 to 110 words in total, advanced structures (inversion, cleft sentences, mixed conditionals, nominalization), precise academic vocabulary'}[lv];
+  const prompt=`Write a short, cohesive English reading lesson for an Arabic-speaking learner at CEFR level ${lv}. ${spec}. It may be a story or an informative text.
+${topic.trim()?'Topic: '+topic.trim().slice(0,80)+'.':'Pick a fresh, interesting topic from the human body, science, technology and devices, a real historical event, or literature. Avoid everyday-life topics such as shopping, commuting, job interviews or a late bus.'}
 ${learning.length?'Reuse as many of these words the learner is learning as fit naturally: '+learning.join(', ')+'.':''}
 ${known.length?'The learner already knows: '+known.join(', ')+'.':''}
 Introduce exactly 6 to 8 new target words suited to the level. Names of people may be Arabic (e.g. Sara, Yusuf).
@@ -1135,12 +1403,12 @@ Return JSON only: {"word":["meaning","pronunciation","part of speech",difficulty
     }
     const id=1000+((S.custom||[]).reduce((a,l)=>Math.max(a,l.id-1000),0))+1;
     const focus=[...new Set((r.focus||[]).map(norm))].filter(w=>forms.includes(w)&&(DICT[lemma(w)]||dict[w])).map(w=>DICT[lemma(w)]?lemma(w):w).slice(0,8);
-    const l={id,ai:true,ar:String(r.title_ar||'قصة جديدة').slice(0,60),en:cleanEn(r.title_en||'A New Story').slice(0,60),lv,focus,s:sents,dict};
+    const l={id,ai:true,ar:String(r.title_ar||'درس جديد').slice(0,60),en:cleanEn(r.title_en||'A New Story').slice(0,60),lv,focus,s:sents,dict};
     (S.custom||(S.custom=[])).push(l);addLesson(l);bump('ai');save();
-    genBusy=false;FX.good(null,{big:true,msg:'قصتك الجديدة جاهزة ✨'});openLesson(LESSONS.length-1,0);
+    genBusy=false;FX.good(null,{big:true,msg:'درسك الجديد جاهز ✨'});openLesson(LESSONS.length-1,0);
   }catch(e){
     genBusy=false;render();
-    msg(e&&e.code==='rate_limited'?'طلبات كثيرة، حاول بعد قليل.':e&&e.code==='not_granted'?'سؤال Claude غير مفعّل لهذه الصفحة.':'تعذّر إنشاء القصة، حاول مرة أخرى.');
+    msg(e&&e.code==='rate_limited'?'طلبات كثيرة، حاول بعد قليل.':e&&e.code==='not_granted'?'سؤال Claude غير مفعّل لهذه الصفحة.':'تعذّر إنشاء الدرس، حاول مرة أخرى.');
     if(e&&e.code==='not_granted'){SAMPLE=null;render()}
   }
 }
@@ -1149,9 +1417,9 @@ const BADGES=[
  ['s1','✍️','أول جملة','اكتب أول جملة',x=>x.sents>=1],
  ['s100','📝','١٠٠ جملة','اكتب ١٠٠ جملة',x=>x.sents>=100],
  ['s500','📚','٥٠٠ جملة','اكتب ٥٠٠ جملة',x=>x.sents>=500],
- ['l1','🎉','أول قصة','أنهِ أول قصة',x=>x.done>=1],
- ['a1','🌱','أنهيت A1','أنهِ كل قصص المستوى A1',x=>x.a1],
- ['l10','🏆','١٠ قصص','أنهِ ١٠ قصص',x=>x.done>=10],
+ ['l1','🎉','أول درس','أنهِ أول درس',x=>x.done>=1],
+ ['a1','🌱','أنهيت A1','أنهِ كل دروس المستوى A1',x=>x.a1],
+ ['l10','🏆','١٠ دروس','أنهِ ١٠ دروس',x=>x.done>=10],
  ['st3','🔥','٣ أيام متتالية','تعلّم ٣ أيام متتالية',x=>x.streak>=3],
  ['st7','⚡','أسبوع كامل','تعلّم ٧ أيام متتالية',x=>x.streak>=7],
  ['st30','👑','شهر كامل','تعلّم ٣٠ يومًا متتاليًا',x=>x.streak>=30],
@@ -1159,7 +1427,7 @@ const BADGES=[
  ['k25','💡','٢٥ كلمة','ضع ٢٥ كلمة في «أعرفها»',x=>x.known>=25],
  ['k100','🧠','١٠٠ كلمة','ضع ١٠٠ كلمة في «أعرفها»',x=>x.known>=100],
  ['q1','💯','اختبار كامل','أجب صحيحًا على كل أسئلة اختبار من ٥ أسئلة أو أكثر',x=>x.perfect],
- ['ai1','✨','قصة من Claude','أنهِ قصة كتبها لك Claude',x=>x.ai]];
+ ['ai1','✨','درس من Claude','أنهِ درسًا كتبه لك Claude',x=>x.ai]];
 function badgeFacts(){
   const v=Object.values(S.log.days),done=LESSONS.filter(l=>S.done[l.id]);
   return{sents:v.reduce((a,d)=>a+(d.sents||0),0),done:done.length,a1:LESSONS.filter(l=>l.lv.startsWith('A1')).every(l=>S.done[l.id]),
@@ -1193,14 +1461,14 @@ function lBoxes(m){
    alpha:(a,b)=>a.localeCompare(b),
    level:(a,b)=>(DICT[b][3]-DICT[a][3])||a.localeCompare(b)}[bs.by]||story;
   const ws=all0.filter(w=>S.boxes[w]===boxTab&&DICT[w]).sort((a,b)=>cmp(a,b)*dir);
-  const SORTS=[['story','ترتيب القصص'],['new','الأحدث'],['alpha','أبجدي'],['level','المستوى']],LV={1:'سهل',2:'متوسط',3:'صعب'};
+  const SORTS=[['story','ترتيب الدروس'],['new','الأحدث'],['alpha','أبجدي'],['level','المستوى']],LV={1:'سهل',2:'متوسط',3:'صعب'};
   const dirTxt={story:['من الأولى','من الأخيرة'],new:['الأحدث أولًا','الأقدم أولًا'],alpha:['A ← Z','Z ← A'],level:['الأصعب أولًا','الأسهل أولًا']}[bs.by]||['',''];
   m.innerHTML=`<div class="tabs" role="tablist" style="margin-top:14px">
    <button role="tab" aria-selected="${boxTab==='know'}" data-act="tab" data-t="know">أعرفها (<bdi>${c.k}</bdi>)</button>
    <button role="tab" aria-selected="${boxTab==='learn'}" data-act="tab" data-t="learn">أتعلمها (<bdi>${c.l}</bdi>)</button></div>
   ${ws.length>1?`<div class="sortbar" role="group" aria-label="ترتيب الكلمات"><div class="sortchips">${SORTS.map(([v,t])=>`<button data-act="sortby" data-v="${v}" aria-pressed="${bs.by===v}">${t}</button>`).join('')}</div><button class="sortdir" data-act="sortdir" aria-label="عكس الترتيب">⇅ ${dirTxt[dir===1?0:1]}</button></div>`:''}
   ${ws.length?`<ol class="wlist">${ws.map((w,i)=>{const d=DICT[w],s=WSRC[w],l=s&&LESSONS[s.li];
-    return `<li><button class="wrow" data-act="chip" data-w="${esc(w)}"><span class="wn"><bdi>${i+1}</bdi></span><span class="wm"><b>${esc(w)}</b><span>${esc(d[0])} · <i class="lv lv${d[3]}">${LV[d[3]]||''}</i></span></span>${l?`<span class="ws ${boxTab}" title="${esc(l.en)}">قصة <bdi>${LBL[l.id]}</bdi> · ${esc(l.ar)}</span>`:''}</button></li>`}).join('')}</ol>`
+    return `<li><button class="wrow" data-act="chip" data-w="${esc(w)}"><span class="wn"><bdi>${i+1}</bdi></span><span class="wm"><b>${esc(w)}</b><span>${esc(d[0])} · <i class="lv lv${d[3]}">${LV[d[3]]||''}</i></span></span>${l?`<span class="ws ${boxTab}" title="${esc(l.en)}">درس <bdi>${LBL[l.id]}</bdi> · ${esc(l.ar)}</span>`:''}</button></li>`}).join('')}</ol>`
    :`<div class="empty">${boxTab==='know'?'لا كلمات هنا بعد. الكلمات التي تعرفها تظهر هنا بعد فرز بطاقات الدرس.':'لا كلمات هنا بعد. الكلمات التي تريد تعلمها تظهر هنا بعد فرز بطاقات الدرس.'}</div>`}
   ${boxTab==='learn'&&c.l?`<div style="margin-top:18px"><button class="btn primary" data-act="quiz">${I.spark} اختبر هذه الكلمات</button></div>`:''}`;
 }
@@ -1290,7 +1558,7 @@ function rLesson(m){
   ${band(L.si/les.s.length)}
   <div class="toolbar">
    <button class="icon" data-act="sents" aria-label="قائمة الجمل">${I.list}</button>
-   <button class="chip" data-act="full">القصة كاملة ${I.book}</button>
+   <button class="chip" data-act="full">النص كاملًا ${I.book}</button>
    <button class="chip" data-act="why" aria-label="اشرح قاعدة الجملة">لماذا؟</button>
    <button class="icon play" data-act="play" aria-label="استمع للجملة">${I.play}</button>
    <button class="icon" data-act="settings" aria-label="الإعدادات">${I.set}</button></div>
@@ -1303,7 +1571,7 @@ function rLesson(m){
 }
 function loadSentence(){
   const les=LESSONS[L.li],s=les.s[L.si];
-  S.last={li:L.li,si:L.si};save();
+  S.last={li:L.li,si:L.si,id:les.id};save();
   T.target=s[0].replace(/[.,!?;:]/g,'');T.typed='';T.pin=null;T.done=false;T.k0=L.keys;T.w0=L.wrong;T.t0=Date.now();
   const inp=$('#inp');inp.value='';
   $('#nextrow').innerHTML=nextBtn(false,L.si>=les.s.length-1);
@@ -1372,12 +1640,12 @@ function sentenceDone(){
   $('#bubble').hidden=true;
   $('#nextrow').innerHTML=nextBtn(true,last);
   if(last){
-    $('#fin').innerHTML=`<div class="fin"><b>أنهيت القصة.</b><span>حان وقت فرز الكلمات الجديدة بين «أعرفها» و«أتعلمها».</span><button class="btn primary" data-act="nextSent">فرز الكلمات</button></div>`;
+    $('#fin').innerHTML=`<div class="fin"><b>أنهيت الدرس.</b><span>حان وقت فرز الكلمات الجديدة بين «أعرفها» و«أتعلمها».</span><button class="btn primary" data-act="nextSent">فرز الكلمات</button></div>`;
     try{$('#inp').blur()}catch(e){}
     hint();
   }
   const perfect=L.wrong===T.w0,hit=today().sents===(S.set.goal||10);
-  FX.good(last&&$('#fin .fin')?$('#fin .fin'):$('#sentence'),{big:last||hit,pulse:$('#count'),msg:hit?'حققت هدف اليوم! 🎯':(last?'أنهيت القصة! 🎉':(perfect?'جملة بلا أخطاء ✨':''))});
+  FX.good(last&&$('#fin .fin')?$('#fin .fin'):$('#sentence'),{big:last||hit,pulse:$('#count'),msg:hit?'حققت هدف اليوم! 🎯':(last?'أنهيت الدرس! 🎉':(perfect?'جملة بلا أخطاء ✨':''))});
 }
 function nextBtn(on,last){
   const d=T.done?L.si-1:L.si;
@@ -1447,7 +1715,7 @@ let CARD={rev:false,busy:false};
 function showCard(){
   const lem=L.cards[L.ci],d=DICT[lem];CARD={rev:false,busy:false};
   $('#deck').innerHTML=`<div class="card" id="card">
-   <div class="eyebrow"><span>كلمة <bdi>${L.ci+1}</bdi> من <bdi>${L.cards.length}</bdi></span><span>من القصة</span></div>
+   <div class="eyebrow"><span>كلمة <bdi>${L.ci+1}</bdi> من <bdi>${L.cards.length}</bdi></span><span>من الدرس</span></div>
    <div class="word">${esc(lem)}</div>
    <div class="meta"><button class="speak" data-act="speak" data-w="${esc(lem)}" aria-label="استمع">${I.vol}</button><span class="pron">${d[1]}</span><span class="pos">${d[2]}</span></div>
    <div class="ctx">${ctxFor(lem)}</div>
@@ -1668,7 +1936,7 @@ function act(a,el){
   case 'move':{const w=el.dataset.w;S.boxes[w]=S.boxes[w]==='know'?'learn':'know';S.added[w]=Date.now();delete S.streak[w];save();closeSheet();render();break}
   case 'settings':rstArmed=false;openSheet('الإعدادات',settingsHTML());break;
   case 'sents':openSheet('جمل الدرس',sentsHTML());break;
-  case 'full':openSheet('القصة كاملة',fullHTML());break;
+  case 'full':openSheet('النص كاملًا',fullHTML());break;
   case 'gloss':{const d=DICT[el.dataset.l];$('#gloss').innerHTML=d?`<b>${esc(el.dataset.l)}</b> · ${d[1]} · ${d[0]}`:'';if(d)say(el.textContent);break}
   case 'jump':{L.si=+el.dataset.i;closeSheet();setBand(L.si/LESSONS[L.li].s.length);loadSentence();break}
   case 'closeSheet':closeSheet();break;
