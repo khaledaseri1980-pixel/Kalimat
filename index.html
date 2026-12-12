@@ -426,6 +426,10 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .heat .hz,.hleg .hz{fill:var(--warn);background:var(--warn)}
 .heat .td{stroke:var(--fg);stroke-width:1.5}
 .hleg{display:flex;align-items:center;gap:4px;font-size:.75rem;color:var(--mute);margin-top:6px;flex-wrap:wrap}.hleg i{width:11px;height:11px;border-radius:3px;display:inline-block}.hleg span{margin:0 4px}
+body.kbd .lhead,body.kbd .toolbar,body.kbd .helprow .tg,body.kbd .band,body.kbd .hint{display:none}
+body.kbd .helprow{margin-top:4px;min-height:0;justify-content:flex-end}
+body.kbd .stage{min-height:0}body.kbd .sentence{min-height:0;padding-top:2.4rem}
+body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -3746,6 +3750,20 @@ const ACC=(()=>{
   return{init,html,syncNow,queue,get cloud(){return !!doc}};
 })();
 
+/* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */
+(function(){
+  const vv=window.visualViewport;if(!vv)return;let base=vv.height,raf=0;
+  addEventListener('orientationchange',()=>{base=0});
+  function upd(){
+    if(!document.body.classList.contains('kbd'))base=Math.max(base,vv.height);
+    const on=V==='lesson'&&document.activeElement===$('#inp')&&vv.height<base*.78;
+    const was=document.body.classList.contains('kbd');document.body.classList.toggle('kbd',on);
+    if(on){const s=$('#stage');if(s){const y=s.getBoundingClientRect().top+scrollY-6;if(Math.abs(scrollY-y)>4||!was)window.scrollTo(0,Math.max(0,y))}}
+  }
+  const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>setTimeout(upd,60))};
+  vv.addEventListener('resize',later);document.addEventListener('focusin',()=>setTimeout(upd,350));document.addEventListener('focusout',()=>setTimeout(upd,150));
+  window.KBDU=upd;
+})();
 const inpEl=$('#inp');
 inpEl.addEventListener('input',onInput);
 inpEl.addEventListener('paste',e=>e.preventDefault());
