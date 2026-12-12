@@ -265,7 +265,7 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .acc-card .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700;flex:none}
 .acc-card .em{direction:ltr;font-family:var(--en);overflow-wrap:anywhere}
 .pg{font-size:1.6rem;font-weight:700;margin:6px 0 0}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--surface);border-top:1px solid var(--line);
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--surface);border-top:1px solid var(--line);
   padding:6px max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px))}
 .nav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;padding:6px 2px;border-radius:12px;color:var(--mute);font-size:.74rem;font-weight:500}
 .nav button:hover{background:var(--surface2)}
@@ -2037,16 +2037,17 @@ document.addEventListener('mousedown',e=>{
 });
 /* ---------- navigation ---------- */
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
-function go(v){stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');({home:rHome,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
+function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
+function render(){const m=$('#view');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 /* ---------- home ---------- */
 Object.assign(I,{
  home:svg('<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>'),
  learn:svg('<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10.5V15c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/>'),
  stats:svg('<path d="M5 20V11M12 20V4M19 20v-6"/>')});
-const TOP=['home','learn','stats','settings'];
-const NAV=[['home','الرئيسية','home'],['learn','تعلّم واختبر','learn'],['stats','الإحصائيات','stats'],['settings','الإعدادات','set']];
+I.words=svg('<path d="M3 19l4-12 4 12M4.5 15h5"/><path d="M14.5 11c.7-.8 1.6-1.2 2.6-1.2 1.7 0 2.4 1 2.4 2.6V19M19.5 15c-3.3-.2-5.3.5-5.3 2.1 0 1 .8 1.7 2 1.7 1.5 0 2.7-.9 3.3-2.4"/>');
+const TOP=['home','lessons','learn','stats','settings'];
+const NAV=[['home','الرئيسية','home'],['lessons','الدروس','learn'],['learn','الكلمات','words'],['stats','الإحصائيات','stats'],['settings','الإعدادات','set']];
 const WS=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 const WL=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function drawNav(){
@@ -2099,17 +2100,22 @@ function rHome(m){
    <li><span class="n">3</span><div><b>راجع</b><span>كلمات «أتعلمها» تعود في اختبار قصير، وبعد ٣ إجابات صحيحة تنتقل إلى «أعرفها».</span></div></li>
   </ol>
   <section class="sec"><div class="stack">
-   <button class="btn" data-act="nav" data-v="learn">كل الدروس</button>
+   <button class="btn" data-act="nav" data-v="lessons">كل الدروس</button>
    <button class="btn" data-act="quiz" ${c.l?'':'disabled'}>${I.spark} اختبر كلمات «أتعلمها»</button></div></section>`;
 }
 
 /* ----- learning and testing section ----- */
 let learnTab='lessons',testSrc='learn',testN=6,testType='mean';
+function rLessons(m){
+  m.innerHTML=`<header class="top"><h1 class="pg">الدروس</h1></header><div id="lbody"></div>`;
+  lLessons($('#lbody'));
+}
 function rLearn(m){
-  m.innerHTML=`<header class="top"><h1 class="pg">التعلم والاختبار</h1></header>
-  <div class="tabs t3" role="tablist">${[['lessons','الدروس'],['test','الاختبار'],['boxes','الكلمات']].map(([k,t])=>`<button role="tab" aria-selected="${learnTab===k}" data-act="ltab" data-t="${k}">${t}</button>`).join('')}</div>
+  if(learnTab==='lessons')learnTab='boxes';
+  m.innerHTML=`<header class="top"><h1 class="pg">الكلمات</h1></header>
+  <div class="tabs" role="tablist">${[['boxes','كلماتي والتعابير'],['test','الاختبارات والتمارين']].map(([k,t])=>`<button role="tab" aria-selected="${learnTab===k}" data-act="ltab" data-t="${k}">${t}</button>`).join('')}</div>
   <div id="lbody"></div>`;
-  ({lessons:lLessons,test:lTest,boxes:lBoxes})[learnTab]($('#lbody'));
+  ({test:lTest,boxes:lBoxes})[learnTab]($('#lbody'));
 }
 const openLv={};
 function lTest(m){
@@ -2275,7 +2281,7 @@ function badgesHTML(){
 /* light up Claude features once the viewer answers */
 if(window.claude&&window.claude.use){
   window.claude.use('tts').then(t=>{TTS=t||null}).catch(()=>{});
-  window.claude.use('sample').then(s=>{SAMPLE=s||null;if(SAMPLE&&V==='learn')render()}).catch(()=>{});
+  window.claude.use('sample').then(s=>{SAMPLE=s||null;if(SAMPLE&&(V==='learn'||V==='lessons'))render()}).catch(()=>{});
 }
 /* ----- my own words: added from the words tab, meaning shown while typing ----- */
 const wkey=w=>{const n=String(w).toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim();if(!n)return '';if(DICT[n])return n;const l=lemma(n);return DICT[l]?l:n};
@@ -3648,7 +3654,7 @@ function act(a,el){
   case 'reveal':if(!CARD.rev){CARD.rev=true;$('#rev').innerHTML=`<div class="mean">${DICT[L.cards[L.ci]][0]}</div>`}break;
   case 'know':sortCard('know');break;
   case 'learn':sortCard('learn');break;
-  case 'nav':go(el.dataset.v);break;
+  case 'nav':if(el.dataset.v==='learn'&&learnTab==='lessons')learnTab='boxes';go(el.dataset.v);break;
   case 'lvtoggle':openLv[el.dataset.v]=!openLv[el.dataset.v];if($('#llist'))$('#llist').innerHTML=lessonsListHTML();else render();break;
   case 'ltab':learnTab=el.dataset.t;render();break;
   case 'tsrc':testSrc=el.dataset.v;render();break;
