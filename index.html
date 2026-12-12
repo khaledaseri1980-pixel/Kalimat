@@ -2094,10 +2094,13 @@ const WSRC=(()=>{const m={},foc={};
   for(const k in foc)m[k]=foc[k];return m})();
 /* ---------- Claude voice (tts) with browser speech fallback ---------- */
 let TTS=null;
+const LANG=()=>S.set.accent==='gb'?'en-GB':'en-US';
+function VOICE(){try{const l=LANG().toLowerCase(),vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-').toLowerCase()===l)||null}catch(e){return null}}
+function accentSeg(){const a=S.set.accent==='gb'?'gb':'us';return `<div class="seg seg2" style="grid-template-columns:1fr 1fr">${[['us','🇺🇸 أمريكية'],['gb','🇬🇧 بريطانية']].map(([v,t])=>`<button data-act="accent" data-v="${v}" aria-pressed="${a===v}">${t}</button>`).join('')}</div>`}
 function say(t,rate){
   const r=rate||(S.set.slow?.75:.95);
-  if(TTS){TTS.speak(String(t),{language:'en',rate:r}).catch(e=>{if(e&&e.code==='not_granted'){TTS=null;say(t,rate)}});return}
-  try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r*.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+  if(TTS){TTS.speak(String(t),{language:LANG(),rate:r}).catch(e=>{if(e&&e.code==='not_granted'){TTS=null;say(t,rate)}});return}
+  try{const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=r*.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
 }
 /* ---------- ask Claude (sample) ---------- */
 let SAMPLE=null;
@@ -2443,7 +2446,8 @@ function rSettings(m){
   rstArmed=false;
   m.innerHTML=`<header class="top"><h1 class="pg">الإعدادات</h1></header>
   <section class="set-sec" id="accsec">${ACC.html()}</section>
-  <section class="set-sec"><h2>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}</section>
+  <section class="set-sec"><h2>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
+   <div class="lab">لهجة النطق</div>${accentSeg()}</section>
   <section class="set-sec"><h2>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
    <div class="lab">مستوى الكلمات في البطاقات</div>
    <div class="seg">${[[1,'سهل'],[2,'متوسط'],[3,'صعب']].map(([v,t])=>`<button data-act="level" data-v="${v}" aria-pressed="${S.threshold===v}">${t}</button>`).join('')}</div>
@@ -2837,7 +2841,7 @@ function openSheet(title,body){
 function closeSheet(){stopRead();if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}$('#host').innerHTML='';sheetOpen=false;if(V==='lesson')focusInp()}
 function settingsHTML(){
   return `${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
-   <div class="lab">المظهر</div>${themeSeg()}`;
+   <div class="lab">لهجة النطق</div>${accentSeg()}<div class="lab">المظهر</div>${themeSeg()}`;
 }
 function sentsHTML(){
   const les=LESSONS[L.li];
@@ -3084,8 +3088,8 @@ function prMic(){
 const READ={on:false,tok:0};
 function speakP(t){
   const r=S.set.slow?.75:.95;
-  if(TTS)return TTS.speak(String(t),{language:'en',rate:r});
-  return new Promise((ok,no)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r*.95;u.onend=ok;u.onerror=no;speechSynthesis.speak(u)}catch(e){no(e)}});
+  if(TTS)return TTS.speak(String(t),{language:LANG(),rate:r});
+  return new Promise((ok,no)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=r*.95;u.onend=ok;u.onerror=no;speechSynthesis.speak(u)}catch(e){no(e)}});
 }
 function stopRead(){if(!READ.on)return;READ.on=false;READ.tok++;try{if(TTS)TTS.stop();else speechSynthesis.cancel()}catch(e){}readUI(-1)}
 function readUI(i){
@@ -3305,6 +3309,7 @@ function act(a,el){
   case 'gen':genStory();break;
   case 'genlv':{const t=$('#gentopic');genTopic=t?t.value:'';genLv=el.dataset.v;render();break}
   case 'accsync':ACC.syncNow();break;
+  case 'accent':S.set.accent=el.dataset.v;save();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();say(el.dataset.v==='gb'?'Hello, this is British English.':'Hello, this is American English.');break;
   case 'lf':LF=el.dataset.v;$('#llist').innerHTML=lessonsListHTML();$$('[data-act="lf"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===LF));break;
   case 'lg':S.set.lgroup=el.dataset.v;save(true);render();break;
   case 'tptoggle':openTp[el.dataset.v]=!openTp[el.dataset.v];$('#llist').innerHTML=lessonsListHTML();break;
