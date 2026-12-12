@@ -136,6 +136,11 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .badge.on{border-style:solid;border-color:transparent;background:var(--accent-soft);color:var(--fg)}
 .badge.on .bi{filter:none;opacity:1}
 .tag.ai{background:var(--accent-soft);color:var(--accent)}
+.numin{min-width:0;width:100%;font:inherit;font-size:16px;text-align:center;color:var(--fg);background:var(--surface);border:1px dashed var(--line);border-radius:12px;min-height:44px;padding:0 6px;-moz-appearance:textfield}
+.numin::-webkit-inner-spin-button,.numin::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.numin::placeholder{color:var(--mute);font-size:.85rem}
+.numin:focus{outline:2px solid var(--accent);border-color:transparent}
+.numin.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
 .addw{margin-top:14px}.addw h3{color:var(--accent)}
 .addrow{display:flex;gap:8px;align-items:center}.addrow .gin{flex:1;text-align:left;font-family:var(--en)}.addrow .speak{flex:none;margin-top:10px}
 .addinfo{min-height:1.6em;margin-top:8px}.addm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.addm b{font-size:1.2rem}.addm span{color:var(--mute);font-size:.9rem}
@@ -1905,6 +1910,13 @@ function delWord(w){
   if(S.mydict&&S.mydict[w]){delete S.mydict[w];if(!WSRC[w])delete DICT[w]}
   save();closeSheet();render();FX.warn('حُذفت الكلمة');
 }
+document.addEventListener('change',e=>{
+  const a=e.target.dataset&&e.target.dataset.num;if(!a)return;
+  const el=e.target,v=Math.round(+el.value),mn=+el.min,mx=+el.max;
+  if(!el.value||!(v>=mn&&v<=mx)){if(el.value)FX.warn('اختر عددًا من '+mn+' إلى '+mx);render();return}
+  if(a==='goal')S.set.goal=v;else S.set.cardsMax=v;save();render();FX.good(null,{msg:'تم الحفظ: '+v});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.num){e.preventDefault();e.target.blur()}});
 document.addEventListener('input',e=>{
   if(e.target.id==='addw'){ADD.w=e.target.value;ADD.edited=false;addLookup()}
   else if(e.target.id==='addm')ADD.edited=true;
@@ -1974,6 +1986,12 @@ function rStats(m){
 }
 
 /* ----- settings section ----- */
+/* preset buttons plus a field for any number */
+function numSeg(act,presets,cur,min,max){
+  const custom=!presets.includes(cur);
+  return `<div class="seg numseg" style="grid-template-columns:repeat(${presets.length},1fr) 1.3fr">${presets.map(n=>`<button data-act="${act}" data-v="${n}" aria-pressed="${cur===n}">${n}</button>`).join('')}
+   <input type="number" inputmode="numeric" class="numin${custom?' on':''}" data-num="${act}" min="${min}" max="${max}" placeholder="عدد آخر" value="${custom?cur:''}" aria-label="عدد آخر"></div>`;
+}
 function swh(k,t){return `<button class="sw" role="switch" aria-checked="${S.set[k]}" data-act="toggle" data-k="${k}"><span>${t}</span><i></i></button>`}
 function themeSeg(){return `<div class="seg">${[['system','تلقائي'],['light','فاتح'],['dark','داكن']].map(([v,t])=>`<button data-act="theme" data-v="${v}" aria-pressed="${S.set.theme===v}">${t}</button>`).join('')}</div>`}
 function rSettings(m){
@@ -1986,9 +2004,9 @@ function rSettings(m){
    <div class="seg">${[[1,'سهل'],[2,'متوسط'],[3,'صعب']].map(([v,t])=>`<button data-act="level" data-v="${v}" aria-pressed="${S.threshold===v}">${t}</button>`).join('')}</div>
    <p class="hintp">كلما ارتفع المستوى قلّت الكلمات البسيطة التي تظهر في البطاقات.</p>
    <div class="lab">أقصى عدد للبطاقات بعد كل درس</div>
-   <div class="seg">${[4,6,8].map(n=>`<button data-act="cards" data-v="${n}" aria-pressed="${(S.set.cardsMax||8)===n}">${n}</button>`).join('')}</div></section>
+   ${numSeg('cards',[4,6,8],S.set.cardsMax||8,1,30)}</section>
   <section class="set-sec"><h2>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الجمل في اليوم</div>
-   <div class="seg" style="grid-template-columns:repeat(4,1fr)">${[5,10,15,20].map(n=>`<button data-act="goal" data-v="${n}" aria-pressed="${(S.set.goal||10)===n}">${n}</button>`).join('')}</div></section>
+   ${numSeg('goal',[10,20,30,40],S.set.goal||10,1,300)}</section>
   <section class="set-sec"><h2>المظهر</h2>${themeSeg()}</section>
   <section class="set-sec"><h2>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button></section>`;
 }
