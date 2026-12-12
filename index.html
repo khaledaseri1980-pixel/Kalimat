@@ -1413,13 +1413,14 @@ async function genStory(){
   const lv=genLv||suggestLv(),topic=($('#gentopic')||{}).value||'';
   const learning=Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn').slice(-15);
   const known=Object.keys(S.boxes).filter(w=>S.boxes[w]==='know').slice(-60);
-  const spec={A1:'5 to 6 sentences, 30 to 40 words in total, present simple, there is/are, can, very common words',A2:'6 sentences, 45 to 55 words in total, past simple, comparatives and superlatives, common words',
-    B1:'5 to 6 sentences, 55 to 70 words in total, present perfect, simple passive, relative clauses, first conditional',B2:'6 sentences, 70 to 90 words in total, past perfect, passive, reduced clauses, concession, third conditional',
-    C1:'6 sentences, 85 to 110 words in total, advanced structures (inversion, cleft sentences, mixed conditionals, nominalization), precise academic vocabulary'}[lv];
+  const spec={A1:'5 to 6 sentences, 30 to 40 words in total, present simple, there is/are, can, very common words',A2:'6 to 8 sentences, 45 to 55 words in total, past simple, comparatives and superlatives, common words',
+    B1:'7 to 9 sentences, 55 to 70 words in total, present perfect, simple passive, relative clauses, first conditional',B2:'9 to 11 sentences, 70 to 90 words in total, past perfect, passive, concession, third conditional',
+    C1:'10 to 12 sentences, 85 to 110 words in total, advanced structures (inversion, cleft sentences, mixed conditionals), precise academic vocabulary'}[lv];
   const prompt=`Write a short, cohesive English reading lesson for an Arabic-speaking learner at CEFR level ${lv}. ${spec}. It may be a story or an informative text.
 ${topic.trim()?'Topic: '+topic.trim().slice(0,80)+'.':'Pick a fresh, interesting topic from the human body, science, technology and devices, a real historical event, or literature. Avoid everyday-life topics such as shopping, commuting, job interviews or a late bus.'}
 ${learning.length?'Reuse as many of these words the learner is learning as fit naturally: '+learning.join(', ')+'.':''}
 ${known.length?'The learner already knows: '+known.join(', ')+'.':''}
+Keep every sentence short: at most 10 words. Use more sentences rather than longer ones.
 Introduce exactly 6 to 8 new target words suited to the level. Names of people may be Arabic (e.g. Sara, Yusuf).
 Use only plain ASCII letters, digits, spaces, apostrophes and . , ? ! in the English sentences (no quotes, dashes or other symbols).
 Return JSON only, in this exact shape:
