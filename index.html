@@ -136,6 +136,11 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .badge.on{border-style:solid;border-color:transparent;background:var(--accent-soft);color:var(--fg)}
 .badge.on .bi{filter:none;opacity:1}
 .tag.ai{background:var(--accent-soft);color:var(--accent)}
+.addw{margin-top:14px}.addw h3{color:var(--accent)}
+.addrow{display:flex;gap:8px;align-items:center}.addrow .gin{flex:1;text-align:left;font-family:var(--en)}.addrow .speak{flex:none;margin-top:10px}
+.addinfo{min-height:1.6em;margin-top:8px}.addm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.addm b{font-size:1.2rem}.addm span{color:var(--mute);font-size:.9rem}
+.addinfo .note{color:var(--warn);font-size:.9rem}
+.ws.mine{background:var(--accent-soft);color:var(--accent)}
 .bubble{position:absolute;z-index:2;direction:rtl;background:var(--accent);color:var(--accent-ink);font:600 .92rem/1.2 var(--ui);
   padding:6px 12px;border-radius:10px;white-space:nowrap;pointer-events:none;transform:translate(-50%,-100%);letter-spacing:0}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
@@ -1524,7 +1529,7 @@ function addLesson(l){
   let o=0;const seen={};
   l.s.forEach(s=>s[0].split(' ').forEach(w=>{const x=lemma(w);if(seen[x]!==undefined)return;seen[x]=o++;if(!WSRC[x])WSRC[x]={li,o:seen[x]}}));
 }
-const integrateCustom=()=>(S.custom||[]).forEach(addLesson);
+const integrateCustom=()=>{(S.custom||[]).forEach(addLesson);Object.assign(DICT,S.mydict||{})};
 let genLv=null,genBusy=false,genTopic='';
 function cleanEn(t){return String(t).replace(/[“”"«»]/g,'').replace(/[‘’ʼ`´]/g,"'").replace(/\s*[—–]\s*/g,', ').replace(/…/g,'...').replace(/[^A-Za-z0-9' .,!?;:-]/g,'').replace(/\s+/g,' ').trim()}
 function suggestLv(){const d=LESSONS.filter(l=>S.done[l.id]).map(l=>l.lv.replace('+',''));const o=['A1','A2','B1','B2','C1'];return d.length?o[Math.max(...d.map(x=>o.indexOf(x)))]:'A1'}
@@ -1621,6 +1626,70 @@ if(window.claude&&window.claude.use){
   window.claude.use('tts').then(t=>{TTS=t||null}).catch(()=>{});
   window.claude.use('sample').then(s=>{SAMPLE=s||null;if(SAMPLE&&V==='learn')render()}).catch(()=>{});
 }
+/* ----- my own words: added from the words tab, meaning shown while typing ----- */
+const wkey=w=>{const n=String(w).toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim();if(!n)return '';if(DICT[n])return n;const l=lemma(n);return DICT[l]?l:n};
+let ADD={w:'',info:null,busy:false,t:0,edited:false,cache:{}};
+function addHTML(){
+  return `<section class="card2 addw"><h3>أضف كلمة من عندك</h3>
+   <div class="addrow"><input id="addw" class="gin" dir="ltr" placeholder="English word" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(ADD.w)}">
+   <button class="speak" data-act="addsay" aria-label="استمع">${I.vol}</button></div>
+   <div id="addinfo" class="addinfo" aria-live="polite"></div>
+   <input id="addm" class="gin" placeholder="المعنى بالعربية" maxlength="60">
+   <button class="btn primary" data-act="addword" style="margin-top:10px;width:100%">أضف إلى «أتعلمها»</button></section>`;
+}
+function addPaint(){
+  const box=$('#addinfo'),mi=$('#addm');if(!box)return;
+  const k=wkey(ADD.w),i=ADD.info;
+  if(!k){box.textContent='';if(!ADD.edited)mi.value='';return}
+  if(S.boxes[k]){box.innerHTML=`<span class="note">هذه الكلمة موجودة في «${S.boxes[k]==='know'?'أعرفها':'أتعلمها'}».</span>`}
+  else if(ADD.busy){box.innerHTML='<span class="hintp">Claude يترجم…</span>'}
+  else if(i&&i.bad){box.innerHTML='<span class="note">لا تبدو كلمة إنجليزية. تأكد من كتابتها.</span>'}
+  else if(!i){box.innerHTML=`<span class="hintp">${SAMPLE?'':'اكتب المعنى بنفسك.'}</span>`}
+  if(i&&!i.bad){
+    const t=document.createElement('div');t.className='addm';
+    const b=document.createElement('b');b.textContent=i.d[0];const sp=document.createElement('span');sp.textContent=[i.d[1],i.d[2]].filter(Boolean).join(' · ');
+    t.append(b,sp);if(!S.boxes[k])box.innerHTML='';box.appendChild(t);
+    if(!ADD.edited)mi.value=i.d[0];
+  }else if(!ADD.edited)mi.value='';
+}
+function addLookup(){
+  const k=wkey(ADD.w);clearTimeout(ADD.t);ADD.busy=false;
+  if(!k){ADD.info=null;addPaint();return}
+  if(DICT[k]){ADD.info={k,d:DICT[k]};addPaint();return}
+  if(ADD.cache[k]){ADD.info=ADD.cache[k];addPaint();return}
+  ADD.info=null;
+  if(!SAMPLE){addPaint();return}
+  ADD.busy=true;addPaint();
+  ADD.t=setTimeout(async()=>{
+    try{
+      const r=await SAMPLE.json(`An Arabic-speaking learner wants to learn the English word or phrase "${k}".
+Return JSON only: {"valid":true or false (false if it is not a real English word or phrase),"meaning":"its most common Arabic meaning, short; at most two meanings separated by /","pron":"its pronunciation written in Arabic letters","pos":"part of speech in Arabic, e.g. اسم، فعل، صفة، ظرف","level":1, 2 or 3 (1 very common, 3 advanced)}`,{modelTier:'quick'});
+      const info=r&&r.valid!==false&&r.meaning?{k,d:[String(r.meaning).slice(0,60),String(r.pron||'').slice(0,30),String(r.pos||'').slice(0,20),Math.min(3,Math.max(1,+r.level||2))]}:{k,bad:true};
+      ADD.cache[k]=info;if(wkey(ADD.w)===k){ADD.info=info;ADD.busy=false;addPaint()}
+    }catch(e){if(wkey(ADD.w)===k){ADD.busy=false;ADD.info=null;addPaint()}if(e&&e.code==='not_granted')SAMPLE=null}
+  },500);
+}
+function addWord(){
+  const k=wkey(ADD.w),m=($('#addm').value||'').trim();
+  if(!k){FX.warn('اكتب الكلمة أولًا');$('#addw').focus();return}
+  if(S.boxes[k]==='learn'){FX.warn('الكلمة موجودة في «أتعلمها»');return}
+  if(!m){FX.warn('اكتب معنى الكلمة');$('#addm').focus();return}
+  const base=DICT[k]||(ADD.info&&!ADD.info.bad&&ADD.info.d)||['','','',2];
+  if(!DICT[k]||m!==DICT[k][0]){const d=[m,base[1]||'',base[2]||'',base[3]||2];(S.mydict||(S.mydict={}))[k]=d;DICT[k]=d}
+  S.boxes[k]='learn';S.added[k]=Date.now();delete S.streak[k];
+  ADD={w:'',info:null,busy:false,t:0,edited:false,cache:ADD.cache};save();
+  render();FX.good($('.addw'),{msg:'أضفت «'+k+'» إلى «أتعلمها»'});const i=$('#addw');if(i)i.focus();
+}
+function delWord(w){
+  delete S.boxes[w];delete S.added[w];delete S.streak[w];
+  if(S.mydict&&S.mydict[w]){delete S.mydict[w];if(!WSRC[w])delete DICT[w]}
+  save();closeSheet();render();FX.warn('حُذفت الكلمة');
+}
+document.addEventListener('input',e=>{
+  if(e.target.id==='addw'){ADD.w=e.target.value;ADD.edited=false;addLookup()}
+  else if(e.target.id==='addm')ADD.edited=true;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='addw'||e.target.id==='addm')){e.preventDefault();addWord()}});
 integrateCustom();checkBadges(true);
 
 function lBoxes(m){
@@ -1636,10 +1705,11 @@ function lBoxes(m){
   m.innerHTML=`<div class="tabs" role="tablist" style="margin-top:14px">
    <button role="tab" aria-selected="${boxTab==='know'}" data-act="tab" data-t="know">أعرفها (<bdi>${c.k}</bdi>)</button>
    <button role="tab" aria-selected="${boxTab==='learn'}" data-act="tab" data-t="learn">أتعلمها (<bdi>${c.l}</bdi>)</button></div>
+  ${boxTab==='learn'?addHTML():''}
   ${ws.length>1?`<div class="sortbar" role="group" aria-label="ترتيب الكلمات"><div class="sortchips">${SORTS.map(([v,t])=>`<button data-act="sortby" data-v="${v}" aria-pressed="${bs.by===v}">${t}</button>`).join('')}</div><button class="sortdir" data-act="sortdir" aria-label="عكس الترتيب">⇅ ${dirTxt[dir===1?0:1]}</button></div>`:''}
   ${ws.length?`<ol class="wlist">${ws.map((w,i)=>{const d=DICT[w],s=WSRC[w],l=s&&LESSONS[s.li];
-    return `<li><button class="wrow" data-act="chip" data-w="${esc(w)}"><span class="wn"><bdi>${i+1}</bdi></span><span class="wm"><b>${esc(w)}</b><span>${esc(d[0])} · <i class="lv lv${d[3]}">${LV[d[3]]||''}</i></span></span>${l?`<span class="ws ${boxTab}" title="${esc(l.en)}">درس <bdi>${LBL[l.id]}</bdi> · ${esc(l.ar)}</span>`:''}</button></li>`}).join('')}</ol>`
-   :`<div class="empty">${boxTab==='know'?'لا كلمات هنا بعد. الكلمات التي تعرفها تظهر هنا بعد فرز بطاقات الدرس.':'لا كلمات هنا بعد. الكلمات التي تريد تعلمها تظهر هنا بعد فرز بطاقات الدرس.'}</div>`}
+    return `<li><button class="wrow" data-act="chip" data-w="${esc(w)}"><span class="wn"><bdi>${i+1}</bdi></span><span class="wm"><b>${esc(w)}</b><span>${esc(d[0])} · <i class="lv lv${d[3]}">${LV[d[3]]||''}</i></span></span>${l?`<span class="ws ${boxTab}" title="${esc(l.en)}">درس <bdi>${LBL[l.id]}</bdi> · ${esc(l.ar)}</span>`:(S.mydict&&S.mydict[w]&&!s?`<span class="ws mine">أضفتها</span>`:'')}</button></li>`}).join('')}</ol>`
+   :`<div class="empty">${boxTab==='know'?'لا كلمات هنا بعد. الكلمات التي تعرفها تظهر هنا بعد فرز بطاقات الدرس.':'لا كلمات هنا بعد. أضف كلمة من الأعلى، أو افرز بطاقات الدرس بعد إنهائه.'}</div>`}
   ${boxTab==='learn'&&c.l?`<div style="margin-top:18px"><button class="btn primary" data-act="quiz">${I.spark} اختبر هذه الكلمات</button></div>`:''}`;
 }
 
@@ -2053,9 +2123,10 @@ function answer(i){
 function wordSheet(w){
   const d=DICT[w],k=S.boxes[w];
   openSheet(w,`<div style="display:grid;gap:12px;padding-bottom:6px">
-   <div style="display:flex;align-items:center;gap:10px"><button class="speak" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><span class="pron" style="font-weight:500">${d[1]}</span><span class="tag">${d[2]}</span></div>
-   <div style="font-size:1.5rem;font-weight:600">${d[0]}</div>
-   <button class="btn ${k==='know'?'learn':'know'}" data-act="move" data-w="${esc(w)}">انقلها إلى «${k==='know'?'أتعلمها':'أعرفها'}»</button></div>`);
+   <div style="display:flex;align-items:center;gap:10px"><button class="speak" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><span class="pron" style="font-weight:500">${esc(d[1])}</span>${d[2]?`<span class="tag">${esc(d[2])}</span>`:''}</div>
+   <div style="font-size:1.5rem;font-weight:600">${esc(d[0])}</div>
+   <button class="btn ${k==='know'?'learn':'know'}" data-act="move" data-w="${esc(w)}">انقلها إلى «${k==='know'?'أتعلمها':'أعرفها'}»</button>
+   ${S.mydict&&S.mydict[w]&&!WSRC[w]?`<button class="btn danger" data-act="delword" data-w="${esc(w)}" style="margin-top:0">احذف الكلمة</button>`:''}</div>`);
 }
 
 /* choose a box for a word tapped inside a sentence: first "أتعلمها" (learn), second "أعرفها" (know) */
@@ -2141,6 +2212,9 @@ function act(a,el){
   case 'answer':answer(+el.dataset.i);break;
   case 'qnext':Q.i++;render();break;
   case 'why':explain();break;
+  case 'addword':addWord();break;
+  case 'addsay':{const k=wkey(ADD.w);if(k)say(k);break}
+  case 'delword':delWord(el.dataset.w);break;
   case 'gen':genStory();break;
   case 'genlv':{const t=$('#gentopic');genTopic=t?t.value:'';genLv=el.dataset.v;render();break}
   case 'accsync':ACC.syncNow();break;
