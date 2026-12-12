@@ -1,6 +1,7 @@
 """Add a listening text to index.html (optional) and generate its audio with Kokoro (expressive American voice).
 usage: python3 gen_kokoro.py <text-id> [module-with-build()]"""
 import json, os, sys, subprocess, importlib
+import random
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 K = '/tmp/claude-0/s/483952117367/kk/'; ROOT = '/home/user/Kalimat/'
@@ -14,13 +15,16 @@ if len(sys.argv) > 2:
     texts = [x for x in texts if x['id'] != t['id']] + [t]
 t = next(x for x in texts if x['id'] == tid)
 k = Kokoro(K + 'kokoro-v1.0.onnx', K + 'voices-v1.0.bin')
+# the user asked for one of these expressive voices, picked at random for each new text
+VOICES = ['af_heart', 'af_bella', 'af_nicole', 'af_sarah', 'af_kore', 'af_aoede', 'am_michael', 'am_fenrir', 'am_puck']
+voice = t.get('voice') or random.choice(VOICES)
 GAP, PARA = 0.4, 0.9
 parts = []; at = []; pos = 0.0; sr = 24000
 d = K + 'w_' + tid + '/'; os.makedirs(d, exist_ok=True)
 for n, x in enumerate(t['s']):
     f = d + '%03d.wav' % n
     if not os.path.exists(f):
-        a, sr = k.create(x[0], voice='af_heart', speed=1.0, lang='en-us'); sf.write(f, a, sr)
+        a, sr = k.create(x[0], voice=voice, speed=1.0, lang='en-us'); sf.write(f, a, sr)
     a, sr = sf.read(f, dtype='float32')
     if n > 0:
         g = PARA if (len(x) > 2 and x[2]) else GAP
@@ -29,7 +33,7 @@ for n, x in enumerate(t['s']):
 wav = K + tid + '.wav'; sf.write(wav, np.concatenate(parts), sr)
 os.makedirs(ROOT + 'audio', exist_ok=True); mp3 = ROOT + 'audio/' + tid + '.mp3'
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '24000', '-b:a', '40k', mp3], check=True)
-t.update(audio='audio/' + tid + '.mp3', at=at, dur=round(pos, 2))
+t.update(voice=voice, audio='audio/' + tid + '.mp3', at=at, dur=round(pos, 2))
 s = s[:i] + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in texts) + s[j:]
 open(p, 'w').write(s)
-print(tid, len(at), 'sentences', round(pos / 60, 1), 'min', os.path.getsize(mp3) // 1024, 'KB')
+print(tid, voice, len(at), 'sentences', round(pos / 60, 1), 'min', os.path.getsize(mp3) // 1024, 'KB')
