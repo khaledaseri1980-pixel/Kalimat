@@ -384,6 +384,20 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .wk th[scope=row]{text-align:start;font-weight:500;color:var(--mute)}.wk thead th{font-weight:600;font-size:.8rem;color:var(--mute)}
 .wk td{font-family:var(--en);font-variant-numeric:tabular-nums}
 .dl{font-style:normal;font-size:.75rem}.dl.up{color:var(--accent)}.dl.dn{color:var(--bad)}.dl.eq{color:var(--dim)}
+.pin{min-height:120px;padding:10px 14px;resize:vertical;font-family:var(--en);text-align:left}
+.rule{line-height:1.9;margin:10px 0 0}.rule b{font-family:var(--en);color:var(--accent)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}
+.vcell{display:grid;gap:2px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);text-align:start}
+.vcell span{font-size:.75rem;color:var(--mute)}.vcell b{font:600 1rem var(--en);text-align:left}
+.vex{font:400 .95rem var(--en);color:var(--mute);margin:8px 0 0;text-align:left}.vex mark,.phs mark{background:var(--warn-soft);color:var(--fg);border-radius:4px;padding:0 2px}
+.wnote{min-height:64px;padding:8px 12px;resize:vertical;margin-top:0}
+.nmark{font-style:normal;font-size:.8rem}
+.phl{display:grid;gap:8px;margin-top:10px}
+.phr{display:grid;gap:4px;text-align:start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.phr.dim{opacity:.6}.pht{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.pht b{font:600 1.05rem var(--en)}.pht span{color:var(--mute);font-size:.9rem}
+.phs{font:400 .95rem var(--en);text-align:left}
+.phr .ws{justify-self:start}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -1996,7 +2010,7 @@ document.addEventListener('mousedown',e=>{
 /* ---------- navigation ---------- */
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');({home:rHome,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz})[V](m);drawNav()}
+function render(){const m=$('#view');({home:rHome,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf})[V](m);drawNav()}
 
 /* ---------- home ---------- */
 Object.assign(I,{
@@ -2083,7 +2097,7 @@ function lTest(m){
    <button class="btn primary" data-act="starttest" ${pool?'':'disabled'}>${I.spark} ابدأ الاختبار</button>
    ${pool?'':'<p class="empty">لا توجد كلمات في هذا الاختيار بعد. أنهِ درسًا وافرز كلماته أولًا.</p>'}
   </section>
-  ${blitzCardHTML()}
+  ${blitzCardHTML()}${confCardHTML()}
   ${last.length?`<section class="sec"><h2>آخر الاختبارات</h2><div class="lessons">${last.map(q=>`<div class="lrow qlog"><span class="num"><bdi>${Math.round(q.ok/q.n*100)}%</bdi></span><span class="t"><b><bdi>${q.ok}</bdi> من <bdi>${q.n}</bdi></b><span>${fmtDate(q.t)} · ${srcName[q.src]||''}</span></span></div>`).join('')}</div></section>`:''}`;
 }
 /* word -> the story it comes from (the story where it is a target word wins; otherwise the first story that uses it) */
@@ -2381,13 +2395,16 @@ function lBoxes(m){
   const ws=all0.filter(w=>S.boxes[w]===boxTab&&DICT[w]).sort((a,b)=>cmp(a,b)*dir);
   const SORTS=[['story','ترتيب الدروس'],['new','الأحدث'],['alpha','أبجدي'],['level','المستوى']],LV={1:'سهل',2:'متوسط',3:'صعب'};
   const dirTxt={story:['من الأولى','من الأخيرة'],new:['الأحدث أولًا','الأقدم أولًا'],alpha:['A ← Z','Z ← A'],level:['الأصعب أولًا','الأسهل أولًا']}[bs.by]||['',''];
-  m.innerHTML=`<div class="tabs" role="tablist" style="margin-top:14px">
+  const tabsH=`<div class="tabs t3" role="tablist" style="margin-top:14px">
    <button role="tab" aria-selected="${boxTab==='know'}" data-act="tab" data-t="know">أعرفها (<bdi>${c.k}</bdi>)</button>
-   <button role="tab" aria-selected="${boxTab==='learn'}" data-act="tab" data-t="learn">أتعلمها (<bdi>${c.l}</bdi>)</button></div>
+   <button role="tab" aria-selected="${boxTab==='learn'}" data-act="tab" data-t="learn">أتعلمها (<bdi>${c.l}</bdi>)</button>
+   <button role="tab" aria-selected="${boxTab==='phr'}" data-act="tab" data-t="phr">التعابير</button></div>`;
+  if(boxTab==='phr'){m.innerHTML=tabsH+phrasesTab();return}
+  m.innerHTML=`${tabsH}
   ${boxTab==='learn'?addHTML():''}
   ${ws.length>1?`<div class="sortbar" role="group" aria-label="ترتيب الكلمات"><div class="sortchips">${SORTS.map(([v,t])=>`<button data-act="sortby" data-v="${v}" aria-pressed="${bs.by===v}">${t}</button>`).join('')}</div><button class="sortdir" data-act="sortdir" aria-label="عكس الترتيب">⇅ ${dirTxt[dir===1?0:1]}</button></div>`:''}
   ${ws.length?`<ol class="wlist">${ws.map((w,i)=>{const d=DICT[w],s=WSRC[w],l=s&&LESSONS[s.li];
-    return `<li><button class="wrow" data-act="chip" data-w="${esc(w)}"><span class="wn"><bdi>${i+1}</bdi></span><span class="wm"><b>${esc(w)}</b><span>${esc(d[0])} · <i class="lv lv${d[3]}">${LV[d[3]]||''}</i></span></span>${l?`<span class="ws ${boxTab}" title="${esc(l.en)}">درس <bdi>${LBL[l.id]}</bdi> · ${esc(l.ar)}</span>`:(S.mydict&&S.mydict[w]&&!s?`<span class="ws mine">أضفتها</span>`:'')}</button></li>`}).join('')}</ol>`
+    return `<li><button class="wrow" data-act="chip" data-w="${esc(w)}"><span class="wn"><bdi>${i+1}</bdi></span><span class="wm"><b>${esc(w)}${S.notes&&S.notes[w]?' <i class="nmark" title="لك ملاحظة عليها">📝</i>':''}</b><span>${esc(d[0])} · <i class="lv lv${d[3]}">${LV[d[3]]||''}</i></span></span>${l?`<span class="ws ${boxTab}" title="${esc(l.en)}">درس <bdi>${LBL[l.id]}</bdi> · ${esc(l.ar)}</span>`:(S.mydict&&S.mydict[w]&&!s?`<span class="ws mine">أضفتها</span>`:'')}</button></li>`}).join('')}</ol>`
    :`<div class="empty">${boxTab==='know'?'لا كلمات هنا بعد. الكلمات التي تعرفها تظهر هنا بعد فرز بطاقات الدرس.':'لا كلمات هنا بعد. أضف كلمة من الأعلى، أو افرز بطاقات الدرس بعد إنهائه.'}</div>`}
   ${boxTab==='learn'&&c.l?`<div style="margin-top:18px"><button class="btn primary" data-act="quiz">${I.spark} اختبر هذه الكلمات</button></div>`:''}`;
 }
@@ -2814,7 +2831,7 @@ function wordSheet(w){
   openSheet(w,`<div style="display:grid;gap:12px;padding-bottom:6px">
    <div style="display:flex;align-items:center;gap:10px"><button class="speak" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><span class="pron" style="font-weight:500">${esc(d[1])}</span>${d[2]?`<span class="tag">${esc(d[2])}</span>`:''}</div>
    <div style="font-size:1.5rem;font-weight:600">${esc(d[0])}</div>
-   ${famHTML(w)}
+   ${verbHTML(w)}${famHTML(w)}${noteHTML(w)}
    <button class="btn ${k==='know'?'learn':'know'}" data-act="move" data-w="${esc(w)}">انقلها إلى «${k==='know'?'أتعلمها':'أعرفها'}»</button>
    ${S.mydict&&S.mydict[w]&&!WSRC[w]?`<button class="btn danger" data-act="delword" data-w="${esc(w)}" style="margin-top:0">احذف الكلمة</button>`:''}</div>`);
   if(SAMPLE&&!FAM[w])famLoad(w);
@@ -2826,7 +2843,7 @@ function pickSheet(w){
   openSheet(w,`<div style="display:grid;gap:12px;padding-bottom:6px">
    <div style="display:flex;align-items:center;gap:10px"><button class="speak" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><span class="pron" style="font-weight:500">${d[1]}</span><span class="tag">${d[2]}</span></div>
    <div style="font-size:1.5rem;font-weight:600">${d[0]}</div>
-   ${famHTML(w)}
+   ${verbHTML(w)}${famHTML(w)}${noteHTML(w)}
    <div class="boxrow"><button class="btn learn" data-act="setbox" data-w="${esc(w)}" data-k="learn" ${k==='learn'?'style="outline:2px solid var(--warn)"':''}>أتعلمها${k==='learn'?' ✓':''}</button>
    <button class="btn know" data-act="setbox" data-w="${esc(w)}" data-k="know" ${k==='know'?'style="outline:2px solid var(--accent)"':''}>أعرفها${k==='know'?' ✓':''}</button></div></div>`);
 }
@@ -2852,7 +2869,7 @@ function fullHTML(){
   const eng=les.s.map((s,si)=>`<span class="ss" data-si="${si}">${s[0].split(' ').map(w=>`<button data-l="${esc(lemma(w))}" data-act="gloss">${esc(w)}</button>`).join(' ')}</span>`).join(' ');
   return `<div class="stack" style="margin-bottom:4px"><button class="btn sm" id="readbtn" data-act="readall">▶ استمع للدرس كاملًا</button><button class="btn sm" data-act="exstart" data-i="${L.li}">✏️ تمارين على الدرس</button></div>
    <div class="gloss" id="gloss">اضغط على أي كلمة لترى معناها.</div><div class="story">${eng}</div>
-   <p class="lab">الترجمة</p><p>${les.s.map(s=>s[1]).join(' ')}</p>`;
+   <p class="lab">الترجمة</p><p>${les.s.map(s=>s[1]).join(' ')}</p>${lessonPhrasesHTML(les)}`;
 }
 
 /* ===================== extras ===================== */
@@ -2869,7 +2886,7 @@ const topicOf=l=>TOPICS.some(t=>t[0]===l.topic)?l.topic:(TOPIC_OF[l.id]||(l.ai?'
 /* ----- #6 search and filter (lessons tab) ----- */
 let LQ='',LF='all';const openTp={};
 function lessonRow(l,i,snip){const d=S.done[l.id];return `<button class="lrow" data-act="open" data-i="${i}"><span class="num">${LNUM[l.id]}</span>
-   <span class="t"><b>${l.ar}</b><span class="en">${l.en}</span><span>${l.ai?'<i class="tag ai" style="font-style:normal">Claude</i> ':''}${l.s.length} جمل · مستوى ${l.lv}</span>${snip?`<span class="snip" dir="ltr">${snip}</span>`:''}</span>
+   <span class="t"><b>${l.ar}</b><span class="en">${l.en}</span><span>${l.ai?`<i class="tag ai" style="font-style:normal">${l.mine?'نصّك':'Claude'}</i> `:''}${l.s.length} جمل · مستوى ${l.lv}</span>${snip?`<span class="snip" dir="ltr">${snip}</span>`:''}</span>
    <span class="tag ${d?'done':''}">${d?'أنجزته · <bdi>'+d.acc+'%</bdi>':'لم يبدأ'}</span></button>`}
 function lfPass(l){return LF==='all'||(LF==='done'?!!S.done[l.id]:!S.done[l.id])}
 function lqMatch(l){
@@ -2901,7 +2918,7 @@ function lessonsListHTML(){
 }
 function lLessons(m){
   const g=S.set.lgroup==='topic'?'topic':'lv';
-  m.innerHTML=genHTML()+placeCardHTML()+`
+  m.innerHTML=genTabs()+placeCardHTML()+`
    <div class="lsearch"><input id="lq" type="search" class="gin" placeholder="ابحث عن درس أو كلمة (عربي أو إنجليزي)" value="${esc(LQ)}" aria-label="بحث في الدروس"></div>
    <div class="sortbar" style="margin-top:10px"><div class="sortchips">
     ${[['all','الكل'],['todo','لم أنجزه'],['done','أنجزته']].map(([v,t])=>`<button data-act="lf" data-v="${v}" aria-pressed="${LF===v}">${t}</button>`).join('')}
@@ -3252,6 +3269,218 @@ if(window.claude&&window.claude.use){
 }
 /* ===================== /extras ===================== */
 
+/* ===================== extras 2 ===================== */
+/* ----- #19 a lesson from your own text ----- */
+let genMode='claude',pasteLv='auto',pasteTxt='';
+function pasteHTML(){
+  return `<section class="card2 gen"><h3>📄 درس من نص عندك</h3>
+   <p class="hintp">الصق مقالًا أو فقرة بالإنجليزية. اختر مستوى ليعيد Claude كتابتها عليه، أو اختر «تلقائي» ليبقى النص كما هو ويحدد Claude مستواه.</p>
+   <textarea id="pastetxt" class="gin pin" dir="ltr" maxlength="4000" placeholder="Paste an English text here…">${esc(pasteTxt)}</textarea>
+   <div class="seg" style="grid-template-columns:1.4fr repeat(5,1fr);margin-top:10px">${[['auto','تلقائي'],...LVO.map(v=>[v,v])].map(([v,t])=>`<button data-act="pastelv" data-v="${v}" aria-pressed="${pasteLv===v}">${t}</button>`).join('')}</div>
+   <p class="hintp">${pasteLv==='auto'?'يبقى نصك بكلماته (حتى ٢٠ جملة من أوله).':'يعيد Claude كتابة النص على مستوى '+pasteLv+' في ١٠ جمل كحد أقصى، كل جملة ٦ أو ٧ كلمات.'}</p>
+   <button class="btn primary" data-act="paste" ${genBusy?'disabled':''} style="margin-top:6px;width:100%">${genBusy?'Claude يجهّز الدرس…':'حوّله إلى درس'}</button>
+   <p class="hintp" id="genmsg" role="status"></p></section>`;
+}
+function genTabs(){
+  if(!SAMPLE)return '';
+  return `<div class="sortbar" style="margin-top:14px"><div class="sortchips">${[['claude','✨ درس من Claude'],['paste','📄 من نص عندك']].map(([v,t])=>`<button data-act="genmode" data-v="${v}" aria-pressed="${genMode===v}">${t}</button>`).join('')}</div></div>
+   <div style="margin-top:10px">${genMode==='paste'?pasteHTML():genHTML()}</div>`;
+}
+async function fillDict(sents){
+  const forms=[...new Set(sents.flatMap(s=>clean(s[0]).split(' ').map(norm)).filter(Boolean))];
+  const missing=forms.filter(w=>!DICT[lemma(w)]&&!/^\d+$/.test(w));
+  const dict={};
+  for(let i=0;i<missing.length;i+=60){
+    const part=missing.slice(i,i+60);
+    const d=await SAMPLE.json(`For each English word below (as used in this text: ${JSON.stringify(sents.map(s=>s[0]).join(' ').slice(0,3000))}), give its Arabic meaning in context, its pronunciation written in Arabic letters, its part of speech in Arabic (اسم، فعل، صفة، ظرف، حرف، ضمير، رابط، اسم علم...), and its difficulty for a learner from 1 (very common) to 3 (advanced).
+Words: ${part.join(', ')}
+Return JSON only: {"word":["meaning","pronunciation","part of speech",difficulty]} with every word above as a key, lowercase.`,{modelTier:'quick'});
+    for(const w of part){const e=d&&d[w];if(Array.isArray(e)&&e[0])dict[w]=[String(e[0]),String(e[1]||''),String(e[2]||''),Math.min(3,Math.max(1,+e[3]||2))]}
+  }
+  return{forms,dict};
+}
+async function pasteLesson(){
+  if(!SAMPLE||genBusy)return;
+  const txt=(($('#pastetxt')||{}).value||'').trim();pasteTxt=txt;
+  const msg=t=>{const e=$('#genmsg');if(e)e.textContent=t};
+  if(txt.split(/\s+/).length<8){msg('الصق نصًا أطول قليلًا (٨ كلمات على الأقل).');return}
+  const auto=pasteLv==='auto';
+  const spec={A1:'present simple, there is/are, can, very common words',A2:'past simple, comparatives and superlatives, common words',B1:'present perfect, simple passive, relative clauses, first conditional',B2:'past perfect, passive, concession, conditionals',C1:'advanced structures (inversion, cleft sentences, mixed conditionals), precise academic vocabulary'};
+  const prompt=auto?`Turn this English text into a typing lesson for an Arabic-speaking learner.
+Split it into sentences, keeping the original wording. Split a sentence longer than 14 words into two at a natural point. Use at most 20 sentences, from the beginning of the text.
+Translate each sentence into Arabic. Estimate the text's CEFR level (A1, A2, B1, B2 or C1). Choose 6 to 8 useful target words that appear in it.
+Use only plain ASCII letters, digits, spaces, apostrophes and . , ? ! in the English sentences (no quotes, dashes or other symbols).
+Text: ${JSON.stringify(txt.slice(0,4000))}
+Return JSON only: {"title_en":"...","title_ar":"...","level":"B1","topic":"one of: body, med, sci, tech, hist, biz, lit, other","sentences":[["English sentence.","الترجمة العربية."]],"focus":["word as it appears, lowercase"]}`
+  :`Rewrite this English text as a reading lesson for an Arabic-speaking learner at CEFR level ${pasteLv}: ${spec[pasteLv]}. Keep its main ideas and facts.
+Every sentence must have 6 or 7 words, and the lesson must have no more than 10 sentences. Use phrasal verbs sparingly. Translate each sentence into Arabic. Introduce 6 to 8 target words suited to the level.
+Use only plain ASCII letters, digits, spaces, apostrophes and . , ? ! in the English sentences (no quotes, dashes or other symbols).
+Text: ${JSON.stringify(txt.slice(0,4000))}
+Return JSON only: {"title_en":"...","title_ar":"...","topic":"one of: body, med, sci, tech, hist, biz, lit, other","sentences":[["English sentence.","الترجمة العربية."]],"focus":["word as it appears, lowercase"]}`;
+  genBusy=true;render();
+  try{
+    const r=await SAMPLE.json(prompt,{modelTier:'default'});
+    const sents=(r&&Array.isArray(r.sentences)?r.sentences:[]).map(x=>[cleanEn(x[0]||''),String(x[1]||'').trim()]).filter(x=>x[0].split(' ').length>=2&&x[1]).slice(0,auto?20:10);
+    if(sents.length<2)throw{code:'bad'};
+    msg('Claude يجهّز معاني الكلمات…');
+    const{forms,dict}=await fillDict(sents);
+    const lv=auto?(LVO.includes(r.level)?r.level:'B1'):pasteLv;
+    const id=1000+((S.custom||[]).reduce((a,l)=>Math.max(a,l.id-1000),0))+1;
+    const focus=[...new Set((r.focus||[]).map(norm))].filter(w=>forms.includes(w)&&(DICT[lemma(w)]||dict[w])).map(w=>DICT[lemma(w)]?lemma(w):w).slice(0,8);
+    const l={id,ai:true,mine:true,ar:String(r.title_ar||'نصّي').slice(0,60),en:cleanEn(r.title_en||'My Text').slice(0,60),lv,topic:['body','med','sci','tech','hist','biz','lit'].includes(r.topic)?r.topic:'other',focus,s:sents,dict};
+    (S.custom||(S.custom=[])).push(l);addLesson(l);save();
+    genBusy=false;pasteTxt='';FX.good(null,{big:true,msg:'درسك من نصّك جاهز 📄 · مستوى '+lv});openLesson(LESSONS.length-1,0);
+  }catch(e){
+    genBusy=false;render();
+    msg(e&&e.code==='rate_limited'?'طلبات كثيرة، حاول بعد قليل.':'تعذّر تحويل النص، حاول مرة أخرى.');
+  }
+}
+
+/* ----- #22 confusing word pairs ----- */
+const CONF=[
+ {id:'makedo',t:'make / do',r:'<b>make</b> = تصنع أو تُنتج شيئًا: make a cake, a decision, a mistake, noise.<br><b>do</b> = تؤدي عملًا أو نشاطًا: do homework, exercise, your best, the dishes.',
+  q:[['I always ___ my homework after dinner.','do',['make','do']],['Please don\'t ___ so much noise.','make',['make','do']],['She needs to ___ a decision today.','make',['make','do']],['He tries to ___ exercise every morning.','do',['make','do']],['Everyone can ___ a mistake.','make',['make','do']]]},
+ {id:'saytell',t:'say / tell',r:'<b>tell</b> يأتي بعده شخص: tell me, tell her. ومعه: tell the truth, tell a story.<br><b>say</b> يأتي بعده الكلام نفسه: say hello, say something, say it to me.',
+  q:[['Can you ___ me the time?','tell',['say','tell']],['She didn\'t ___ anything.','say',['say','tell']],['Always ___ the truth.','tell',['say','tell']],['What did he ___ to you?','say',['say','tell']]]},
+ {id:'borrow',t:'borrow / lend',r:'<b>borrow</b> = تأخذ شيئًا مؤقتًا (تستعير).<br><b>lend</b> = تعطي شيئًا مؤقتًا (تُعير).',
+  q:[['Can I ___ your pen for a minute?','borrow',['borrow','lend']],['Could you ___ me ten riyals?','lend',['borrow','lend']],['She ___ a book from the library.','borrowed',['borrowed','lent']],['My brother never ___ his car to anyone.','lends',['borrows','lends']]]},
+ {id:'bring',t:'bring / take',r:'<b>bring</b> = تحضر شيئًا إلى مكان المتكلم (هنا).<br><b>take</b> = تأخذ شيئًا بعيدًا إلى مكان آخر (هناك).',
+  q:[['___ your umbrella when you go out.','take',['bring','take']],['Please ___ me a glass of water.','bring',['bring','take']],['I will ___ the kids to school tomorrow.','take',['bring','take']],['Can you ___ your laptop here tonight?','bring',['bring','take']]]},
+ {id:'see',t:'see / look / watch',r:'<b>see</b> = ترى دون قصد.<br><b>look at</b> = توجّه نظرك إلى شيء.<br><b>watch</b> = تتابع شيئًا يتحرك لفترة: فيلم، مباراة.',
+  q:[['___ at this picture!','look',['see','look','watch']],['We ___ a movie last night.','watched',['saw','looked','watched']],['I can\'t ___ anything without my glasses.','see',['see','look','watch']],['She likes to ___ football on TV.','watch',['see','look','watch']]]},
+ {id:'hear',t:'hear / listen',r:'<b>hear</b> = يصلك الصوت دون قصد.<br><b>listen to</b> = تنصت بانتباه وبقصد.',
+  q:[['Did you ___ that strange noise?','hear',['hear','listen']],['I ___ to music every evening.','listen',['hear','listen']],['Please ___ carefully to the teacher.','listen',['hear','listen']],['Speak louder, I can\'t ___ you.','hear',['hear','listen']]]},
+ {id:'lose',t:'lose / miss',r:'<b>lose</b> = تفقد شيئًا، أو تخسر مباراة.<br><b>miss</b> = تفوتك (حافلة، فرصة)، أو تشتاق لشخص.',
+  q:[['Hurry or we will ___ the bus.','miss',['lose','miss']],['Don\'t ___ your keys again.','lose',['lose','miss']],['I ___ my family when I travel.','miss',['lose','miss']],['Our team didn\'t want to ___ the game.','lose',['lose','miss']]]},
+ {id:'rob',t:'rob / steal',r:'<b>steal</b> + الشيء المسروق: steal money, steal a phone.<br><b>rob</b> + الشخص أو المكان: rob a bank, rob a man.',
+  q:[['Someone ___ my phone yesterday.','stole',['robbed','stole']],['Two men ___ the bank last night.','robbed',['robbed','stole']],['It is wrong to ___ money.','steal',['rob','steal']],['The thieves ___ an old man.','robbed',['robbed','stole']]]},
+ {id:'job',t:'job / work',r:'<b>work</b> = العمل عمومًا، لا يُعد: a lot of work، go to work.<br><b>job</b> = وظيفة أو مهمة، يُعد: a job، two jobs.',
+  q:[['She found a new ___ in Riyadh.','job',['job','work']],['I have a lot of ___ today.','work',['job','work']],['He goes to ___ by train.','work',['job','work']],['Teaching is a difficult ___.','job',['job','work']]]},
+ {id:'fun',t:'fun / funny',r:'<b>fun</b> = ممتع.<br><b>funny</b> = مضحك.',
+  q:[['The trip was really ___.','fun',['fun','funny']],['He told a ___ story and we laughed.','funny',['fun','funny']],['Learning English can be ___.','fun',['fun','funny']],['That cartoon is very ___.','funny',['fun','funny']]]},
+ {id:'since',t:'since / for',r:'<b>for</b> + مدة: for five years, for two hours.<br><b>since</b> + نقطة بداية: since 2015, since Monday.',
+  q:[['I have lived here ___ 2015.','since',['since','for']],['She has worked here ___ five years.','for',['since','for']],['We have waited ___ two hours.','for',['since','for']],['He has been sick ___ Monday.','since',['since','for']]]},
+ {id:'remember',t:'remember / remind',r:'<b>remember</b> = تتذكر أنت.<br><b>remind</b> = تُذكّر شخصًا آخر: remind me.',
+  q:[['Please ___ me to call my mother.','remind',['remember','remind']],['I can\'t ___ his name.','remember',['remember','remind']],['This song ___ me of my childhood.','reminds',['remembers','reminds']],['Did you ___ to lock the door?','remember',['remember','remind']]]}
+];
+let CF=null;
+function confCardHTML(){const n=Object.keys(S.conf||{}).length;
+  return `<section class="card2 sec" style="margin-top:18px"><h3>🔀 الكلمات المتشابهة</h3><p class="hintp">كلمات يخلط بينها كثير من المتعلمين العرب، مثل make و do، و say و tell. لكل زوج شرح قصير وتمرين.${n?' أنجزت <bdi>'+n+'</bdi> من <bdi>'+CONF.length+'</bdi>.':''}</p>
+   <button class="btn primary" data-act="conf" style="margin-top:8px">افتح التمارين</button></section>`}
+function startConf(id){
+  const all=id==='mix';const src=all?shuffle(CONF.flatMap(c=>c.q.map(q=>[c,q]))).slice(0,10):CONF.find(c=>c.id===id).q.map(q=>[CONF.find(c=>c.id===id),q]);
+  CF={id,list:src.map(([c,q])=>({c,s:q[0],ans:q[1],opts:shuffle(q[2]),picked:null})),i:all?0:-1,ok:0,logged:false};render();
+}
+function rConf(m){
+  const head=t=>`<header class="lhead"><button class="icon" data-act="${CF?'confback':'ltabgo'}" data-t="test" aria-label="رجوع">${I.x}</button><div class="ltitle"><span>${t}</span></div><span style="width:44px"></span></header>`;
+  if(!CF){
+    m.innerHTML=`${head('الكلمات المتشابهة')}<p class="hintp" style="margin-top:14px">اختر زوجًا لتقرأ الفرق ثم تتمرن عليه، أو جرّب تمرينًا مختلطًا.</p>
+     <button class="btn primary" data-act="confgo" data-v="mix" style="width:100%;margin-top:8px">🔀 تمرين مختلط (١٠ أسئلة)</button>
+     <div class="lessons" style="margin-top:14px">${CONF.map(c=>{const r=(S.conf||{})[c.id];return `<button class="lrow" data-act="confgo" data-v="${c.id}"><span class="num" style="font-size:.8rem">${r?'✓':'🔀'}</span><span class="t"><b dir="ltr" style="text-align:start;font-family:var(--en)">${c.t}</b><span>${c.q.length} أسئلة</span></span><span class="tag ${r?'done':''}">${r?'<bdi>'+r+'%</bdi>':'جديد'}</span></button>`}).join('')}</div>`;
+    return;
+  }
+  const one=CF.id!=='mix'?CONF.find(c=>c.id===CF.id):null;
+  if(CF.i===-1){
+    m.innerHTML=`${head(one.t)}<section class="card2 sec"><h3 dir="ltr" style="text-align:start;font-family:var(--en);font-size:1.3rem">${one.t}</h3><p class="rule">${one.r}</p></section>
+     <button class="btn primary" data-act="confstart" style="width:100%;margin-top:16px">ابدأ التمرين</button>`;return;
+  }
+  if(CF.i>=CF.list.length){
+    const p=Math.round(CF.ok/CF.list.length*100);
+    if(!CF.logged){CF.logged=true;bump('quiz');if(one){S.conf=S.conf||{};S.conf[one.id]=Math.max(p,S.conf[one.id]||0)}save();if(p===100)setTimeout(()=>FX.good($('.res'),{big:true,msg:'كلها صحيحة! 🎉'}),150)}
+    m.innerHTML=`${head('النتيجة')}${band(1)}<section class="res"><h2><bdi>${CF.ok}</bdi> من <bdi>${CF.list.length}</bdi> إجابات صحيحة</h2>
+     ${one?`<div class="note rule">${one.r}</div>`:''}
+     <div class="stack"><button class="btn primary" data-act="confgo" data-v="${CF.id}">أعد التمرين</button><button class="btn" data-act="confback">كل الأزواج</button></div></section>`;return;
+  }
+  const q=CF.list[CF.i];
+  const sent=esc(q.s).replace('___',`<span class="blank" id="blank">${q.picked!==null?esc(q.ans):'_____'}</span>`);
+  m.innerHTML=`${head(one?one.t:'تمرين مختلط')}${band(CF.i/CF.list.length)}
+   <div class="qhead"><span class="qtag">🔀 اختر الكلمة المناسبة</span><span style="color:var(--mute)"><bdi>${CF.i+1}</bdi> / <bdi>${CF.list.length}</bdi></span></div>
+   <div class="exs" dir="ltr" style="margin-top:20px">${sent}</div>
+   <div class="opts" id="opts" style="margin-top:16px">${q.opts.map((o,i)=>`<button class="opt" data-act="confopt" data-i="${i}"><span dir="ltr" style="font-family:var(--en)">${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>
+   <div id="cfrule"></div><div style="margin-top:16px;min-height:52px" id="qnext"></div>`;
+}
+function confOpt(i){
+  const q=CF.list[CF.i];if(!q||q.picked!==null)return;
+  q.picked=i;const ok=q.opts[i]===q.ans;if(ok)CF.ok++;
+  $$('#opts .opt').forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.ans){b.classList.add('right');b.querySelector('.k').innerHTML=I.check}else if(j===i)b.classList.add('wrong')});
+  const bl=$('#blank');if(bl){bl.textContent=q.ans;bl.classList.add(ok?'ok':'bad')}
+  if(ok)FX.good($$('#opts .opt')[i],{msg:'صحيح ✓'});else{FX.bad($$('#opts .opt')[i],'الصحيح: '+ltr(q.ans));$('#cfrule').innerHTML=`<div class="note rule small" style="margin-top:12px">${q.c.r}</div>`}
+  say(q.s.replace('___',q.ans));
+  $('#qnext').innerHTML=`<button class="btn primary" data-act="confnext">${CF.i+1>=CF.list.length?'النتيجة':'التالي'} <kbd>Enter</kbd></button>`;
+}
+
+/* ----- #25 your notes on a word ----- */
+function noteHTML(w){return `<div><div class="lab" style="margin:0 0 6px">ملاحظتك</div><textarea class="gin wnote" id="wnote" data-w="${esc(w)}" maxlength="300" placeholder="اكتب مثالًا من عندك أو طريقة تتذكر بها الكلمة">${esc((S.notes||{})[w]||'')}</textarea></div>`}
+let noteT=0;
+document.addEventListener('input',e=>{if(e.target.id!=='wnote')return;const w=e.target.dataset.w,v=e.target.value.trim();
+  clearTimeout(noteT);noteT=setTimeout(()=>{S.notes=S.notes||{};if(v)S.notes[w]=v;else delete S.notes[w];save(true);if(window.ACCQ)window.ACCQ()},500)});
+
+/* ----- #29 verb forms ----- */
+const IRR={be:['was/were','been'],become:['became','become'],begin:['began','begun'],bite:['bit','bitten'],blow:['blew','blown'],break:['broke','broken'],bring:['brought','brought'],build:['built','built'],burn:['burnt/burned','burnt/burned'],buy:['bought','bought'],catch:['caught','caught'],choose:['chose','chosen'],come:['came','come'],cost:['cost','cost'],cut:['cut','cut'],deal:['dealt','dealt'],dig:['dug','dug'],do:['did','done'],draw:['drew','drawn'],dream:['dreamt/dreamed','dreamt/dreamed'],drink:['drank','drunk'],drive:['drove','driven'],eat:['ate','eaten'],fall:['fell','fallen'],feed:['fed','fed'],feel:['felt','felt'],fight:['fought','fought'],find:['found','found'],fly:['flew','flown'],forget:['forgot','forgotten'],forgive:['forgave','forgiven'],freeze:['froze','frozen'],get:['got','got/gotten'],give:['gave','given'],go:['went','gone'],grow:['grew','grown'],hang:['hung','hung'],have:['had','had'],hear:['heard','heard'],hide:['hid','hidden'],hit:['hit','hit'],hold:['held','held'],hurt:['hurt','hurt'],keep:['kept','kept'],know:['knew','known'],lay:['laid','laid'],lead:['led','led'],learn:['learnt/learned','learnt/learned'],leave:['left','left'],lend:['lent','lent'],let:['let','let'],lie:['lay','lain'],light:['lit','lit'],lose:['lost','lost'],make:['made','made'],mean:['meant','meant'],meet:['met','met'],pay:['paid','paid'],put:['put','put'],quit:['quit','quit'],read:['read','read'],ride:['rode','ridden'],ring:['rang','rung'],rise:['rose','risen'],run:['ran','run'],say:['said','said'],see:['saw','seen'],seek:['sought','sought'],sell:['sold','sold'],send:['sent','sent'],set:['set','set'],shake:['shook','shaken'],shine:['shone','shone'],shoot:['shot','shot'],show:['showed','shown'],shrink:['shrank','shrunk'],shut:['shut','shut'],sing:['sang','sung'],sink:['sank','sunk'],sit:['sat','sat'],sleep:['slept','slept'],slide:['slid','slid'],speak:['spoke','spoken'],spend:['spent','spent'],spin:['spun','spun'],spread:['spread','spread'],stand:['stood','stood'],steal:['stole','stolen'],stick:['stuck','stuck'],sting:['stung','stung'],strike:['struck','struck'],swear:['swore','sworn'],swim:['swam','swum'],swing:['swung','swung'],take:['took','taken'],teach:['taught','taught'],tear:['tore','torn'],tell:['told','told'],think:['thought','thought'],throw:['threw','thrown'],understand:['understood','understood'],wake:['woke','woken'],wear:['wore','worn'],weep:['wept','wept'],win:['won','won'],write:['wrote','written'],withdraw:['withdrew','withdrawn'],overcome:['overcame','overcome'],undergo:['underwent','undergone'],arise:['arose','arisen'],bear:['bore','borne'],bend:['bent','bent'],bet:['bet','bet'],bind:['bound','bound'],bleed:['bled','bled'],breed:['bred','bred'],broadcast:['broadcast','broadcast'],cast:['cast','cast'],cling:['clung','clung'],creep:['crept','crept'],flee:['fled','fled'],forbid:['forbade','forbidden'],foresee:['foresaw','foreseen'],grind:['ground','ground'],kneel:['knelt','knelt'],leap:['leapt/leaped','leapt/leaped'],mislead:['misled','misled'],mistake:['mistook','mistaken'],sew:['sewed','sewn'],split:['split','split'],spit:['spat','spat'],sweep:['swept','swept'],upset:['upset','upset'],wind:['wound','wound'],ban:['banned','banned']};
+const isVerb=w=>{const d=DICT[w];return !!d&&/فعل/.test(d[2]||'')&&/^[a-z]+$/.test(w)};
+function verbForms(w){
+  const dbl=(/^[^aeiou]*[aeiou][bdgklmnprt]$/.test(w)||['begin','forget','admit','occur','prefer','refer','regret','commit','control','permit','submit','transfer','upset','omit','equip'].includes(w))?w+w.slice(-1):null;
+  let ed,ing,s;
+  if(/e$/.test(w))ed=w+'d';else if(/[^aeiou]y$/.test(w))ed=w.slice(0,-1)+'ied';else if(dbl)ed=dbl+'ed';else ed=w+'ed';
+  if(/ie$/.test(w))ing=w.slice(0,-2)+'ying';else if(/[^e]e$/.test(w)&&!/(ee|ye|oe)$/.test(w))ing=w.slice(0,-1)+'ing';else if(dbl)ing=dbl+'ing';else ing=w+'ing';
+  if(w==='be')s='is';else if(w==='have')s='has';else if(/(s|sh|ch|x|z|o)$/.test(w))s=w+'es';else if(/[^aeiou]y$/.test(w))s=w.slice(0,-1)+'ies';else s=w+'s';
+  if(w==='be')ing='being';
+  const irr=IRR[w];
+  return{base:w,past:irr?irr[0]:ed,pp:irr?irr[1]:ed,ing,s,irr:!!irr};
+}
+function verbHTML(w){
+  if(!isVerb(w))return '';
+  const f=verbForms(w),all=[f.base,...f.past.split('/'),...f.pp.split('/'),f.ing,f.s];
+  let ex=null;for(const l of LESSONS){for(const s of l.s){const ws=clean(s[0]).split(' ');const k=ws.findIndex(x=>all.includes(x.toLowerCase()));if(k>=0&&ws[k].toLowerCase()!==w){ex={s,k,ws};break}}if(ex)break}
+  return `<div class="vf"><div class="lab" style="margin:0 0 6px">تصريف الفعل ${f.irr?'<i class="tag warn" style="font-style:normal">شاذ</i>':'<i class="tag" style="font-style:normal">قياسي</i>'}</div>
+   <div class="vgrid">${[['المصدر',f.base],['الماضي',f.past],['التصريف الثالث',f.pp],['‑ing',f.ing],['he / she',f.s]].map(([t,v])=>`<button class="vcell" data-act="speak" data-w="${esc(v.replace('/',' or '))}"><span>${t}</span><b dir="ltr">${esc(v)}</b></button>`).join('')}</div>
+   ${ex?`<p class="vex" dir="ltr">${ex.ws.map((x,i)=>i===ex.k?'<mark>'+esc(x)+'</mark>':esc(x)).join(' ')}</p>`:''}</div>`;
+}
+
+/* ----- #30 common expressions ----- */
+const PH=[
+ ['come up with','ابتكر / توصّل إلى فكرة','(?:come|comes|came|coming) up with'],['take over','سيطر على / تولّى','(?:take|takes|took|taken|taking) over'],['fall off','يسقط / ينفصل عن','(?:fall|falls|fell|fallen|falling) off'],
+ ['get on','يركب (حافلة أو قطار)','(?:get|gets|got|getting) on'],['get off','ينزل من (حافلة أو قطار)','(?:get|gets|got|getting) off'],['figure out','يفهم / يجد الحل','(?:figure|figures|figured|figuring) out'],
+ ['go back','يعود','(?:go|goes|went|gone|going) back'],['grow up','يكبر / ينشأ','(?:grow|grows|grew|grown|growing) up'],['wake up','يستيقظ','(?:wake|wakes|woke|woken|waking) up'],
+ ['find out','يكتشف / يعرف','(?:find|finds|found|finding) out'],['give up','يستسلم / يتوقف عن','(?:give|gives|gave|given|giving) up'],['look for','يبحث عن','(?:look|looks|looked|looking) for'],
+ ['look after','يعتني بـ','(?:look|looks|looked|looking) after'],['set up','يؤسس / يجهّز','(?:set|sets|setting) up'],['carry out','ينفّذ','(?:carry|carries|carried|carrying) out'],
+ ['point out','يشير إلى / ينبّه','(?:point|points|pointed|pointing) out'],['turn into','يتحوّل إلى','(?:turn|turns|turned|turning) into'],['break down','يتعطّل / ينهار','(?:break|breaks|broke|broken|breaking) down'],
+ ['take care of','يعتني بـ','(?:take|takes|took|taken|taking) care of'],['take place','يحدث / يُقام','(?:take|takes|took|taken|taking) place'],['take part in','يشارك في','(?:take|takes|took|taken|taking) part in'],
+ ['make sure','يتأكد','(?:make|makes|made|making) sure'],['pay attention to','ينتبه إلى','(?:pay|pays|paid|paying) attention to'],['depend on','يعتمد على','(?:depend|depends|depended|depending) on'],
+ ['rely on','يعتمد على / يثق بـ','(?:rely|relies|relied|relying) on'],['deal with','يتعامل مع','(?:deal|deals|dealt|dealing) with'],['focus on','يركّز على','(?:focus|focuses|focused|focusing) on'],
+ ['lead to','يؤدي إلى','(?:lead|leads|led|leading) to'],['result in','ينتج عنه','(?:result|results|resulted|resulting) in'],['consist of','يتكوّن من','(?:consist|consists|consisted) of'],
+ ['suffer from','يعاني من','(?:suffer|suffers|suffered|suffering) from'],['belong to','ينتمي إلى / ملك لـ','(?:belong|belongs|belonged) to'],['have to','يجب عليه / مضطر','(?:have|has|had) to'],
+ ['used to','اعتاد أن (في الماضي)','used to'],['be able to','يستطيع','able to'],['known as','يُعرف بـ','known as'],['based on','مبني على','based on'],['similar to','مشابه لـ','similar to'],
+ ['different from','مختلف عن','different from'],['responsible for','مسؤول عن','responsible for'],['famous for','مشهور بـ','famous for'],['interested in','مهتم بـ','interested in'],['afraid of','خائف من','afraid of'],
+ ['full of','مليء بـ','full of'],['part of','جزء من','part of'],['most of','معظم','most of'],['more than','أكثر من','more than'],['far from','بعيد عن','far from'],['next to','بجانب','next to'],
+ ['in fact','في الحقيقة','in fact'],['at first','في البداية','at first'],['at last','أخيرًا','at last'],['in the end','في النهاية','in the end'],['no longer','لم يعد','no longer'],['at night','في الليل','at night'],
+ ['every day','كل يوم','every day'],['by hand','يدويًا','by hand'],['on board','على متن','on board'],['around the world','حول العالم','around the world'],['such as','مثل','such as'],['for example','على سبيل المثال','for example'],
+ ['because of','بسبب','because of'],['instead of','بدلًا من','instead of'],['as a result','نتيجة لذلك','as a result'],['at the same time','في الوقت نفسه','at the same time'],['each other','بعضهم بعضًا','each other'],
+ ['in order to','من أجل أن','in order to'],['according to','وفقًا لـ','according to'],['at least','على الأقل','at least'],['thanks to','بفضل','thanks to'],['even though','على الرغم من أن','even though'],
+ ['as well as','بالإضافة إلى','as well as'],['rather than','بدلًا من','rather than'],['of course','بالطبع','of course'],['a lot of','الكثير من','a lot of'],['for the first time','لأول مرة','for the first time'],
+ ['over time','مع مرور الوقت','over time'],['little by little','شيئًا فشيئًا','little by little'],['step by step','خطوة بخطوة','step by step'],['in other words','بعبارة أخرى','in other words'],['in the past','في الماضي','in the past'],['in the future','في المستقبل','in the future']
+].map(([p,ar,re])=>({p,ar,re:new RegExp('\\b'+re+'\\b','i')}));
+function phrasesIn(l){const out=[];l.s.forEach((s,si)=>{const t=clean(s[0]);PH.forEach(x=>{if(!out.some(o=>o.x===x)){const m=t.match(x.re);if(m)out.push({x,si,m:m[0]})}})});return out}
+function phraseHL(s,m){const t=s[0],i=t.toLowerCase().indexOf(m.toLowerCase());return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+m.length))+'</mark>'+esc(t.slice(i+m.length))}
+function phrasesTab(){
+  const seen=new Map();
+  LESSONS.forEach((l,li)=>phrasesIn(l).forEach(o=>{if(!seen.has(o.x))seen.set(o.x,{...o,l,li})}));
+  const rows=[...seen.values()].sort((a,b)=>(!!S.done[b.l.id]-!!S.done[a.l.id])||a.li-b.li);
+  const dn=rows.filter(r=>S.done[r.l.id]).length;
+  return `<p class="hintp" style="margin-top:14px">تعابير وأفعال مركبة وردت في الدروس: <bdi>${rows.length}</bdi>، منها <bdi>${dn}</bdi> في دروس أنجزتها. اضغط على أي تعبير لتسمعه.</p>
+   <div class="phl">${rows.map(r=>`<button class="phr ${S.done[r.l.id]?'':'dim'}" data-act="speak" data-w="${esc(r.l.s[r.si][0])}"><span class="pht"><b dir="ltr">${esc(r.x.p)}</b><span>${esc(r.x.ar)}</span></span><span class="phs" dir="ltr">${phraseHL(r.l.s[r.si],r.m)}</span><span class="ws ${S.done[r.l.id]?'know':''}">درس <bdi>${LBL[r.l.id]}</bdi> · ${esc(r.l.ar)}</span></button>`).join('')}</div>`;
+}
+function lessonPhrasesHTML(l){const p=phrasesIn(l);if(!p.length)return '';
+  return `<p class="lab">تعابير في هذا الدرس</p><div class="famrow">${p.map(o=>`<button class="famc" data-act="speak" data-w="${esc(o.x.p)}"><b dir="ltr">${esc(o.x.p)}</b><span>${esc(o.x.ar)}</span></button>`).join('')}</div>`}
+
+document.addEventListener('keydown',e=>{
+  if(sheetOpen||e.ctrlKey||e.metaKey||e.altKey||V!=='conf'||!CF||CF.i<0||CF.i>=CF.list.length)return;
+  const q=CF.list[CF.i];
+  if(q.picked===null&&/^[1-3]$/.test(e.key)&&+e.key<=q.opts.length)confOpt(+e.key-1);
+  else if(q.picked!==null&&e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();CF.i++;render()}
+});
+/* ===================== /extras 2 ===================== */
+
 /* ---------- actions ---------- */
 let rstArmed=false;
 function act(a,el){
@@ -3309,6 +3538,15 @@ function act(a,el){
   case 'gen':genStory();break;
   case 'genlv':{const t=$('#gentopic');genTopic=t?t.value:'';genLv=el.dataset.v;render();break}
   case 'accsync':ACC.syncNow();break;
+  case 'genmode':{const t=$('#pastetxt');if(t)pasteTxt=t.value;const g=$('#gentopic');if(g)genTopic=g.value;genMode=el.dataset.v;render();break}
+  case 'pastelv':{const t=$('#pastetxt');if(t)pasteTxt=t.value;pasteLv=el.dataset.v;render();break}
+  case 'paste':pasteLesson();break;
+  case 'conf':CF=null;go('conf');break;
+  case 'confgo':startConf(el.dataset.v);break;
+  case 'confstart':CF.i=0;render();break;
+  case 'confopt':confOpt(+el.dataset.i);break;
+  case 'confnext':CF.i++;render();break;
+  case 'confback':CF=null;render();break;
   case 'accent':S.set.accent=el.dataset.v;save();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();say(el.dataset.v==='gb'?'Hello, this is British English.':'Hello, this is American English.');break;
   case 'lf':LF=el.dataset.v;$('#llist').innerHTML=lessonsListHTML();$$('[data-act="lf"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===LF));break;
   case 'lg':S.set.lgroup=el.dataset.v;save(true);render();break;
