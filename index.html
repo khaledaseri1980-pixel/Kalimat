@@ -430,6 +430,19 @@ body.kbd .lhead,body.kbd .toolbar,body.kbd .helprow .tg,body.kbd .band,body.kbd 
 body.kbd .helprow{margin-top:4px;min-height:0;justify-content:flex-end}
 body.kbd .stage{min-height:0}body.kbd .sentence{min-height:0;padding-top:2.4rem}
 body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
+/* phones: the sentence sits right under the title, the tools move below it, so the keyboard never covers it */
+@media (max-width:640px){
+ #view.lview{display:flex;flex-direction:column}
+ #view.lview>.lhead{order:0}#view.lview>.band{order:1}
+ #view.lview>.stage{order:2;min-height:0;margin-top:0}
+ #view.lview .sentence{min-height:0;padding-top:2.6rem}
+ #view.lview .trans{margin-top:6px;min-height:0}
+ #view.lview .hint{min-height:0}
+ #view.lview>.pill{order:3;margin-top:8px}
+ #view.lview>.helprow{order:4;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+ #view.lview>.toolbar{order:5;margin-top:12px}
+ #view.lview .toolbar .chip{white-space:nowrap;padding:0 12px}
+}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -1999,7 +2012,7 @@ document.addEventListener('mousedown',e=>{
 /* ---------- navigation ---------- */
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
+function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 /* ---------- home ---------- */
 Object.assign(I,{
