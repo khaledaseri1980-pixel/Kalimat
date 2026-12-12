@@ -451,6 +451,17 @@ body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
  #view.lview #nextrow{margin-top:6px}
  #view.lview .sentence{padding-top:2.2rem}
 }
+.lsctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:10px}
+.lsctl .icon{border:1px solid var(--line);background:var(--surface);font-size:1.1rem;color:var(--fg)}
+.lsplay{width:72px;height:72px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:1.8rem;display:grid;place-items:center;box-shadow:var(--shadow)}
+.lsopt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+.lslist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px}
+.lss{display:grid;grid-template-columns:30px 1fr;gap:10px;width:100%;text-align:start;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);transition:background .2s,border-color .2s}
+.lss .n{font:600 .85rem var(--en);color:var(--dim);display:grid;place-items:center}
+.lss .en{display:block;font:500 1.1rem/1.5 var(--en);text-align:left}.lss .ar{display:block;color:var(--mute);font-size:.9rem;margin-top:2px}
+.lslist.notr .ar{display:none}
+.lss.cur{border-color:var(--accent);background:var(--accent-soft)}.lss.cur .n{color:var(--accent)}
+.lss.done{opacity:.7}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -2020,7 +2031,7 @@ document.addEventListener('mousedown',e=>{
 /* ---------- navigation ---------- */
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
+function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,listen:rListen})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 /* ---------- home ---------- */
 Object.assign(I,{
@@ -2130,7 +2141,7 @@ function VOICE(){try{const l=LANG().toLowerCase(),vs=speechSynthesis.getVoices()
 function accentSeg(){const a=S.set.accent==='gb'?'gb':'us';return `<div class="seg seg2" style="grid-template-columns:1fr 1fr">${[['us','🇺🇸 أمريكية'],['gb','🇬🇧 بريطانية']].map(([v,t])=>`<button data-act="accent" data-v="${v}" aria-pressed="${a===v}">${t}</button>`).join('')}</div>`}
 function say(t,rate){
   const r=rate||(S.set.slow?.75:.95);
-  if(TTS){TTS.speak(String(t),{language:LANG(),rate:r}).catch(e=>{if(e&&e.code==='not_granted'){TTS=null;say(t,rate)}});return}
+  if(TTS){TTS.speak(String(t),{language:LANG(),rate:r}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){TTS=null;say(t,rate)}else if(c!=='busy'&&c!=='viewer_stopped'&&c!=='rate_limited'&&TTS)TTS.speak(String(t),{language:'en',rate:r}).catch(()=>{})});return}
   try{const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=r*.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
 }
 /* ---------- ask Claude (sample) ---------- */
@@ -2738,6 +2749,7 @@ function rResults(m){
     <button class="boxtile learn" data-act="boxes" data-t="learn"><b>${c.l}</b><span>مجموع أتعلمها</span></button></div>
    <div class="stack">
     <button class="btn primary" data-act="exstart" data-i="${L.li}">✏️ تمارين على الدرس</button>
+    <button class="btn" data-act="listen" data-i="${L.li}">🎧 استمع للدرس</button>
     ${c.l?`<button class="btn" data-act="quiz">${I.spark} اختبر كلمات «أتعلمها»</button>`:''}
     ${hasNext?`<button class="btn" data-act="open" data-i="${L.li+1}">الدرس التالي</button>`:''}
     <button class="btn" data-act="home">الرئيسية</button></div></section>`;
@@ -2890,7 +2902,7 @@ function sentsHTML(){
 function fullHTML(){
   const les=LESSONS[L.li];
   const eng=les.s.map((s,si)=>`<span class="ss" data-si="${si}">${s[0].split(' ').map(w=>`<button data-l="${esc(lemma(w))}" data-act="gloss">${esc(w)}</button>`).join(' ')}</span>`).join(' ');
-  return `<div class="stack" style="margin-bottom:4px"><button class="btn sm" id="readbtn" data-act="readall">▶ استمع للدرس كاملًا</button><button class="btn sm" data-act="exstart" data-i="${L.li}">✏️ تمارين على الدرس</button></div>
+  return `<div class="stack" style="margin-bottom:4px"><button class="btn sm" data-act="listen" data-i="${L.li}">🎧 استمع للدرس كاملًا</button><button class="btn sm" data-act="exstart" data-i="${L.li}">✏️ تمارين على الدرس</button></div>
    <div class="gloss" id="gloss">اضغط على أي كلمة لترى معناها.</div><div class="story">${eng}</div>
    <p class="lab">الترجمة</p><p>${les.s.map(s=>s[1]).join(' ')}</p>${lessonPhrasesHTML(les)}`;
 }
@@ -3124,32 +3136,70 @@ function prMic(){
     else if(st)st.textContent='تعذّر تشغيل الميكروفون، حاول مرة أخرى.'});
 }
 
-/* ----- #9 listen to the whole lesson ----- */
-const READ={on:false,tok:0};
-function speakP(t){
-  const r=S.set.slow?.75:.95;
-  if(TTS)return TTS.speak(String(t),{language:LANG(),rate:r});
-  return new Promise((ok,no)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=r*.95;u.onend=ok;u.onerror=no;speechSynthesis.speak(u)}catch(e){no(e)}});
+/* ----- listening: hear the whole lesson, sentence by sentence ----- */
+/* one sentence, spoken to the end; Claude's voice first, then the browser's own voice */
+function speakOnce(t){
+  const rate=S.set.slow?.75:.95;
+  const browser=()=>new Promise(ok=>{
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=rate*.95;
+      let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);ok()}};const tm=setTimeout(end,1500+t.length*110);
+      u.onend=end;u.onerror=end;speechSynthesis.speak(u)}catch(e){ok()}});
+  if(!TTS)return browser();
+  return TTS.speak(String(t),{language:LANG(),rate}).catch(e=>{
+    const c=e&&e.code;
+    if(c==='busy'||c==='viewer_stopped'||c==='rate_limited')throw e;
+    if(c==='not_granted'){TTS=null;return browser()}
+    return TTS.speak(String(t),{language:'en',rate}).catch(e2=>{if(e2&&(e2.code==='busy'||e2.code==='viewer_stopped'))throw e2;return browser()});
+  });
 }
-function stopRead(){if(!READ.on)return;READ.on=false;READ.tok++;try{if(TTS)TTS.stop();else speechSynthesis.cancel()}catch(e){}readUI(-1)}
-function readUI(i){
-  $$('.story .ss').forEach(e=>e.classList.toggle('rd',+e.dataset.si===i));
-  const b=$('#readbtn');if(b)b.innerHTML=READ.on?'⏹ أوقف القراءة':'▶ استمع للدرس كاملًا';
-  const cur=$('.story .ss.rd');if(cur){try{cur.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
-  const g=$('#gloss');if(g&&i>=0&&L)g.textContent=LESSONS[L.li].s[i][1];
+let LS=null;
+function stopRead(){if(!LS||!LS.playing)return;LS.playing=false;LS.tok++;try{if(TTS)TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}lsPaint()}
+function openListen(li){closeSheet();LS={li,i:0,playing:false,tok:0,rep:false,tr:true,from:V};go('listen')}
+function rListen(m){
+  const les=LESSONS[LS.li];
+  m.innerHTML=`<header class="lhead"><button class="icon" data-act="listenclose" aria-label="إغلاق">${I.x}</button>
+   <div class="ltitle"><span class="en">${LBL[les.id]} · ${esc(les.en)}</span><span>🎧 الاستماع · ${esc(les.ar)}</span></div><span style="width:44px"></span></header>
+   ${band(0)}
+   <div class="lsctl">
+    <button class="icon" data-act="lsprev" aria-label="الجملة السابقة">⏮</button>
+    <button class="lsplay" id="lsplay" data-act="lsplay" aria-label="تشغيل">▶</button>
+    <button class="icon" data-act="lsnext" aria-label="الجملة التالية">⏭</button></div>
+   <p class="hintp" id="lsst" style="text-align:center;min-height:1.4em" aria-live="polite"></p>
+   <div class="lsopt">
+    <button class="tgl" data-act="lsrep" aria-pressed="${LS.rep}">كرّر كل جملة مرتين</button>
+    <button class="tgl" data-act="lstr" aria-pressed="${LS.tr}">الترجمة</button>
+    <button class="tgl" data-act="toggle" data-k="slow" aria-pressed="${!!S.set.slow}">بطيء</button></div>
+   <ol class="lslist" id="lslist">${les.s.map((s,i)=>`<li><button class="lss" data-act="lsjump" data-i="${i}"><span class="n"><bdi>${i+1}</bdi></span><span><span class="en" dir="ltr">${esc(s[0])}</span><span class="ar">${esc(s[1])}</span></span></button></li>`).join('')}</ol>
+   <div class="stack" style="margin-top:16px"><button class="btn" data-act="exstart" data-i="${LS.li}">✏️ تمارين على الدرس</button><button class="btn" data-act="open" data-i="${LS.li}">اكتب الدرس</button></div>`;
+  lsPaint();
 }
-async function readAll(){
-  if(READ.on){stopRead();return}
-  const les=LESSONS[L.li];READ.on=true;const tok=++READ.tok;
-  try{speechSynthesis.cancel()}catch(e){}
-  for(let i=0;i<les.s.length;i++){
-    if(!READ.on||tok!==READ.tok)return;
-    readUI(i);
-    try{await speakP(les.s[i][0])}catch(e){if(e&&e.code==='busy')FX.warn('أوقف الميكروفون أولًا');if(tok===READ.tok){READ.on=false;readUI(-1)}return}
-    await new Promise(r=>setTimeout(r,350));
+function lsPaint(){
+  if(!LS||V!=='listen')return;
+  const n=LESSONS[LS.li].s.length;
+  $$('#lslist .lss').forEach((b,i)=>{b.classList.toggle('cur',i===LS.i);b.classList.toggle('done',i<LS.i)});
+  const l=$('#lslist');if(l)l.classList.toggle('notr',!LS.tr);
+  const p=$('#lsplay');if(p){p.textContent=LS.playing?'⏸':'▶';p.setAttribute('aria-label',LS.playing?'إيقاف مؤقت':'تشغيل')}
+  setBand((LS.i+(LS.playing?.5:0))/n);
+  const st=$('#lsst');if(st&&!LS.msg)st.textContent=LS.playing?'الجملة '+(LS.i+1)+' من '+n:(LS.i>=n-1&&LS.ended?'انتهى الدرس 🎉 اضغط ▶ لتسمعه من جديد':'اضغط ▶ لتبدأ الاستماع');
+  if(st&&LS.msg)st.textContent=LS.msg;
+}
+async function lsPlay(){
+  if(!LS)return;if(LS.playing){stopRead();return}
+  const les=LESSONS[LS.li],n=les.s.length;
+  if(LS.ended){LS.i=0;LS.ended=false}
+  LS.playing=true;LS.msg='';const tok=++LS.tok;lsPaint();
+  const alive=()=>LS&&LS.playing&&tok===LS.tok&&V==='listen';
+  while(alive()&&LS.i<n){
+    lsPaint();const cur=$('#lslist .lss.cur');if(cur){try{cur.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+    for(let k=0;k<(LS.rep?2:1);k++){
+      try{await speakOnce(les.s[LS.i][0])}catch(e){if(!alive())return;LS.playing=false;LS.msg=e&&e.code==='busy'?'أوقف الميكروفون أولًا ثم حاول مرة أخرى.':e&&e.code==='rate_limited'?'طلبات كثيرة، انتظر قليلًا ثم حاول.':'';lsPaint();return}
+      if(!alive())return;await new Promise(res=>setTimeout(res,LS.rep&&k===0?700:450));if(!alive())return;
+    }
+    if(LS.i>=n-1){LS.playing=false;LS.ended=true;bump('listen');save();lsPaint();return}
+    LS.i++;
   }
-  if(tok===READ.tok){READ.on=false;readUI(-1);const g=$('#gloss');if(g)g.textContent='انتهت القراءة. اضغط على أي كلمة لترى معناها.'}
 }
+function lsJump(i){const n=LESSONS[LS.li].s.length;i=Math.max(0,Math.min(n-1,i));const was=LS.playing;stopRead();LS.i=i;LS.ended=false;LS.msg='';lsPaint();if(was)lsPlay();else speakOnce(LESSONS[LS.li].s[i][0]).catch(()=>{})}
 
 /* ----- #13 word family ----- */
 let FAM={};try{FAM=JSON.parse(localStorage.getItem('icanstart.fam')||'{}')}catch(e){}
@@ -3277,6 +3327,7 @@ function shieldHTML(){
 /* ----- keys for the new views ----- */
 document.addEventListener('keydown',e=>{
   if(sheetOpen||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(V==='listen'&&LS&&e.key===' '&&!e.target.closest('button')){e.preventDefault();lsPlay();return}
   if(V==='place'&&P&&P.i<P.qs.length){const q=P.qs[P.i];if(/^[0-4]$/.test(e.key)){const n=+e.key;if(n===0)placeAnswer(-1);else if(n<=q.opts.length)placeAnswer(n-1)}}
   else if(V==='ex'&&EX){
     if(EX.i>=EX.items.length)return;const it=EX.items[EX.i];
@@ -3685,7 +3736,14 @@ function act(a,el){
   case 'exnext':EX.i++;render();break;
   case 'pron':prSheet();break;
   case 'mic':prMic();break;
-  case 'readall':readAll();break;
+  case 'listen':openListen(+el.dataset.i);break;
+  case 'listenclose':{stopRead();const f=LS&&LS.from,li=LS&&LS.li;if(f==='lesson'&&L&&L.li===li)go('lesson');else if(f==='results'||f==='cards')go('home');else go(f&&TOP.includes(f)?f:'lessons');break}
+  case 'lsplay':lsPlay();break;
+  case 'lsprev':lsJump(LS.i-1);break;
+  case 'lsnext':lsJump(LS.i+1);break;
+  case 'lsjump':lsJump(+el.dataset.i);break;
+  case 'lsrep':LS.rep=!LS.rep;el.setAttribute('aria-pressed',LS.rep);break;
+  case 'lstr':LS.tr=!LS.tr;el.setAttribute('aria-pressed',LS.tr);lsPaint();break;
   case 'fam':famLoad(el.dataset.w);break;
   case 'blitz':startBlitz();break;
   case 'blitzskip':if(B&&!B.over){blitzNext(true);const i=$('#bin');if(i)i.focus()}break;
