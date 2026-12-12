@@ -1578,7 +1578,7 @@ document.addEventListener('keydown',e=>{
    (db document "progress/main", readable and writable by the owner only) and loads on any device.
    Opened anywhere else, it falls back to this browser's localStorage only. */
 const ACC=(()=>{
-  let db=null,doc=null,state='local',pushT=0,busy=false,lastSync=0;
+  let db=null,doc=null,state='local',pushT=0,busy=false,lastSync=0,first=true,bootHad=false;
   const refresh=()=>{const s=$('#accsec');if(s)s.innerHTML=html()};
   const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
   const hasData=o=>!!o&&(Object.keys(o.done||{}).length>0||Object.keys(o.boxes||{}).length>0||Object.keys((o.log||{}).days||{}).length>0);
@@ -1593,7 +1593,7 @@ const ACC=(()=>{
     try{await withTimeout(doc.set({data:JSON.stringify(S),ts:S.ts||Date.now()}),10000);lastSync=Date.now();state='ok'}catch(e){state='err'}
     busy=false;refresh();
   }
-  function queue(){if(doc){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
+  function queue(){if(doc&&!first){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
   async function pull(manual){
     if(!doc||busy)return;
     let snap;
@@ -1601,15 +1601,16 @@ const ACC=(()=>{
     if(snap.exists){
       const d=snap.data();let remote=null;try{remote=JSON.parse(d.data)}catch(e){}
       const rt=d.ts||0,lt=S.ts||0;
-      if(remote&&rt>lt){const was=V;load(remote);if(was!=='lesson'&&was!=='quiz'&&was!=='cards')render();else if(manual)go('home')}
+      /* first load in a fresh browser: the account copy wins over anything typed before it arrived */
+      if(remote&&(rt>lt||(first&&!bootHad))){const was=V;load(remote);if(was!=='lesson'&&was!=='quiz'&&was!=='cards')render();else if(manual)go('home')}
       else if(lt>rt)await push();
     }else if(!(snap.metadata&&snap.metadata.fromCache)&&hasData(S))await push();
-    if(state!=='err'){state='ok';lastSync=Date.now()}
+    if(state!=='err'){state='ok';lastSync=Date.now();if(first){first=false;if((S.ts||0)>((snap.exists&&snap.data().ts)||0))queue()}}
     refresh();
   }
   async function init(){
     if(!window.claude||!window.claude.use)return;
-    state='wait';refresh();
+    bootHad=hasData(S);state='wait';refresh();
     try{db=await window.claude.use('db')}catch(e){db=null}
     if(!db){state='local';refresh();return}
     doc=db.doc('progress/main');
