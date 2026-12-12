@@ -477,6 +477,14 @@ body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
 .lss .n{border-radius:10px;min-height:36px}.lss .n:hover{background:var(--surface2)}
 .lw{cursor:pointer;border-radius:4px}.lw:hover{background:var(--accent-soft)}
 .lslist .pst{margin-top:14px}
+.lstext{margin-top:12px;padding:18px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.lpara+.lpara{margin-top:20px}
+.lstext .en{margin:0;font:400 1.15rem/1.9 var(--en);text-align:left}
+.lstext .ar{margin:8px 0 0;color:var(--mute);font-size:.98rem;line-height:1.9}
+.lstext.notr .ar{display:none}
+.lsx,.lsa{border-radius:6px;transition:background .2s}
+.lsx.cur,.lsa.cur{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.lstext.hide .lsx:not(.done):not(.cur),.lstext.hide .lsa:not(.done){filter:blur(6px);user-select:none}
 .lsqq{margin-top:14px}.lsqq b{display:block;font-weight:600;margin-bottom:8px}.lsqq .opt{min-height:46px;font-size:1rem}
 .lsbar{display:block;height:4px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:4px}.lsbar i{display:block;height:100%;background:var(--accent)}
 </style>
@@ -3229,10 +3237,11 @@ function lsAnswer(k,j){
 }
 function lsWords(t){return esc(t).split(/(\s+)/).map(w=>/[a-z]/i.test(w)?`<span class="lw" data-act="lsw" data-w="${w}">${w}</span>`:w).join('')}
 const LWC={};
-async function lsWord(raw,ctx){
+async function lsWord(raw,ctx,si){
+  const from=()=>{const b=$('#sbody');if(b&&si>=0&&LS&&LS.src.key&&!$('#lsfrom'))b.insertAdjacentHTML('beforeend',`<button class="btn" id="lsfrom" data-act="lsfrom" data-i="${si}" style="width:100%;margin-top:4px">▶ استمع للنص من هذه الجملة</button>`)};
   const k=lemma(raw);if(!k)return;stopRead();say(raw.replace(/[^a-zA-Z'-]/g,''));
-  if(DICT[k]){pickSheet(k);return}
-  if(!SAMPLE){openSheet(k,'<p class="hintp">لا يوجد معنى محفوظ لهذه الكلمة.</p>');return}
+  if(DICT[k]){pickSheet(k);from();return}
+  if(!SAMPLE){openSheet(k,'<p class="hintp">لا يوجد معنى محفوظ لهذه الكلمة.</p>');from();return}
   openSheet(k,'<p class="hintp">Claude يجلب معنى الكلمة…</p>');
   try{
     const r=LWC[k]||(LWC[k]=await SAMPLE.json(`An Arabic-speaking learner tapped the English word "${k}" in this sentence: ${JSON.stringify(ctx||'')}.
@@ -3240,8 +3249,14 @@ Return JSON only: {"meaning":"its Arabic meaning in this sentence, short; at mos
     if(!r||!r.meaning)throw 0;
     const d=[String(r.meaning).slice(0,60),String(r.pron||'').slice(0,30),String(r.pos||'').slice(0,20),Math.min(3,Math.max(1,+r.level||2))];
     (S.mydict||(S.mydict={}))[k]=d;DICT[k]=d;save(true);
-    if(sheetOpen&&$('.sheet-h b')&&$('.sheet-h b').textContent===k)pickSheet(k);
+    if(sheetOpen&&$('.sheet-h b')&&$('.sheet-h b').textContent===k){pickSheet(k);from()}
   }catch(e){delete LWC[k];if(e&&e.code==='not_granted')SAMPLE=null;if(sheetOpen)$('#sbody').innerHTML='<p class="hintp">تعذّر جلب المعنى، حاول مرة أخرى.</p>'}
+}
+/* a listening text as connected paragraphs; each sentence is a span so it can be highlighted while it is read */
+function lsTextHTML(src){
+  const paras=[];src.s.forEach((s,i)=>{if(!paras.length||s[2])paras.push([]);paras[paras.length-1].push(i)});
+  return `<p class="hintp" style="text-align:center;margin-top:10px">اضغط على أي كلمة لترى ترجمتها، أو لتسمع النص من جملتها.</p>
+   <div class="lstext" id="lslist">${paras.map(ix=>`<div class="lpara"><p class="en" dir="ltr">${ix.map(i=>`<span class="lsx" data-si="${i}">${lsWords(src.s[i][0])}</span>`).join(' ')}</p><p class="ar">${ix.map(i=>`<span class="lsa" data-si="${i}">${esc(src.s[i][1])}</span>`).join(' ')}</p></div>`).join('')}</div>`;
 }
 function rListen(m){
   const src=LS.src;
@@ -3259,15 +3274,15 @@ function rListen(m){
     <button class="tgl" data-act="lstr" aria-pressed="${LS.tr}">الترجمة</button>
     <button class="tgl" data-act="lshide" aria-pressed="${LS.hide}">أخفِ النص</button>
     <button class="tgl" data-act="toggle" data-k="slow" aria-pressed="${!!S.set.slow}">بطيء</button></div>
-   <p class="hintp" style="text-align:center;margin-top:10px">اضغط على أي كلمة لترى ترجمتها، وعلى رقم الجملة لتسمعها.</p>
-   <ol class="lslist" id="lslist">${src.s.map((s,i)=>`<li class="${s[2]?'pst':''}"><div class="lss"><button class="n" data-act="lsjump" data-i="${i}" aria-label="شغّل الجملة ${i+1}"><bdi>${i+1}</bdi></button><span><span class="en" dir="ltr">${lsWords(s[0])}</span><span class="ar">${esc(s[1])}</span></span></div></li>`).join('')}</ol>
+   ${src.key?lsTextHTML(src):`<p class="hintp" style="text-align:center;margin-top:10px">اضغط على أي كلمة لترى ترجمتها، وعلى رقم الجملة لتسمعها.</p>
+   <ol class="lslist" id="lslist">${src.s.map((s,i)=>`<li class="${s[2]?'pst':''}"><div class="lss" data-si="${i}"><button class="n" data-act="lsjump" data-i="${i}" aria-label="شغّل الجملة ${i+1}"><bdi>${i+1}</bdi></button><span><span class="en" dir="ltr">${lsWords(s[0])}</span><span class="ar">${esc(s[1])}</span></span></div></li>`).join('')}</ol>`}
    ${src.q?`<section class="card2 sec" id="lsq">${lsQuizHTML()}</section>`:src.key?`<section class="card2 sec" id="lsq"></section>`:`<div class="stack" style="margin-top:16px"><button class="btn" data-act="exstart" data-i="${src.li}">✏️ تمارين على الدرس</button><button class="btn" data-act="open" data-i="${src.li}">اكتب الدرس</button></div>`}`;
   lsPaint();
 }
 function lsPaint(){
   if(!LS||V!=='lplay')return;
   const n=LS.src.s.length;
-  $$('#lslist .lss').forEach((b,i)=>{b.classList.toggle('cur',i===LS.i);b.classList.toggle('done',i<LS.i||!!LS.ended)});
+  $$('#lslist [data-si]').forEach(b=>{const i=+b.dataset.si;b.classList.toggle('cur',i===LS.i&&!LS.ended);b.classList.toggle('done',i<LS.i||!!LS.ended)});
   const l=$('#lslist');if(l){l.classList.toggle('notr',!LS.tr);l.classList.toggle('hide',LS.hide)}
   const p=$('#lsplay');if(p){p.textContent=LS.playing?'⏸':'▶';p.setAttribute('aria-label',LS.playing?'إيقاف مؤقت':'تشغيل')}
   setBand(LS.ended?1:(LS.i+(LS.playing?.5:0))/n);
@@ -3280,7 +3295,7 @@ async function lsPlay(){
   LS.playing=true;LS.msg='';const tok=++LS.tok;lsPaint();
   const alive=()=>LS&&LS.playing&&tok===LS.tok&&V==='lplay';
   while(alive()&&LS.i<n){
-    lsPaint();const cur=$('#lslist .lss.cur');if(cur){try{cur.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+    lsPaint();const cur=$('#lslist .lss.cur,#lslist .lsx.cur');if(cur){try{cur.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
     for(let k=0;k<(LS.rep?2:1);k++){
       try{await speakOnce(ss[LS.i][0])}catch(e){if(!alive())return;LS.playing=false;LS.msg=e&&e.code==='busy'?'أوقف الميكروفون أولًا ثم حاول مرة أخرى.':e&&e.code==='rate_limited'?'طلبات كثيرة، انتظر قليلًا ثم حاول.':'';lsPaint();return}
       if(!alive())return;await new Promise(res=>setTimeout(res,LS.rep&&k===0?700:450));if(!alive())return;
@@ -3840,7 +3855,8 @@ function act(a,el){
   case 'lstrack':openTrack(el.dataset.id);break;
   case 'lsq':lsAnswer(+el.dataset.k,+el.dataset.j);break;
   case 'lsshowq':LS.showQ=true;$('#lsq').innerHTML=lsQuizHTML();break;
-  case 'lsw':{const li=el.closest('li'),i=li?[...li.parentNode.children].indexOf(li):-1;lsWord(el.dataset.w,LS&&LS.src.s[i]?LS.src.s[i][0]:'');break}
+  case 'lsw':{const h=el.closest('[data-si]'),i=h?+h.dataset.si:-1;lsWord(el.dataset.w,LS&&LS.src.s[i]?LS.src.s[i][0]:'',i);break}
+  case 'lsfrom':closeSheet();LS.i=+el.dataset.i;LS.ended=false;LS.msg='';lsMark(false);lsPlay();break;
   case 'fam':famLoad(el.dataset.w);break;
   case 'blitz':startBlitz();break;
   case 'blitzskip':if(B&&!B.over){blitzNext(true);const i=$('#bin');if(i)i.focus()}break;
