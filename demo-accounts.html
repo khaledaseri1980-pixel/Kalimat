@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>أستطيع أن أبدأ</title>
+<title>أستطيع أن أبدأ</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short stories sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics, settings and a demo account sign-up and sign-in screen. Green and white mobile-style interface with bottom navigation.">
 <meta name="claude:search" content="موقع لتعلّم الإنجليزية للمتحدثين بالعربية. تكتب قصة قصيرة جملة بجملة وتضغط على أي كلمة لترى معناها ونطقها، ثم تفرز بطاقات الكلمات الجديدة في صندوقين: أعرفها وأتعلمها، وتراجع كلمات صندوق التعلّم باختبار قصير. فيه أقسام للدروس والاختبار والإحصائيات والإعدادات. تصميم داكن بشريط زخرفة تراثي يمتلئ مع التقدم. يشبه تطبيقات تعلّم اللغة وتمارين الكتابة السريعة.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap">
@@ -1587,7 +1587,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- accounts (Firebase Auth + Firestore sync) ----------
    Paste your Firebase web config here (Firebase console > Project settings > Your apps > Web app).
    While it is null the app works as before, saving only on this device. Setup steps are in README.md. */
-const FIREBASE_CONFIG={demo:true}; /* DEMO: accounts are simulated in this browser only */
+const FIREBASE_CONFIG={demo:true}; /* DEMO build: accounts are simulated in this browser only */
 const FB_VER='10.12.2';
 const ACC=(()=>{
   let auth=null,db=null,F=null,user=null,ready=false,pushT=0,pending=null,syncing=false,lastSync=0,failed=false;
@@ -1635,8 +1635,17 @@ const ACC=(()=>{
   async function init(){
     if(!FIREBASE_CONFIG)return;
     try{
-      const base='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
-      const M={"firebase-app.js":"export const initializeApp=c=>({c});","firebase-auth.js":"let cb,u=null;const users=JSON.parse(localStorage.fakeUsers||'{}');\nexport const getAuth=()=>({});export const useDeviceLanguage=()=>{};\nexport const onAuthStateChanged=(a,f)=>{cb=f;u=localStorage.fakeCur?{uid:localStorage.fakeCur,email:localStorage.fakeCur}:null;setTimeout(()=>f(u),10)};\nconst set=x=>{u=x;if(x)localStorage.fakeCur=x.uid;else delete localStorage.fakeCur;setTimeout(()=>cb(u),0)};\nexport const createUserWithEmailAndPassword=async(a,e,p)=>{if(users[e])throw{code:'auth/email-already-in-use'};if(p.length<6)throw{code:'auth/weak-password'};users[e]=p;localStorage.fakeUsers=JSON.stringify(users);set({uid:e,email:e})};\nexport const signInWithEmailAndPassword=async(a,e,p)=>{if(users[e]!==p)throw{code:'auth/invalid-credential'};set({uid:e,email:e})};\nexport const sendPasswordResetEmail=async()=>{};export const signOut=async()=>set(null);","firebase-firestore.js":"const db=JSON.parse(localStorage.fakeDb||'{}');\nexport const getFirestore=()=>({});export const doc=(d,c,id)=>c+'/'+id;\nexport const getDoc=async k=>({exists:()=>!!db[k],data:()=>db[k]});\nexport const setDoc=async(k,v)=>{db[k]=v;localStorage.fakeDb=JSON.stringify(db)};"},U=n=>URL.createObjectURL(new Blob([M[n]],{type:'text/javascript'}));const [app,au,fs]=await Promise.all([import(U('firebase-app.js')),import(U('firebase-auth.js')),import(U('firebase-firestore.js'))]);
+      const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const users=JSON.parse(LS.get('fakeUsers')||'{}'),fdb=JSON.parse(LS.get('fakeDb')||'{}');let cb,cu=null;
+const setU=x=>{cu=x;if(x)LS.set('fakeCur',x.uid);else LS.del('fakeCur');setTimeout(()=>cb(cu),0)};
+const app={initializeApp:c=>({c})};
+const au={getAuth:()=>({}),useDeviceLanguage:()=>{},
+ onAuthStateChanged:(a,f)=>{cb=f;const c=LS.get('fakeCur');cu=c?{uid:c,email:c}:null;setTimeout(()=>f(cu),10)},
+ createUserWithEmailAndPassword:async(a,e,p)=>{if(!/^\S+@\S+\.\S+$/.test(e))throw{code:'auth/invalid-email'};if(users[e])throw{code:'auth/email-already-in-use'};if(p.length<6)throw{code:'auth/weak-password'};users[e]=p;LS.set('fakeUsers',JSON.stringify(users));setU({uid:e,email:e})},
+ signInWithEmailAndPassword:async(a,e,p)=>{if(!e)throw{code:'auth/missing-email'};if(users[e]!==p)throw{code:'auth/invalid-credential'};setU({uid:e,email:e})},
+ sendPasswordResetEmail:async(a,e)=>{if(!/^\S+@\S+\.\S+$/.test(e))throw{code:'auth/invalid-email'}},signOut:async()=>setU(null)};
+const fs={getFirestore:()=>({}),doc:(d,c,id)=>c+'/'+id,getDoc:async k=>({exists:()=>!!fdb[k],data:()=>fdb[k]}),setDoc:async(k,v)=>{fdb[k]=v;LS.set('fakeDb',JSON.stringify(fdb))}};
+
       F=Object.assign({},au,fs);const a=app.initializeApp(FIREBASE_CONFIG);auth=au.getAuth(a);db=fs.getFirestore(a);
       au.useDeviceLanguage(auth);
       au.onAuthStateChanged(auth,u=>{user=u;ready=true;refresh();if(u)reconcile()});
