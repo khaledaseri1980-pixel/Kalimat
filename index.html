@@ -143,6 +143,8 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .addsug{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}.addsug::-webkit-scrollbar{display:none}
 .sg{flex:none;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 .88rem var(--en)}
 .sg:hover{border-color:var(--accent);color:var(--accent)}
+.sg small{font:400 .8rem var(--ui);color:var(--mute);unicode-bidi:isolate}
+.addrow .gin:placeholder-shown{font-family:var(--ui)}
 .synrow{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:.85rem;color:var(--mute)}
 .sg.link{height:auto;padding:0;border:0;background:none;color:var(--accent);text-decoration:underline;font-size:.88rem}
 .ws.mine{background:var(--accent-soft);color:var(--accent)}
@@ -1637,7 +1639,7 @@ let ADD={w:'',info:null,busy:false,t:0,edited:false,cache:{}};
 try{ADD.cache=JSON.parse(localStorage.getItem('icanstart.wcache')||'{}')}catch(e){}
 function addHTML(){
   return `<section class="card2 addw"><h3>أضف كلمة من عندك</h3>
-   <div class="addrow"><input id="addw" class="gin" dir="ltr" placeholder="English word" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(ADD.w)}">
+   <div class="addrow"><input id="addw" class="gin" dir="auto" placeholder="English word أو كلمة عربية" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(ADD.w)}">
    <button class="speak" data-act="addsay" aria-label="استمع">${I.vol}</button></div>
    <div id="addsug" class="addsug" dir="ltr" aria-label="اقتراحات"></div>
    <div id="addinfo" class="addinfo" aria-live="polite"></div>
@@ -1649,7 +1651,7 @@ function localSug(k){
   if(k.length<2)return [];
   return Object.keys(DICT).filter(w=>w!==k&&w.startsWith(k)&&/^[a-z' -]+$/.test(w)&&DICT[w][2]!=='اسم علم').sort((a,b)=>a.length-b.length||a.localeCompare(b)).slice(0,6);
 }
-const chip=(w,cls)=>{const b=document.createElement('button');b.type='button';b.className=cls||'sg';b.dataset.act='addpick';b.dataset.w=w;b.textContent=w;return b};
+const chip=(w,cls)=>{const b=document.createElement('button');b.type='button';b.dir='ltr';b.className=cls||'sg';b.dataset.act='addpick';b.dataset.w=w;b.textContent=w;return b};
 function addPaint(){
   const box=$('#addinfo'),mi=$('#addm'),sg=$('#addsug');if(!box)return;
   const k=wkey(ADD.w),c=ADD.cache[k],i=ADD.info;
@@ -1675,7 +1677,47 @@ function addPaint(){
     box.appendChild(r);
   }else if(ADD.busy&&i&&!i.bad){const n=document.createElement('div');n.className='hintp synrow';n.textContent='Claude يبحث عن المرادف والضد…';box.appendChild(n)}
 }
+/* ----- Arabic typed in the add box: show matching English words ----- */
+const isAr=t=>/[؀-ۿ]/.test(t);
+const arNorm=t=>String(t).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+function localAr(q){
+  q=arNorm(q);if(q.length<2)return [];
+  const out=[];
+  for(const w in DICT){const d=DICT[w];if(!/^[a-z' -]+$/.test(w)||d[2]==='اسم علم')continue;
+    const parts=arNorm(d[0]).split(/[\/،,()]+/).map(x=>x.replace(/^(ال|ي|ت)/,'').trim()).filter(Boolean),full=arNorm(d[0]);
+    const qq=q.replace(/^ال/,'');
+    let sc=parts.some(x=>x===qq)?0:parts.some(x=>x.startsWith(qq))?1:full.includes(q)?2:-1;
+    if(sc>=0)out.push([sc,w.length,w])}
+  return out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2]);
+}
+function arPaint(){
+  const q=ADD.w.trim(),c=ADD.cache['ar:'+arNorm(q)],sg=$('#addsug'),box=$('#addinfo'),mi=$('#addm');
+  const list=[...new Set([...localAr(q),...((c&&c.words)||[]).map(x=>x.en)])].slice(0,6);
+  sg.innerHTML='';
+  list.forEach(w=>{const b=chip(w);const m=(DICT[w]&&DICT[w][0])||((c&&c.words||[]).find(x=>x.en===w)||{}).meaning||'';if(m){const s=document.createElement('small');s.textContent=' · '+m;b.appendChild(s)}sg.appendChild(b)});
+  sg.hidden=!list.length;
+  box.innerHTML='';const n=document.createElement('div');n.className='hintp';
+  n.textContent=ADD.busy?'Claude يبحث عن الكلمة الإنجليزية…':list.length?'اختر الكلمة الإنجليزية لإضافتها.':(SAMPLE?'لم أجد ترجمة. جرّب كلمة أخرى.':'اكتب الكلمة بالإنجليزية.');
+  box.appendChild(n);
+  if(!ADD.edited)mi.value=q;
+}
+function arLookup(){
+  const q=ADD.w.trim(),key='ar:'+arNorm(q);clearTimeout(ADD.t);ADD.busy=false;ADD.info=null;
+  if(ADD.cache[key]||!SAMPLE||arNorm(q).length<2){arPaint();return}
+  ADD.busy=true;arPaint();
+  ADD.t=setTimeout(async()=>{
+    try{
+      const r=await SAMPLE.json(`An Arabic-speaking learner typed the Arabic word or phrase "${q.slice(0,40)}" and wants its English translation.
+Return JSON only: {"words":[{"en":"English word or short phrase, lowercase","meaning":"short Arabic meaning of that English word"}]}
+with up to 4 English translations, the most common first. If it is not Arabic text with a meaning, return {"words":[]}.`,{modelTier:'quick'});
+      const words=(r&&Array.isArray(r.words)?r.words:[]).map(x=>({en:String(x&&x.en||'').toLowerCase().replace(/[^a-z' -]/g,'').trim().slice(0,30),meaning:String(x&&x.meaning||'').slice(0,40)})).filter(x=>x.en).slice(0,4);
+      ADD.cache[key]={words};try{localStorage.setItem('icanstart.wcache',JSON.stringify(ADD.cache))}catch(e){}
+      if(ADD.w.trim()===q){ADD.busy=false;arPaint()}
+    }catch(e){if(ADD.w.trim()===q){ADD.busy=false;arPaint()}if(e&&e.code==='not_granted')SAMPLE=null}
+  },550);
+}
 function addLookup(){
+  if(isAr(ADD.w)){arLookup();return}
   const k=wkey(ADD.w);clearTimeout(ADD.t);ADD.busy=false;
   if(!k){ADD.info=null;addPaint();return}
   const c=ADD.cache[k];
@@ -1702,6 +1744,7 @@ Return JSON only:
 }
 function addWord(){
   const k=wkey(ADD.w),m=($('#addm').value||'').trim();
+  if(isAr(ADD.w)){FX.warn('اختر الكلمة الإنجليزية من الاقتراحات');return}
   if(!k){FX.warn('اكتب الكلمة أولًا');$('#addw').focus();return}
   if(S.boxes[k]==='learn'){FX.warn('الكلمة موجودة في «أتعلمها»');return}
   if(!m){FX.warn('اكتب معنى الكلمة');$('#addm').focus();return}
@@ -2244,7 +2287,7 @@ function act(a,el){
   case 'qnext':Q.i++;render();break;
   case 'why':explain();break;
   case 'addword':addWord();break;
-  case 'addpick':{ADD.w=el.dataset.w;ADD.edited=false;const i=$('#addw');i.value=ADD.w;addLookup();i.focus();break}
+  case 'addpick':{ADD.w=el.dataset.w;ADD.edited=false;$('#addm').value='';const i=$('#addw');i.value=ADD.w;addLookup();i.focus();break}
   case 'addsay':{const k=wkey(ADD.w);if(k)say(k);break}
   case 'delword':delWord(el.dataset.w);break;
   case 'gen':genStory();break;
