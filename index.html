@@ -398,6 +398,34 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .phr.dim{opacity:.6}.pht{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.pht b{font:600 1.05rem var(--en)}.pht span{color:var(--mute);font-size:.9rem}
 .phs{font:400 .95rem var(--en);text-align:left}
 .phr .ws{justify-self:start}
+.ana{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.ap{display:grid;gap:2px;padding:6px 10px;border-radius:10px;border-bottom:3px solid}
+.ap b{font:600 1.05rem var(--en)}.ap i{font-style:normal;font-family:var(--ui);font-size:.72rem;direction:rtl}
+.r-sub{background:#dbeafe;border-color:#2563eb;color:#1e3a8a}.r-verb{background:#fde2e1;border-color:#dc2626;color:#7f1d1d}
+.r-obj{background:#d9f0e4;border-color:#0d8f4f;color:#064e2b}.r-comp{background:#ede4fb;border-color:#7c3aed;color:#4c1d95}
+.r-adv{background:#f7e8c4;border-color:#b7791f;color:#6b4300}.r-con,.r-oth{background:var(--surface2);border-color:var(--dim);color:var(--mute)}
+:root[data-theme="dark"] .ap{filter:brightness(.85) saturate(1.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ap{filter:brightness(.85) saturate(1.1)}}
+.xpchip{display:grid;grid-template-columns:auto auto;gap:0 8px;align-items:center;padding:6px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:.8rem;color:var(--mute)}
+.xpchip b{color:var(--warn);font-size:.95rem}
+@media (max-width:460px){.top .brand .en{display:none}.xpchip{padding:5px 10px}}.xpchip .xpb{grid-column:1/-1;margin-top:4px}
+.xpb{display:block;height:6px;border-radius:999px;background:var(--surface2);overflow:hidden}.xpb>i{display:block;height:100%;background:var(--warn);border-radius:999px}
+.xpb.big{height:10px;margin:6px 0 2px}
+.xprow{display:flex;gap:14px;align-items:center;margin-top:10px}.xpn{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--warn-soft);color:var(--warn);font:700 1.6rem var(--en)}
+.wch{display:grid;gap:10px;margin-top:10px}
+.wc{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center}.wc b{font-weight:500;font-size:.92rem}.wc .xpb{margin-top:5px}.wc .xpb>i{background:var(--accent)}
+.wi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--surface2)}.wc.ok .wi{background:var(--accent);color:var(--accent-ink)}
+.wv{font:500 .85rem var(--en);color:var(--mute)}
+.heatw{overflow-x:auto;direction:ltr;margin-top:10px;padding-bottom:4px}
+.heat text{font-size:9px;fill:var(--mute);font-family:var(--ui)}
+.heat rect,.hleg i{fill:var(--surface2);background:var(--surface2)}
+.heat .h1,.hleg .h1{fill:color-mix(in srgb,var(--accent) 30%,var(--surface2));background:color-mix(in srgb,var(--accent) 30%,var(--surface2))}
+.heat .h2,.hleg .h2{fill:color-mix(in srgb,var(--accent) 55%,var(--surface2));background:color-mix(in srgb,var(--accent) 55%,var(--surface2))}
+.heat .h3,.hleg .h3{fill:color-mix(in srgb,var(--accent) 80%,var(--surface2));background:color-mix(in srgb,var(--accent) 80%,var(--surface2))}
+.heat .h4,.hleg .h4{fill:var(--accent);background:var(--accent)}
+.heat .hz,.hleg .hz{fill:var(--warn);background:var(--warn)}
+.heat .td{stroke:var(--fg);stroke-width:1.5}
+.hleg{display:flex;align-items:center;gap:4px;font-size:.75rem;color:var(--mute);margin-top:6px;flex-wrap:wrap}.hleg i{width:11px;height:11px;border-radius:3px;display:inline-block}.hleg span{margin:0 4px}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -1910,7 +1938,7 @@ const KEY='icanstart.v1';
 const DEF={boxes:{},added:{},rev:{},boxSort:{by:'story',dir:1},streak:{},done:{},threshold:2,log:{days:{},quizzes:[]},set:{ignoreCase:true,trans:true,bubble:true,speak:false,theme:'system',cardsMax:8,auto:true,sound:true,fx:true,goal:10,dict:false,slow:false}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S=Object.assign(S,p);S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{})}}catch(e){}
-function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges()}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ()}
+function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();checkXP()}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ()}
 function applyTheme(){const r=document.documentElement;if(S.set.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme)}
 applyTheme();
 
@@ -2010,7 +2038,7 @@ document.addEventListener('mousedown',e=>{
 /* ---------- navigation ---------- */
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');({home:rHome,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf})[V](m);drawNav()}
+function render(){const m=$('#view');({home:rHome,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 /* ---------- home ---------- */
 Object.assign(I,{
@@ -2049,7 +2077,7 @@ function rHome(m){
   const rp=resumePoint(),ni=rp.li,nl=LESSONS[ni],doneN=LESSONS.filter(l=>S.done[l.id]).length,allDone=doneN===LESSONS.length;
   const t=today(),st=streak(),c=counts();
   m.innerHTML=`
-  <header class="top"><div class="brand"><b>أستطيع أن أبدأ</b><span class="en">I Can Start</span></div></header>
+  <header class="top"><div class="brand"><b>أستطيع أن أبدأ</b><span class="en">I Can Start</span></div>${xpChip()}</header>
   ${band(doneN/LESSONS.length)}
   <section class="hero">
    <h1>اكتب الدرس. اعرف كلماتك.</h1>
@@ -2063,6 +2091,7 @@ function rHome(m){
    <div class="tile"><b>${st}</b><span>${st===1?'يوم متتالٍ':'أيام متتالية'}</span>${shieldHTML()}</div></div></section>
   <section class="card2 sec"><h3>الهدف اليومي</h3><p class="hintp"><bdi>${t.sents}</bdi> من <bdi>${S.set.goal||10}</bdi> جمل${t.sents>=(S.set.goal||10)?' · حققت هدف اليوم 🎉':''}</p>
    <div class="stackbar" role="progressbar" aria-valuemin="0" aria-valuemax="${S.set.goal||10}" aria-valuenow="${Math.min(t.sents,S.set.goal||10)}"><i class="k" style="width:${Math.min(1,t.sents/(S.set.goal||10))*100}%"></i></div></section>
+  ${weeklyHTML()}
   ${c.l?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>مراجعة اليوم</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} من «أتعلمها» تنتظر مراجعتك اليوم.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">راجعت كل كلمات «أتعلمها» اليوم ✓</p>'}</section>`})():''}
   <ol class="steps">
    <li><span class="n">1</span><div><b>اكتب</b><span>تكتب جمل الدرس حرفًا بحرف، وتضغط على أي كلمة لترى معناها وتسمع نطقها.</span></div></li>
@@ -2124,8 +2153,8 @@ let WHY={};try{WHY=JSON.parse(localStorage.getItem('icanstart.why')||'{}')}catch
 function whyText(el,txt){el.innerHTML='';String(txt).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(line=>{const p=document.createElement('p');p.textContent=line;el.appendChild(p)})}
 async function explain(){
   const les=LESSONS[L.li],s=les.s[T.done?L.si-1:L.si]||les.s[L.si];if(!s)return;
-  openSheet('القاعدة في هذه الجملة',`<p class="en" dir="ltr" style="font-weight:600">${esc(s[0])}</p><p class="hintp">${esc(s[1])}</p><div class="why" id="why"><p class="hintp">Claude يكتب الشرح…</p></div>`);
-  const box=$('#why');
+  openSheet('تحليل الجملة وقاعدتها',`<div id="ana"><p class="en" dir="ltr" style="font-weight:600">${esc(s[0])}</p></div><p class="hintp">${esc(s[1])}</p><div class="why" id="why"><p class="hintp">Claude يكتب الشرح…</p></div>`);
+  const box=$('#why');analyze(s,$('#ana'));
   if(WHY[s[0]]){whyText(box,WHY[s[0]]);return}
   if(!SAMPLE){box.innerHTML='<p class="hintp">شرح القواعد يعمل فقط عند فتح الصفحة من رابطها على Claude.</p>';return}
   const prompt=`You are an English teacher for Arabic speakers. The learner is at CEFR level ${les.lv.replace('+','')}.
@@ -2221,12 +2250,15 @@ const BADGES=[
  ['k25','💡','٢٥ كلمة','ضع ٢٥ كلمة في «أعرفها»',x=>x.known>=25],
  ['k100','🧠','١٠٠ كلمة','ضع ١٠٠ كلمة في «أعرفها»',x=>x.known>=100],
  ['q1','💯','اختبار كامل','أجب صحيحًا على كل أسئلة اختبار من ٥ أسئلة أو أكثر',x=>x.perfect],
- ['ai1','✨','درس من Claude','أنهِ درسًا كتبه لك Claude',x=>x.ai]];
+ ['ai1','✨','درس من Claude','أنهِ درسًا كتبه لك Claude',x=>x.ai],
+ ['wk1','🏁','تحديات أسبوع','أنجز تحديات أسبوع كامل',x=>x.weeks>=1],
+ ['wk4','🎖️','٤ أسابيع','أنجز تحديات ٤ أسابيع',x=>x.weeks>=4],
+ ['xp5','⭐','المستوى ٥','اجمع نقاطًا تكفي للمستوى ٥',x=>x.lvl>=5]];
 function badgeFacts(){
   const v=Object.values(S.log.days),done=LESSONS.filter(l=>S.done[l.id]);
   return{sents:v.reduce((a,d)=>a+(d.sents||0),0),done:done.length,a1:LESSONS.filter(l=>l.lv.startsWith('A1')).every(l=>S.done[l.id]),
     streak:streak(),goals:v.filter(d=>(d.sents||0)>=(S.set.goal||10)).length,known:counts().k,
-    perfect:S.log.quizzes.some(q=>q.n>=5&&q.ok===q.n),ai:done.some(l=>l.ai)};
+    perfect:S.log.quizzes.some(q=>q.n>=5&&q.ok===q.n),ai:done.some(l=>l.ai),weeks:Object.keys(S.weekly||{}).length,lvl:(()=>{try{return xpLevel(xpTotal()).n}catch(e){return 0}})()};
 }
 function checkBadges(silent){
   if(!S.badges)S.badges={};
@@ -2445,6 +2477,8 @@ function rStats(m){
    <div class="stackbar" role="img" aria-label="أعرفها ${c.k} وأتعلمها ${c.l}"><i class="k" style="width:${tot?c.k/tot*100:0}%"></i><i class="l" style="width:${tot?c.l/tot*100:0}%"></i></div>
    <div class="legend"><span><i style="background:var(--accent)"></i>أعرفها <bdi>${c.k}</bdi></span><span><i style="background:var(--warn)"></i>أتعلمها <bdi>${c.l}</bdi></span></div>
    <p class="hintp" style="margin-top:12px">عرفت <bdi>${tk}</bdi> من <bdi>${targets.length}</bdi> كلمة مستهدفة في الدروس.</p></section>
+  ${xpHTML()}
+  ${heatHTML()}
   ${weekHTML()}
   ${badgesHTML()}
   <section class="sec"><h2>الدروس</h2><div class="lessons">${LESSONS.map(l=>{const d=S.done[l.id];return `<div class="lrow qlog"><span class="num">${LBL[l.id]}</span><span class="t"><b>${l.ar}</b><span>${d?'دقة <bdi>'+d.acc+'%</bdi> · '+fmtDate(d.at):'لم يبدأ'}</span></span></div>`}).join('')}</div></section>`;
@@ -3164,7 +3198,7 @@ function blitzTick(){
   const left=Math.max(0,B.end-Date.now()),e=$('#btime');
   if(e)e.textContent=Math.ceil(left/1000);const f=$('.band-fill');if(f)f.style.width=(left/60000*100)+'%';
   if(!left){clearInterval(B.tm);B.over=true;
-    const best=(S.best&&S.best.blitz)||0;B.rec=B.n>best&&B.n>0;if(!S.best)S.best={};if(B.rec)S.best.blitz=B.n;bump('blitz');save();render();
+    const best=(S.best&&S.best.blitz)||0;B.rec=B.n>best&&B.n>0;if(!S.best)S.best={};if(B.rec)S.best.blitz=B.n;bump('blitz');S.log.blitz=(S.log.blitz||[]).concat({t:Date.now(),n:B.n}).slice(-60);save();render();
     if(B.rec)setTimeout(()=>FX.good($('.res'),{big:true,msg:'رقم قياسي جديد! 🏆'}),150)}
 }
 const bw=()=>B.pool[B.k%B.pool.length];
@@ -3386,7 +3420,7 @@ function rConf(m){
   }
   if(CF.i>=CF.list.length){
     const p=Math.round(CF.ok/CF.list.length*100);
-    if(!CF.logged){CF.logged=true;bump('quiz');if(one){S.conf=S.conf||{};S.conf[one.id]=Math.max(p,S.conf[one.id]||0)}save();if(p===100)setTimeout(()=>FX.good($('.res'),{big:true,msg:'كلها صحيحة! 🎉'}),150)}
+    if(!CF.logged){CF.logged=true;bump('quiz');bump('conf');if(one){S.conf=S.conf||{};S.conf[one.id]=Math.max(p,S.conf[one.id]||0)}save();if(p===100)setTimeout(()=>FX.good($('.res'),{big:true,msg:'كلها صحيحة! 🎉'}),150)}
     m.innerHTML=`${head('النتيجة')}${band(1)}<section class="res"><h2><bdi>${CF.ok}</bdi> من <bdi>${CF.list.length}</bdi> إجابات صحيحة</h2>
      ${one?`<div class="note rule">${one.r}</div>`:''}
      <div class="stack"><button class="btn primary" data-act="confgo" data-v="${CF.id}">أعد التمرين</button><button class="btn" data-act="confback">كل الأزواج</button></div></section>`;return;
@@ -3480,6 +3514,106 @@ document.addEventListener('keydown',e=>{
   else if(q.picked!==null&&e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();CF.i++;render()}
 });
 /* ===================== /extras 2 ===================== */
+
+/* ===================== extras 3 ===================== */
+/* ----- #28 sentence analysis ----- */
+const ROLES={subject:['الفاعل','r-sub'],verb:['الفعل','r-verb'],object:['المفعول به','r-obj'],complement:['المكمّل','r-comp'],adverbial:['الظرف / الحال','r-adv'],connector:['أداة ربط','r-con'],other:['أخرى','r-oth']};
+let ANA={};try{ANA=JSON.parse(localStorage.getItem('icanstart.ana')||'{}')}catch(e){}
+function anaPaint(box,parts){
+  const used=[...new Set(parts.map(p=>p.role))];
+  box.innerHTML=`<div class="ana" dir="ltr">${parts.map(p=>`<span class="ap ${ROLES[p.role][1]}"><b>${esc(p.text)}</b><i>${ROLES[p.role][0]}</i></span>`).join('')}</div>`;
+}
+async function analyze(s,box){
+  if(ANA[s[0]]){anaPaint(box,ANA[s[0]]);return}
+  if(!SAMPLE){box.innerHTML='';return}
+  box.innerHTML='<p class="hintp">Claude يحلّل الجملة…</p>';
+  try{
+    const r=await SAMPLE.json(`Split this English sentence into its grammatical parts, in order, covering every word exactly once:
+"${s[0]}"
+Roles: subject, verb (the whole verb phrase, e.g. "has been working"), object, complement (after be/become/seem, or a noun/adjective describing the subject), adverbial (time, place, manner, reason, including prepositional phrases), connector (and, but, because, which, that...), other.
+Return JSON only: {"parts":[{"text":"exact words from the sentence","role":"subject"}]}`,{modelTier:'quick'});
+    const parts=(r&&Array.isArray(r.parts)?r.parts:[]).map(p=>({text:String(p.text||'').slice(0,80),role:ROLES[p.role]?p.role:'other'})).filter(p=>p.text.trim());
+    if(!parts.length)throw{code:'bad'};
+    ANA[s[0]]=parts;try{localStorage.setItem('icanstart.ana',JSON.stringify(ANA))}catch(e){}
+    if(document.body.contains(box))anaPaint(box,parts);
+  }catch(e){if(document.body.contains(box))box.innerHTML='<p class="hintp">تعذّر تحليل الجملة.</p>'}
+}
+
+/* ----- #33 experience points and levels ----- */
+const XPT=['مبتدئ','متعلّم','مثابر','مجتهد','متقدّم','ماهر','متمكّن','خبير','أستاذ','أسطورة'];
+function xpTotal(){
+  const v=Object.values(S.log.days),sum=f=>v.reduce((a,d)=>a+(d[f]||0),0);
+  return sum('sents')*2+sum('sorted')+sum('quiz')+sum('ex')*2+sum('pron')*2+sum('blitz')*5+sum('conf')*5
+    +Object.keys(S.done).length*20+Object.keys(S.weekly||{}).length*100+Object.keys(S.badges||{}).length*25;
+}
+const xpNeed=n=>50*n*(n+1);/* xp needed to reach level n+1 */
+function xpLevel(xp){let n=0;while(xp>=xpNeed(n+1))n++;const lo=xpNeed(n),hi=xpNeed(n+1);return{n:n+1,title:XPT[Math.min(n,XPT.length-1)],xp,lo,hi,p:(xp-lo)/(hi-lo)}}
+function checkXP(){
+  const L1=xpLevel(xpTotal());
+  if(S.lvl===undefined){S.lvl=L1.n;return}
+  if(L1.n>S.lvl){S.lvl=L1.n;setTimeout(()=>FX.good(null,{big:true,msg:'⭐ وصلت إلى المستوى '+L1.n+': '+L1.title}),2600)}
+}
+function xpChip(){const x=xpLevel(xpTotal());return `<button class="xpchip" data-act="nav" data-v="stats" aria-label="مستوى الخبرة ${x.n}"><b>⭐ <bdi>${x.n}</bdi></b><span>${x.title}</span><i class="xpb"><i style="width:${x.p*100}%"></i></i></button>`}
+function xpHTML(){const x=xpLevel(xpTotal());
+  return `<section class="card2 sec"><h3>⭐ مستوى الخبرة</h3>
+   <div class="xprow"><span class="xpn"><bdi>${x.n}</bdi></span><div style="flex:1"><b>${x.title}</b><div class="xpb big"><i style="width:${x.p*100}%"></i></div><p class="hintp"><bdi>${x.xp-x.lo}</bdi> من <bdi>${x.hi-x.lo}</bdi> نقطة للمستوى التالي · المجموع <bdi>${x.xp}</bdi></p></div></div>
+   <details class="tv"><summary>كيف أجمع النقاط؟</summary><p class="hintp">جملة تكتبها ٢ · درس تنهيه ٢٠ · كلمة تفرزها ١ · إجابة اختبار ١ · سؤال تمرين ٢ · محاولة نطق ٢ · تحدّي الدقيقة ٥ · تمرين كلمات متشابهة ٥ · إنجاز ٢٥ · تحديات أسبوع كاملة ١٠٠</p></details></section>`}
+
+/* ----- #32 weekly challenges ----- */
+function weekStart(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-x.getDay());return x}/* the week starts on Sunday */
+const weekKey=()=>dayKey(weekStart());
+function weekData(){
+  const t0=+weekStart(),t1=t0+7*864e5,r={sents:0,quiz:0,ex:0,pron:0,blitz:0,conf:0,sorted:0,days:0};
+  for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];if(!v)continue;for(const k in r)if(k!=='days')r[k]+=v[k]||0;if(active(v))r.days++}
+  const doneL=LESSONS.filter(l=>S.done[l.id]&&S.done[l.id].at>=t0&&S.done[l.id].at<t1);
+  r.lessons=doneL.length;r.topic=k=>doneL.filter(l=>topicOf(l)===k).length;
+  r.known=Object.keys(S.boxes).filter(w=>S.boxes[w]==='know'&&S.added[w]>=t0&&S.added[w]<t1).length;
+  r.exsets=(S.log.ex||[]).filter(x=>x.t>=t0&&x.t<t1).length;
+  r.bbest=(S.log.blitz||[]).filter(x=>x.t>=t0&&x.t<t1).reduce((a,x)=>Math.max(a,x.n),0);
+  return r;
+}
+const WCH=[
+ [w=>w.sents,60,'اكتب ٦٠ جملة','✍️'],[w=>w.lessons,3,'أنهِ ٣ دروس','📚'],[w=>w.days,5,'تعلّم ٥ أيام هذا الأسبوع','🔥'],
+ [w=>w.exsets,2,'أنهِ تمارين درسين','✏️'],[w=>w.quiz,30,'أجب عن ٣٠ سؤال اختبار','🧠'],[w=>w.known,10,'انقل ١٠ كلمات إلى «أعرفها»','💡'],
+ [w=>w.bbest,10,'اكتب ١٠ كلمات في تحدّي الدقيقة','⏱️'],[w=>w.conf,2,'أنهِ تمرينين من الكلمات المتشابهة','🔀'],[w=>w.pron,10,'تمرّن على نطق ١٠ جمل','🎤'],
+ ...['body','med','sci','tech','hist','lit'].map(k=>{const t=TOPICS.find(x=>x[0]===k);return [w=>w.topic(k),1,'أنهِ درسًا في «'+t[1]+'»',t[2]]})
+];
+function weekChallenges(){
+  const ws=weekStart(),seed=Math.floor(+ws/(7*864e5));let s=seed*9301+49297;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+  const pool=WCH.filter(c=>!(c[2].includes('نطق')&&!MIC));const pick=[];
+  while(pick.length<3&&pool.length){const i=Math.floor(rnd()*pool.length);const c=pool.splice(i,1)[0];if(c[2].startsWith('أنهِ درسًا في')&&pick.some(x=>x[2].startsWith('أنهِ درسًا في')))continue;pick.push(c)}
+  const w=weekData();return pick.map(([f,n,t,ic])=>({t,ic,n,v:Math.min(n,f(w))}));
+}
+function checkWeekly(){
+  const k=weekKey();if((S.weekly||{})[k])return;
+  const ch=weekChallenges();if(ch.length&&ch.every(c=>c.v>=c.n)){S.weekly=S.weekly||{};S.weekly[k]=Date.now();save(true);setTimeout(()=>FX.good(null,{big:true,msg:'🏅 أنجزت تحديات هذا الأسبوع! +١٠٠ نقطة'}),2400)}
+}
+function weeklyHTML(){
+  const ch=weekChallenges(),done=(S.weekly||{})[weekKey()],left=7-new Date().getDay();
+  return `<section class="card2 sec"><h3>🏁 تحديات الأسبوع</h3><p class="hintp">${done?'أنجزتها كلها ✓ ترجع تحديات جديدة يوم الأحد.':'باقي <bdi>'+left+'</bdi> '+(left===1?'يوم':'أيام')+' · أنجز الثلاثة لتحصل على ١٠٠ نقطة'}</p>
+   <div class="wch">${ch.map(c=>`<div class="wc ${c.v>=c.n?'ok':''}"><span class="wi">${c.v>=c.n?'✓':c.ic}</span><div><b>${c.t}</b><div class="xpb"><i style="width:${c.v/c.n*100}%"></i></div></div><bdi class="wv">${c.v}/${c.n}</bdi></div>`).join('')}</div></section>`;
+}
+
+/* ----- #34 activity map (one square per day, last 12 months) ----- */
+function heatHTML(){
+  const goal=S.set.goal||10,end=new Date();end.setHours(0,0,0,0);const start=new Date(end);start.setDate(start.getDate()-364-start.getDay());
+  const fz=new Set(streakInfo().fz),cs=12,g=3,MN=['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'];
+  let cells='',months='',x=0,lastM=-1,activeN=0;
+  for(const d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+    const k=dayKey(d),v=S.log.days[k],dow=d.getDay();if(dow===0&&d>start)x++;
+    if(d.getDate()<=7&&dow===0&&d.getMonth()!==lastM){lastM=d.getMonth();months+=`<text x="${x*(cs+g)}" y="9">${MN[lastM]}</text>`}
+    const n=v?v.sents||0:0;let lv=0;if(active(v)){activeN++;lv=n>=goal*2?4:n>=goal?3:n>=goal/2?2:1}
+    const cls=fz.has(k)?'hz':'h'+lv,tip=WL[dow]+' '+d.getDate()+'/'+(d.getMonth()+1)+' · '+(fz.has(k)?'حمته الحماية 🛡️':n+' '+(n===1?'جملة':'جمل'));
+    cells+=`<rect class="${cls}${k===dayKey()?' td':''}" x="${x*(cs+g)}" y="${14+dow*(cs+g)}" width="${cs}" height="${cs}" rx="3" data-t="${tip}"><title>${tip}</title></rect>`;
+  }
+  const W=(x+1)*(cs+g);
+  return `<section class="card2 sec"><h3>🗓️ خريطة الإنجاز</h3><p class="hintp">تعلّمت <bdi>${activeN}</bdi> ${activeN===1?'يومًا':'أيام'} في آخر سنة. كل مربع يوم، ولونه أغمق كلما كتبت جملًا أكثر.</p>
+   <div class="heatw" id="heatw"><svg class="heat" width="${W}" height="${14+7*(cs+g)}" role="img" aria-label="نشاطك اليومي في آخر سنة">${months}${cells}</svg></div>
+   <div class="chrd" id="heatrd" aria-live="polite">اضغط على أي مربع</div>
+   <div class="hleg"><span>أقل</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>أكثر</span><i class="hz"></i><span>حماية</span></div></section>`;
+}
+document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.heat rect');if(r){const t=$('#heatrd');if(t)t.textContent=r.dataset.t}});
+/* ===================== /extras 3 ===================== */
 
 /* ---------- actions ---------- */
 let rstArmed=false;
