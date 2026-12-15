@@ -308,6 +308,18 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .nav button:hover{background:var(--surface2)}
 .nav button[aria-current="page"]{color:var(--accent);font-weight:700}
 #root.has-nav .app{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.pintro{text-align:center;padding-top:10px}.pi-badge{width:72px;height:72px;margin:6px auto 12px;border-radius:22px;display:grid;place-items:center;font-size:2.2rem;background:var(--accent-soft)}
+.psecs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.psec{display:flex;flex-direction:column;gap:4px;padding:14px 6px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.psec span{font-size:1.5rem}.psec small{color:var(--mute)}
+.ptips{text-align:start;color:var(--mute);font-size:.88rem;margin:0 0 18px;padding-inline-start:20px;line-height:1.9}
+.psteps{display:flex;gap:6px;margin:12px 0 4px}.psteps span{flex:1;text-align:center;font-size:.75rem;padding:6px 2px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--mute)}.psteps .on{border-color:var(--accent);color:var(--accent);font-weight:700}.psteps .done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.plisten{width:84px;height:84px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:inline-grid;place-items:center}.plisten svg{width:36px;height:36px}
+u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;color:var(--accent)}
+.pres{text-align:center}.pbig{margin:8px 0}.pbig .cef{min-width:96px;height:72px;font-size:2.2rem;border-radius:20px}
+.pscale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:16px 0}.pscale span{padding:7px 0;border-radius:8px;font:700 .8rem var(--en);background:var(--surface);color:var(--mute);border:1px solid var(--line)}.pscale span.on{color:#fff;border-color:transparent}
+.pscale .on.c1{background:#16a34a}.pscale .on.c2{background:#0891b2}.pscale .on.c3{background:#2563eb}.pscale .on.c4{background:#7c3aed}.pscale .on.c5{background:#db2777}
+.pcard{text-align:start;margin:12px 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.pcard h3{margin:0 0 8px;font-size:.95rem}
+.pskill{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;margin:8px 0;font-size:.88rem}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.prow b{display:block;font-size:1.4rem}.prow small{color:var(--mute);font-size:.78rem}
 .tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
 .cef{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:7px;font:700 .72rem/1 var(--en);color:#fff;background:#64748b}
 .cef.c1{background:#16a34a}.cef.c2{background:#0891b2}.cef.c3{background:#2563eb}.cef.c4{background:#7c3aed}.cef.c5{background:#db2777}
@@ -3495,43 +3507,78 @@ C1:[['g','Not only ___ late, but he also forgot the documents.','did he arrive',
  ['w','ubiquitous','موجود في كل مكان',['موجود في كل مكان','نادر جدًا','غامض','قديم الطراز']],['w','to undermine','يُضعف / يقوّض',['يُضعف / يقوّض','يدعم','يكشف','يؤجّل']],['s','Little did they know what awaited them.','لم يكونوا يعلمون أبدًا ما ينتظرهم.',['لم يكونوا يعلمون أبدًا ما ينتظرهم.','عرفوا القليل عما ينتظرهم.','انتظروا قليلًا ليعرفوا.','كانوا يعلمون ما سيحدث.']]]
 };
 const PN=4;/* questions per level */
-function buildPlace(){
-  const qs=[];
-  LVO.forEach(lv=>{(PBANK[lv]?shuffle(PBANK[lv].slice()).slice(0,PN):[]).forEach(([kind,prompt,ans,opts])=>qs.push({lv,kind,prompt,ans,opts:shuffle(opts.slice())}))});
-  return qs;
+/* adaptive test, in the spirit of EF SET / Cambridge: difficulty follows your answers.
+   vocabulary and listening are drawn from the Oxford 5000 by CEFR level; grammar has its own bank */
+const GBANK={
+A1:[['She ___ to school every day.','goes',['go','goes','going','is go']],['There ___ two books on the table.','are',['is','are','be','am']],['I ___ a doctor. I am a teacher.',"am not",["am not","not am","don't","isn't"]],['___ is your birthday? In May.','When',['What','Where','When','Who']],['They ___ football now.','are playing',['play','are playing','plays','playing']],['This is ___ bag. It is mine.','my',['me','my','I','mine']],['___ you like coffee?','Do',['Do','Does','Are','Is']],['He has ___ apple.','an',['a','an','the','some']]],
+A2:[['I ___ TV when the phone rang.','was watching',['watched','was watching','am watching','have watched']],['This is the ___ film I have ever seen.','best',['good','better','best','most good']],["We didn't go out ___ it was raining.",'because',['but','so','because','although']],['He has lived here ___ 2015.','since',['for','since','from','at']],['I ___ to Paris twice.','have been',['have been','was','went to','am been']],['You ___ wear a seatbelt. It is the law.','must',['must','can','may','would']],['She is ___ than her brother.','taller',['tall','taller','tallest','more tall']],["I'm going ___ my grandmother tomorrow.",'to visit',['visit','to visit','visiting','visited']]],
+B1:[['If I ___ more time, I would learn Spanish.','had',['have','had','will have','would have']],['The bridge ___ in 1990.','was built',['built','was built','has built','is building']],["I'm not used to ___ up so early.",'getting',['get','got','getting','be get']],['She asked me where I ___.','lived',['live','lived','do live','did live']],['You ___ tell anyone. It is a secret.',"mustn't",["mustn't","don't have to","needn't","couldn't"]],['The man ___ car was stolen called the police.','whose',['who','whose','which','that']],["I've been waiting ___ two hours.",'for',['since','for','during','while']],['By next year, I ___ my degree.','will have finished',['finish','will finish','will have finished','am finishing']]],
+B2:[['By the time we arrived, the film ___.','had already started',['already started','has already started','had already started','was already starting']],['I wish I ___ that email yesterday.',"hadn't sent",["didn't send","hadn't sent","wouldn't send","haven't sent"]],['___ the heavy traffic, we arrived on time.','Despite',['Although','Despite','However','Even']],['The report needs ___ before Friday.','to be finished',['finish','to finish','to be finished','finishing it']],['He denied ___ the window.','breaking',['to break','breaking','break','that broke']],['She ___ have left already; her coat is gone.','must',['must','can','should','would']],["If he hadn't missed the bus, he ___ late.","wouldn't have been",["wouldn't be","won't be","wouldn't have been","hadn't been"]],['I had my car ___ last week.','repaired',['repair','repaired','to repair','repairing']]],
+C1:[['Not only ___ late, but he also forgot the documents.','did he arrive',['he arrived','did he arrive','he did arrive','arrived he']],['___ I known about the problem, I would have helped.','Had',['If','Had','Should','Were']],['The proposal was rejected, ___ surprised no one.','which',['that','what','which','it']],['Little ___ that they were being watched.','did they know',['they knew','did they know','they did know','knew they']],['___ the weather improve, the match will go ahead.','Should',['Should','Would','Unless','Had']],['It is high time we ___ a decision.','made',['make','made','will make','have made']],['She insisted that he ___ present at the meeting.','be',['is','be','was','will be']],['Rarely ___ such a talented young player.','have I seen',['I have seen','have I seen','I saw','did I saw']]]};
+const PSEC=[['v','المفردات','📖',8],['g','القواعد','✍️',10],['l','الاستماع','🎧',6]];
+const OXBY={};Object.entries(OX).forEach(([w,l])=>{const d=DICT[w];if(!d||!/^[a-z]{3,}$/.test(w)||!/اسم|فعل|صفة|ظرف/.test(d[2]||''))return;(OXBY[l]||(OXBY[l]=[])).push(w)});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function pq(kind,li){
+  const lv=LVO[li],used=P.used;
+  if(kind==='g'){const pool=GBANK[lv].filter(q=>!used.has(q[0]));const [pr,ans,opts]=pick(pool.length?pool:GBANK[lv]);used.add(pr);return{kind,lv,li,prompt:pr,ans,opts:shuffle(opts.slice())}}
+  const pool=OXBY[lv].filter(w=>!used.has(w));const w=pick(pool);used.add(w);
+  const dis=new Set();let guard=0;
+  while(dis.size<3&&guard++<200){const x=pick(OXBY[lv]);if(x===w)continue;if(kind==='v'){const m=DICT[x][0];if(m!==DICT[w][0]&&(DICT[x][2]===DICT[w][2]||guard>80))dis.add(m)}else if(x[0]===w[0]||guard>60)dis.add(x)}
+  return kind==='v'?{kind,lv,li,prompt:w,ans:DICT[w][0],opts:shuffle([DICT[w][0],...dis])}:{kind,lv,li,prompt:w,ans:w,opts:shuffle([w,...dis])};
+}
+function newPlace(){P={a:1.5,step:1,n:0,sec:0,k:0,used:new Set(),log:[],cur:null,intro:true};return P}
+function nextPQ(){
+  const s=PSEC[P.sec];if(!s)return null;
+  P.cur=pq(s[0],Math.max(0,Math.min(4,Math.round(P.a))));const c=P.cur;if(c.kind==='l')setTimeout(()=>{if(P&&P.cur===c)say(c.prompt,.9)},250);return c;
 }
 function placeLevel(){
-  const sc={};P.qs.forEach(q=>{sc[q.lv]=(sc[q.lv]||0)+(q.ok?1:0)});
-  let lv='A1';
-  for(let i=0;i<LVO.length;i++){const s=sc[LVO[i]]||0;if(s>=3){lv=LVO[Math.min(i+1,LVO.length-1)];continue}if(s===2)lv=LVO[i];break}
-  return{lv,sc};
+  const est=k=>{const L=P.log.filter(q=>!k||q.kind===k);if(!L.length)return 0;
+    let best=0;LVO.forEach((lv,i)=>{const t=L.filter(q=>q.li===i);if(t.length&&t.filter(q=>q.ok).length/t.length>=.6)best=Math.max(best,i+.0)});
+    const tail=L.slice(-4).map(q=>q.ok?q.li+.5:q.li-.5);const t=tail.reduce((a,b)=>a+b,0)/tail.length;return Math.max(0,Math.min(4,(best+t)/2))};
+  const all=Math.max(0,Math.min(4,Math.round((P.a+est())/2-.01)));
+  const sk={v:est('v'),g:est('g'),l:est('l')};
+  const vlev=P.log.filter(q=>q.kind==='v');const N={A1:870,A2:780,B1:690,B2:1300,C1:1300};let vs=0;LVO.forEach((lv,i)=>{const t=vlev.filter(q=>q.li===i);const r=t.length?t.filter(q=>q.ok).length/t.length:(i<=all?.85:.15);vs+=N[lv]*r});
+  return{lv:LVO[all],sk,vs:Math.round(vs/50)*50,ok:P.log.filter(q=>q.ok).length,n:P.log.length};
 }
 function firstAtLevel(lv){const k=LVO.indexOf(lv);let i=LESSONS.findIndex(l=>lvIdx(l)===k&&!S.done[l.id]);if(i<0)i=LESSONS.findIndex(l=>lvIdx(l)>=k&&!S.done[l.id]);return i<0?nextLessonIdx():i}
+const PTOT=PSEC.reduce((a,s)=>a+s[3],0);
 function rPlace(m){
   const head=`<header class="lhead"><button class="icon" data-act="ltabgo" data-t="lessons" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>اختبار تحديد المستوى</span></div><span style="width:44px"></span></header>`;
-  if(P.i>=P.qs.length){
-    if(!P.saved){P.saved=true;const r=placeLevel();P.res=r;S.placed={lv:r.lv,t:Date.now()};LVO.forEach(k=>openLv[k]=k===r.lv);save()}
-    const r=P.res,li=firstAtLevel(r.lv),l=LESSONS[li],ok=P.qs.filter(q=>q.ok).length;
-    const desc={A1:'مبتدئ: ابدأ بالجمل البسيطة والكلمات الشائعة.',A2:'أساسي: تفهم الجمل القصيرة، وحان وقت الماضي والمقارنة.',B1:'متوسط: تقرأ نصوصًا علمية بسيطة بثقة.',B2:'فوق المتوسط: تتعامل مع نصوص أطول ومفردات أدق.',C1:'متقدم: جاهز للنصوص الأكاديمية والأدبية.'}[r.lv];
-    m.innerHTML=`${head}${band(1)}<section class="res"><h2>مستواك المقترح: <bdi>${r.lv}</bdi></h2>
-     <div class="note">${desc}</div>
-     <div class="lvbars">${LVO.map(k=>`<div><span>${k}</span><i class="lvb"><b style="width:${(r.sc[k]||0)/PN*100}%"></b></i><bdi>${r.sc[k]||0}/${PN}</bdi></div>`).join('')}</div>
-     <p class="hintp"><bdi>${ok}</bdi> من <bdi>${P.qs.length}</bdi> إجابات صحيحة.</p>
-     <div class="stack"><button class="btn primary" data-act="open" data-i="${li}">ابدأ: ${LBL[l.id]} · ${l.ar}</button><button class="btn" data-act="ltabgo" data-t="lessons">كل الدروس</button></div></section>`;
+  if(P.intro){
+    m.innerHTML=`${head}<section class="pintro"><div class="pi-badge">🎯</div><h2>اختبر مستواك في الإنجليزية</h2><p class="hintp">اختبار تكيّفي: تصعب الأسئلة إذا أجبت صحيحًا وتسهل إذا أخطأت، حتى نصل إلى مستواك الحقيقي على مقياس CEFR من A1 إلى C1. الكلمات مأخوذة من قائمة أكسفورد ٥٠٠٠.</p>
+     <div class="psecs">${PSEC.map(([k,t,ic,n])=>`<div class="psec"><span>${ic}</span><b>${t}</b><small><bdi>${n}</bdi> أسئلة</small></div>`).join('')}</div>
+     <ul class="ptips"><li>نحو ١٠ دقائق، بلا مؤقّت.</li><li>اختر «لا أعرف» بدل التخمين لنتيجة أدق.</li><li>في الاستماع شغّل الصوت.</li></ul>
+     <button class="btn primary" data-act="pstart" style="width:100%">ابدأ الاختبار</button></section>`;return}
+  if(P.done){
+    if(!P.saved){P.saved=true;P.res=placeLevel();S.placed={lv:P.res.lv,t:Date.now(),sk:P.res.sk,vs:P.res.vs};LVO.forEach(k=>openLv[k]=k===P.res.lv);save()}
+    const r=P.res,li=firstAtLevel(r.lv),l=LESSONS[li],ix=LVO.indexOf(r.lv);
+    const desc={A1:'مبتدئ: تفهم وتستخدم عبارات يومية مألوفة وجملًا بسيطة جدًا.',A2:'أساسي: تتواصل في مواقف يومية بسيطة وتصف محيطك وحاجاتك.',B1:'متوسط: تفهم الأفكار الرئيسية في المواضيع المألوفة وتعبّر عن آرائك.',B2:'فوق المتوسط: تفهم نصوصًا معقّدة وتتحدث بطلاقة وعفوية معقولة.',C1:'متقدم: تفهم نصوصًا طويلة وصعبة وتعبّر بمرونة ودقة.'}[r.lv];
+    const skl=(t,ic,v)=>`<div class="pskill"><span>${ic} ${t}</span><i class="lvb"><b style="width:${(v+1)/5*100}%"></b></i><bdi>${LVO[Math.round(v)]}</bdi></div>`;
+    m.innerHTML=`${head}${band(1)}<section class="res pres"><p class="hintp" style="margin:0">مستواك في الإنجليزية</p><div class="pbig"><span class="cef c${ix+1}">${r.lv}</span></div><p>${desc}</p>
+     <div class="pscale">${LVO.map((k,i)=>`<span class="${i<=ix?'on':''} c${i+1}">${k}</span>`).join('')}</div>
+     <div class="pcard"><h3>مهاراتك</h3>${skl('المفردات','📖',r.sk.v)}${skl('القواعد','✍️',r.sk.g)}${skl('الاستماع','🎧',r.sk.l)}</div>
+     <div class="pcard prow"><div><b><bdi>~${r.vs.toLocaleString('en')}</bdi></b><small>كلمة تعرفها تقريبًا من قائمة أكسفورد</small></div><div><b><bdi>${r.ok}/${r.n}</bdi></b><small>إجابة صحيحة</small></div></div>
+     <div class="stack"><button class="btn primary" data-act="open" data-i="${li}">ابدأ من درس ${LBL[l.id]} · ${l.ar}</button><button class="btn" data-act="ltabgo" data-t="lessons">كل الدروس</button></div></section>`;
     return;
   }
-  const q=P.qs[P.i];
-  m.innerHTML=`${head}${band(P.i/P.qs.length)}
-   <div class="qhead"><span class="qtag">🎯 السؤال <bdi>${P.i+1}</bdi> من <bdi>${P.qs.length}</bdi></span><span class="hintp" style="margin:0">اختر إن لم تعرف: «لا أعرف»</span></div>
-   ${q.kind==='w'?`<div class="qword" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">وش معناها؟</p>`:q.kind==='g'?`<div class="exs" dir="ltr" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">اختر الكلمة المناسبة للفراغ</p>`:`<div class="exs" dir="ltr" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">ما الترجمة الصحيحة؟</p>`}
+  const q=P.cur||nextPQ(),s=PSEC[P.sec];
+  const body=q.kind==='v'?`<div class="qword" dir="ltr" style="margin-top:18px">${esc(q.prompt)}</div><p class="qask">ما معنى هذه الكلمة؟</p>`
+   :q.kind==='g'?`<div class="exs" dir="ltr" style="margin-top:18px">${esc(q.prompt).replace('___','<u class="gap">&nbsp;?&nbsp;</u>')}</div><p class="qask">اختر الإجابة المناسبة للفراغ</p>`
+   :`<div style="text-align:center;margin-top:18px"><button class="plisten" data-act="psay" aria-label="استمع">${I.vol}</button><div class="hintp"><button class="linkb" data-act="psay" data-r=".6">استمع ببطء</button></div></div><p class="qask">أي كلمة سمعت؟</p>`;
+  m.innerHTML=`${head}${band(P.n/PTOT)}
+   <div class="psteps">${PSEC.map(([k,t,ic],i)=>`<span class="${i<P.sec?'done':i===P.sec?'on':''}">${ic} ${t}</span>`).join('')}</div>
+   <div class="qhead"><span class="qtag">${s[2]} السؤال <bdi>${P.k+1}</bdi> من <bdi>${s[3]}</bdi></span></div>${body}
    <div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="placeopt" data-i="${i}"><span dir="auto">${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}
    <button class="opt idk" data-act="placeopt" data-i="-1"><span>لا أعرف</span><span class="k">0</span></button></div>`;
 }
 function placeAnswer(i){
-  const q=P.qs[P.i];if(!q||q.picked!==undefined)return;
-  q.picked=i;q.ok=i>=0&&q.opts[i]===q.ans;
+  const q=P.cur;if(!q||q.picked!==undefined)return;
+  q.picked=i;q.ok=i>=0&&q.opts[i]===q.ans;P.log.push(q);
+  P.a=Math.max(0,Math.min(4,P.a+(q.ok?P.step:-P.step)));P.step=Math.max(.35,P.step*.8);
   const b=i>=0?$$('#opts .opt')[i]:$('#opts .idk');if(b)b.classList.add('sel');
-  setTimeout(()=>{if(V==='place'){P.i++;render()}},280);
+  P.n++;P.k++;if(P.k>=PSEC[P.sec][3]){P.sec++;P.k=0;if(P.sec<PSEC.length){P.a=Math.max(0,P.a-.5);P.step=.8}}
+  if(P.sec>=PSEC.length)P.done=true;
+  P.cur=null;setTimeout(()=>{if(V==='place')render()},280);
 }
 
 /* ----- #3 exercises after a lesson ----- */
@@ -3988,7 +4035,7 @@ function shieldHTML(){
 document.addEventListener('keydown',e=>{
   if(sheetOpen||e.ctrlKey||e.metaKey||e.altKey)return;
   if(V==='lplay'&&LS&&e.key===' '&&!e.target.closest('button')){e.preventDefault();lsPlay();return}
-  if(V==='place'&&P&&P.i<P.qs.length){const q=P.qs[P.i];if(/^[0-4]$/.test(e.key)){const n=+e.key;if(n===0)placeAnswer(-1);else if(n<=q.opts.length)placeAnswer(n-1)}}
+  if(V==='place'&&P&&!P.intro&&!P.done&&P.cur){const q=P.cur;if(/^[0-4]$/.test(e.key)){const n=+e.key;if(n===0)placeAnswer(-1);else if(n<=q.opts.length)placeAnswer(n-1)}}
   else if(V==='ex'&&EX){
     if(EX.i>=EX.items.length)return;const it=EX.items[EX.i];
     if(e.key==='Enter'&&it.picked!==null&&!e.target.closest('button')){e.preventDefault();EX.i++;render();return}
@@ -4558,7 +4605,9 @@ function act(a,el){
   case 'lg':S.set.lgroup=el.dataset.v;save(true);render();break;
   case 'tptoggle':openTp[el.dataset.v]=!openTp[el.dataset.v];$('#llist').innerHTML=lessonsListHTML();break;
   case 'ltabgo':learnTab=el.dataset.t||'lessons';go('learn');break;
-  case 'place':P={qs:buildPlace(),i:0};go('place');break;
+  case 'place':newPlace();go('place');break;
+  case 'pstart':P.intro=false;render();break;
+  case 'psay':if(P&&P.cur)say(P.cur.prompt,+(el.dataset.r||.9));break;
   case 'placeopt':placeAnswer(+el.dataset.i);break;
   case 'lvx':LX={lv:el.dataset.v,qs:buildLvExam(el.dataset.v),i:0};go('lvx');break;
   case 'lvxopt':lvxAnswer(+el.dataset.i);break;
@@ -4570,7 +4619,7 @@ function act(a,el){
   case 'devoff':S.dev=0;save(true);render();break;
   case 'devonb':DEVONB=1;OB=0;go('home');break;
   case 'onbskip':onbDone();render();break;
-  case 'onbplace':onbDone();P={qs:buildPlace(),i:0};go('place');break;
+  case 'onbplace':onbDone();newPlace();go('place');break;
   case 'onbstart':onbDone();openLesson(0,0);break;
   case 'privacy':openSheet('سياسة الخصوصية',PRIVACY);break;
   case 'about':openSheet('عن Lafzo',ABOUT);break;
