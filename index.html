@@ -2579,6 +2579,7 @@ function rSettings(m){
   rstArmed=false;
   m.innerHTML=`<header class="top"><h1 class="pg">الحساب</h1></header>
   <section class="set-sec" id="accsec">${ACC.html()}</section>
+  ${INST.html()}
   <section class="set-sec"><h2><i>🎯</i>مستواك</h2>
    <div class="setrow"><span class="lvbadge" dir="ltr">${S.placed?S.placed.lv:'—'}</span><span class="st"><b>${S.placed?'مستواك الحالي '+S.placed.lv:'لم تحدد مستواك بعد'}</b><small>${S.placed?'آخر اختبار: '+new Date(S.placed.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'اختبار من ٢٠ سؤالًا في القواعد والمفردات'}</small></span></div>
    <button class="btn primary" data-act="place" style="width:100%;margin-top:10px">${S.placed?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى'}</button></section>
@@ -3950,6 +3951,7 @@ function act(a,el){
   case 'genlv':{const t=$('#gentopic');genTopic=t?t.value:'';genLv=el.dataset.v;render();break}
   case 'accsync':ACC.syncNow();break;
   case 'accin':ACC.signIn();break;
+  case 'install':INST.go();break;
   case 'accout':ACC.signOut();break;
   case 'toggleOn':{const k=el.dataset.k;S.set[k]=S.set[k]===false;save();el.setAttribute('aria-checked',S.set[k]!==false);if(V==='lesson'&&!sheetOpen)focusInp();break}
   case 'genmode':{const t=$('#pastetxt');if(t)pasteTxt=t.value;const g=$('#gentopic');if(g)genTopic=g.value;genMode=el.dataset.v;render();break}
@@ -4025,6 +4027,23 @@ document.addEventListener('keydown',e=>{
    When this page runs as a private Claude artifact, progress is saved to the owner's Claude account
    (db document "progress/main", readable and writable by the owner only) and loads on any device.
    Opened anywhere else, it falls back to this browser's localStorage only. */
+/* install the site as an app on the device */
+const INST=(()=>{
+  let ev=null;
+  const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const ios=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const b=$('#instsec');if(b)b.outerHTML=html()});
+  addEventListener('appinstalled',()=>{ev=null;const b=$('#instsec');if(b)b.remove();FX.good(null,{msg:'تم تثبيت Lafzo 🎉'})});
+  function html(){
+    if(standalone()||window.claude||!/^https?:$/.test(location.protocol))return '';
+    const how=ev?'':ios()?'<p class="hintp">في Safari اضغط زر المشاركة <b>⬆️</b> ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>':'<p class="hintp">من قائمة المتصفح <b>⋮</b> اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>';
+    return `<section class="set-sec" id="instsec"><h2><i>📲</i>ثبّت Lafzo على جهازك</h2>
+     <p class="hintp">افتحه من أيقونته مثل أي تطبيق، بشاشة كاملة، ويعمل حتى بدون إنترنت.</p>${how}
+     ${ev?'<button class="btn primary" data-act="install" style="width:100%;margin-top:10px">ثبّت التطبيق</button>':''}</section>`;
+  }
+  async function go(){if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;const b=$('#instsec');if(b)b.outerHTML=html()}
+  return{html,go};
+})();
 const ACC=(()=>{
   let db=null,doc=null,state='local',pushT=0,busy=false,lastSync=0,first=true,bootHad=false;
   const refresh=()=>{const s=$('#accsec');if(s)s.innerHTML=html()};
@@ -4102,11 +4121,13 @@ const ACC=(()=>{
       <button class="btn primary" data-act="accin" style="width:100%;margin-top:8px">سجّل الدخول بحساب Google</button>`;
     const st=state==='err'?'<span style="color:var(--bad)">تعذّر الحفظ في حسابك، سنحاول مرة أخرى</span>':busy?'جارٍ الحفظ…':'محفوظ في حسابك';
     return h+`<div class="acc-card"><span class="av">${I.check}</span><div style="flex:1;min-width:0"><b>${user?esc(user.displayName||'حسابك على Google'):'حسابك على Claude'}</b>${user&&user.email?'<div class="hintp" dir="ltr" style="margin:0;text-align:right">'+esc(user.email)+'</div>':''}<div class="hintp" style="margin:2px 0 0">${st}</div></div></div>
-      <p class="hintp">الصفحة خاصة بك وحدك، وتقدمك يظهر على أي جهاز تفتحها منه وأنت مسجّل الدخول.</p>
-      <div class="stack" style="margin-top:6px"><button class="btn sm" data-act="accsync">زامن الآن</button>${user?'<button class="btn sm" data-act="accout">تسجيل الخروج</button>':''}</div>`;
+      <p class="hintp">🔄 المزامنة تلقائية: يُحفظ تقدمك فور أي تغيير، ويظهر على أي جهاز تفتحه منه وأنت مسجّل الدخول.</p>
+      <div class="stack" style="margin-top:6px">${user?'<button class="btn sm" data-act="accout">تسجيل الخروج</button>':''}</div>`;
   }
   async function syncNow(){if(!doc)return;await pull(true);if(state==='ok')FX.good(null,{msg:'تمت المزامنة'});else FX.bad(null,'تعذّرت المزامنة')}
   window.ACCQ=queue;
+  setInterval(()=>{if(doc&&!busy&&document.visibilityState==='visible'&&V!=='lesson'&&V!=='quiz')pull()},60000);
+  addEventListener('pagehide',()=>{if(doc&&pushT){clearTimeout(pushT);push()}});
   return{init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
