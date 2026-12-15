@@ -3917,6 +3917,8 @@ function act(a,el){
   case 'gen':genStory();break;
   case 'genlv':{const t=$('#gentopic');genTopic=t?t.value:'';genLv=el.dataset.v;render();break}
   case 'accsync':ACC.syncNow();break;
+  case 'accin':ACC.signIn();break;
+  case 'accout':ACC.signOut();break;
   case 'toggleOn':{const k=el.dataset.k;S.set[k]=S.set[k]===false;save();el.setAttribute('aria-checked',S.set[k]!==false);if(V==='lesson'&&!sheetOpen)focusInp();break}
   case 'genmode':{const t=$('#pastetxt');if(t)pasteTxt=t.value;const g=$('#gentopic');if(g)genTopic=g.value;genMode=el.dataset.v;render();break}
   case 'pastelv':{const t=$('#pastetxt');if(t)pasteTxt=t.value;pasteLv=el.dataset.v;render();break}
@@ -4022,8 +4024,35 @@ const ACC=(()=>{
     if(state!=='err'){state='ok';lastSync=Date.now();if(first){first=false;if((S.ts||0)>((snap.exists&&snap.data().ts)||0))queue()}}
     refresh();
   }
+  /* outside Claude (GitHub Pages / the Android app): Google sign-in and Firestore */
+  const FBC={apiKey:"AIzaSyCo9WR4PTE50JKPyi1aVRp3qigsIWnrM4Q",authDomain:"lafzo-a0ebd.firebaseapp.com",projectId:"lafzo-a0ebd",storageBucket:"lafzo-a0ebd.firebasestorage.app",messagingSenderId:"1037455447223",appId:"1:1037455447223:web:2306457dcc80d231942932"};
+  const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+  let fb=null,user=null,lsn=false;
+  async function fbInit(){
+    if(!/^https?:$/.test(location.protocol))return;
+    state='wait';refresh();
+    try{for(const m of ['app','auth','firestore'])await js(`vendor/firebase-${m}-compat.js?v=${FBV}`);
+      fb=firebase.initializeApp(FBC);try{fb.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}}
+    catch(e){state='local';refresh();return}
+    fb.auth().getRedirectResult().catch(()=>{});
+    fb.auth().onAuthStateChanged(async u=>{
+      user=u;if(!u){doc=null;state='out';first=true;refresh();return}
+      const ref=fb.firestore().doc('users/'+u.uid);
+      doc={get:async()=>{const x=await ref.get();return{exists:x.exists,data:()=>x.data(),metadata:x.metadata}},set:o=>ref.set(o)};
+      bootHad=hasData(S);await pull();
+      if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc)pull()});addEventListener('online',()=>{if(state==='err')push()})}
+    });
+  }
+  async function signIn(){
+    if(!fb){FX.bad(null,'تعذّر الاتصال، تأكد من الإنترنت');return}
+    const pr=new firebase.auth.GoogleAuthProvider();
+    try{await fb.auth().signInWithPopup(pr)}catch(e){
+      if(e&&/popup-blocked|operation-not-supported|web-storage/.test(e.code||''))fb.auth().signInWithRedirect(pr);
+      else if(!(e&&/popup-closed|cancelled-popup/.test(e.code||'')))FX.bad(null,'تعذّر تسجيل الدخول')}
+  }
+  async function signOut(){if(fb){await push();await fb.auth().signOut()}}
   async function init(){
-    if(!window.claude||!window.claude.use)return;
+    if(!window.claude||!window.claude.use)return fbInit();
     bootHad=hasData(S);state='wait';refresh();
     try{db=await window.claude.use('db')}catch(e){db=null}
     if(!db){state='local';refresh();return}
@@ -4037,14 +4066,16 @@ const ACC=(()=>{
     const h='<h2>الحفظ</h2>';
     if(state==='local')return h+'<p class="hintp">تقدمك محفوظ في هذا المتصفح فقط. افتح الصفحة من رابطها على Claude ليُحفظ في حسابك ويظهر على كل أجهزتك.</p>';
     if(state==='wait')return h+'<p class="hintp">جارٍ الاتصال بحسابك…</p>';
+    if(state==='out')return h+`<p class="hintp">تقدمك محفوظ في هذا الجهاز فقط. سجّل الدخول ليُحفظ في حسابك ويظهر على كل أجهزتك، ولا يضيع لو حذفت التطبيق.</p>
+      <button class="btn primary" data-act="accin" style="width:100%;margin-top:8px">سجّل الدخول بحساب Google</button>`;
     const st=state==='err'?'<span style="color:var(--bad)">تعذّر الحفظ في حسابك، سنحاول مرة أخرى</span>':busy?'جارٍ الحفظ…':'محفوظ في حسابك';
-    return h+`<div class="acc-card"><span class="av">${I.check}</span><div style="flex:1;min-width:0"><b>حسابك على Claude</b><div class="hintp" style="margin:2px 0 0">${st}</div></div></div>
+    return h+`<div class="acc-card"><span class="av">${I.check}</span><div style="flex:1;min-width:0"><b>${user?esc(user.displayName||'حسابك على Google'):'حسابك على Claude'}</b>${user&&user.email?'<div class="hintp" dir="ltr" style="margin:0;text-align:right">'+esc(user.email)+'</div>':''}<div class="hintp" style="margin:2px 0 0">${st}</div></div></div>
       <p class="hintp">الصفحة خاصة بك وحدك، وتقدمك يظهر على أي جهاز تفتحها منه وأنت مسجّل الدخول.</p>
-      <div class="stack" style="margin-top:6px"><button class="btn sm" data-act="accsync">زامن الآن</button></div>`;
+      <div class="stack" style="margin-top:6px"><button class="btn sm" data-act="accsync">زامن الآن</button>${user?'<button class="btn sm" data-act="accout">تسجيل الخروج</button>':''}</div>`;
   }
   async function syncNow(){if(!doc)return;await pull(true);if(state==='ok')FX.good(null,{msg:'تمت المزامنة'});else FX.bad(null,'تعذّرت المزامنة')}
   window.ACCQ=queue;
-  return{init,html,syncNow,queue,get cloud(){return !!doc}};
+  return{init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
 /* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */
