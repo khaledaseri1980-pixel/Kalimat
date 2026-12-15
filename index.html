@@ -101,6 +101,16 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .lrow .t .en{font-family:var(--en);direction:ltr;text-align:start}
 .tag{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--mute);white-space:nowrap}
 .tag.done{background:var(--accent-soft);color:var(--accent)}
+.nxh{font-size:1.05rem;margin:22px 0 10px}
+.nxlist{display:grid;gap:10px}
+.nx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);text-align:start}
+.nx:hover{border-color:var(--accent)}.nx .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--surface2);font-size:1.3rem;font-style:normal}
+.nx span{display:grid;gap:2px}.nx b{font-size:1rem}.nx small{color:var(--mute);font-size:.85rem}.nx .ch{font-style:normal;font-size:1.6rem;color:var(--mute)}
+.nx.rec{border-color:var(--accent);background:var(--accent-soft)}.nx.rec .ic{background:var(--accent);color:#fff}
+.nx em{font-style:normal;font-size:.7rem;font-weight:700;padding:1px 8px;margin-inline-start:6px;border-radius:99px;background:var(--accent);color:#fff;vertical-align:2px}
+.nxfoot{display:grid;gap:8px;margin-top:18px;padding-bottom:70px}
+.nxnext{display:grid;gap:0;min-height:58px}.nxnext small{font-size:.8rem;opacity:.85;font-weight:400}
+.nxhome{background:none;border:none;color:var(--mute);text-decoration:underline}
 .boxrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .boxtile{display:grid;gap:2px;padding:16px;border-radius:16px;text-align:start;border:1px solid transparent}
 .boxtile b{font:600 2rem/1.1 var(--en)}
@@ -2791,12 +2801,14 @@ function rResults(m){
    ${n?(L.msg?`<div class="note">${L.msg}</div>`:''):'<div class="note">لا توجد كلمات جديدة عليك في هذا الدرس، فقد فرزتها كلها من قبل.</div>'}
    <div class="boxrow"><button class="boxtile know" data-act="boxes" data-t="know"><b>${c.k}</b><span>مجموع أعرفها</span></button>
     <button class="boxtile learn" data-act="boxes" data-t="learn"><b>${c.l}</b><span>مجموع أتعلمها</span></button></div>
-   <div class="stack">
-    <button class="btn primary" data-act="exstart" data-i="${L.li}">✏️ تمارين على الدرس</button>
-    <button class="btn" data-act="listen" data-i="${L.li}">🎧 استمع للدرس</button>
-    ${c.l?`<button class="btn" data-act="quiz">${I.spark} اختبر كلمات «أتعلمها»</button>`:''}
-    ${hasNext?`<button class="btn" data-act="open" data-i="${L.li+1}">الدرس التالي</button>`:''}
-    <button class="btn" data-act="home">الرئيسية</button></div></section>`;
+   <h3 class="nxh">ماذا بعد؟</h3>
+   <div class="nxlist">
+    <button class="nx rec" data-act="exstart" data-i="${L.li}"><i class="ic">✏️</i><span><b>تمارين على الدرس <em>مقترح</em></b><small>ثبّت جمل الدرس بتمارين قصيرة</small></span><i class="ch" aria-hidden="true">‹</i></button>
+    <button class="nx" data-act="listen" data-i="${L.li}"><i class="ic">🎧</i><span><b>استمع للدرس</b><small>اسمع الجمل كاملة بالنطق ${S.set.accent==='gb'?'البريطاني':'الأمريكي'}</small></span><i class="ch" aria-hidden="true">‹</i></button>
+    ${c.l?`<button class="nx" data-act="quiz"><i class="ic">${I.spark}</i><span><b>اختبر كلمات «أتعلمها»</b><small><bdi>${c.l}</bdi> ${c.l===1?'كلمة تنتظر':c.l<11?'كلمات تنتظر':'كلمة تنتظر'} المراجعة</small></span><i class="ch" aria-hidden="true">‹</i></button>`:''}</div>
+   <div class="nxfoot">
+    ${hasNext?`<button class="btn primary nxnext" data-act="open" data-i="${L.li+1}"><span>الدرس التالي</span><small>${LBL[LESSONS[L.li+1].id]} · ${LESSONS[L.li+1].ar}</small></button>`:'<div class="note">أنهيت كل الدروس 🎉</div>'}
+    <button class="btn ghost nxhome" data-act="home">العودة إلى الرئيسية</button></div></section>`;
 }
 
 /* ---------- quiz ---------- */
