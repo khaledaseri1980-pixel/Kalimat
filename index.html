@@ -2540,6 +2540,7 @@ function resumePoint(){
 /* ----- main section ----- */
 const dueWords=()=>Object.keys(S.boxes).filter(w=>DICT[w]&&S.boxes[w]==='learn'&&S.rev[w]!==dayKey());
 function rHome(m){
+  if(DEVONB){rOnb(m);return}
   if(!S.onb){const fresh=!Object.keys(S.done).length&&!Object.keys(S.boxes).length&&!S.placed;if(fresh){rOnb(m);return}S.onb=1}
   const rp=resumePoint(),ni=rp.li,nl=LESSONS[ni],doneN=LESSONS.filter(l=>S.done[l.id]).length,allDone=doneN===LESSONS.length;
   const t=today(),st=streak(),c=counts();
@@ -4357,15 +4358,17 @@ function rOnb(m){
    <div class="onbdots">${pages.map((_,i)=>`<i class="${i===OB?'on':''}"></i>`).join('')}</div>
    <div class="onbbtn">${OB<2?'<button class="btn primary" data-act="onbnext">التالي</button>':'<button class="btn primary" data-act="onbplace">🎯 حدّد مستواي</button><button class="btn" data-act="onbstart">ابدأ الدرس الأول</button>'}</div></section>`;
 }
-function onbDone(){S.onb=1;save(true)}
+let DEVONB=0;
+function onbDone(){DEVONB=0;S.onb=1;save(true)}
 
 /* ----- #12 about and privacy ----- */
 const APPV='1.0';
 function aboutHTML(){
   return `<section class="set-sec"><h2><i>ℹ️</i>عن التطبيق</h2>
-   <div class="setrow"><img src="icons/icon-192.png" alt="" width="52" height="52" style="border-radius:14px" onerror="this.remove()"><span class="st"><b dir="ltr" style="text-align:right">Lafzo</b><small>الإصدار <bdi>${APPV}</bdi> · تعلّم الإنجليزية بالكتابة</small></span></div>
-   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>`;
+   <div class="setrow"><img src="icons/icon-192.png" alt="" width="52" height="52" style="border-radius:14px" onerror="this.remove()"><span class="st"><b dir="ltr" style="text-align:right">Lafzo</b><small data-act="devtap">الإصدار <bdi>${APPV}</bdi> · تعلّم الإنجليزية بالكتابة</small></span></div>
+   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>${S.dev?`<section class="set-sec"><h2><i>🛠️</i>أدوات المطوّر</h2><div class="stack"><button class="btn sm" data-act="devonb">👋 عرض واجهة الترحيب</button><button class="btn sm" data-act="devoff">إخفاء أدوات المطوّر</button></div></section>`:''}`;
 }
+let DEVT=0,DEVTT=0;
 const PRIVACY=`<div class="why">
 <p><b>آخر تحديث:</b> ١٥ ديسمبر ٢٠٢٦</p>
 <p><b>ما الذي نحفظه؟</b> تقدّمك في التعلّم فقط: الدروس التي أنهيتها، الكلمات التي فرزتها، إحصائياتك وإعداداتك.</p>
@@ -4563,6 +4566,9 @@ function act(a,el){
   case 'certname':{const v=($('#certnm').value||'').trim().slice(0,40);if(!v)break;S.name=v;const c=S.certs[el.dataset.v];if(c)c.name=v;save(true);closeSheet();setTimeout(()=>certView(el.dataset.v),250);break}
   case 'remind':{const on=el.getAttribute('aria-checked')!=='true';remEnable(on).then(ok=>{if(ok&&V==='settings')render()});break}
   case 'onbnext':OB++;render();break;
+  case 'devtap':{const n=Date.now();DEVT=n-DEVTT<1500?DEVT+1:1;DEVTT=n;if(DEVT>=5&&!S.dev){S.dev=1;save(true);render();FX.good(null,{msg:'فُعّلت أدوات المطوّر'})}}break;
+  case 'devoff':S.dev=0;save(true);render();break;
+  case 'devonb':DEVONB=1;OB=0;go('home');break;
   case 'onbskip':onbDone();render();break;
   case 'onbplace':onbDone();P={qs:buildPlace(),i:0};go('place');break;
   case 'onbstart':onbDone();openLesson(0,0);break;
