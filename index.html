@@ -376,6 +376,7 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .lvc-p i{display:block;height:100%;border-radius:9px;background:var(--lc)}
 .lvc-c{flex:none;font-size:1.5rem;color:var(--mute);transform:rotate(180deg);transition:transform .2s}
 .lvc.op .lvc-c{transform:rotate(90deg)}
+.lvc.lock{opacity:.6}.lvc.lock .lvc-b{background:color-mix(in srgb,var(--lc) 45%,#555);box-shadow:none}.lvc.lock .lvc-c{transform:none;font-size:1rem}
 .lvc-l{padding:0 12px 12px;margin:0}
 .lvh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:600;text-align:start}
 .lvh i{font-style:normal;color:var(--mute)}
@@ -2539,7 +2540,7 @@ function bump(f,n){const k=dayKey();const d=S.log.days[k]||(S.log.days[k]=blank(
 const today=()=>S.log.days[dayKey()]||blank();
 const active=d=>!!d&&(d.sents>0||d.sorted>0||d.quiz>0||d.ex>0||d.pron>0||d.blitz>0||d.lsec>=60);
 const fmtDate=t=>{const d=new Date(t);return WL[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)};
-function nextLessonIdx(){if(S.placed){const k=['A1','A2','B1','B2','C1'].indexOf(S.placed.lv),j=LESSONS.findIndex(l=>['A1','A2','B1','B2','C1'].indexOf(l.lv.replace('+',''))>=k&&!S.done[l.id]);if(j>=0)return j}const i=LESSONS.findIndex(l=>!S.done[l.id]);return i<0?0:i}
+function nextLessonIdx(){const op=l=>lvOpen(lvIdx(l));{const j=LESSONS.findIndex(l=>op(l)&&!S.done[l.id]&&(!S.placed||lvIdx(l)>=LVO.indexOf(S.placed.lv)));if(j>=0)return j}if(S.placed){const k=['A1','A2','B1','B2','C1'].indexOf(S.placed.lv),j=LESSONS.findIndex(l=>['A1','A2','B1','B2','C1'].indexOf(l.lv.replace('+',''))>=k&&!S.done[l.id]);if(j>=0)return j}const i=LESSONS.findIndex(l=>!S.done[l.id]);return i<0?0:i}
 /* where the learner stopped: an unfinished lesson in progress, else the next undone lesson */
 function resumePoint(){
   const p=S.last;
@@ -3037,7 +3038,10 @@ function rSettings(m){
 
 /* ---------- lesson (typing) ---------- */
 let T={target:'',typed:'',pin:null};
+function lvOpen(k){if(k<=0||S.devAll)return true;if(S.placed&&LVO.indexOf(S.placed.lv)>=k)return true;return !!(S.certs||{})[LVO[k-1]]}
+function lockMsg(k){const p=LVO[k-1];openSheet('🔒 المستوى '+LVO[k]+' مقفل',`<p class="hintp">لتفتح هذا المستوى أنهِ كل دروس المستوى <b><bdi>${p}</bdi></b> ثم اجتز اختبار نهايته، أو أعد اختبار تحديد المستوى إن كنت تظن أن مستواك أعلى.</p><div class="stack" style="margin-top:12px"><button class="btn primary" data-act="place">اختبار تحديد المستوى</button></div>`)}
 function openLesson(i,si){
+  {const k=lvIdx(LESSONS[i]);if(!lvOpen(k)){lockMsg(k);return}}
   L={li:i,si:si||0,keys:0,wrong:0,cards:[],ci:0,k:0,l:0,msg:''};
   go('lesson');
 }
@@ -3475,6 +3479,8 @@ function lessonsListHTML(){
   const secs=LV.map(([k,t,c])=>{
     const items=all.filter(([l])=>l.lv.replace('+','')===k),op=LF!=='all'?items.length>0:!!openLv[k],tot=LESSONS.filter(l=>l.lv.replace('+','')===k),dn=tot.filter(l=>S.done[l.id]).length,pc=tot.length?Math.round(dn*100/tot.length):0,me=S.placed&&S.placed.lv===k;
     if(LF!=='all'&&!items.length)return '';
+    const ki=LVO.indexOf(k),lk=!lvOpen(ki);
+    if(lk)return `<section class="lvc lock" style="--lc:${c}"><button class="lvc-h" data-act="lvlock" data-v="${ki}"><span class="lvc-b" dir="ltr">${k}</span><span class="lvc-t"><b>${t}</b><small>🔒 اجتز اختبار نهاية <bdi>${LVO[ki-1]}</bdi> لفتحه · <bdi>${tot.length}</bdi> درسًا</small></span><span class="lvc-c" aria-hidden="true">🔒</span></button></section>`;
     return `<section class="lvc${me?' me':''}${op?' op':''}" style="--lc:${c}"><button class="lvc-h" data-act="lvtoggle" data-v="${k}" aria-expanded="${op}"><span class="lvc-b" dir="ltr">${k}</span><span class="lvc-t"><b>${t}${me?' <em>مستواك</em>':''}</b><small>${LF==='all'?`<bdi>${dn}</bdi> من <bdi>${tot.length}</bdi> درسًا${pc===100?' · ✓ مكتمل':''}`:`<bdi>${items.length}</bdi> ${LF==='done'?'أنجزته':'لم تنجزه'}`}</small><span class="lvc-p"><i style="width:${pc}%"></i></span></span><span class="lvc-c" aria-hidden="true">›</span></button>${op?(items.length?`<div class="lessons lvc-l">${items.map(([l,i])=>lessonRow(l,i)).join('')}</div>`:empty):''}</section>`}).join('');
   return secs?'<div class="lvlist">'+secs+'</div>':`<div class="empty emp2" style="margin-top:14px"><span aria-hidden="true">${LF==='done'?'🏁':'🎉'}</span><b>${LF==='done'?'لم تنجز أي درس بعد':'أنجزت كل الدروس!'}</b></div>`;
 }
@@ -4418,7 +4424,7 @@ const APPV='1.0';
 function aboutHTML(){
   return `<section class="set-sec"><h2><i>ℹ️</i>عن التطبيق</h2>
    <div class="setrow"><img src="icons/icon-192.png" alt="" width="52" height="52" style="border-radius:14px" onerror="this.remove()"><span class="st"><b dir="ltr" style="text-align:right">Lafzo</b><small data-act="devtap">الإصدار <bdi>${APPV}</bdi> · تعلّم الإنجليزية بالكتابة</small></span></div>
-   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>${S.dev?`<section class="set-sec"><h2><i>🛠️</i>أدوات المطوّر</h2><div class="stack"><button class="btn sm" data-act="devonb">👋 عرض واجهة الترحيب</button><button class="btn sm" data-act="devoff">إخفاء أدوات المطوّر</button></div></section>`:''}`;
+   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>${S.dev?`<section class="set-sec"><h2><i>🛠️</i>أدوات المطوّر</h2><div class="stack"><button class="btn sm" data-act="devonb">👋 عرض واجهة الترحيب</button><button class="btn sm" data-act="devall">${S.devAll?'🔒 أعد قفل المستويات':'🔓 افتح كل المستويات'}</button><button class="btn sm" data-act="devoff">إخفاء أدوات المطوّر</button></div></section>`:''}`;
 }
 let DEVT=0,DEVTT=0;
 const PRIVACY=`<div class="why">
@@ -4621,6 +4627,8 @@ function act(a,el){
   case 'remind':{const on=el.getAttribute('aria-checked')!=='true';remEnable(on).then(ok=>{if(ok&&V==='settings')render()});break}
   case 'onbnext':OB++;render();break;
   case 'devtap':{const n=Date.now();DEVT=n-DEVTT<1500?DEVT+1:1;DEVTT=n;if(DEVT>=5&&!S.dev){S.dev=1;save(true);render();FX.good(null,{msg:'فُعّلت أدوات المطوّر'})}}break;
+  case 'lvlock':lockMsg(+el.dataset.v);break;
+  case 'devall':S.devAll=S.devAll?0:1;save(true);render();break;
   case 'devoff':S.dev=0;save(true);render();break;
   case 'devonb':DEVONB=1;OB=0;go('home');break;
   case 'onbskip':onbDone();render();break;
