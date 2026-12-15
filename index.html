@@ -3080,8 +3080,7 @@ function rStats(m){
   ${xpHTML()}
   ${heatHTML()}
   ${weekHTML()}
-  ${badgesHTML()}
-  <section class="sec"><h2>الدروس</h2><div class="lessons">${LESSONS.map(l=>{const d=S.done[l.id];return `<div class="lrow qlog"><span class="num">${LBL[l.id]}</span><span class="t"><b>${l.ar}</b><span>${d?'دقة <bdi>'+d.acc+'%</bdi> · '+fmtDate(d.at):'لم يبدأ'}</span></span></div>`}).join('')}</div></section>`;
+  ${badgesHTML()}`;
 }
 
 /* ----- settings section ----- */
