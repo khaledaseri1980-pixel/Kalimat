@@ -170,6 +170,13 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .addw{margin-top:14px}.addw h3{color:var(--accent)}
 .addrow{display:flex;gap:8px;align-items:center}.addrow .gin{flex:1;text-align:left;font-family:var(--en)}.addrow .speak{flex:none;margin-top:10px}
 .addinfo{min-height:1.6em;margin-top:8px}.addm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.addm b{font-size:1.2rem}.addm span{color:var(--mute);font-size:.9rem}
+.addhd{display:flex;gap:12px;align-items:center;margin-bottom:14px}.addhd h3{margin:0;color:inherit;font-size:1.02rem}.addhd p{margin:2px 0 0;color:var(--mute);font-size:.8rem}
+.addic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;font-weight:700;color:var(--accent);background:var(--accent-soft)}
+.addbox{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.addbox .gin{border:0;border-radius:0;background:none;min-height:50px}.addbox .gin:focus{outline:none}.addbox:focus-within{border-color:var(--accent)}
+.addbox .addrow{border-bottom:1px solid var(--line);padding-inline-end:6px}.addbox .addrow .speak{margin:0;width:38px;height:38px;min-height:38px;border:0;background:var(--accent-soft)}
+.addinfo:empty,.addsug:empty{display:none}.addinfo{min-height:0!important;margin-top:10px!important}
+.empty.emp2{display:flex;flex-direction:column;align-items:center;gap:6px;border-style:solid;background:var(--surface)}.emp2 span{font-size:2rem}.emp2 b{color:var(--ink,inherit)}.emp2 p{margin:0;font-size:.85rem}
 .addinfo .note{color:var(--warn);font-size:.9rem}
 .addsug{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}.addsug::-webkit-scrollbar{display:none}
 .sg{flex:none;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 .88rem var(--en)}
@@ -2719,13 +2726,13 @@ const wkey=w=>{const n=String(w).toLowerCase().replace(/[‘’ʼ`´]/g,"'").rep
 let ADD={w:'',info:null,busy:false,t:0,edited:false,cache:{}};
 try{ADD.cache=JSON.parse(localStorage.getItem('icanstart.wcache')||'{}')}catch(e){}
 function addHTML(){
-  return `<section class="card2 addw"><h3>أضف كلمة من عندك</h3>
-   <div class="addrow"><input id="addw" class="gin" dir="auto" placeholder="English word أو كلمة عربية" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(ADD.w)}">
+  return `<section class="card2 addw"><div class="addhd"><span class="addic" aria-hidden="true">＋</span><div><h3>أضف كلمة من عندك</h3><p>اكتبها بالإنجليزية أو العربية، ونقترح المعنى تلقائيًا.</p></div></div>
+   <div class="addbox"><div class="addrow"><input id="addw" class="gin" dir="auto" placeholder="English word أو كلمة عربية" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(ADD.w)}">
    <button class="speak" data-act="addsay" aria-label="استمع">${I.vol}</button></div>
+   <input id="addm" class="gin" placeholder="المعنى بالعربية" maxlength="60"></div>
    <div id="addsug" class="addsug" dir="ltr" aria-label="اقتراحات"></div>
    <div id="addinfo" class="addinfo" aria-live="polite"></div>
-   <input id="addm" class="gin" placeholder="المعنى بالعربية" maxlength="60">
-   <button class="btn primary" data-act="addword" style="margin-top:10px;width:100%">أضف إلى «أتعلمها»</button></section>`;
+   <button class="btn primary" data-act="addword" style="margin-top:12px;width:100%">أضف إلى «أتعلمها»</button></section>`;
 }
 /* closest words: dictionary words that start with what was typed, then Claude's suggestions */
 function localSug(k){
@@ -2874,7 +2881,7 @@ function lBoxes(m){
   ${ws.length>1?`<div class="sortbar" role="group" aria-label="ترتيب الكلمات"><div class="sortchips">${SORTS.map(([v,t])=>`<button data-act="sortby" data-v="${v}" aria-pressed="${bs.by===v}">${t}</button>`).join('')}</div><button class="sortdir" data-act="sortdir" aria-label="عكس الترتيب">⇅ ${dirTxt[dir===1?0:1]}</button></div>`:''}
   ${ws.length?`<ol class="wlist">${ws.map((w,i)=>{const d=DICT[w],s=WSRC[w],l=s&&LESSONS[s.li];
     return `<li><button class="wrow" data-act="chip" data-w="${esc(w)}"><span class="wn"><bdi>${i+1}</bdi></span><span class="wm"><b>${esc(w)}${S.notes&&S.notes[w]?' <i class="nmark" title="لك ملاحظة عليها">📝</i>':''}</b><span>${esc(d[0])} · <i class="lv lv${d[3]}">${LV[d[3]]||''}</i></span></span>${l?`<span class="ws ${boxTab}" title="${esc(l.en)}">درس <bdi>${LBL[l.id]}</bdi> · ${esc(l.ar)}</span>`:(S.mydict&&S.mydict[w]&&!s?`<span class="ws mine">أضفتها</span>`:'')}</button></li>`}).join('')}</ol>`
-   :`<div class="empty">${boxTab==='know'?'لا كلمات هنا بعد. الكلمات التي تعرفها تظهر هنا بعد فرز بطاقات الدرس.':'لا كلمات هنا بعد. أضف كلمة من الأعلى، أو افرز بطاقات الدرس بعد إنهائه.'}</div>`}
+   :`<div class="empty emp2"><span aria-hidden="true">${boxTab==='know'?'✅':'📚'}</span><b>${boxTab==='know'?'لا كلمات تعرفها بعد':'قائمتك فارغة'}</b><p>${boxTab==='know'?'بعد إنهاء الدرس افرز بطاقاته، والكلمات التي تعرفها تظهر هنا.':'أضف كلمة من الأعلى، أو افرز بطاقات الدرس بعد إنهائه.'}</p></div>`}
   ${boxTab==='learn'&&c.l?`<div style="margin-top:18px"><button class="btn primary" data-act="quiz">${I.spark} اختبر هذه الكلمات</button></div>`:''}`;
 }
 
