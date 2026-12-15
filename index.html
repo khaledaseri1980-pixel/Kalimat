@@ -342,6 +342,16 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .set-sec .hintp{font-size:.85rem}
 .set-sec .acc-card{background:var(--bg)}
 .isteps{margin:6px 0 10px;padding-inline-start:22px;display:grid;gap:10px;line-height:1.7}
+.slowsay{background:var(--accent-soft)!important;border-radius:6px;transition:background .2s}
+.certcta{border:1px solid #c8a64b;background:linear-gradient(135deg,#fffaf0,#f6efd9)}[data-theme="dark"] .certcta{background:#2a2515}
+.certlist{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.certb{display:grid;gap:2px;padding:10px 16px;border-radius:14px;border:1px solid #c8a64b;background:var(--surface)}.certb b{font:800 1.3rem var(--en);color:#a17d1e}.certb span{font-size:.78rem;color:var(--mute)}
+.lb{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.lb li{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--surface2)}.lb li.me{background:var(--accent-soft);font-weight:700}.lb .rk{text-align:center}.lb b{font:700 1rem var(--en)}
+.onb{min-height:calc(100dvh - 40px);display:grid;grid-template-rows:auto 1fr auto auto auto auto;gap:14px;text-align:center;padding:10px 4px 24px}
+.onbtop{display:flex;justify-content:space-between;align-items:center}.onbtop .logo{font:800 1.4rem var(--en);color:var(--accent)}
+.onbart{align-self:end;font-size:5.5rem;line-height:1;margin-top:30px}.onb h1{font-size:1.7rem;margin:0}.onb p{color:var(--mute);max-width:34ch;margin:0 auto;line-height:1.8}
+.onbdots{display:flex;gap:8px;justify-content:center;margin:10px 0}.onbdots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .2s}.onbdots i.on{width:24px;background:var(--accent)}
+.onbbtn{display:grid;gap:10px}.onbbtn .btn{min-height:52px;width:100%}
+body:has(.onb) .nav{display:none}
 .setrow{display:flex;align-items:center;gap:12px;padding:6px 0}
 .lvbadge{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;font:700 1.1rem var(--en);flex:none}
 .setrow .st{display:grid;gap:2px}.setrow small{color:var(--mute);font-size:.85rem}
@@ -2009,7 +2019,7 @@ const KEY='icanstart.v1';
 const DEF={boxes:{},added:{},rev:{},boxSort:{by:'story',dir:1},streak:{},done:{},threshold:2,log:{days:{},quizzes:[]},set:{ignoreCase:true,trans:true,bubble:true,speak:false,theme:'system',cardsMax:8,auto:true,sound:true,fx:true,goal:10,dict:false,slow:false}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S=Object.assign(S,p);S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{})}}catch(e){}
-function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();checkXP()}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ()}
+function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();checkXP()}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ();if(S.set&&S.set.remind)remState()}
 function applyTheme(){const r=document.documentElement;if(S.set.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme)}
 applyTheme();
 
@@ -2109,7 +2119,7 @@ document.addEventListener('mousedown',e=>{
 /* ---------- navigation ---------- */
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
+function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 /* ---------- home ---------- */
 Object.assign(I,{
@@ -2147,6 +2157,7 @@ function resumePoint(){
 /* ----- main section ----- */
 const dueWords=()=>Object.keys(S.boxes).filter(w=>DICT[w]&&S.boxes[w]==='learn'&&S.rev[w]!==dayKey());
 function rHome(m){
+  if(!S.onb){const fresh=!Object.keys(S.done).length&&!Object.keys(S.boxes).length&&!S.placed;if(fresh){rOnb(m);return}S.onb=1}
   const rp=resumePoint(),ni=rp.li,nl=LESSONS[ni],doneN=LESSONS.filter(l=>S.done[l.id]).length,allDone=doneN===LESSONS.length;
   const t=today(),st=streak(),c=counts();
   m.innerHTML=`
@@ -2168,6 +2179,7 @@ function rHome(m){
    <div><span class="ti">🔥</span><b>${st}</b><small>${st===1?'يوم متتالٍ':'أيام متتالية'}</small></div></div>${shieldHTML()}</section>
   <section class="card2 sec"><h3>الهدف اليومي</h3><p class="hintp"><bdi>${t.sents}</bdi> من <bdi>${S.set.goal||10}</bdi> جمل${t.sents>=(S.set.goal||10)?' · حققت هدف اليوم 🎉':''}</p>
    <div class="stackbar" role="progressbar" aria-valuemin="0" aria-valuemax="${S.set.goal||10}" aria-valuenow="${Math.min(t.sents,S.set.goal||10)}"><i class="k" style="width:${Math.min(1,t.sents/(S.set.goal||10))*100}%"></i></div></section>
+  ${lvExamCard()}
   ${weeklyHTML()}
   ${c.l?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>مراجعة اليوم</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} من «أتعلمها» تنتظر مراجعتك اليوم.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">راجعت كل كلمات «أتعلمها» اليوم ✓</p>'}</section>`})():''}
   <ol class="steps">
@@ -2537,6 +2549,7 @@ function listenStatsHTML(){
    <details class="tv"><summary>عرض الأرقام</summary><table><tbody>${days.slice().reverse().map(d=>`<tr><th scope="row">${d.full}</th><td><bdi>${d.m}</bdi> د</td></tr>`).join('')}</tbody></table></details></section>`;
 }
 function rStats(m){
+  if(S.lbOn&&ACC.user&&!LB)setTimeout(lbRefresh,0);
   const days=[];
   for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=S.log.days[dayKey(d)];days.push({n:v?v.sents:0,label:WS[d.getDay()],full:WL[d.getDay()],today:i===0})}
   const vals=Object.values(S.log.days),sum=f=>vals.reduce((a,x)=>a+(x[f]||0),0);
@@ -2559,6 +2572,8 @@ function rStats(m){
    <div class="stackbar" role="img" aria-label="أعرفها ${c.k} وأتعلمها ${c.l}"><i class="k" style="width:${tot?c.k/tot*100:0}%"></i><i class="l" style="width:${tot?c.l/tot*100:0}%"></i></div>
    <div class="legend"><span><i style="background:var(--accent)"></i>أعرفها <bdi>${c.k}</bdi></span><span><i style="background:var(--warn)"></i>أتعلمها <bdi>${c.l}</bdi></span></div>
    <p class="hintp" style="margin-top:12px">عرفت <bdi>${tk}</bdi> من <bdi>${targets.length}</bdi> كلمة مستهدفة في الدروس.</p></section>
+  ${lbHTML()}
+  ${certsHTML()}
   ${xpHTML()}
   ${heatHTML()}
   ${weekHTML()}
@@ -2595,6 +2610,8 @@ function rSettings(m){
   <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الجمل في اليوم</div>
    ${numSeg('goal',[10,20,30,40],S.set.goal||10,1,300)}</section>
   <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
+  ${remHTML()}
+  ${aboutHTML()}
   <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button></section>`;
 }
 
@@ -3816,6 +3833,167 @@ Return JSON only: {"parts":[{"text":"exact words from the sentence","role":"subj
   }catch(e){if(document.body.contains(box))box.innerHTML='<p class="hintp">تعذّر تحليل الجملة.</p>'}
 }
 
+
+/* ===================== extras 4 ===================== */
+/* ----- #8 long press on a word: hear it slowly ----- */
+(function(){
+  let tm=0,fired=false,x0=0,y0=0;
+  const wordOf=el=>{const t=(el.dataset.w||el.textContent||'').replace(/[^A-Za-z'\- ]/g,'').trim();return /[A-Za-z]/.test(t)&&t.split(' ').length<=3?t:''};
+  document.addEventListener('pointerdown',e=>{
+    const el=e.target.closest('.w,.lw,.qword,.fc-word,[data-w]');if(!el)return;const w=wordOf(el);if(!w)return;
+    fired=false;x0=e.clientX;y0=e.clientY;clearTimeout(tm);
+    tm=setTimeout(()=>{fired=true;el.classList.add('slowsay');setTimeout(()=>el.classList.remove('slowsay'),900);say(w,.45);if(navigator.vibrate&&S.set.haptics!==false)navigator.vibrate(15)},550);
+  },{passive:true});
+  const cancel=()=>clearTimeout(tm);
+  document.addEventListener('pointerup',cancel,{passive:true});document.addEventListener('pointercancel',cancel,{passive:true});
+  document.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>12)cancel()},{passive:true});
+  document.addEventListener('click',e=>{if(fired){fired=false;e.preventDefault();e.stopPropagation()}},true);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest('.w,.lw,.qword,[data-w]'))e.preventDefault()});
+})();
+
+/* ----- #4 end-of-level exam and certificate ----- */
+let LX=null;
+const lvLessons=lv=>LESSONS.filter(l=>!l.ai&&l.lv.replace('+','')===lv);
+const lvComplete=lv=>{const ls=lvLessons(lv);return ls.length>0&&ls.every(l=>S.done[l.id])};
+function buildLvExam(lv){
+  const les=lvLessons(lv),qs=[];
+  const words=shuffle([...new Set(les.flatMap(l=>l.focus))].filter(w=>DICT[w]&&DICT[w][2]!=='اسم علم'));
+  words.slice(0,5).forEach(w=>{const o=[...new Set(shuffle(words.filter(x=>x!==w&&DICT[x][0]!==DICT[w][0])).map(x=>DICT[x][0]))].slice(0,3);if(o.length===3)qs.push({kind:'w',prompt:w,ans:DICT[w][0],opts:shuffle([DICT[w][0],...o])})});
+  const ss=shuffle(les.flatMap(l=>l.s));
+  ss.slice(0,10-qs.length).forEach(s=>{const o=shuffle(ss.filter(x=>x[1]!==s[1])).slice(0,3).map(x=>x[1]);qs.push({kind:'s',prompt:s[0],ans:s[1],opts:shuffle([s[1],...o])})});
+  return shuffle(qs);
+}
+function lvExamCard(){
+  const lv=LVO.find(k=>lvComplete(k)&&!(S.certs||{})[k]);if(!lv)return '';
+  return `<section class="card2 sec certcta"><h3>🎓 أنهيت كل دروس المستوى <bdi>${lv}</bdi>!</h3><p class="hintp">خذ اختبار نهاية المستوى (١٠ أسئلة). إذا أجبت عن ٨ أو أكثر تحصل على شهادة باسمك.</p>
+   <button class="btn primary" data-act="lvx" data-v="${lv}" style="margin-top:8px">ابدأ اختبار ${lv}</button></section>`;
+}
+function certsHTML(){
+  const c=S.certs||{},ks=LVO.filter(k=>c[k]);if(!ks.length)return '';
+  return `<section class="card2 sec"><h3>🎓 شهاداتك</h3><div class="certlist">${ks.map(k=>`<button class="certb" data-act="certview" data-v="${k}"><b dir="ltr">${k}</b><span>${c[k].score}/10 · ${new Date(c[k].t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})}</span></button>`).join('')}</div></section>`;
+}
+function rLvx(m){
+  const head=`<header class="lhead"><button class="icon" data-act="home" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>اختبار نهاية المستوى ${LX.lv}</span></div><span style="width:44px"></span></header>`;
+  if(LX.i>=LX.qs.length){
+    const ok=LX.qs.filter(q=>q.ok).length,pass=ok>=8;
+    if(pass&&!LX.saved){LX.saved=true;S.certs=S.certs||{};S.certs[LX.lv]={score:ok,t:Date.now(),name:certName()};save()}
+    m.innerHTML=`${head}${band(1)}<section class="res"><h2>${pass?'🎉 نجحت في اختبار '+LX.lv:'لم تنجح هذه المرة'}</h2>
+     <div class="tiles"><div class="tile"><b><bdi>${ok}/10</bdi></b><span>إجابات صحيحة</span></div><div class="tile"><b>${pass?'✓':'٨'}</b><span>${pass?'حصلت على الشهادة':'المطلوب للنجاح'}</span></div></div>
+     <div class="stack">${pass?`<button class="btn primary" data-act="certview" data-v="${LX.lv}">🎓 اعرض شهادتك</button>`:`<button class="btn primary" data-act="lvx" data-v="${LX.lv}">أعد الاختبار</button>`}<button class="btn" data-act="home">الرئيسية</button></div></section>`;
+    return;
+  }
+  const q=LX.qs[LX.i];
+  m.innerHTML=`${head}${band(LX.i/LX.qs.length)}
+   <div class="qhead"><span class="qtag">🎓 السؤال <bdi>${LX.i+1}</bdi> من <bdi>${LX.qs.length}</bdi></span></div>
+   ${q.kind==='w'?`<div class="qword" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">وش معناها؟</p>`:`<div class="exs" dir="ltr" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">ما الترجمة الصحيحة؟</p>`}
+   <div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="lvxopt" data-i="${i}"><span>${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>`;
+}
+function lvxAnswer(i){
+  const q=LX.qs[LX.i];if(!q||q.picked!==undefined)return;q.picked=i;q.ok=q.opts[i]===q.ans;
+  const bs=$$('#opts .opt');bs[i].classList.add(q.ok?'right':'wrong');if(!q.ok)bs[q.opts.indexOf(q.ans)].classList.add('right');FX.sound(q.ok?'ok':'bad');
+  setTimeout(()=>{if(V==='lvx'){LX.i++;render()}},q.ok?450:1100);
+}
+function certName(){return (ACC.user&&ACC.user.displayName)||S.name||''}
+function certCanvas(lv){
+  const c=(S.certs||{})[lv];const cv=document.createElement('canvas');cv.width=1600;cv.height=1131;const g=cv.getContext('2d');
+  const bg=g.createLinearGradient(0,0,1600,1131);bg.addColorStop(0,'#f7fbf8');bg.addColorStop(1,'#e3f3ea');g.fillStyle=bg;g.fillRect(0,0,1600,1131);
+  g.strokeStyle='#0d8f4f';g.lineWidth=14;g.strokeRect(40,40,1520,1051);g.strokeStyle='#c8a64b';g.lineWidth=4;g.strokeRect(70,70,1460,991);
+  g.textAlign='center';g.direction='rtl';g.fillStyle='#0b5d36';
+  g.font='700 72px system-ui,sans-serif';g.fillText('شهادة إتمام مستوى',800,230);
+  g.font='800 150px system-ui,sans-serif';g.fillStyle='#0d8f4f';g.fillText(lv,800,420);
+  g.fillStyle='#333';g.font='400 44px system-ui,sans-serif';g.fillText('تشهد Lafzo بأنّ',800,530);
+  g.fillStyle='#111';g.font='700 76px system-ui,sans-serif';g.fillText(c.name||'متعلّم Lafzo',800,640);
+  g.fillStyle='#333';g.font='400 40px system-ui,sans-serif';g.fillText('أنهى جميع دروس المستوى '+lv+' في تعلّم اللغة الإنجليزية',800,740);
+  g.fillText('ونجح في اختبار نهاية المستوى بنتيجة '+c.score+' من 10',800,800);
+  g.font='400 34px system-ui,sans-serif';g.fillStyle='#666';g.fillText(new Date(c.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}),800,930);
+  g.direction='ltr';g.font='800 56px system-ui,sans-serif';g.fillStyle='#1e3fd8';g.fillText('Lafzo',800,1010);
+  return cv;
+}
+function certView(lv){
+  const c=(S.certs||{})[lv];if(!c)return;
+  if(!c.name){openSheet('الاسم على الشهادة',`<p class="hintp">اكتب اسمك كما تريده أن يظهر على الشهادة.</p><input id="certnm" class="gin" style="margin-top:8px" placeholder="اسمك"><button class="btn primary" data-act="certname" data-v="${lv}" style="width:100%;margin-top:10px">احفظ واعرض الشهادة</button>`);return}
+  const url=certCanvas(lv).toDataURL('image/png');
+  openSheet('شهادة المستوى '+lv,`<img src="${url}" alt="شهادة المستوى ${lv}" style="width:100%;border-radius:12px;border:1px solid var(--line)"><a class="btn primary" href="${url}" download="Lafzo-${lv}-certificate.png" style="width:100%;margin-top:10px;display:grid;place-items:center;text-decoration:none">⬇️ احفظ الشهادة صورة</a>`);
+}
+
+/* ----- #5 daily reminder (best effort: installed app + periodic background sync) ----- */
+async function remState(){
+  try{const c=await caches.open('lafzo-state');await c.put('reminder.json',new Response(JSON.stringify({on:!!S.set.remind,time:S.set.remTime||'20:00',studied:(today().sents||0)>0?dayKey():'',goal:S.set.goal||10,done:today().sents||0})))}catch(e){}
+}
+async function remEnable(on){
+  if(on){
+    if(!('Notification' in window)){FX.bad(null,'متصفحك لا يدعم التنبيهات');return false}
+    const p=await Notification.requestPermission();if(p!=='granted'){FX.bad(null,'لم يُسمح بالتنبيهات');return false}
+    try{const r=await navigator.serviceWorker.ready;if(r.periodicSync)await r.periodicSync.register('lafzo-reminder',{minInterval:60*60*1000})}catch(e){}
+  }else{try{const r=await navigator.serviceWorker.ready;if(r.periodicSync)await r.periodicSync.unregister('lafzo-reminder')}catch(e){}}
+  S.set.remind=on;save(true);remState();return true;
+}
+function remHTML(){
+  if(window.claude||!('serviceWorker' in navigator))return '';
+  const on=!!S.set.remind;
+  return `<section class="set-sec"><h2><i>🔔</i>التذكير اليومي</h2>
+   <button class="sw" role="switch" aria-checked="${on}" data-act="remind"><span>ذكّرني إذا لم أتعلّم اليوم</span><i></i></button>
+   ${on?`<div class="setrow" style="justify-content:space-between"><span>وقت التذكير</span><input type="time" id="remtime" class="gin" value="${S.set.remTime||'20:00'}" style="width:auto;min-height:40px"></div>`:''}
+   <p class="hintp">يعمل بعد تثبيت التطبيق على الجوال. يصلك تنبيه بعد الوقت المختار إذا لم تكتب أي جملة في ذلك اليوم.</p></section>`;
+}
+document.addEventListener('change',e=>{if(e.target.id==='remtime'){S.set.remTime=e.target.value;save(true);remState()}});
+
+/* ----- #11 welcome screens for new users ----- */
+let OB=0;
+function rOnb(m){
+  const pages=[
+    ['👋','أهلًا بك في Lafzo','تعلّم الإنجليزية بطريقة مختلفة: تكتب دروسًا قصيرة جملة بجملة، فتحفظ الكلمات والقواعد وأنت تكتب.'],
+    ['✍️','اكتب، ثم افرز كلماتك','بعد كل درس تفرز الكلمات الجديدة بين «أعرفها» و«أتعلمها»، ونراجع معك ما تتعلمه حتى تحفظه.'],
+    ['🎯','لنبدأ من مستواك','اختبار قصير (٢٠ سؤالًا) يحدد مستواك ويقترح عليك الدروس المناسبة. أو ابدأ من الدرس الأول مباشرة.']];
+  const p=pages[OB];
+  m.innerHTML=`<section class="onb">
+   <div class="onbtop">${OB<2?'<button class="linkb" data-act="onbskip">تخطَّ</button>':'<span></span>'}<b class="logo" dir="ltr">Lafzo</b></div>
+   <div class="onbart">${p[0]}</div><h1>${p[1]}</h1><p>${p[2]}</p>
+   <div class="onbdots">${pages.map((_,i)=>`<i class="${i===OB?'on':''}"></i>`).join('')}</div>
+   <div class="onbbtn">${OB<2?'<button class="btn primary" data-act="onbnext">التالي</button>':'<button class="btn primary" data-act="onbplace">🎯 حدّد مستواي</button><button class="btn" data-act="onbstart">ابدأ الدرس الأول</button>'}</div></section>`;
+}
+function onbDone(){S.onb=1;save(true)}
+
+/* ----- #12 about and privacy ----- */
+const APPV='1.0';
+function aboutHTML(){
+  return `<section class="set-sec"><h2><i>ℹ️</i>عن التطبيق</h2>
+   <div class="setrow"><img src="icons/icon-192.png" alt="" width="52" height="52" style="border-radius:14px" onerror="this.remove()"><span class="st"><b dir="ltr" style="text-align:right">Lafzo</b><small>الإصدار <bdi>${APPV}</bdi> · تعلّم الإنجليزية بالكتابة</small></span></div>
+   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>`;
+}
+const PRIVACY=`<div class="why">
+<p><b>آخر تحديث:</b> ١٥ ديسمبر ٢٠٢٦</p>
+<p><b>ما الذي نحفظه؟</b> تقدّمك في التعلّم فقط: الدروس التي أنهيتها، الكلمات التي فرزتها، إحصائياتك وإعداداتك.</p>
+<p><b>أين يُحفظ؟</b> على جهازك. وإذا سجّلت الدخول بحساب Google يُحفظ أيضًا في قاعدة بيانات Firebase (Google) ليظهر على أجهزتك الأخرى. لا يستطيع أي مستخدم آخر قراءة بياناتك.</p>
+<p><b>تسجيل الدخول:</b> نستخدم اسمك وبريدك من Google لربط تقدّمك بحسابك فقط، ولا نرسل لك رسائل ولا نشاركها مع أحد.</p>
+<p><b>لوحة المتصدرين:</b> اختيارية. إذا انضممت يظهر اسمك الأول ونقاط الأسبوع للمستخدمين المسجّلين، ويمكنك الخروج منها في أي وقت.</p>
+<p><b>لا إعلانات ولا تتبّع:</b> لا نستخدم أدوات إعلانات أو تتبّع، ولا نبيع أي بيانات.</p>
+<p><b>حذف بياناتك:</b> من «الحساب ← بياناتك ← مسح تقدّمي» يُحذف تقدّمك من جهازك ومن حسابك.</p>
+<p><b>الأطفال:</b> التطبيق تعليمي ومناسب لكل الأعمار، ولا نجمع بيانات إضافية عن أي مستخدم.</p></div>`;
+const ABOUT=`<div class="why"><p>Lafzo تطبيق لتعلّم الإنجليزية للمتحدثين بالعربية.</p><p>• دروس قصيرة تكتبها جملة بجملة، من A1 إلى C1.</p><p>• فرز الكلمات بين «أعرفها» و«أتعلمها» ومراجعتها باختبارات.</p><p>• شرح قاعدة كل جملة، وتمارين، واختبار تحديد المستوى، وشهادات نهاية كل مستوى.</p><p>• يعمل بدون إنترنت بعد تثبيته.</p></div>`;
+
+/* ----- #6 weekly leaderboard ----- */
+function weekXP(){
+  const t0=+weekStart();let x=0;
+  for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];if(!v)continue;x+=(v.sents||0)*2+(v.sorted||0)+(v.quiz||0)+(v.ex||0)*2+(v.pron||0)*2+(v.blitz||0)*5+(v.conf||0)*5}
+  x+=LESSONS.filter(l=>S.done[l.id]&&S.done[l.id].at>=t0).length*20;return x;
+}
+let LB=null;
+function lbHTML(){
+  if(window.claude)return '';
+  if(!ACC.user)return `<section class="card2 sec"><h3>🏆 متصدرو الأسبوع</h3><p class="hintp">سجّل الدخول من صفحة «الحساب» لتنافس المتعلّمين الآخرين على نقاط هذا الأسبوع.</p></section>`;
+  if(!S.lbOn)return `<section class="card2 sec"><h3>🏆 متصدرو الأسبوع</h3><p class="hintp">انضم لترى ترتيبك بين المتعلّمين. يظهر اسمك الأول ونقاط الأسبوع فقط، ويمكنك الخروج متى شئت.</p><button class="btn primary" data-act="lbjoin" style="margin-top:8px">انضم إلى المنافسة</button></section>`;
+  const me=ACC.user.uid,rows=LB&&LB.rows;
+  return `<section class="card2 sec" id="lbsec"><h3>🏆 متصدرو الأسبوع</h3><p class="hintp">نقاطك هذا الأسبوع: <b><bdi>${weekXP()}</bdi></b> · يبدأ أسبوع جديد كل أحد.</p>
+   ${!rows?'<p class="hintp">جارٍ التحميل…</p>':LB.err?'<p class="hintp">تعذّر تحميل الترتيب.</p>':!rows.length?'<p class="hintp">لا أحد بعد. كن الأول!</p>':`<ol class="lb">${rows.map((r,i)=>`<li class="${r.id===me?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:'<bdi>'+(i+1)+'</bdi>'}</span><span class="nm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}</span><b><bdi>${r.xp}</bdi></b></li>`).join('')}</ol>`}
+   <button class="linkb" data-act="lbleave" style="margin-top:8px">الخروج من المنافسة</button></section>`;
+}
+async function lbRefresh(){
+  if(!ACC.user||!S.lbOn)return;
+  try{await ACC.lbSubmit(weekXP());LB={rows:await ACC.lbTop()}}catch(e){LB={rows:[],err:1}}
+  const b=$('#lbsec');if(b&&V==='stats')b.outerHTML=lbHTML();
+}
+
 /* ----- #33 experience points and levels ----- */
 const XPT=['مبتدئ','متعلّم','مثابر','مجتهد','متقدّم','ماهر','متمكّن','خبير','أستاذ','أسطورة'];
 function xpTotal(){
@@ -3971,6 +4149,19 @@ function act(a,el){
   case 'ltabgo':learnTab=el.dataset.t||'lessons';go('learn');break;
   case 'place':P={qs:buildPlace(),i:0};go('place');break;
   case 'placeopt':placeAnswer(+el.dataset.i);break;
+  case 'lvx':LX={lv:el.dataset.v,qs:buildLvExam(el.dataset.v),i:0};go('lvx');break;
+  case 'lvxopt':lvxAnswer(+el.dataset.i);break;
+  case 'certview':certView(el.dataset.v);break;
+  case 'certname':{const v=($('#certnm').value||'').trim().slice(0,40);if(!v)break;S.name=v;const c=S.certs[el.dataset.v];if(c)c.name=v;save(true);closeSheet();setTimeout(()=>certView(el.dataset.v),250);break}
+  case 'remind':{const on=el.getAttribute('aria-checked')!=='true';remEnable(on).then(ok=>{if(ok&&V==='settings')render()});break}
+  case 'onbnext':OB++;render();break;
+  case 'onbskip':onbDone();render();break;
+  case 'onbplace':onbDone();P={qs:buildPlace(),i:0};go('place');break;
+  case 'onbstart':onbDone();openLesson(0,0);break;
+  case 'privacy':openSheet('سياسة الخصوصية',PRIVACY);break;
+  case 'about':openSheet('عن Lafzo',ABOUT);break;
+  case 'lbjoin':S.lbOn=1;save(true);LB=null;render();lbRefresh();break;
+  case 'lbleave':S.lbOn=0;save(true);ACC.lbLeave();render();break;
   case 'exstart':closeSheet();startEx(+el.dataset.i);break;
   case 'exopt':exOpt(+el.dataset.i);break;
   case 'extile':exTile(+el.dataset.k,false);break;
@@ -4133,7 +4324,10 @@ const ACC=(()=>{
   window.ACCQ=queue;
   setInterval(()=>{if(doc&&!busy&&document.visibilityState==='visible'&&V!=='lesson'&&V!=='quiz')pull()},60000);
   addEventListener('pagehide',()=>{if(doc&&pushT){clearTimeout(pushT);push()}});
-  return{init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
+  async function lbSubmit(xp){if(!fb||!user)return;const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20);await fb.firestore().doc('leaderboard/'+weekKey()+'/users/'+user.uid).set({name:n,xp,t:Date.now()})}
+  async function lbTop(){const q=await fb.firestore().collection('leaderboard/'+weekKey()+'/users').orderBy('xp','desc').limit(20).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
+  async function lbLeave(){try{if(fb&&user)await fb.firestore().doc('leaderboard/'+weekKey()+'/users/'+user.uid).delete()}catch(e){}}
+  return{get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
 /* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */
