@@ -325,7 +325,14 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .lvh{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:600;text-align:start}
 .lvh i{font-style:normal;color:var(--mute)}
 .qin{width:100%;min-height:56px;margin-top:14px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 1.5rem var(--en);text-align:left}
-.set-sec{margin-top:26px}
+.set-sec{margin-top:16px;padding:6px 16px 16px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.set-sec h2{display:flex;align-items:center;gap:10px;font-size:1rem!important;font-weight:700!important;color:var(--ink)!important;margin:6px 0 4px!important;padding:8px 0}
+.set-sec h2 i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent-soft);font-style:normal;font-size:1rem}
+.set-sec .sw:last-child{border-bottom:none}
+.set-sec .acc-card{background:var(--bg)}
+.setrow{display:flex;align-items:center;gap:12px;padding:6px 0}
+.lvbadge{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;font:700 1.1rem var(--en);flex:none}
+.setrow .st{display:grid;gap:2px}.setrow small{color:var(--mute);font-size:.85rem}
 .set-sec h2{font-size:1.05rem;font-weight:600;color:var(--mute);margin-bottom:4px}
 .toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translate(-50%,-14px);z-index:1000;max-width:min(92vw,460px);padding:10px 16px;border-radius:14px;font-size:.95rem;font-weight:600;line-height:1.5;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;box-shadow:var(--shadow);background:var(--surface);color:var(--fg);border:1px solid var(--line)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -2561,18 +2568,21 @@ function rSettings(m){
   rstArmed=false;
   m.innerHTML=`<header class="top"><h1 class="pg">الإعدادات</h1></header>
   <section class="set-sec" id="accsec">${ACC.html()}</section>
-  <section class="set-sec"><h2>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
+  <section class="set-sec"><h2><i>🎯</i>مستواك</h2>
+   <div class="setrow"><span class="lvbadge" dir="ltr">${S.placed?S.placed.lv:'—'}</span><span class="st"><b>${S.placed?'مستواك الحالي '+S.placed.lv:'لم تحدد مستواك بعد'}</b><small>${S.placed?'آخر اختبار: '+new Date(S.placed.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'اختبار من ٢٠ سؤالًا في القواعد والمفردات'}</small></span></div>
+   <button class="btn primary" data-act="place" style="width:100%;margin-top:10px">${S.placed?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى'}</button></section>
+  <section class="set-sec"><h2><i>⌨️</i>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
    <div class="lab">لهجة النطق</div>${accentSeg()}</section>
-  <section class="set-sec"><h2>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
+  <section class="set-sec"><h2><i>🗂️</i>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
    <div class="lab">مستوى الكلمات في البطاقات</div>
    <div class="seg">${[[1,'سهل'],[2,'متوسط'],[3,'صعب']].map(([v,t])=>`<button data-act="level" data-v="${v}" aria-pressed="${S.threshold===v}">${t}</button>`).join('')}</div>
    <p class="hintp">كلما ارتفع المستوى قلّت الكلمات البسيطة التي تظهر في البطاقات.</p>
    <div class="lab">أقصى عدد للبطاقات بعد كل درس</div>
    ${numSeg('cards',[4,6,8],S.set.cardsMax||8,1,30)}</section>
-  <section class="set-sec"><h2>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الجمل في اليوم</div>
+  <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الجمل في اليوم</div>
    ${numSeg('goal',[10,20,30,40],S.set.goal||10,1,300)}</section>
-  <section class="set-sec"><h2>المظهر</h2>${themeSeg()}</section>
-  <section class="set-sec"><h2>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button></section>`;
+  <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
+  <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button></section>`;
 }
 
 /* ---------- lesson (typing) ---------- */
@@ -4074,7 +4084,7 @@ const ACC=(()=>{
     addEventListener('online',()=>{if(state==='err')push()});
   }
   function html(){
-    const h='<h2>الحفظ</h2>';
+    const h='<h2><i>👤</i>الحساب والحفظ</h2>';
     if(state==='local')return h+'<p class="hintp">تقدمك محفوظ في هذا المتصفح فقط. افتح الصفحة من رابطها على Claude ليُحفظ في حسابك ويظهر على كل أجهزتك.</p>';
     if(state==='wait')return h+'<p class="hintp">جارٍ الاتصال بحسابك…</p>';
     if(state==='out')return h+`<p class="hintp">تقدمك محفوظ في هذا الجهاز فقط. سجّل الدخول ليُحفظ في حسابك ويظهر على كل أجهزتك، ولا يضيع لو حذفت التطبيق.</p>
