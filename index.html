@@ -419,6 +419,29 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .slowsay{background:var(--accent-soft)!important;border-radius:6px;transition:background .2s}
 .certcta{border:1px solid #c8a64b;background:linear-gradient(135deg,#fffaf0,#f6efd9)}[data-theme="dark"] .certcta{background:#2a2515}
 .certlist{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.certb{display:grid;gap:2px;padding:10px 16px;border-radius:14px;border:1px solid #c8a64b;background:var(--surface)}.certb b{font:800 1.3rem var(--en);color:#a17d1e}.certb span{font-size:.78rem;color:var(--mute)}
+.lbx{margin-top:14px;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.lbhd{display:flex;gap:12px;align-items:center;padding:16px 16px 14px;background:linear-gradient(135deg,#f59e0b,#d97706 55%,#b45309);color:#fff}
+.lbhd h3{margin:0;font-size:1.1rem;color:#fff}.lbhd p{margin:2px 0 0;font-size:.82rem;opacity:.92}
+.lbtr{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:1.5rem}
+.lbme{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(135deg,#f59e0b,#b45309);color:#fff;padding:0 12px 14px;gap:8px}
+.lbme div{background:rgba(255,255,255,.18);border-radius:12px;padding:8px;text-align:center}.lbme span{display:block;font-size:.72rem;opacity:.9}.lbme b{font-size:1.1rem}
+.lbbody{padding:14px 14px 12px;display:grid;gap:10px}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;direction:ltr;margin-top:8px}
+.pd{text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0}
+.pav{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.25rem;color:#fff;background:#94a3b8;border:3px solid #cbd5e1}
+.pd.p1 .pav{width:68px;height:68px;font-size:1.6rem;background:linear-gradient(135deg,#fbbf24,#d97706);border-color:#fde68a;box-shadow:0 0 0 4px rgba(251,191,36,.25),0 8px 20px rgba(217,119,6,.35)}
+.pd.p3 .pav{background:linear-gradient(135deg,#d97757,#9a3412);border-color:#fed7aa}.pd.p2 .pav{background:linear-gradient(135deg,#cbd5e1,#64748b)}
+.pav em{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.7rem;background:#111827;color:#fff;border-radius:99px;padding:0 7px;line-height:1.5}
+.crown{position:absolute;top:-22px;font-size:1.3rem}
+.pnm{margin-top:12px;font-size:.85rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl}.pxp{font-size:.75rem;color:var(--muted,#6b7280)}
+.pst{width:100%;margin-top:6px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,rgba(148,163,184,.35),rgba(148,163,184,.12))}
+.pd.p1 .pst{height:64px;background:linear-gradient(180deg,rgba(251,191,36,.45),rgba(251,191,36,.12))}.pd.p2 .pst{height:44px}.pd.p3 .pst{height:30px;background:linear-gradient(180deg,rgba(217,119,87,.4),rgba(217,119,87,.1))}
+.pd.me .pnm{color:#d97706}
+.lbx .lb{margin:0}.lbx .lb li{grid-template-columns:28px 32px 1fr auto}
+.lbx .lb .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(148,163,184,.25);font-weight:700;font-size:.85rem}
+.lbemp{text-align:center;padding:10px 0}.lbemp b{display:block;margin-bottom:4px}
+.lbsk{display:grid;gap:8px}.lbsk i{height:40px;border-radius:12px;background:linear-gradient(90deg,rgba(148,163,184,.15),rgba(148,163,184,.3),rgba(148,163,184,.15));background-size:200% 100%;animation:lbsh 1.2s infinite}
+@keyframes lbsh{to{background-position:-200% 0}}
 .lb{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.lb li{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--surface2)}.lb li.me{background:var(--accent-soft);font-weight:700}.lb .rk{text-align:center}.lb b{font:700 1rem var(--en)}
 .onb{min-height:calc(100dvh - 40px);display:grid;grid-template-rows:auto 1fr auto auto auto auto;gap:14px;text-align:center;padding:10px 4px 24px}
 .onbtop{display:flex;justify-content:space-between;align-items:center}.onbtop .logo{font:800 1.4rem var(--en);color:var(--accent)}
@@ -3038,6 +3061,7 @@ function rStats(m){
   const targets=[...new Set(LESSONS.flatMap(l=>l.focus))],tk=targets.filter(w=>S.boxes[w]==='know').length;
   const doneN=LESSONS.filter(l=>S.done[l.id]).length,week=days.reduce((a,d)=>a+d.n,0),td=days[6];
   m.innerHTML=`<header class="top"><h1 class="pg">الإحصائيات</h1></header>
+  ${lbHTML()}
   <div class="tiles" style="margin-top:14px">
    <div class="tile"><b>${sum('sents')}</b><span>جمل مكتوبة</span></div>
    <div class="tile"><b><bdi>${acc}</bdi></b><span>دقة الكتابة</span></div>
@@ -3052,7 +3076,6 @@ function rStats(m){
    <div class="stackbar" role="img" aria-label="أعرفها ${c.k} وأتعلمها ${c.l}"><i class="k" style="width:${tot?c.k/tot*100:0}%"></i><i class="l" style="width:${tot?c.l/tot*100:0}%"></i></div>
    <div class="legend"><span><i style="background:var(--accent)"></i>أعرفها <bdi>${c.k}</bdi></span><span><i style="background:var(--warn)"></i>أتعلمها <bdi>${c.l}</bdi></span></div>
    <p class="hintp" style="margin-top:12px">عرفت <bdi>${tk}</bdi> من <bdi>${targets.length}</bdi> كلمة مستهدفة في الدروس.</p></section>
-  ${lbHTML()}
   ${certsHTML()}
   ${xpHTML()}
   ${heatHTML()}
@@ -4504,14 +4527,28 @@ function weekXP(){
   x+=LESSONS.filter(l=>S.done[l.id]&&S.done[l.id].at>=t0).length*20;return x;
 }
 let LB=null;
+function lbLeft(){const e=weekStart();e.setDate(e.getDate()+7);const h=Math.max(0,Math.round((e-Date.now())/36e5)),d=Math.floor(h/24);return d?`${d} ${d===1?'يوم':d===2?'يومان':d<=10?'أيام':'يومًا'}`:`${h} ساعة`}
+function lbAv(n){n=(n||'م').trim();return esc(n.charAt(0).toUpperCase())}
 function lbHTML(){
   if(window.claude)return '';
-  if(!ACC.user)return `<section class="card2 sec"><h3>🏆 متصدرو الأسبوع</h3><p class="hintp">سجّل الدخول من صفحة «الحساب» لتنافس المتعلّمين الآخرين على نقاط هذا الأسبوع.</p></section>`;
-  if(!S.lbOn)return `<section class="card2 sec"><h3>🏆 متصدرو الأسبوع</h3><p class="hintp">انضم لترى ترتيبك بين المتعلّمين. يظهر اسمك الأول ونقاط الأسبوع فقط، ويمكنك الخروج متى شئت.</p><button class="btn primary" data-act="lbjoin" style="margin-top:8px">انضم إلى المنافسة</button></section>`;
-  const me=ACC.user.uid,rows=LB&&LB.rows;
-  return `<section class="card2 sec" id="lbsec"><h3>🏆 متصدرو الأسبوع</h3><p class="hintp">نقاطك هذا الأسبوع: <b><bdi>${weekXP()}</bdi></b> · يبدأ أسبوع جديد كل أحد.</p>
-   ${!rows?'<p class="hintp">جارٍ التحميل…</p>':LB.err?'<p class="hintp">تعذّر تحميل الترتيب.</p>':!rows.length?'<p class="hintp">لا أحد بعد. كن الأول!</p>':`<ol class="lb">${rows.map((r,i)=>`<li class="${r.id===me?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:'<bdi>'+(i+1)+'</bdi>'}</span><span class="nm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}</span><b><bdi>${r.xp}</bdi></b></li>`).join('')}</ol>`}
-   <button class="linkb" data-act="lbleave" style="margin-top:8px">الخروج من المنافسة</button></section>`;
+  const hd=sub=>`<div class="lbhd"><div class="lbtr">🏆</div><div><h3>متصدرو الأسبوع</h3><p>${sub}</p></div></div>`;
+  if(!ACC.user)return `<section class="lbx" id="lbsec">${hd('نافس المتعلّمين على نقاط هذا الأسبوع')}<div class="lbbody"><p class="hintp">سجّل الدخول من صفحة «الحساب» لتدخل المنافسة.</p><button class="btn primary" data-act="nav" data-v="settings">تسجيل الدخول</button></div></section>`;
+  if(!S.lbOn)return `<section class="lbx" id="lbsec">${hd('نافس المتعلّمين على نقاط هذا الأسبوع')}<div class="lbbody"><p class="hintp">يظهر اسمك الأول ونقاط الأسبوع فقط، ويمكنك الخروج متى شئت.</p><button class="btn primary" data-act="lbjoin">انضم إلى المنافسة</button></div></section>`;
+  const me=ACC.user.uid,rows=LB&&LB.rows,wx=weekXP();
+  const myI=rows?rows.findIndex(r=>r.id===me):-1;
+  let body;
+  if(!rows)body=`<div class="lbsk"><i></i><i></i><i></i></div>`;
+  else if(LB.err)body=`<div class="lbemp"><b>تعذّر تحميل الترتيب</b><p class="hintp">تحقّق من الاتصال ثم أعد المحاولة.</p><button class="btn" data-act="lbretry">إعادة المحاولة</button></div>`;
+  else if(!rows.length)body=`<div class="lbemp"><b>لا أحد بعد</b><p class="hintp">كن أول المتصدرين هذا الأسبوع!</p></div>`;
+  else{
+    const pod=[1,0,2].filter(i=>rows[i]).map(i=>{const r=rows[i];return `<div class="pd p${i+1}${r.id===me?' me':''}"><div class="pav">${i===0?'<span class="crown">👑</span>':''}${lbAv(r.name)}<em>${i+1}</em></div><b class="pnm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}</b><span class="pxp"><bdi>${r.xp}</bdi> نقطة</span><div class="pst"></div></div>`}).join('');
+    const rest=rows.slice(3).map((r,j)=>`<li class="${r.id===me?'me':''}"><span class="rk"><bdi>${j+4}</bdi></span><span class="av">${lbAv(r.name)}</span><span class="nm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}</span><b><bdi>${r.xp}</bdi></b></li>`).join('');
+    body=`<div class="podium">${pod}</div>${rest?`<ol class="lb">${rest}</ol>`:''}`;
+  }
+  const gap=rows&&!LB.err&&rows.length&&myI>0?rows[myI-1].xp-rows[myI].xp+1:0;
+  return `<section class="lbx" id="lbsec">${hd(`ينتهي الأسبوع بعد ${lbLeft()}`)}
+   <div class="lbme"><div><span>ترتيبك</span><b>${myI>=0?'#<bdi>'+(myI+1)+'</bdi>':'—'}</b></div><div><span>نقاطك</span><b><bdi>${wx}</bdi></b></div><div><span>${myI===0?'أنت المتصدر':'للتقدّم'}</span><b>${myI===0?'🥇':gap?'+<bdi>'+gap+'</bdi>':'—'}</b></div></div>
+   <div class="lbbody">${body}<button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div></section>`;
 }
 async function lbRefresh(){
   if(!ACC.user||!S.lbOn)return;
@@ -4700,6 +4737,7 @@ function act(a,el){
   case 'privacy':openSheet('سياسة الخصوصية',PRIVACY);break;
   case 'about':openSheet('عن Lafzo',ABOUT);break;
   case 'lbjoin':S.lbOn=1;save(true);LB=null;render();lbRefresh();break;
+  case 'lbretry':LB=null;render();lbRefresh();break;
   case 'lbleave':S.lbOn=0;save(true);ACC.lbLeave();render();break;
   case 'exstart':closeSheet();startEx(+el.dataset.i);break;
   case 'exopt':exOpt(+el.dataset.i);break;
