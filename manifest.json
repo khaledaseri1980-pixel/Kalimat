@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "لفظو - تعلّم الإنجليزية",
-  "short_name": "لفظو",
-  "description": "تعلّم الإنجليزية بكتابة دروس قصيرة جملة بجملة.",
+  "name": "Lafzo",
+  "short_name": "Lafzo",
+  "description": "Learn English by typing short lessons, sentence by sentence.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
