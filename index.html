@@ -341,6 +341,7 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .set-sec .numin.on{background:color-mix(in srgb,var(--surface) 75%,#fff 25%);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .set-sec .hintp{font-size:.85rem}
 .set-sec .acc-card{background:var(--bg)}
+.isteps{margin:6px 0 10px;padding-inline-start:22px;display:grid;gap:10px;line-height:1.7}
 .setrow{display:flex;align-items:center;gap:12px;padding:6px 0}
 .lvbadge{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;font:700 1.1rem var(--en);flex:none}
 .setrow .st{display:grid;gap:2px}.setrow small{color:var(--mute);font-size:.85rem}
@@ -4036,12 +4037,16 @@ const INST=(()=>{
   addEventListener('appinstalled',()=>{ev=null;const b=$('#instsec');if(b)b.remove();FX.good(null,{msg:'تم تثبيت Lafzo 🎉'})});
   function html(){
     if(standalone()||window.claude||!/^https?:$/.test(location.protocol))return '';
-    const how=ev?'':ios()?'<p class="hintp">في Safari اضغط زر المشاركة <b>⬆️</b> ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>':'<p class="hintp">من قائمة المتصفح <b>⋮</b> اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>';
     return `<section class="set-sec" id="instsec"><h2><i>📲</i>ثبّت Lafzo على جهازك</h2>
-     <p class="hintp">افتحه من أيقونته مثل أي تطبيق، بشاشة كاملة، ويعمل حتى بدون إنترنت.</p>${how}
-     ${ev?'<button class="btn primary" data-act="install" style="width:100%;margin-top:10px">ثبّت التطبيق</button>':''}</section>`;
+     <p class="hintp">افتحه من أيقونته مثل أي تطبيق، بشاشة كاملة، ويعمل حتى بدون إنترنت.</p>
+     <button class="btn primary" data-act="install" style="width:100%;margin-top:10px">📲 ثبّت التطبيق</button></section>`;
   }
-  async function go(){if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;const b=$('#instsec');if(b)b.outerHTML=html()}
+  function steps(){
+    const st=ios()?['اضغط زر المشاركة <b>⬆️</b> أسفل Safari.','اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.','اضغط <b>«إضافة»</b>.']
+      :['اضغط قائمة المتصفح <b>⋮</b> في الأعلى.','اختر <b>«التثبيت وإنشاء اختصار»</b> أو <b>«تثبيت التطبيق»</b>.','اضغط <b>«تثبيت»</b>، وستظهر أيقونة Lafzo على شاشتك.'];
+    openSheet('تثبيت Lafzo',`<ol class="isteps">${st.map(x=>`<li>${x}</li>`).join('')}</ol><p class="hintp">متصفحك لا يسمح للموقع بفتح نافذة التثبيت مباشرة، لذا يتم من قائمته في خطوتين.</p>`);
+  }
+  async function go(){if(!ev){steps();return}ev.prompt();try{await ev.userChoice}catch(e){}ev=null;const b=$('#instsec');if(b)b.outerHTML=html()}
   return{html,go};
 })();
 const ACC=(()=>{
