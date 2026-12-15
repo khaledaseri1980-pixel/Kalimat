@@ -3515,7 +3515,7 @@ A2:[['I ___ TV when the phone rang.','was watching',['watched','was watching','a
 B1:[['If I ___ more time, I would learn Spanish.','had',['have','had','will have','would have']],['The bridge ___ in 1990.','was built',['built','was built','has built','is building']],["I'm not used to ___ up so early.",'getting',['get','got','getting','be get']],['She asked me where I ___.','lived',['live','lived','do live','did live']],['You ___ tell anyone. It is a secret.',"mustn't",["mustn't","don't have to","needn't","couldn't"]],['The man ___ car was stolen called the police.','whose',['who','whose','which','that']],["I've been waiting ___ two hours.",'for',['since','for','during','while']],['By next year, I ___ my degree.','will have finished',['finish','will finish','will have finished','am finishing']]],
 B2:[['By the time we arrived, the film ___.','had already started',['already started','has already started','had already started','was already starting']],['I wish I ___ that email yesterday.',"hadn't sent",["didn't send","hadn't sent","wouldn't send","haven't sent"]],['___ the heavy traffic, we arrived on time.','Despite',['Although','Despite','However','Even']],['The report needs ___ before Friday.','to be finished',['finish','to finish','to be finished','finishing it']],['He denied ___ the window.','breaking',['to break','breaking','break','that broke']],['She ___ have left already; her coat is gone.','must',['must','can','should','would']],["If he hadn't missed the bus, he ___ late.","wouldn't have been",["wouldn't be","won't be","wouldn't have been","hadn't been"]],['I had my car ___ last week.','repaired',['repair','repaired','to repair','repairing']]],
 C1:[['Not only ___ late, but he also forgot the documents.','did he arrive',['he arrived','did he arrive','he did arrive','arrived he']],['___ I known about the problem, I would have helped.','Had',['If','Had','Should','Were']],['The proposal was rejected, ___ surprised no one.','which',['that','what','which','it']],['Little ___ that they were being watched.','did they know',['they knew','did they know','they did know','knew they']],['___ the weather improve, the match will go ahead.','Should',['Should','Would','Unless','Had']],['It is high time we ___ a decision.','made',['make','made','will make','have made']],['She insisted that he ___ present at the meeting.','be',['is','be','was','will be']],['Rarely ___ such a talented young player.','have I seen',['I have seen','have I seen','I saw','did I saw']]]};
-const PSEC=[['v','المفردات','📖',8],['g','القواعد','✍️',10],['l','الاستماع','🎧',6]];
+const PSEC=[['v','المفردات','📖',12],['g','القواعد','✍️',12],['l','الاستماع','🎧',6]];
 const OXBY={};Object.entries(OX).forEach(([w,l])=>{const d=DICT[w];if(!d||!/^[a-z]{3,}$/.test(w)||!/اسم|فعل|صفة|ظرف/.test(d[2]||''))return;(OXBY[l]||(OXBY[l]=[])).push(w)});
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function pq(kind,li){
@@ -3523,21 +3523,24 @@ function pq(kind,li){
   if(kind==='g'){const pool=GBANK[lv].filter(q=>!used.has(q[0]));const [pr,ans,opts]=pick(pool.length?pool:GBANK[lv]);used.add(pr);return{kind,lv,li,prompt:pr,ans,opts:shuffle(opts.slice())}}
   const pool=OXBY[lv].filter(w=>!used.has(w));const w=pick(pool);used.add(w);
   const dis=new Set();let guard=0;
-  while(dis.size<3&&guard++<200){const x=pick(OXBY[lv]);if(x===w)continue;if(kind==='v'){const m=DICT[x][0];if(m!==DICT[w][0]&&(DICT[x][2]===DICT[w][2]||guard>80))dis.add(m)}else if(x[0]===w[0]||guard>60)dis.add(x)}
+  while(dis.size<3&&guard++<200){const x=pick(OXBY[lv]);if(x===w)continue;if(kind==='v'){const m=DICT[x][0];if(m!==DICT[w][0]&&(DICT[x][2]===DICT[w][2]||guard>80))dis.add(m)}else if(x.slice(0,2)===w.slice(0,2)||(guard>100&&x[0]===w[0])||guard>170)dis.add(x)}
   return kind==='v'?{kind,lv,li,prompt:w,ans:DICT[w][0],opts:shuffle([DICT[w][0],...dis])}:{kind,lv,li,prompt:w,ans:w,opts:shuffle([w,...dis])};
 }
-function newPlace(){P={a:1.5,step:1,n:0,sec:0,k:0,used:new Set(),log:[],cur:null,intro:true};return P}
+function newPlace(){P={a:1,st:0,n:0,sec:0,k:0,used:new Set(),log:[],cur:null,intro:true};return P}
 function nextPQ(){
   const s=PSEC[P.sec];if(!s)return null;
-  P.cur=pq(s[0],Math.max(0,Math.min(4,Math.round(P.a))));const c=P.cur;if(c.kind==='l')setTimeout(()=>{if(P&&P.cur===c)say(c.prompt,.9)},250);return c;
+  P.cur=pq(s[0],P.a);const c=P.cur;if(c.kind==='l')setTimeout(()=>{if(P&&P.cur===c)say(c.prompt,.9)},250);return c;
 }
 function placeLevel(){
-  const est=k=>{const L=P.log.filter(q=>!k||q.kind===k);if(!L.length)return 0;
-    let best=0;LVO.forEach((lv,i)=>{const t=L.filter(q=>q.li===i);if(t.length&&t.filter(q=>q.ok).length/t.length>=.6)best=Math.max(best,i+.0)});
-    const tail=L.slice(-4).map(q=>q.ok?q.li+.5:q.li-.5);const t=tail.reduce((a,b)=>a+b,0)/tail.length;return Math.max(0,Math.min(4,(best+t)/2))};
-  const all=Math.max(0,Math.min(4,Math.round((P.a+est())/2-.01)));
-  const sk={v:est('v'),g:est('g'),l:est('l')};
-  const vlev=P.log.filter(q=>q.kind==='v');const N={A1:870,A2:780,B1:690,B2:1300,C1:1300};let vs=0;LVO.forEach((lv,i)=>{const t=vlev.filter(q=>q.li===i);const r=t.length?t.filter(q=>q.ok).length/t.length:(i<=all?.85:.15);vs+=N[lv]*r});
+  /* a level counts as passed when it was asked at least twice and the guess-corrected score is at least 60% */
+  const lvOf=L=>{let best=-1;LVO.forEach((lv,i)=>{const t=L.filter(q=>q.li===i);if(t.length<2)return;const c=t.filter(q=>q.ok).length,w=t.filter(q=>!q.ok&&q.picked>=0).length;if((c-w/3)/t.length>=.6)best=i});
+    if(best<0){const a1=L.filter(q=>q.li===0);best=0;void a1}return best};
+  const main=P.log.filter(q=>q.kind!=='l');
+  let all=lvOf(main);
+  const fails=i=>{const t=main.filter(q=>q.li===i);return t.length>=2&&t.filter(q=>q.ok).length/t.length<.5};
+  for(let i=0;i<all;i++)if(fails(i)){all=i;break}
+  const sk={v:lvOf(P.log.filter(q=>q.kind==='v')),g:lvOf(P.log.filter(q=>q.kind==='g')),l:lvOf(P.log.filter(q=>q.kind==='l'))};
+  const vlev=P.log.filter(q=>q.kind==='v');const N={A1:870,A2:780,B1:690,B2:1300,C1:1300};let vs=0;LVO.forEach((lv,i)=>{const t=vlev.filter(q=>q.li===i);const r=t.length?Math.max(0,(t.filter(q=>q.ok).length-t.filter(q=>!q.ok&&q.picked>=0).length/3)/t.length):(i<=all?.8:.05);vs+=N[lv]*r});
   return{lv:LVO[all],sk,vs:Math.round(vs/50)*50,ok:P.log.filter(q=>q.ok).length,n:P.log.length};
 }
 function firstAtLevel(lv){const k=LVO.indexOf(lv);let i=LESSONS.findIndex(l=>lvIdx(l)===k&&!S.done[l.id]);if(i<0)i=LESSONS.findIndex(l=>lvIdx(l)>=k&&!S.done[l.id]);return i<0?nextLessonIdx():i}
@@ -3547,7 +3550,7 @@ function rPlace(m){
   if(P.intro){
     m.innerHTML=`${head}<section class="pintro"><div class="pi-badge">🎯</div><h2>اختبر مستواك في الإنجليزية</h2><p class="hintp">اختبار تكيّفي: تصعب الأسئلة إذا أجبت صحيحًا وتسهل إذا أخطأت، حتى نصل إلى مستواك الحقيقي على مقياس CEFR من A1 إلى C1. الكلمات مأخوذة من قائمة أكسفورد ٥٠٠٠.</p>
      <div class="psecs">${PSEC.map(([k,t,ic,n])=>`<div class="psec"><span>${ic}</span><b>${t}</b><small><bdi>${n}</bdi> أسئلة</small></div>`).join('')}</div>
-     <ul class="ptips"><li>نحو ١٠ دقائق، بلا مؤقّت.</li><li>اختر «لا أعرف» بدل التخمين لنتيجة أدق.</li><li>في الاستماع شغّل الصوت.</li></ul>
+     <ul class="ptips"><li>نحو ١٢ دقيقة، بلا مؤقّت.</li><li>اختر «لا أعرف» بدل التخمين لنتيجة أدق.</li><li>في الاستماع شغّل الصوت.</li></ul>
      <button class="btn primary" data-act="pstart" style="width:100%">ابدأ الاختبار</button></section>`;return}
   if(P.done){
     if(!P.saved){P.saved=true;P.res=placeLevel();S.placed={lv:P.res.lv,t:Date.now(),sk:P.res.sk,vs:P.res.vs};LVO.forEach(k=>openLv[k]=k===P.res.lv);save()}
@@ -3574,9 +3577,9 @@ function rPlace(m){
 function placeAnswer(i){
   const q=P.cur;if(!q||q.picked!==undefined)return;
   q.picked=i;q.ok=i>=0&&q.opts[i]===q.ans;P.log.push(q);
-  P.a=Math.max(0,Math.min(4,P.a+(q.ok?P.step:-P.step)));P.step=Math.max(.35,P.step*.8);
+  if(q.ok){P.st++;if(P.st>=2){P.a=Math.min(4,P.a+1);P.st=0}}else{P.a=Math.max(0,P.a-1);P.st=0}
   const b=i>=0?$$('#opts .opt')[i]:$('#opts .idk');if(b)b.classList.add('sel');
-  P.n++;P.k++;if(P.k>=PSEC[P.sec][3]){P.sec++;P.k=0;if(P.sec<PSEC.length){P.a=Math.max(0,P.a-.5);P.step=.8}}
+  P.n++;P.k++;if(P.k>=PSEC[P.sec][3]){P.sec++;P.k=0;if(P.sec<PSEC.length){P.a=Math.max(0,P.a-1);P.st=0}}
   if(P.sec>=PSEC.length)P.done=true;
   P.cur=null;setTimeout(()=>{if(V==='place')render()},280);
 }
