@@ -2219,7 +2219,7 @@ const WHYD={"I really want to learn English now.":"• المضارع البسي
 function explain(){
   const les=LESSONS[L.li],s=les.s[T.done?L.si-1:L.si]||les.s[L.si];if(!s)return;
   const t=WHYD[s[0]];
-  openSheet('لماذا؟ قاعدة الجملة',`<p class="en" dir="ltr" style="font-weight:600">${esc(s[0])}</p><p class="hintp">${esc(s[1])}</p><div class="why" id="why"></div>`);
+  openSheet('قاعدة الجملة',`<p class="en" dir="ltr" style="font-weight:600">${esc(s[0])}</p><p class="hintp">${esc(s[1])}</p><div class="why" id="why"></div>`);
   const box=$('#why');if(t)whyText(box,t);else box.innerHTML='<p class="hintp">لا يوجد شرح لهذه الجملة بعد.</p>';
 }
 /* ----- #2 new stories written by Claude ----- */
@@ -2601,7 +2601,7 @@ function rLesson(m){
   <div class="toolbar">
    <button class="icon" data-act="sents" aria-label="قائمة الجمل">${I.list}</button>
    <button class="chip" data-act="full">النص كاملًا ${I.book}</button>
-   <button class="chip" data-act="why" aria-label="اشرح قاعدة الجملة">لماذا؟</button>
+   <button class="chip" data-act="why" aria-label="قاعدة الجملة">القاعدة</button>
    <button class="icon play" data-act="play" aria-label="استمع للجملة">${I.play}</button>
    <button class="icon" data-act="pron" aria-label="تمرين النطق" title="تمرين النطق" ${MIC?'':'hidden'}>${I.mic}</button>
    <button class="icon" data-act="settings" aria-label="الإعدادات">${I.set}</button></div>
