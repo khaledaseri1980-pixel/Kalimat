@@ -4044,7 +4044,7 @@ const INST=(()=>{
   function steps(){
     const st=ios()?['اضغط زر المشاركة <b>⬆️</b> أسفل Safari.','اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.','اضغط <b>«إضافة»</b>.']
       :['اضغط قائمة المتصفح <b>⋮</b> في الأعلى.','اختر <b>«التثبيت وإنشاء اختصار»</b> أو <b>«تثبيت التطبيق»</b>.','اضغط <b>«تثبيت»</b>، وستظهر أيقونة Lafzo على شاشتك.'];
-    openSheet('تثبيت Lafzo',`<ol class="isteps">${st.map(x=>`<li>${x}</li>`).join('')}</ol><p class="hintp">متصفحك لا يسمح للموقع بفتح نافذة التثبيت مباشرة، لذا يتم من قائمته في خطوتين.</p>`);
+    openSheet('تثبيت Lafzo',`<ol class="isteps">${st.map(x=>`<li>${x}</li>`).join('')}</ol>${ios()?'':'<div class="note small">💡 إذا كان الموقع مفتوحًا داخل تطبيق آخر (في أعلاه زر ✕)، اختر أولًا من القائمة <b>«فتح في متصفّح Chrome»</b>، وفي Chrome يظهر زر التثبيت المباشر.</div>'}<p class="hintp">متصفحك هنا لا يسمح للموقع بفتح نافذة التثبيت مباشرة، لذا يتم من قائمته.</p>`);
   }
   async function go(){if(!ev){steps();return}ev.prompt();try{await ev.userChoice}catch(e){}ev=null;const b=$('#instsec');if(b)b.outerHTML=html()}
   return{html,go};
