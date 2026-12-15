@@ -320,6 +320,24 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .pcard{text-align:start;margin:12px 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.pcard h3{margin:0 0 8px;font-size:.95rem}
 .pskill{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;margin:8px 0;font-size:.88rem}
 .prow{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.prow b{display:block;font-size:1.4rem}.prow small{color:var(--mute);font-size:.78rem}
+.tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;padding:12px 6px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-align:center}.tstats b{display:block;font-size:1.25rem}.tstats small{color:var(--mute);font-size:.72rem}
+.tsec{font-size:1rem;margin:20px 2px 10px}
+.tmodes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tmode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;min-height:132px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-align:start;color:inherit;overflow:hidden}
+.tmode::after{content:"";position:absolute;inset:auto -30px -30px auto;width:90px;height:90px;border-radius:50%;background:var(--mc);opacity:.12}
+.tm-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:color-mix(in srgb,var(--mc) 18%,transparent)}
+.tm-t b{display:block;font-size:.95rem}.tm-t small{display:block;color:var(--mute);font-size:.75rem;line-height:1.5;margin-top:2px}
+.tm-x{position:absolute;top:12px;inset-inline-end:12px;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;color:var(--mc);background:color-mix(in srgb,var(--mc) 15%,transparent)}
+.tset{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);transition:box-shadow .3s}.tset.hl{box-shadow:0 0 0 3px var(--accent)}.tset h3{margin:0 0 4px;font-size:1rem}.tset .lab{margin:12px 0 6px;font-size:.82rem;color:var(--mute)}
+.tgo{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.fcmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:.85rem;margin:14px 2px}
+.fcard{perspective:1200px;height:330px;cursor:pointer;outline:none}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.fcard.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.fc-f .cef{position:absolute;top:16px;inset-inline-start:16px}.fc-word{font:700 2.4rem/1.2 var(--en)}.fc-f small{color:var(--mute)}.fc-f em{position:absolute;bottom:16px;font-style:normal;font-size:.78rem;color:var(--mute)}
+.fc-b{transform:rotateY(180deg);background:linear-gradient(160deg,var(--accent-soft),var(--surface))}.fc-b b{font-size:1.6rem}.fc-ex{font:500 1rem/1.5 var(--en);margin:8px 0 0}.fc-exa{color:var(--mute);margin:0;font-size:.9rem}
+.fcbar{display:flex;justify-content:center;margin:12px 0}
+.fcbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fcno{border-color:var(--warn);color:var(--warn)}.fcok{background:var(--accent);color:#fff;border-color:var(--accent)}
 .tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
 .cef{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:7px;font:700 .72rem/1 var(--en);color:#fff;background:#64748b}
 .cef.c1{background:#16a34a}.cef.c2{background:#0891b2}.cef.c3{background:#2563eb}.cef.c4{background:#7c3aed}.cef.c5{background:#db2777}
@@ -2515,7 +2533,7 @@ document.addEventListener('mousedown',e=>{
 /* ---------- navigation ---------- */
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
+function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 /* ---------- home ---------- */
 Object.assign(I,{
@@ -2605,20 +2623,61 @@ function rLearn(m){
 const openLv={};
 function lTest(m){
   const c=counts(),all=c.k+c.l,pool=testSrc==='all'?all:(testSrc==='know'?c.k:c.l);
-  const last=S.log.quizzes.slice(-3).reverse(),srcName={learn:'أتعلمها',know:'أعرفها',all:'الكل'};
-  m.innerHTML=`<section class="sec" style="margin-top:18px"><h2>اختبر كلماتك</h2>
-   <div class="lab" style="margin:0 0 6px">الكلمات المختبَرة</div>
-   <div class="seg">${[['learn','أتعلمها ('+c.l+')'],['know','أعرفها ('+c.k+')'],['all','الكل ('+all+')']].map(([v,t])=>`<button data-act="tsrc" data-v="${v}" aria-pressed="${testSrc===v}">${t}</button>`).join('')}</div>
-   <div class="lab" style="margin:14px 0 6px">نوع الاختبار</div>
-   <div class="seg seg2">${[['mean','معنى الكلمة'],['rev','الكلمة من معناها'],['type','إملاء (استمع واكتب)'],['mix','متنوع']].map(([v,t])=>`<button data-act="ttype" data-v="${v}" aria-pressed="${testType===v}">${t}</button>`).join('')}</div>
-   <div class="lab" style="margin:14px 0 6px">عدد الأسئلة</div>
-   <div class="seg seg2">${[5,10].map(n=>`<button data-act="tn" data-v="${n}" aria-pressed="${testN===n}">${n}</button>`).join('')}</div>
-   <p class="note small">${testSrc==='learn'?'أي كلمة تجيب عنها صحيحًا ٣ مرات تنتقل إلى «أعرفها».':'الإجابة الخاطئة عن كلمة من «أعرفها» تنقلها إلى «أتعلمها».'}</p>
-   <button class="btn primary" data-act="starttest" ${pool?'':'disabled'}>${I.spark} ابدأ الاختبار</button>
-   ${pool?'':'<p class="empty">لا توجد كلمات في هذا الاختيار بعد. أنهِ درسًا وافرز كلماته أولًا.</p>'}
+  const last=S.log.quizzes.slice(-3).reverse(),qs=S.log.quizzes,avg=qs.length?Math.round(qs.reduce((a,q)=>a+q.ok/q.n,0)/qs.length*100):0;
+  const best=(S.best&&S.best.blitz)||0,cn=Object.keys(S.conf||{}).length;
+  const mode=(act,ic,t,d,col,extra)=>`<button class="tmode" data-act="${act}" style="--mc:${col}"><span class="tm-ic">${ic}</span><span class="tm-t"><b>${t}</b><small>${d}</small></span>${extra?`<span class="tm-x">${extra}</span>`:''}</button>`;
+  m.innerHTML=`<div class="tstats"><div><b><bdi>${c.l}</bdi></b><small>أتعلمها</small></div><div><b><bdi>${c.k}</bdi></b><small>أعرفها</small></div><div><b><bdi>${qs.length}</bdi></b><small>اختبار</small></div><div><b><bdi>${avg}%</bdi></b><small>متوسط الدقة</small></div></div>
+  <h2 class="tsec">اختر تمرينًا</h2>
+  <div class="tmodes">
+   ${mode('fcopen','🃏','البطاقات','اقلب البطاقة وقيّم نفسك: عرفتها أم لا','#f59e0b',pool?`<bdi>${pool}</bdi> بطاقة`:'')}
+   ${mode('tquiz','🎯','اختبار الكلمات','أسئلة اختيار من متعدد أو إملاء','#16a34a','')}
+   ${mode('blitz','⏱️','تحدّي الدقيقة','اكتب أكبر عدد من الكلمات في ٦٠ ثانية','#2563eb',best?`أفضل: <bdi>${best}</bdi>`:'')}
+   ${mode('conf','🔀','الكلمات المتشابهة','make و do، say و tell، وغيرها','#7c3aed',cn?`<bdi>${cn}</bdi>/<bdi>${CONF.length}</bdi>`:'')}
+  </div>
+  <section class="tset" id="tset"><h3>⚙️ إعدادات التمرين</h3>
+   <div class="lab">الكلمات</div>
+   <div class="lseg">${[['learn','أتعلمها',c.l],['know','أعرفها',c.k],['all','الكل',all]].map(([v,t,n])=>`<button data-act="tsrc" data-v="${v}" aria-pressed="${testSrc===v}">${t} <bdi>${n}</bdi></button>`).join('')}</div>
+   <div class="lab">نوع الاختبار</div>
+   <div class="lseg lseg2">${[['mean','المعنى'],['rev','الكلمة'],['type','إملاء'],['mix','متنوع']].map(([v,t])=>`<button data-act="ttype" data-v="${v}" aria-pressed="${testType===v}">${t}</button>`).join('')}</div>
+   <div class="lab">عدد الأسئلة</div>
+   <div class="lseg">${[5,10].map(n=>`<button data-act="tn" data-v="${n}" aria-pressed="${testN===n}">${n}</button>`).join('')}</div>
+   <p class="hintp" style="margin:10px 0">${testSrc==='learn'?'أي كلمة تجيب عنها صحيحًا ٣ مرات تنتقل إلى «أعرفها».':'الإجابة الخاطئة عن كلمة من «أعرفها» تنقلها إلى «أتعلمها».'}</p>
+   ${pool?`<div class="tgo"><button class="btn primary" data-act="starttest">${I.spark} ابدأ الاختبار</button><button class="btn" data-act="fcopen">🃏 البطاقات</button></div>`:'<div class="empty emp2"><span>📭</span><b>لا كلمات هنا بعد</b><p>أنهِ درسًا وافرز كلماته، أو أضف كلمات من «القاموس».</p></div>'}
   </section>
-  ${blitzCardHTML()}${confCardHTML()}
   ${last.length?`<section class="sec"><h2>آخر الاختبارات</h2><div class="lessons">${last.map(q=>`<div class="lrow qlog"><span class="num"><bdi>${Math.round(q.ok/q.n*100)}%</bdi></span><span class="t"><b><bdi>${q.ok}</bdi> من <bdi>${q.n}</bdi></b><span>${fmtDate(q.t)} · ${srcName[q.src]||''}</span></span></div>`).join('')}</div></section>`:''}`;
+}
+/* ----- flashcards ----- */
+let FC=null;
+function fcStart(){
+  const ws=Object.keys(S.boxes).filter(w=>DICT[w]&&(testSrc==='all'||S.boxes[w]===testSrc));
+  if(!ws.length){FX.warn('لا توجد كلمات في هذا الاختيار');return}
+  FC={q:shuffle(ws).slice(0,20),i:0,flip:false,ok:0,no:0,seen:{},promoted:[],demoted:[],total:0};FC.total=FC.q.length;go('fc');
+}
+function fcEx(w){const s=WSRC[w];if(!s)return null;const l=LESSONS[s.li];const x=l&&l.s.find(t=>t[0].toLowerCase().split(/\W+/).some(y=>y===w||lemma(y)===w));return x||null}
+function rFc(m){
+  const head=`<header class="lhead"><button class="icon" data-act="ltabgo" data-t="test" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>🃏 البطاقات</span></div><span style="width:44px"></span></header>`;
+  if(FC.i>=FC.q.length){
+    const pc=Math.round(FC.ok/Math.max(1,FC.ok+FC.no)*100);
+    m.innerHTML=`${head}${band(1)}<section class="res" style="text-align:center"><div class="pi-badge">${pc>=80?'🏆':pc>=50?'👏':'💪'}</div><h2>أنهيت البطاقات!</h2>
+     <div class="pcard prow"><div><b style="color:var(--accent)"><bdi>${FC.ok}</bdi></b><small>عرفتها</small></div><div><b style="color:var(--warn)"><bdi>${FC.no}</bdi></b><small>لم أعرفها</small></div></div>
+     ${FC.promoted.length?`<p class="hintp">انتقلت إلى «أعرفها»: <b dir="ltr">${FC.promoted.map(esc).join(', ')}</b></p>`:''}${FC.demoted.length?`<p class="hintp">رجعت إلى «أتعلمها»: <b dir="ltr">${FC.demoted.map(esc).join(', ')}</b></p>`:''}
+     <div class="stack"><button class="btn primary" data-act="fcopen">جولة جديدة</button><button class="btn" data-act="ltabgo" data-t="test">رجوع</button></div></section>`;return}
+  const w=FC.q[FC.i],d=DICT[w],ex=fcEx(w),done=FC.ok+FC.no;
+  m.innerHTML=`${head}${band(done/(done+FC.q.length-FC.i))}
+   <div class="fcmeta"><span><bdi>${FC.q.length-FC.i}</bdi> متبقية</span><span>✓ <bdi>${FC.ok}</bdi> · ✗ <bdi>${FC.no}</bdi></span></div>
+   <div class="fcard${FC.flip?' flip':''}" data-act="fcflip" role="button" tabindex="0" aria-label="اقلب البطاقة"><div class="fc-in">
+    <div class="fc-f"><span class="cef c${d[3]}">${CEF[d[3]]||''}</span><b class="fc-word" dir="ltr">${esc(w)}</b>${d[1]?`<small>${esc(d[1])}</small>`:''}<em>اضغط لقلب البطاقة</em></div>
+    <div class="fc-b"><b>${esc(d[0])}</b>${d[2]?`<span class="tag">${esc(d[2])}</span>`:''}${ex?`<p dir="ltr" class="fc-ex">${esc(ex[0])}</p><p class="fc-exa">${esc(ex[1])}</p>`:''}</div>
+   </div></div>
+   <div class="fcbar"><button class="speak" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button></div>
+   ${FC.flip?`<div class="fcbtns"><button class="btn fcno" data-act="fcans" data-v="0">✗ لم أعرفها</button><button class="btn fcok" data-act="fcans" data-v="1">✓ عرفتها</button></div>`:`<div class="fcbtns"><button class="btn primary" data-act="fcflip" style="grid-column:1/-1">اقلب البطاقة</button></div>`}`;
+  if(!FC.flip&&!FC.said){FC.said=1;setTimeout(()=>{if(V==='fc')say(w)},200)}
+}
+function fcAns(ok){
+  const w=FC.q[FC.i],was=S.boxes[w];S.rev[w]=dayKey();
+  if(ok){if(!FC.seen[w]){FC.ok++;if(was==='learn'){S.streak[w]=(S.streak[w]||0)+1;if(S.streak[w]>=3){S.boxes[w]='know';S.added[w]=Date.now();delete S.streak[w];FC.promoted.push(w)}}}}
+  else{if(!FC.seen[w]){FC.no++;S.streak[w]=0;if(was==='know'){S.boxes[w]='learn';S.added[w]=Date.now();FC.demoted.push(w)}}FC.q.push(w)}
+  FC.seen[w]=1;FC.i++;FC.flip=false;FC.said=0;bump('quiz');save();render();
 }
 /* word -> the story it comes from (the story where it is a target word wins; otherwise the first story that uses it) */
 const WSRC=(()=>{const m={},foc={};
@@ -4579,6 +4638,10 @@ function act(a,el){
   case 'ltab':learnTab=el.dataset.t;render();break;
   case 'tsrc':testSrc=el.dataset.v;render();break;
   case 'tn':testN=+el.dataset.v;render();break;
+  case 'fcopen':fcStart();break;
+  case 'fcflip':if(FC){FC.flip=!FC.flip;render()}break;
+  case 'fcans':fcAns(el.dataset.v==='1');break;
+  case 'tquiz':{const t=$('#tset');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1200)}}break;
   case 'starttest':startQuiz({src:testSrc,n:testN,type:testType});break;
   case 'quizclose':learnTab='test';go('learn');break;
   case 'level':S.threshold=+el.dataset.v;save();render();break;
