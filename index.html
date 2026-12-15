@@ -3472,9 +3472,11 @@ function lessonsListHTML(){
     const op=!!openTp[k],dn=items.filter(([l])=>S.done[l.id]).length;
     return `<section class="sec" style="margin-top:14px"><button class="lvh" data-act="tptoggle" data-v="${k}" aria-expanded="${op}"><span>${ic} ${t} <bdi>(${LF==='all'?dn+'/':''}${items.length})</bdi></span><i aria-hidden="true">${op?'▴':'▾'}</i></button>${op?(items.length?`<div class="lessons" style="margin-top:10px">${items.map(([l,i])=>lessonRow(l,i)).join('')}</div>`:empty):''}</section>`}).join('');
   const LV=[['A1','مبتدئ','#16a34a'],['A2','أساسي','#0891b2'],['B1','متوسط','#2563eb'],['B2','فوق المتوسط','#7c3aed'],['C1','متقدم','#db2777']];
-  return '<div class="lvlist">'+LV.map(([k,t,c])=>{
-    const items=all.filter(([l])=>l.lv.replace('+','')===k),op=!!openLv[k],tot=LESSONS.filter(l=>l.lv.replace('+','')===k),dn=tot.filter(l=>S.done[l.id]).length,pc=tot.length?Math.round(dn*100/tot.length):0,me=S.placed&&S.placed.lv===k;
-    return `<section class="lvc${me?' me':''}${op?' op':''}" style="--lc:${c}"><button class="lvc-h" data-act="lvtoggle" data-v="${k}" aria-expanded="${op}"><span class="lvc-b" dir="ltr">${k}</span><span class="lvc-t"><b>${t}${me?' <em>مستواك</em>':''}</b><small><bdi>${dn}</bdi> من <bdi>${tot.length}</bdi> درسًا${pc===100?' · ✓ مكتمل':''}</small><span class="lvc-p"><i style="width:${pc}%"></i></span></span><span class="lvc-c" aria-hidden="true">›</span></button>${op?(items.length?`<div class="lessons lvc-l">${items.map(([l,i])=>lessonRow(l,i)).join('')}</div>`:empty):''}</section>`}).join('')+'</div>';
+  const secs=LV.map(([k,t,c])=>{
+    const items=all.filter(([l])=>l.lv.replace('+','')===k),op=LF!=='all'?items.length>0:!!openLv[k],tot=LESSONS.filter(l=>l.lv.replace('+','')===k),dn=tot.filter(l=>S.done[l.id]).length,pc=tot.length?Math.round(dn*100/tot.length):0,me=S.placed&&S.placed.lv===k;
+    if(LF!=='all'&&!items.length)return '';
+    return `<section class="lvc${me?' me':''}${op?' op':''}" style="--lc:${c}"><button class="lvc-h" data-act="lvtoggle" data-v="${k}" aria-expanded="${op}"><span class="lvc-b" dir="ltr">${k}</span><span class="lvc-t"><b>${t}${me?' <em>مستواك</em>':''}</b><small>${LF==='all'?`<bdi>${dn}</bdi> من <bdi>${tot.length}</bdi> درسًا${pc===100?' · ✓ مكتمل':''}`:`<bdi>${items.length}</bdi> ${LF==='done'?'أنجزته':'لم تنجزه'}`}</small><span class="lvc-p"><i style="width:${pc}%"></i></span></span><span class="lvc-c" aria-hidden="true">›</span></button>${op?(items.length?`<div class="lessons lvc-l">${items.map(([l,i])=>lessonRow(l,i)).join('')}</div>`:empty):''}</section>`}).join('');
+  return secs?'<div class="lvlist">'+secs+'</div>':`<div class="empty emp2" style="margin-top:14px"><span aria-hidden="true">${LF==='done'?'🏁':'🎉'}</span><b>${LF==='done'?'لم تنجز أي درس بعد':'أنجزت كل الدروس!'}</b></div>`;
 }
 function lLessons(m){
   const g=S.set.lgroup==='topic'?'topic':'lv';
@@ -3490,7 +3492,7 @@ document.addEventListener('input',e=>{if(e.target.id==='lq'){LQ=e.target.value;c
 let P=null;
 function placeCardHTML(){
   if(S.placed)return `<p class="hintp" style="margin-top:12px">مستواك حسب اختبار تحديد المستوى: <b><bdi>${S.placed.lv}</bdi></b> · <button class="linkb" data-act="place">أعد الاختبار</button></p>`;
-  return `<section class="card2 sec" style="margin-top:14px"><h3>🎯 لا تعرف من أين تبدأ؟</h3><p class="hintp">اختبار تحديد المستوى: ٢٠ سؤالًا في القواعد والمفردات، ثم نقترح عليك الدروس المناسبة.</p>
+  return `<section class="card2 sec" style="margin-top:14px"><h3>🎯 لا تعرف من أين تبدأ؟</h3><p class="hintp">اختبار تحديد المستوى: ٣٠ سؤالًا في المفردات والقواعد والاستماع، ثم نقترح عليك الدروس المناسبة.</p>
    <button class="btn primary" data-act="place" style="margin-top:8px">ابدأ الاختبار</button></section>`;
 }
 /* its own question bank, separate from the lessons: grammar, vocabulary and meaning at each level */
