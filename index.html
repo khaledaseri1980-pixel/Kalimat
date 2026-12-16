@@ -1543,10 +1543,11 @@ const LESSONS=[
 ];
 const audN=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
 const AUDS=new Map(LESSONS.flatMap(l=>l.s.map(x=>[audN(x[0]),x[0]])));
+let AUDW=null;fetch('audio/words.json').then(r=>r.json()).then(j=>{AUDW=new Set(j)}).catch(()=>{});
 function audH(t){let x=5381;for(const c of t)x=(Math.imul(x,33)^c.codePointAt(0))>>>0;return x.toString(16).padStart(8,'0')}
 let AEL=null;
 /* recorded voice (Michael / George) for built-in lesson sentences; resolves false when it can't play */
-function playRec(t,rate){t=AUDS.get(audN(t));if(!t)return null;
+function playRec(t,rate){const n=audN(t);t=AUDS.get(n)||(AUDW&&AUDW.has(n)&&!n.includes(' ')?n:null);if(!t)return null;
   return new Promise(ok=>{try{if(AEL)AEL.pause();try{speechSynthesis.cancel()}catch(e){}
     const a=AEL=new Audio('audio/'+(S.set.accent==='gb'?'gb':'us')+'/'+audH(t)+'.mp3');a.playbackRate=Math.max(.5,Math.min(2,rate/.95));
     a.onended=()=>ok(true);a.onerror=()=>{if(a.src.includes('/gb/')){a.src=a.src.replace('/gb/','/us/');a.play().catch(()=>ok(false))}else ok(false)};a.play().catch(()=>ok(false))}catch(e){ok(false)}})}
@@ -2747,9 +2748,10 @@ function VOICE(){try{const l=LANG().toLowerCase(),vs=speechSynthesis.getVoices()
 function accentSeg(){const a=S.set.accent==='gb'?'gb':'us';return `<div class="seg seg2" style="grid-template-columns:1fr 1fr">${[['us','🇺🇸 أمريكية'],['gb','🇬🇧 بريطانية']].map(([v,t])=>`<button data-act="accent" data-v="${v}" aria-pressed="${a===v}">${t}</button>`).join('')}</div>`}
 function say(t,rate){
   const r=rate||(S.set.slow?.75:.95);
-  {const p=playRec(t,r);if(p){p.then(ok=>{if(!ok)FX.warn('تعذّر تشغيل الصوت، تحقّق من الاتصال.')});return}}
-  if(TTS){TTS.speak(String(t),{language:LANG(),rate:r}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){TTS=null;say(t,rate)}else if(c!=='busy'&&c!=='viewer_stopped'&&c!=='rate_limited'&&TTS)TTS.speak(String(t),{language:'en',rate:r}).catch(()=>{})});return}
-  try{const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=r*.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+  const p=playRec(t,r);
+  if(!p){if(String(t).trim().includes(' ')){FX.warn('الصوت غير متوفر لهذا النص بعد.');return}
+    try{const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=r*.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}return}
+  p.then(ok=>{if(!ok)FX.warn('تعذّر تشغيل الصوت، تحقّق من الاتصال.')});
 }
 /* ---------- ask Claude (sample) ---------- */
 let SAMPLE=null;
@@ -3835,7 +3837,7 @@ function speakOnce(t){
     try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=rate*.95;
       let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);ok()}};const tm=setTimeout(end,1500+t.length*110);
       u.onend=end;u.onerror=end;speechSynthesis.speak(u)}catch(e){ok()}});
-  const rp=playRec(t,rate);if(rp)return rp.then(()=>{});
+  const rp=playRec(t,rate);return rp?rp.then(()=>{}):Promise.resolve();
   if(!TTS)return browser();
   return TTS.speak(String(t),{language:LANG(),rate}).catch(e=>{
     const c=e&&e.code;
