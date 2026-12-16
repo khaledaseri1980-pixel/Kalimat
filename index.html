@@ -4573,7 +4573,7 @@ function lbHTML(){
   const myI=rows?rows.findIndex(r=>r.id===me):-1;
   let body;
   if(!rows)body=`<div class="lbsk"><i></i><i></i><i></i></div>`;
-  else if(LB.err)body=`<div class="lbemp"><b>تعذّر تحميل الترتيب</b><p class="hintp">تحقّق من الاتصال ثم أعد المحاولة.</p><button class="btn" data-act="lbretry">إعادة المحاولة</button></div>`;
+  else if(LB.err)body=`<div class="lbemp"><b>تعذّر تحميل الترتيب</b><p class="hintp">${LB.err==='permission-denied'?'قاعدة البيانات لا تسمح بقراءة لوحة المتصدرين بعد (تحتاج تحديث القواعد في Firebase).':LB.err==='unavailable'?'تحقّق من الاتصال ثم أعد المحاولة.':'حدث خطأ غير متوقع، أعد المحاولة.'}</p><small class="lsrc" dir="ltr">${esc(String(LB.err))}</small><button class="btn" data-act="lbretry">إعادة المحاولة</button></div>`;
   else if(!rows.length)body=`<div class="lbemp"><b>لا أحد بعد</b><p class="hintp">كن أول المتصدرين هذا الأسبوع!</p></div>`;
   else{
     const pod=[1,0,2].filter(i=>rows[i]).map(i=>{const r=rows[i];return `<div class="pd p${i+1}${r.id===me?' me':''}"><div class="pav">${i===0?'<span class="crown">👑</span>':''}${lbAv(r.name)}<em>${i+1}</em></div><b class="pnm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}</b><span class="pxp"><bdi>${r.xp}</bdi> نقطة</span><div class="pst"></div></div>`}).join('');
@@ -4587,7 +4587,7 @@ function lbHTML(){
 }
 async function lbRefresh(){
   if(!ACC.user||!S.lbOn)return;
-  try{await ACC.lbSubmit(weekXP());LB={rows:await ACC.lbTop()}}catch(e){LB={rows:[],err:1}}
+  try{await ACC.lbSubmit(weekXP());LB={rows:await ACC.lbTop()}}catch(e){LB={rows:[],err:(e&&e.code)||'unknown'}}
   const b=$('#lbsec');if(b&&V==='stats')b.outerHTML=lbHTML();
 }
 
