@@ -2746,7 +2746,7 @@ function VOICE(){try{const l=LANG().toLowerCase(),vs=speechSynthesis.getVoices()
 function accentSeg(){const a=S.set.accent==='gb'?'gb':'us';return `<div class="seg seg2" style="grid-template-columns:1fr 1fr">${[['us','🇺🇸 أمريكية'],['gb','🇬🇧 بريطانية']].map(([v,t])=>`<button data-act="accent" data-v="${v}" aria-pressed="${a===v}">${t}</button>`).join('')}</div>`}
 function say(t,rate){
   const r=rate||(S.set.slow?.75:.95);
-  if(!say.raw){const p=playRec(t,r);if(p){p.then(ok=>{if(!ok){say.raw=1;say(t,rate);say.raw=0}});return}}
+  {const p=playRec(t,r);if(p){p.then(ok=>{if(!ok)FX.warn('تعذّر تشغيل الصوت، تحقّق من الاتصال.')});return}}
   if(TTS){TTS.speak(String(t),{language:LANG(),rate:r}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){TTS=null;say(t,rate)}else if(c!=='busy'&&c!=='viewer_stopped'&&c!=='rate_limited'&&TTS)TTS.speak(String(t),{language:'en',rate:r}).catch(()=>{})});return}
   try{const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=r*.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
 }
@@ -3834,7 +3834,7 @@ function speakOnce(t){
     try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=rate*.95;
       let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);ok()}};const tm=setTimeout(end,1500+t.length*110);
       u.onend=end;u.onerror=end;speechSynthesis.speak(u)}catch(e){ok()}});
-  const rp=playRec(t,rate);if(rp)return rp.then(ok=>ok?undefined:(TTS?TTS.speak(String(t),{language:LANG(),rate}).catch(()=>browser()):browser()));
+  const rp=playRec(t,rate);if(rp)return rp.then(()=>{});
   if(!TTS)return browser();
   return TTS.speak(String(t),{language:LANG(),rate}).catch(e=>{
     const c=e&&e.code;
