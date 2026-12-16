@@ -442,6 +442,21 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .lbemp{text-align:center;padding:10px 0}.lbemp b{display:block;margin-bottom:4px}
 .lbsk{display:grid;gap:8px}.lbsk i{height:40px;border-radius:12px;background:linear-gradient(90deg,rgba(148,163,184,.15),rgba(148,163,184,.3),rgba(148,163,184,.15));background-size:200% 100%;animation:lbsh 1.2s infinite}
 @keyframes lbsh{to{background-position:-200% 0}}
+.lbhero{margin:14px 0 0;padding:18px 16px;border-radius:20px;text-align:center;color:#fff;background:radial-gradient(circle at 20% 0,#fbbf24,transparent 60%),linear-gradient(135deg,#f59e0b,#b45309)}
+.lbhero p{margin:0 0 8px;opacity:.9;font-size:.85rem}.lbcd{display:flex;justify-content:center;gap:10px}
+.lbcd div{min-width:64px;padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.2)}.lbcd b{display:block;font:800 1.5rem var(--en)}.lbcd span{font-size:.72rem;opacity:.9}
+.lbstage{margin-top:14px;padding:26px 12px 0;border-radius:20px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.podium.big .pav{width:62px;height:62px;font-size:1.45rem}.podium.big .pd.p1 .pav{width:84px;height:84px;font-size:2rem}
+.podium.big .pd.p1 .pst{height:96px}.podium.big .pd.p2 .pst{height:68px}.podium.big .pd.p3 .pst{height:48px}
+.pst{display:flex;justify-content:center;align-items:flex-start;padding-top:6px;font-size:1.3rem}
+.lbh4{margin:0 0 4px;font-size:.9rem;color:var(--mute)}
+.lbbar{display:block;height:4px;border-radius:9px;background:rgba(148,163,184,.25);margin-top:5px;overflow:hidden}.lbbar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#d97706);border-radius:9px}
+.lbx .lb .nm,.lbstage+.lbbody .lb .nm{min-width:0}
+.lbstage+.lbbody .lb li{grid-template-columns:28px 32px 1fr auto}.lbstage+.lbbody .lb .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(148,163,184,.25);font-weight:700;font-size:.85rem}.lbstage+.lbbody{padding:14px 0 0}
+.lbmine{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));margin-top:14px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#0d8f4f,#065f35);box-shadow:0 10px 24px rgba(6,95,53,.35)}
+.lbmine .rk{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;font:800 1.15rem var(--en)}
+.lbmine div{flex:1;min-width:0}.lbmine div>b{display:block}.lbmine small{font-size:.78rem;opacity:.92}.lbmine .pts{text-align:center;font:800 1.3rem var(--en)}.lbmine .pts small{display:block;font:400 .7rem var(--ar,inherit)}
+.lbhow{margin-top:14px}.lball{width:100%;margin-top:4px}
 .lsrc{display:block;font-size:.7rem;color:var(--muted);opacity:.85}
 .lb{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.lb li{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--surface2)}.lb li.me{background:var(--accent-soft);font-weight:700}.lb .rk{text-align:center}.lb b{font:700 1rem var(--en)}
 .onb{min-height:calc(100dvh - 40px);display:grid;grid-template-rows:auto 1fr auto auto auto auto;gap:14px;text-align:center;padding:10px 4px 24px}
@@ -2589,7 +2604,7 @@ document.addEventListener('mousedown',e=>{
 /* ---------- navigation ---------- */
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
+function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 /* ---------- home ---------- */
 Object.assign(I,{
@@ -4578,17 +4593,42 @@ function lbHTML(){
   else{
     const pod=[1,0,2].filter(i=>rows[i]).map(i=>{const r=rows[i];return `<div class="pd p${i+1}${r.id===me?' me':''}"><div class="pav">${i===0?'<span class="crown">👑</span>':''}${lbAv(r.name)}<em>${i+1}</em></div><b class="pnm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}</b><span class="pxp"><bdi>${r.xp}</bdi> نقطة</span><div class="pst"></div></div>`}).join('');
     const rest=rows.slice(3).map((r,j)=>`<li class="${r.id===me?'me':''}"><span class="rk"><bdi>${j+4}</bdi></span><span class="av">${lbAv(r.name)}</span><span class="nm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}</span><b><bdi>${r.xp}</bdi></b></li>`).join('');
-    body=`<div class="podium">${pod}</div>${rest?`<ol class="lb">${rest}</ol>`:''}`;
+    body=`<div class="podium">${pod}</div><button class="btn primary lball" data-act="lbopen">عرض الترتيب كاملًا</button>`;
   }
   const gap=rows&&!LB.err&&rows.length&&myI>0?rows[myI-1].xp-rows[myI].xp+1:0;
   return `<section class="lbx" id="lbsec">${hd(`ينتهي الأسبوع بعد ${lbLeft()}`)}
    <div class="lbme"><div><span>ترتيبك</span><b>${myI>=0?'#<bdi>'+(myI+1)+'</bdi>':'—'}</b></div><div><span>نقاطك</span><b><bdi>${wx}</bdi></b></div><div><span>${myI===0?'أنت المتصدر':'للتقدّم'}</span><b>${myI===0?'🥇':gap?'+<bdi>'+gap+'</bdi>':'—'}</b></div></div>
    <div class="lbbody">${body}<button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div></section>`;
 }
+/* full leaderboard page */
+function lbCount(){const e=weekStart();e.setDate(e.getDate()+7);const ms=Math.max(0,e-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4);
+  return [[d,'يوم'],[h,'ساعة'],[mi,'دقيقة']].map(([n,t])=>`<div><b><bdi>${String(n).padStart(2,'0')}</bdi></b><span>${t}</span></div>`).join('')}
+function rLb(m){
+  const head=`<header class="lhead"><button class="icon" data-act="nav" data-v="stats" aria-label="رجوع">${I.x}</button><div class="ltitle"><span>🏆 متصدرو الأسبوع</span></div><button class="icon" data-act="lbretry" aria-label="تحديث">↻</button></header>`;
+  if(window.claude||!ACC.user||!S.lbOn){m.innerHTML=head+lbHTML();return}
+  const me=ACC.user.uid,rows=LB&&LB.rows;let wx=weekXP();
+  let body='';
+  if(!rows)body=`<div class="lbsk" style="padding:14px"><i></i><i></i><i></i><i></i></div>`;
+  else if(LB.err)body=`<div class="lbbody">${lbHTML().match(/<div class="lbemp">[\s\S]*?<\/div>/)[0]}</div>`;
+  else if(!rows.length)body=`<div class="lbemp" style="padding:30px"><b>لا أحد بعد</b><p class="hintp">كن أول المتصدرين هذا الأسبوع!</p></div>`;
+  else{
+    const top=rows[0].xp||1,myI=rows.findIndex(r=>r.id===me);if(myI>=0)wx=Math.max(wx,rows[myI].xp);
+    const pod=[1,0,2].filter(i=>rows[i]).map(i=>{const r=rows[i];return `<div class="pd p${i+1}${r.id===me?' me':''}"><div class="pav">${i===0?'<span class="crown">👑</span>':''}${lbAv(r.name)}<em>${i+1}</em></div><b class="pnm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}</b><span class="pxp"><bdi>${r.xp}</bdi> نقطة</span><div class="pst"><span>${['🥇','🥈','🥉'][i]}</span></div></div>`}).join('');
+    const rest=rows.slice(3).map((r,j)=>`<li class="${r.id===me?'me':''}"><span class="rk"><bdi>${j+4}</bdi></span><span class="av">${lbAv(r.name)}</span><span class="nm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}<i class="lbbar"><i style="width:${Math.round(r.xp/top*100)}%"></i></i></span><b><bdi>${r.xp}</bdi></b></li>`).join('');
+    const gap=myI>0?rows[myI-1].xp-rows[myI].xp+1:0;
+    const msg=myI===0?'أنت في الصدارة! حافظ على مكانك 🔥':myI>0?`تحتاج <b><bdi>${gap}</bdi></b> نقطة لتتجاوز ${esc(rows[myI-1].name||'متعلّم')}`:'اجمع النقاط لتظهر في القائمة';
+    body=`<div class="lbstage"><div class="podium big">${pod}</div></div>
+     ${rest?`<div class="lbbody"><h4 class="lbh4">بقية المتسابقين</h4><ol class="lb">${rest}</ol></div>`:''}
+     <div class="lbmine"><span class="rk"><bdi>${myI>=0?myI+1:'—'}</bdi></span><div><b>ترتيبك هذا الأسبوع</b><small>${msg}</small></div><b class="pts"><bdi>${wx}</bdi><small>نقطة</small></b></div>`;
+  }
+  m.innerHTML=`${head}<section class="lbhero"><p>ينتهي الأسبوع بعد</p><div class="lbcd">${lbCount()}</div></section>${body}
+   <details class="tv lbhow"><summary>كيف أجمع النقاط؟</summary><p class="hintp">جملة تكتبها ٢ · درس تنهيه ٢٠ · كلمة تفرزها ١ · إجابة اختبار ١ · سؤال تمرين ٢ · محاولة نطق ٢ · تحدّي الدقيقة ٥ · إنجاز ٢٥ · تحديات أسبوع كاملة ١٠٠</p></details>
+   <div style="text-align:center;margin:8px 0 24px"><button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div>`;
+}
 async function lbRefresh(){
   if(!ACC.user||!S.lbOn)return;
   try{await ACC.lbSubmit(weekXP());LB={rows:await ACC.lbTop()}}catch(e){LB={rows:[],err:(e&&e.code)||'unknown'}}
-  const b=$('#lbsec');if(b&&V==='stats')b.outerHTML=lbHTML();
+  if(V==='lb'){render();return}const b=$('#lbsec');if(b&&V==='stats')b.outerHTML=lbHTML();
 }
 
 /* ----- #33 experience points and levels ----- */
@@ -4773,6 +4813,7 @@ function act(a,el){
   case 'about':openSheet('عن Lafzo',ABOUT);break;
   case 'lbjoin':S.lbOn=1;save(true);LB=null;render();lbRefresh();break;
   case 'lbretry':LB=null;render();lbRefresh();break;
+  case 'lbopen':go('lb');lbRefresh();break;
   case 'lbleave':S.lbOn=0;save(true);ACC.lbLeave();render();break;
   case 'exstart':closeSheet();startEx(+el.dataset.i);break;
   case 'exopt':exOpt(+el.dataset.i);break;
