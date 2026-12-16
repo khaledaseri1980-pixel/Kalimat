@@ -459,6 +459,9 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .lbhow{margin-top:14px}.lball{width:100%;margin-top:4px}
 .xphow{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.xphow li{display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:var(--surface2);font-size:.85rem}.xphow .xi{font-size:1.15rem}.xphow .xt{flex:1;min-width:0}.xphow b{color:#b45309;font-family:var(--en);white-space:nowrap}
 .dst{width:100%;margin-top:12px;border-collapse:collapse;font-size:.85rem}.dst th,.dst td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:start}
+.dvlist{display:grid;gap:8px;margin-top:10px}.dvrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:start;color:inherit;font:inherit;cursor:pointer}
+.dvrow:active{transform:scale(.99)}.dvi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);font-size:1.2rem;flex:none}
+.dvt{flex:1;min-width:0}.dvt b{display:block;font-size:.95rem}.dvt small{color:var(--mute);font-size:.78rem}.dvc{color:var(--mute);font-size:1.3rem}.dvrow.dvoff b{color:var(--bad)}
 .lsrc{display:block;font-size:.7rem;color:var(--muted);opacity:.85}
 .lb{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.lb li{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--surface2)}.lb li.me{background:var(--accent-soft);font-weight:700}.lb .rk{text-align:center}.lb b{font:700 1rem var(--en)}
 .onb{min-height:calc(100dvh - 40px);display:grid;grid-template-rows:auto 1fr auto auto auto auto;gap:14px;text-align:center;padding:10px 4px 24px}
@@ -4558,7 +4561,7 @@ const APPV='1.0';
 function aboutHTML(){
   return `<section class="set-sec"><h2><i>ℹ️</i>عن التطبيق</h2>
    <div class="setrow"><img src="icons/icon-192.png" alt="" width="52" height="52" style="border-radius:14px" onerror="this.remove()"><span class="st"><b dir="ltr" style="text-align:right">Lafzo</b><small data-act="devtap">الإصدار <bdi>${APPV}</bdi> · تعلّم الإنجليزية بالكتابة</small></span></div>
-   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>${S.dev?`<section class="set-sec"><h2><i>🛠️</i>أدوات المطوّر</h2><div class="stack"><button class="btn sm" data-act="devstats">📊 إحصائية المستخدمين</button><button class="btn sm" data-act="devonb">👋 عرض واجهة الترحيب</button><button class="btn sm" data-act="devall">${S.devAll?'🔒 أعد قفل المستويات':'🔓 افتح كل المستويات'}</button><button class="btn sm" data-act="devoff">إخفاء أدوات المطوّر</button></div></section>`:''}`;
+   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>${S.dev?`<section class="set-sec devsec"><h2><i>🛠️</i>أدوات المطوّر</h2><p class="hintp">تظهر لك فقط، ولا يراها المستخدمون.</p><div class="dvlist"><button class="dvrow" data-act="devstats"><span class="dvi">📊</span><span class="dvt"><b>إحصائية المستخدمين</b><small>عدد المستخدمين ومرات الفتح</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devonb"><span class="dvi">👋</span><span class="dvt"><b>واجهة الترحيب</b><small>معاينة شاشات البداية</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devall"><span class="dvi">${S.devAll?'🔒':'🔓'}</span><span class="dvt"><b>${S.devAll?'أعد قفل المستويات':'افتح كل المستويات'}</b><small>${S.devAll?'المستويات مفتوحة الآن للتجربة':'تجربة أي مستوى دون اجتياز ما قبله'}</small></span><span class="dvc">‹</span></button><button class="dvrow dvoff" data-act="devoff"><span class="dvi">🙈</span><span class="dvt"><b>إخفاء أدوات المطوّر</b><small>تظهر مجددًا بالضغط ٥ مرات على الإصدار</small></span><span class="dvc">‹</span></button></div></section>`:''}`;
 }
 let DEVT=0,DEVTT=0;
 const PRIVACY=`<div class="why">
@@ -4812,7 +4815,7 @@ function act(a,el){
     ACC.stats().then(r=>{const a=r.all,T=r.d.reduce((x,[,v])=>x+(v.users||0),0);
       const h=`<div class="tiles"><div class="tile"><b><bdi>${a.users||0}</bdi></b><span>مستخدم (جهاز) منذ البداية</span></div><div class="tile"><b><bdi>${(r.d[0][1].users)||0}</bdi></b><span>مستخدمون اليوم</span></div><div class="tile"><b><bdi>${T}</bdi></b><span>زيارات يومية آخر ٧ أيام</span></div><div class="tile"><b><bdi>${a.opens||0}</bdi></b><span>مرات فتح التطبيق</span></div></div>
       <table class="dst"><tbody>${r.d.map(([k,v])=>`<tr><th>${k}</th><td><bdi>${v.users||0}</bdi> مستخدم</td><td><bdi>${v.opens||0}</bdi> فتح</td></tr>`).join('')}</tbody></table>`;{const b=$('#sbody');if(b)b.innerHTML=h}})
-    .catch(e=>{const b=$('#sbody');if(b)b.innerHTML=('<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>تأكد أنك مسجّل الدخول وأن قواعد Firestore محدثة.</p>')});break;
+    .catch(e=>{const b=$('#sbody');if(b)b.innerHTML=('<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>الحساب الحالي: <bdi dir="ltr">'+esc((ACC.user&&ACC.user.email)||'غير مسجّل')+'</bdi><br>يجب أن يطابق هذا الإيميل حرفيًا الإيميل المكتوب في قواعد Firestore.</p>')});break;
   case 'devoff':S.dev=0;save(true);render();break;
   case 'devonb':DEVONB=1;OB=0;go('home');break;
   case 'onbskip':onbDone();render();break;
