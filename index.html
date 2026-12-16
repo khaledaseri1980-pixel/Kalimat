@@ -4632,7 +4632,12 @@ function rLb(m){
 }
 async function lbRefresh(){
   if(!ACC.user||!S.lbOn)return;
-  try{await ACC.lbSubmit(weekXP());LB={rows:await ACC.lbTop()}}catch(e){LB={rows:[],err:(e&&e.code)||'unknown'}}
+  const wk=weekKey(),xp=weekXP(),c=lbRefresh.c;
+  if(!lbRefresh.force&&c&&c.wk===wk&&c.xp===xp&&Date.now()-c.t<6e5&&!c.err){LB={rows:c.rows};}
+  else try{const sent=S.lbSent||{};if(sent.w!==wk||sent.xp!==xp){await ACC.lbSubmit(xp);S.lbSent={w:wk,xp};save(true)}
+    const rows=await ACC.lbTop();const me=rows.find(r=>r.id===ACC.user.uid);if(me)me.xp=xp;LB={rows};lbRefresh.c={wk,xp,rows,t:Date.now()}}
+  catch(e){LB={rows:[],err:(e&&e.code)||'unknown'}}
+  lbRefresh.force=0;
   if(V==='lb'){render();return}const b=$('#lbsec');if(b&&V==='stats')b.outerHTML=lbHTML();
 }
 
@@ -4813,8 +4818,8 @@ function act(a,el){
   case 'devall':S.devAll=S.devAll?0:1;save(true);render();break;
   case 'devstats':openSheet('📊 إحصائية المستخدمين','<p class="hintp">جارٍ التحميل…</p>');
     ACC.stats().then(r=>{const a=r.all,T=r.d.reduce((x,[,v])=>x+(v.users||0),0);
-      const h=`<div class="tiles"><div class="tile"><b><bdi>${a.users||0}</bdi></b><span>مستخدم (جهاز) منذ البداية</span></div><div class="tile"><b><bdi>${(r.d[0][1].users)||0}</bdi></b><span>مستخدمون اليوم</span></div><div class="tile"><b><bdi>${T}</bdi></b><span>زيارات يومية آخر ٧ أيام</span></div><div class="tile"><b><bdi>${a.opens||0}</bdi></b><span>مرات فتح التطبيق</span></div></div>
-      <table class="dst"><tbody>${r.d.map(([k,v])=>`<tr><th>${k}</th><td><bdi>${v.users||0}</bdi> مستخدم</td><td><bdi>${v.opens||0}</bdi> فتح</td></tr>`).join('')}</tbody></table>`;{const b=$('#sbody');if(b)b.innerHTML=h}})
+      const h=`<div class="tiles"><div class="tile"><b><bdi>${a.users||0}</bdi></b><span>مستخدم (جهاز) منذ البداية</span></div><div class="tile"><b><bdi>${(r.d[0][1].users)||0}</bdi></b><span>مستخدمون اليوم</span></div><div class="tile"><b><bdi>${T}</bdi></b><span>مجموع آخر ٧ أيام</span></div></div>
+      <table class="dst"><tbody>${r.d.map(([k,v])=>`<tr><th>${k}</th><td><bdi>${v.users||0}</bdi> مستخدم</td></tr>`).join('')}</tbody></table>`;{const b=$('#sbody');if(b)b.innerHTML=h}})
     .catch(e=>{const b=$('#sbody');if(b)b.innerHTML=('<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>الحساب الحالي: <bdi dir="ltr">'+esc((ACC.user&&ACC.user.email)||'غير مسجّل')+'</bdi><br>يجب أن يطابق هذا الإيميل حرفيًا الإيميل المكتوب في قواعد Firestore.</p>')});break;
   case 'devoff':S.dev=0;save(true);render();break;
   case 'devonb':DEVONB=1;OB=0;go('home');break;
@@ -4824,7 +4829,7 @@ function act(a,el){
   case 'privacy':openSheet('سياسة الخصوصية',PRIVACY);break;
   case 'about':openSheet('عن Lafzo',ABOUT);break;
   case 'lbjoin':S.lbOn=1;save(true);LB=null;render();lbRefresh();break;
-  case 'lbretry':LB=null;render();lbRefresh();break;
+  case 'lbretry':LB=null;lbRefresh.force=1;render();lbRefresh();break;
   case 'lbopen':go('lb');lbRefresh();break;
   case 'lbleave':S.lbOn=0;save(true);ACC.lbLeave();render();break;
   case 'exstart':closeSheet();startEx(+el.dataset.i);break;
@@ -4917,13 +4922,14 @@ const ACC=(()=>{
   }
   async function push(){
     if(!doc)return;if(busy){queue();return}
-    busy=true;clearTimeout(pushT);
+    busy=true;clearTimeout(pushT);pushT=0;
     try{await withTimeout(doc.set({data:JSON.stringify(S),ts:S.ts||Date.now()}),10000);lastSync=Date.now();state='ok'}catch(e){state='err'}
     busy=false;refresh();
   }
-  function queue(){if(doc&&!first){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
+  function queue(){if(doc&&!first){clearTimeout(pushT);pushT=setTimeout(push,30000)}}
+  addEventListener('pagehide',()=>{if(pushT&&doc){clearTimeout(pushT);pushT=0;push()}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&pushT&&doc){clearTimeout(pushT);pushT=0;push()}});
   async function pull(manual){
-    if(!doc||busy)return;
+    if(!doc||busy)return;lastPull=Date.now();
     let snap;
     try{snap=await withTimeout(doc.get(),10000)}catch(e){state='err';refresh();return}
     if(snap.exists){
@@ -4939,7 +4945,7 @@ const ACC=(()=>{
   /* outside Claude (GitHub Pages / the Android app): Google sign-in and Firestore */
   const FBC={apiKey:"AIzaSyCo9WR4PTE50JKPyi1aVRp3qigsIWnrM4Q",authDomain:"lafzo-a0ebd.firebaseapp.com",projectId:"lafzo-a0ebd",storageBucket:"lafzo-a0ebd.firebasestorage.app",messagingSenderId:"1037455447223",appId:"1:1037455447223:web:2306457dcc80d231942932"};
   const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
-  let fb=null,user=null,lsn=false;
+  let fb=null,user=null,lsn=false,lastPull=0;
   async function fbInit(){
     if(!/^https?:$/.test(location.protocol))return;
     state='wait';refresh();
@@ -4947,17 +4953,14 @@ const ACC=(()=>{
       fb=firebase.initializeApp(FBC);try{fb.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}}
     catch(e){state='local';refresh();return}
     fb.auth().getRedirectResult().catch(()=>{});
-    try{const fs=fb.firestore(),inc=firebase.firestore.FieldValue.increment,td=dayKey();
-      const neu=!localStorage.getItem('lf.vis'),nd=localStorage.getItem('lf.visd')!==td;
-      fs.doc('stats/all').set(neu?{users:inc(1),opens:inc(1)}:{opens:inc(1)},{merge:true}).then(()=>localStorage.setItem('lf.vis','1')).catch(()=>{});
-      fs.doc('stats/d_'+td).set(nd?{users:inc(1),opens:inc(1)}:{opens:inc(1)},{merge:true}).then(()=>localStorage.setItem('lf.visd',td)).catch(()=>{});
-    }catch(e){}
+    try{const td=dayKey();if(localStorage.getItem('lf.visd')!==td){const inc=firebase.firestore.FieldValue.increment,neu=!localStorage.getItem('lf.vis'),o={['d_'+td]:inc(1)};if(neu)o.users=inc(1);
+      fb.firestore().doc('stats/all').set(o,{merge:true}).then(()=>{localStorage.setItem('lf.vis','1');localStorage.setItem('lf.visd',td)}).catch(()=>{})}}catch(e){}
     fb.auth().onAuthStateChanged(async u=>{
       user=u;if(!u){doc=null;state='out';first=true;refresh();return}
       const ref=fb.firestore().doc('users/'+u.uid);
       doc={get:async()=>{const x=await ref.get();return{exists:x.exists,data:()=>x.data(),metadata:x.metadata}},set:o=>ref.set(o)};
       bootHad=hasData(S);await pull();
-      if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc)pull()});addEventListener('online',()=>{if(state==='err')push()})}
+      if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e5)pull()});addEventListener('online',()=>{if(state==='err')push()})}
     });
   }
   async function signIn(){
@@ -4995,11 +4998,11 @@ const ACC=(()=>{
   setInterval(()=>{if(doc&&!busy&&document.visibilityState==='visible'&&V!=='lesson'&&V!=='quiz')pull()},60000);
   addEventListener('pagehide',()=>{if(doc&&pushT){clearTimeout(pushT);push()}});
   async function lbSubmit(xp){if(!fb||!user)return;const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20);await fb.firestore().doc('leaderboard/'+weekKey()+'/users/'+user.uid).set({name:n,xp,t:Date.now()})}
-  async function lbTop(){const q=await fb.firestore().collection('leaderboard/'+weekKey()+'/users').orderBy('xp','desc').limit(20).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
+  async function lbTop(){const q=await fb.firestore().collection('leaderboard/'+weekKey()+'/users').orderBy('xp','desc').limit(15).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   async function lbLeave(){try{if(fb&&user)await fb.firestore().doc('leaderboard/'+weekKey()+'/users/'+user.uid).delete()}catch(e){}}
-  async function stats(){const fs=fb.firestore(),a=await fs.doc('stats/all').get(),d=[];
-    for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);const g=await fs.doc('stats/d_'+k).get();d.push([k,g.exists?g.data():{}])}
-    return{all:a.exists?a.data():{},d}}
+  async function stats(){const a=await fb.firestore().doc('stats/all').get(),A=a.exists?a.data():{},d=[];
+    for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);d.push([k,{users:A['d_'+k]||0}])}
+    return{all:A,d}}
   return{stats,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
