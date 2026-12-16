@@ -1541,11 +1541,12 @@ const LESSONS=[
   ["When the winter came the Grasshopper had no food and found itself dying of hunger.", "ولمّا جاء الشتاء لم يكن لدى الجندب طعام، فوجد نفسه يموت جوعًا."],
   ["It is best to prepare for the days of necessity.", "من الأفضل أن تستعد لأيام الحاجة."]]}
 ];
-const AUDS=new Set(LESSONS.flatMap(l=>l.s.map(x=>x[0])));
+const audN=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+const AUDS=new Map(LESSONS.flatMap(l=>l.s.map(x=>[audN(x[0]),x[0]])));
 function audH(t){let x=5381;for(const c of t)x=(Math.imul(x,33)^c.codePointAt(0))>>>0;return x.toString(16).padStart(8,'0')}
 let AEL=null;
 /* recorded voice (Michael / George) for built-in lesson sentences; resolves false when it can't play */
-function playRec(t,rate){t=String(t);if(!AUDS.has(t))return null;
+function playRec(t,rate){t=AUDS.get(audN(t));if(!t)return null;
   return new Promise(ok=>{try{if(AEL)AEL.pause();try{speechSynthesis.cancel()}catch(e){}
     const a=AEL=new Audio('audio/'+(S.set.accent==='gb'?'gb':'us')+'/'+audH(t)+'.mp3');a.playbackRate=Math.max(.5,Math.min(2,rate/.95));
     a.onended=()=>ok(true);a.onerror=()=>{if(a.src.includes('/gb/')){a.src=a.src.replace('/gb/','/us/');a.play().catch(()=>ok(false))}else ok(false)};a.play().catch(()=>ok(false))}catch(e){ok(false)}})}
