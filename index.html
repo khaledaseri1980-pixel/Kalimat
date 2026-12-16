@@ -457,6 +457,7 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .lbmine .rk{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;font:800 1.15rem var(--en)}
 .lbmine div{flex:1;min-width:0}.lbmine div>b{display:block}.lbmine small{font-size:.78rem;opacity:.92}.lbmine .pts{text-align:center;font:800 1.3rem var(--en)}.lbmine .pts small{display:block;font:400 .7rem var(--ar,inherit)}
 .lbhow{margin-top:14px}.lball{width:100%;margin-top:4px}
+.xphow{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.xphow li{display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:var(--surface2);font-size:.85rem}.xphow .xi{font-size:1.15rem}.xphow .xt{flex:1;min-width:0}.xphow b{color:#b45309;font-family:var(--en);white-space:nowrap}
 .lsrc{display:block;font-size:.7rem;color:var(--muted);opacity:.85}
 .lb{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.lb li{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--surface2)}.lb li.me{background:var(--accent-soft);font-weight:700}.lb .rk{text-align:center}.lb b{font:700 1rem var(--en)}
 .onb{min-height:calc(100dvh - 40px);display:grid;grid-template-rows:auto 1fr auto auto auto auto;gap:14px;text-align:center;padding:10px 4px 24px}
@@ -4622,7 +4623,7 @@ function rLb(m){
      <div class="lbmine"><span class="rk"><bdi>${myI>=0?myI+1:'—'}</bdi></span><div><b>ترتيبك هذا الأسبوع</b><small>${msg}</small></div><b class="pts"><bdi>${wx}</bdi><small>نقطة</small></b></div>`;
   }
   m.innerHTML=`${head}<section class="lbhero"><p>ينتهي الأسبوع بعد</p><div class="lbcd">${lbCount()}</div></section>${body}
-   <details class="tv lbhow"><summary>كيف أجمع النقاط؟</summary><p class="hintp">جملة تكتبها ٢ · درس تنهيه ٢٠ · كلمة تفرزها ١ · إجابة اختبار ١ · سؤال تمرين ٢ · محاولة نطق ٢ · تحدّي الدقيقة ٥ · إنجاز ٢٥ · تحديات أسبوع كاملة ١٠٠</p></details>
+   <details class="tv lbhow"><summary>كيف أجمع النقاط؟</summary>${xpHow()}</details>
    <div style="text-align:center;margin:8px 0 24px"><button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div>`;
 }
 async function lbRefresh(){
@@ -4646,10 +4647,12 @@ function checkXP(){
   if(L1.n>S.lvl){S.lvl=L1.n;setTimeout(()=>FX.good(null,{big:true,msg:'⭐ وصلت إلى المستوى '+L1.n+': '+L1.title}),2600)}
 }
 function xpChip(){const x=xpLevel(xpTotal());return `<button class="xpchip" data-act="nav" data-v="stats" aria-label="مستوى الخبرة ${x.n}"><b>⭐ <bdi>${x.n}</bdi></b><span>${x.title}</span><i class="xpb"><i style="width:${x.p*100}%"></i></i></button>`}
+function xpHow(){const it=[['✍️','جملة تكتبها',2],['📘','درس تنهيه',20],['🗂️','كلمة تفرزها',1],['✅','إجابة اختبار',1],['🧩','سؤال تمرين',2],['🎙️','محاولة نطق',2],['⏱️','تحدّي الدقيقة',5],['🔀','تمرين كلمات متشابهة',5],['🏅','إنجاز جديد',25],['🎯','تحديات أسبوع كاملة',100]];
+  return `<ul class="xphow">${it.map(([i,t,n])=>`<li><span class="xi">${i}</span><span class="xt">${t}</span><b dir="ltr">+${n}</b></li>`).join('')}</ul>`}
 function xpHTML(){const x=xpLevel(xpTotal());
   return `<section class="card2 sec"><h3>⭐ مستوى الخبرة</h3>
    <div class="xprow"><span class="xpn"><bdi>${x.n}</bdi></span><div style="flex:1"><b>${x.title}</b><div class="xpb big"><i style="width:${x.p*100}%"></i></div><p class="hintp"><bdi>${x.xp-x.lo}</bdi> من <bdi>${x.hi-x.lo}</bdi> نقطة للمستوى التالي · المجموع <bdi>${x.xp}</bdi></p></div></div>
-   <details class="tv"><summary>كيف أجمع النقاط؟</summary><p class="hintp">جملة تكتبها ٢ · درس تنهيه ٢٠ · كلمة تفرزها ١ · إجابة اختبار ١ · سؤال تمرين ٢ · محاولة نطق ٢ · تحدّي الدقيقة ٥ · تمرين كلمات متشابهة ٥ · إنجاز ٢٥ · تحديات أسبوع كاملة ١٠٠</p></details></section>`}
+   <details class="tv"><summary>كيف أجمع النقاط؟</summary>${xpHow()}</details></section>`}
 
 /* ----- #32 weekly challenges ----- */
 function weekStart(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-x.getDay());return x}/* the week starts on Sunday */
