@@ -1562,7 +1562,7 @@ const LESSONS=[
   ["It is best to prepare for the days of necessity.", "من الأفضل أن تستعد لأيام الحاجة."]]}
 ];
 const audN=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
-const AUDS=new Map(LESSONS.flatMap(l=>l.s.map(x=>[audN(x[0]),x[0]])));
+const AUDS=new Map(LESSONS.flatMap(l=>l.s.map(x=>[audN(x[0]),x[0]])));['Hello, this is British English.','Hello, this is American English.'].forEach(t=>AUDS.set(audN(t),t));
 let AUDW=null;fetch('audio/words.json').then(r=>r.json()).then(j=>{AUDW=new Set(j)}).catch(()=>{});
 function audH(t){let x=5381;for(const c of t)x=(Math.imul(x,33)^c.codePointAt(0))>>>0;return x.toString(16).padStart(8,'0')}
 let AEL=null;
