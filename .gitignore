@@ -1,0 +1,3 @@
+tools/*.onnx
+tools/*.bin
+*.wav
