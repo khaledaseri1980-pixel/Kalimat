@@ -338,7 +338,7 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .fc-b{transform:rotateY(180deg);background:linear-gradient(160deg,var(--accent-soft),var(--surface))}.fc-b b{font-size:1.6rem}.fc-ex{font:500 1rem/1.5 var(--en);margin:8px 0 0}.fc-exa{color:var(--mute);margin:0;font-size:.9rem}
 .fcbar{display:flex;justify-content:center;margin:12px 0}
 .fcbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fcno{border-color:var(--warn);color:var(--warn)}.fcok{background:var(--accent);color:#fff;border-color:var(--accent)}
-.tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs.t5{grid-template-columns:repeat(5,1fr)}.tabs.t5 button{font-size:.74rem;padding-inline:2px}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}.setbar{width:100%;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;padding:10px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}.setbar small{color:var(--muted);font-size:.78rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.setbar i{font-style:normal;color:var(--muted);font-size:1.3rem}.tabs.t5{grid-template-columns:repeat(5,1fr)}.tabs.t5 button{font-size:.74rem;padding-inline:2px}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
 .cef{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:7px;font:700 .72rem/1 var(--en);color:#fff;background:#64748b}
 .cef.c1{background:#16a34a}.cef.c2{background:#0891b2}.cef.c3{background:#2563eb}.cef.c4{background:#7c3aed}.cef.c5{background:#db2777}
 .dhero{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
@@ -3195,14 +3195,22 @@ function numSeg(act,presets,cur,min,max){
 function swhOn(k,t){return `<button class="sw" role="switch" aria-checked="${S.set[k]!==false}" data-act="toggleOn" data-k="${k}"><span>${t}</span><i></i></button>`}
 function swh(k,t){return `<button class="sw" role="switch" aria-checked="${S.set[k]}" data-act="toggle" data-k="${k}"><span>${t}</span><i></i></button>`}
 function themeSeg(){return `<div class="seg">${[['system','تلقائي'],['light','فاتح'],['dark','داكن']].map(([v,t])=>`<button data-act="theme" data-v="${v}" aria-pressed="${S.set.theme===v}">${t}</button>`).join('')}</div>`}
+let SETP='acc';
 function rSettings(m){
   rstArmed=false;
+  if(SETP==='acc'){const c=counts(),G=(S.groups||[]).length,dn=dueWords().length,qs=S.log.quizzes||[],avg=qs.length?Math.round(qs.reduce((a,q)=>a+q.ok/q.n,0)/qs.length*100):0,done=Object.keys(S.done||{}).length;
   m.innerHTML=`<header class="top"><h1 class="pg">الحساب</h1></header>
+  <button class="setbar" data-act="setp" data-v="set"><span>⚙️</span><b>الإعدادات</b><small>الكتابة، النطق، البطاقات، الهدف، المظهر</small><i aria-hidden="true">‹</i></button>
   <section class="set-sec" id="accsec">${ACC.html()}</section>
+  <section class="set-sec"><h2><i>📊</i>ملخّصك</h2><div class="tstats"><div><b><bdi>${c.k}</bdi></b><small>أعرفها</small></div><div><b><bdi>${c.l}</bdi></b><small>أتعلمها</small></div><div><b><bdi>${dn}</bdi></b><small>للمراجعة</small></div><div><b><bdi>${G}</bdi></b><small>مجموعات</small></div></div>
+   <p class="hintp" style="margin-top:8px">أنهيت <bdi>${done}</bdi> ${done===1?'درسًا':'دروس'} · <bdi>${qs.length}</bdi> اختبار بمتوسط دقة <bdi>${avg}%</bdi></p></section>
   ${INST.html()}
   <section class="set-sec"><h2><i>🎯</i>مستواك</h2>
    <div class="setrow"><span class="lvbadge" dir="ltr">${S.placed?S.placed.lv:'—'}</span><span class="st"><b>${S.placed?'مستواك الحالي '+S.placed.lv:'لم تحدد مستواك بعد'}</b><small>${S.placed?'آخر اختبار: '+new Date(S.placed.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'اختبار من ٢٠ سؤالًا في القواعد والمفردات'}</small></span></div>
    <button class="btn primary" data-act="place" style="width:100%;margin-top:10px">${S.placed?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى'}</button></section>
+  ${aboutHTML()}
+  <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button></section>`;return}
+  m.innerHTML=`<header class="top" style="display:flex;align-items:center;gap:8px"><button class="icon" data-act="setp" data-v="acc" aria-label="رجوع إلى الحساب">→</button><h1 class="pg">الإعدادات</h1></header>
   <section class="set-sec"><h2><i>⌨️</i>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
    <div class="lab">لهجة النطق</div>${accentSeg()}</section>
   <section class="set-sec"><h2><i>🗂️</i>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
@@ -3214,9 +3222,7 @@ function rSettings(m){
   <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الجمل في اليوم</div>
    ${numSeg('goal',[10,20,30,40],S.set.goal||10,1,300)}</section>
   <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
-  ${remHTML()}
-  ${aboutHTML()}
-  <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button></section>`;
+  ${remHTML()}`;
 }
 
 /* ---------- lesson (typing) ---------- */
@@ -4776,6 +4782,7 @@ function act(a,el){
   case 'home':go('home');break;
   case 'open':openLesson(+el.dataset.i,+el.dataset.s||0);break;
   case 'boxes':if(el.dataset.t)boxTab=el.dataset.t;learnTab='boxes';go('learn');break;
+  case 'setp':SETP=el.dataset.v;render();scrollTo(0,0);break;
   case 'tab':boxTab=el.dataset.t;GRP=null;render();break;
   case 'gnew':{const g=grpNew(($('#gn')||{}).value);if(g){GRP=g.id;render()}break}
   case 'gpre':{const p=GPRE[+el.dataset.v];const g=grpNew(p[0].replace(/^\S+\s/,''),p[1]);if(g){GRP=g.id;render()}break}
@@ -4817,7 +4824,7 @@ function act(a,el){
   case 'reveal':if(!CARD.rev){CARD.rev=true;$('#rev').innerHTML=`<div class="mean">${DICT[L.cards[L.ci]][0]}</div>`}break;
   case 'know':sortCard('know');break;
   case 'learn':sortCard('learn');break;
-  case 'nav':if(el.dataset.v==='learn'&&learnTab==='lessons')learnTab='boxes';go(el.dataset.v);break;
+  case 'nav':if(el.dataset.v==='settings')SETP='acc';if(el.dataset.v==='learn'&&learnTab==='lessons')learnTab='boxes';go(el.dataset.v);break;
   case 'lvtoggle':openLv[el.dataset.v]=!openLv[el.dataset.v];if($('#llist'))$('#llist').innerHTML=lessonsListHTML();else render();break;
   case 'ltab':learnTab=el.dataset.t;render();break;
   case 'tsrc':testSrc=el.dataset.v;TPICK.clear();render();break;
