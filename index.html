@@ -113,7 +113,7 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .lrow .num{width:44px;height:44px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font:600 1.05rem var(--en)}
 .lrow .t{display:grid;gap:0}
 .lrow .t b{font-weight:600}
-.lrow .t span{font-size:.88rem;color:var(--mute)}
+.lrow .t span{font-size:.88rem;color:var(--mute)}.stars{display:block;color:#f59e0b;letter-spacing:1px;font-size:.95rem;line-height:1}.stars i{font-style:normal;color:var(--line)}
 .lrow .t .en{font-family:var(--en);direction:ltr;text-align:start}
 .tag{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--mute);white-space:nowrap}
 .tag.done{background:var(--accent-soft);color:var(--accent)}
@@ -3434,7 +3434,7 @@ function nextSent(){
 }
 function finishLesson(){
   const les=LESSONS[L.li];
-  S.done[les.id]={acc:acc(),at:Date.now()};save();
+  {const o=S.done[les.id],a=acc();S.done[les.id]={acc:a,best:Math.max(a,(o&&(o.best||o.acc))||0),at:Date.now()}}save();
   const th=S.threshold,seen=new Set(),pool=[];
   les.s.forEach(s=>s[0].split(' ').forEach(w=>{const l=lemma(w);if(!seen.has(l)){seen.add(l);pool.push(l)}}));
   /* the story's own target words come first; if the learner already sorted them, fill the rest by the learner's level */
@@ -3643,18 +3643,22 @@ function wordSheet(w){
    ${S.srs&&S.srs[w]?`<p class="hintp" style="margin:0">🔁 المراجعة القادمة: ${srsNext(w)}</p>`:''}
    ${verbHTML(w)}${noteHTML(w)}${grpSheetHTML(w)}
    <button class="btn ${k==='know'?'learn':'know'}" data-act="move" data-w="${esc(w)}">انقلها إلى «${k==='know'?'أتعلمها':'أعرفها'}»</button>
+   <button class="btn" data-act="unbox" data-w="${esc(w)}" style="margin-top:0">🗑️ احذفها من «${k==='know'?'أعرفها':'أتعلمها'}»</button>
    ${S.mydict&&S.mydict[w]&&!WSRC[w]?`<button class="btn danger" data-act="delword" data-w="${esc(w)}" style="margin-top:0">احذف الكلمة</button>`:''}</div>`);
 }
 
 /* choose a box for a word tapped inside a sentence: first "أتعلمها" (learn), second "أعرفها" (know) */
-function pickSheet(w){
-  const d=DICT[w],k=S.boxes[w];
+function pickSheet(w,raw){
+  const d=DICT[w],k=S.boxes[w],src=OX&&OX[w]?'أكسفورد':(typeof GEN!=='undefined'&&GEN[w]?'كلمات أخرى':'');
+  raw=(raw||'').toLowerCase().replace(/[^a-z']/g,'');
   openSheet(w,`<div style="display:grid;gap:12px;padding-bottom:6px">
-   <div style="display:flex;align-items:center;gap:10px"><button class="speak" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><span class="pron" style="font-weight:500">${d[1]}</span><span class="tag">${d[2]}</span></div>
+   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="speak" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><span class="pron" style="font-weight:500">${d[1]}</span>${d[2]?`<span class="tag">${d[2]}</span>`:''}${CEF[d[3]]?`<span class="cef c${d[3]}">${CEF[d[3]]}</span>`:''}${src?`<span class="tag">${src}</span>`:''}</div>
+   ${raw&&raw!==w?`<p class="hintp" style="margin:0">في الجملة: <b dir="ltr" style="font-family:var(--en)">${esc(raw)}</b> ← أصلها <b dir="ltr" style="font-family:var(--en)">${esc(w)}</b></p>`:''}
    <div style="font-size:1.5rem;font-weight:600">${d[0]}</div>
-   ${verbHTML(w)}${noteHTML(w)}
+   ${k?`<p class="hintp" style="margin:0">${k==='know'?'✅ في «أعرفها»':'📚 في «أتعلمها»'}${S.srs&&S.srs[w]?' · 🔁 المراجعة القادمة: '+srsNext(w):''}</p>`:''}
+   ${verbHTML(w)}${noteHTML(w)}${grpSheetHTML(w)}
    <div class="boxrow"><button class="btn learn" data-act="setbox" data-w="${esc(w)}" data-k="learn" ${k==='learn'?'style="outline:2px solid var(--warn)"':''}>أتعلمها${k==='learn'?' ✓':''}</button>
-   <button class="btn know" data-act="setbox" data-w="${esc(w)}" data-k="know" ${k==='know'?'style="outline:2px solid var(--accent)"':''}>أعرفها${k==='know'?' ✓':''}</button></div></div>`);
+   <button class="btn know" data-act="setbox" data-w="${esc(w)}" data-k="know" ${k==='know'?'style="outline:2px solid var(--accent)"':''}>أعرفها${k==='know'?' ✓':''}</button></div>${k?`<button class="btn" data-act="unbox" data-w="${esc(w)}">🗑️ احذفها من «${k==='know'?'أعرفها':'أتعلمها'}»</button>`:''}</div>`);
 }
 
 /* ---------- sheets ---------- */
@@ -3694,9 +3698,12 @@ const topicOf=l=>TOPICS.some(t=>t[0]===l.topic)?l.topic:(TOPIC_OF[l.id]||(l.ai?'
 
 /* ----- #6 search and filter (lessons tab) ----- */
 let LQ='',LF='all';const openTp={};
-function lessonRow(l,i,snip){const d=S.done[l.id];return `<button class="lrow" data-act="open" data-i="${i}"><span class="num">${LNUM[l.id]}</span>
-   <span class="t"><b>${l.ar}</b><span class="en">${l.en}</span><span>${l.ai?`<i class="tag ai" style="font-style:normal">${l.mine?'نصّك':'Claude'}</i> `:''}${l.s.length} جمل · مستوى ${l.lv}</span>${snip?`<span class="snip" dir="ltr">${snip}</span>`:''}</span>
-   <span class="tag ${d?'done':''}">${d?'أنجزته · <bdi>'+d.acc+'%</bdi>':'لم يبدأ'}</span></button>`}
+const lesMin=l=>Math.max(1,Math.round(l.s.reduce((a,x)=>a+x[0].length,0)/90));
+function lesNew(l){const u=new Set();l.s.forEach(x=>x[0].split(/\s+/).forEach(w=>{const k=lemma(w);const d=DICT[k];if(d&&d[3]>=2&&!S.boxes[k])u.add(k)}));return u.size}
+const lsStars=a=>a>=95?3:a>=85?2:1;
+function lessonRow(l,i,snip){const d=S.done[l.id],nw=lesNew(l),bst=d?(d.best||d.acc):0,st=d?lsStars(bst):0;return `<button class="lrow" data-act="open" data-i="${i}"><span class="num">${LNUM[l.id]}</span>
+   <span class="t"><b>${l.ar}</b><span class="en">${l.en}</span><span>${l.ai?`<i class="tag ai" style="font-style:normal">${l.mine?'نصّك':'Claude'}</i> `:''}⏱️ ~<bdi>${lesMin(l)}</bdi> د · ${nw?`<bdi>${nw}</bdi> ${nw===1?'كلمة جديدة':nw===2?'كلمتان جديدتان':'كلمات جديدة'}`:'لا كلمات جديدة'} · ${l.lv}</span>${snip?`<span class="snip" dir="ltr">${snip}</span>`:''}</span>
+   <span class="tag ${d?'done':''}">${d?`<span class="stars" aria-label="${st} من 3 نجوم">${'★'.repeat(st)}<i>${'★'.repeat(3-st)}</i></span><bdi>${bst}%</bdi>`:'لم يبدأ'}</span></button>`}
 function lfPass(l){return LF==='all'||(LF==='done'?!!S.done[l.id]:!S.done[l.id])}
 function lqMatch(l){
   const q=LQ.trim();if(!q)return{ok:true};
@@ -4858,6 +4865,7 @@ function act(a,el){
   case 'sortdir':S.boxSort.dir=S.boxSort.dir===-1?1:-1;save();render();break;
   case 'chip':wordSheet(el.dataset.w);break;
   case 'setbox':{const w=el.dataset.w;if(!S.boxes[w])bump('sorted');S.boxes[w]=el.dataset.k;S.added[w]=Date.now();delete S.streak[w];save();closeSheet();lsColor();break}
+  case 'unbox':{const w=el.dataset.w,k=S.boxes[w];delete S.boxes[w];delete S.streak[w];if(S.srs)delete S.srs[w];save();closeSheet();FX.good(null,{msg:'حُذفت «'+w+'» من «'+(k==='know'?'أعرفها':'أتعلمها')+'»'});if(V!=='lesson')render();break}
   case 'move':{const w=el.dataset.w;S.boxes[w]=S.boxes[w]==='know'?'learn':'know';S.added[w]=Date.now();delete S.streak[w];save();closeSheet();render();break}
   case 'settings':rstArmed=false;openSheet('الإعدادات',settingsHTML());break;
   case 'sents':openSheet('جمل الدرس',sentsHTML());break;
@@ -4991,7 +4999,7 @@ function act(a,el){
 }
 document.addEventListener('click',e=>{
   const sw=e.target.closest('#sentence .w');
-  if(sw&&V==='lesson'&&!sheetOpen){bubbleFor(sw,true);say(sw.textContent.replace(/[^a-zA-Z']/g,''));if(DICT[sw.dataset.l])pickSheet(sw.dataset.l);else focusInp();return}
+  if(sw&&V==='lesson'&&!sheetOpen){bubbleFor(sw,true);say(sw.textContent.replace(/[^a-zA-Z']/g,''));if(DICT[sw.dataset.l])pickSheet(sw.dataset.l,sw.textContent);else{const t=sw.textContent.replace(/[^A-Za-z']/g,'');openSheet(t,`<p class="hintp">«<b dir="ltr">${esc(t)}</b>» اسم علم أو كلمة غير موجودة في القاموس.</p><div class="stack" style="margin-top:10px"><button class="btn" data-act="speak" data-w="${esc(t)}">${I.vol} استمع</button></div>`)}return}
   if(V==='lesson'&&!sheetOpen&&e.target.closest('#stage')&&!e.target.closest('[data-act]')){focusInp();return}
   const a=e.target.closest('[data-act]');if(a)act(a.dataset.act,a);
 });
