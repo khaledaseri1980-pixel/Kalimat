@@ -338,7 +338,7 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .fc-b{transform:rotateY(180deg);background:linear-gradient(160deg,var(--accent-soft),var(--surface))}.fc-b b{font-size:1.6rem}.fc-ex{font:500 1rem/1.5 var(--en);margin:8px 0 0}.fc-exa{color:var(--mute);margin:0;font-size:.9rem}
 .fcbar{display:flex;justify-content:center;margin:12px 0}
 .fcbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fcno{border-color:var(--warn);color:var(--warn)}.fcok{background:var(--accent);color:#fff;border-color:var(--accent)}
-.tabs.t4{grid-template-columns:repeat(4,1fr)}.setbar{width:100%;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;padding:10px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}.setbar small{color:var(--muted);font-size:.78rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.setbar i{font-style:normal;color:var(--muted);font-size:1.3rem}.tabs.t5{grid-template-columns:repeat(5,1fr)}.tabs.t5 button{font-size:.74rem;padding-inline:2px}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}.setbar{width:100%;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;padding:10px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}.setbar small{color:var(--muted);font-size:.78rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.setbar i{font-style:normal;color:var(--muted);font-size:1.3rem}.lvxrow{border-style:dashed;border-width:2px}.lvxrow.lock{opacity:.7}.lvxrow.ok{border-style:solid}.tabs.t5{grid-template-columns:repeat(5,1fr)}.tabs.t5 button{font-size:.74rem;padding-inline:2px}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
 .cef{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:7px;font:700 .72rem/1 var(--en);color:#fff;background:#64748b}
 .cef.c1{background:#16a34a}.cef.c2{background:#0891b2}.cef.c3{background:#2563eb}.cef.c4{background:#7c3aed}.cef.c5{background:#db2777}
 .dhero{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
@@ -3736,8 +3736,8 @@ function lessonsListHTML(){
     const items=all.filter(([l])=>l.lv.replace('+','')===k),op=LF!=='all'?items.length>0:!!openLv[k],tot=LESSONS.filter(l=>l.lv.replace('+','')===k),dn=tot.filter(l=>S.done[l.id]).length,pc=tot.length?Math.round(dn*100/tot.length):0,me=S.placed&&S.placed.lv===k;
     if(LF!=='all'&&!items.length)return '';
     const ki=LVO.indexOf(k),lk=!lvOpen(ki);
-    if(lk)return `<section class="lvc lock" style="--lc:${c}"><button class="lvc-h" data-act="lvlock" data-v="${ki}"><span class="lvc-b" dir="ltr">${k}</span><span class="lvc-t"><b>${t}</b><small>🔒 اجتز اختبار نهاية <bdi>${LVO[ki-1]}</bdi> لفتحه · <bdi>${tot.length}</bdi> درسًا</small></span><span class="lvc-c" aria-hidden="true">🔒</span></button></section>`;
-    return `<section class="lvc${me?' me':''}${op?' op':''}" style="--lc:${c}"><button class="lvc-h" data-act="lvtoggle" data-v="${k}" aria-expanded="${op}"><span class="lvc-b" dir="ltr">${k}</span><span class="lvc-t"><b>${t}${me?' <em>مستواك</em>':''}</b><small>${LF==='all'?`<bdi>${dn}</bdi> من <bdi>${tot.length}</bdi> درسًا${pc===100?' · ✓ مكتمل':''}`:`<bdi>${items.length}</bdi> ${LF==='done'?'أنجزته':'لم تنجزه'}`}</small><span class="lvc-p"><i style="width:${pc}%"></i></span></span><span class="lvc-c" aria-hidden="true">›</span></button>${op?(items.length?`<div class="lessons lvc-l">${items.map(([l,i])=>lessonRow(l,i)).join('')}</div>`:empty):''}</section>`}).join('');
+    if(lk)return `<section class="lvc lock" style="--lc:${c}"><button class="lvc-h" data-act="lvlock" data-v="${ki}"><span class="lvc-b" dir="ltr">${k}</span><span class="lvc-t"><b>${t}</b><small>🔒 اجتز الاختبار النهائي لـ <bdi>${LVO[ki-1]}</bdi> لفتحه · <bdi>${tot.length}</bdi> درسًا</small></span><span class="lvc-c" aria-hidden="true">🔒</span></button></section>`;
+    return `<section class="lvc${me?' me':''}${op?' op':''}" style="--lc:${c}"><button class="lvc-h" data-act="lvtoggle" data-v="${k}" aria-expanded="${op}"><span class="lvc-b" dir="ltr">${k}</span><span class="lvc-t"><b>${t}${me?' <em>مستواك</em>':''}</b><small>${LF==='all'?`<bdi>${dn}</bdi> من <bdi>${tot.length}</bdi> درسًا${pc===100?' · ✓ مكتمل':''}`:`<bdi>${items.length}</bdi> ${LF==='done'?'أنجزته':'لم تنجزه'}`}</small><span class="lvc-p"><i style="width:${pc}%"></i></span></span><span class="lvc-c" aria-hidden="true">›</span></button>${op?(items.length?`<div class="lessons lvc-l">${items.map(([l,i])=>lessonRow(l,i)).join('')}${LF==='all'?lvExamRow(k,dn,tot.length):''}</div>`:empty):''}</section>`}).join('');
   return secs?'<div class="lvlist">'+secs+'</div>':`<div class="empty emp2" style="margin-top:14px"><span aria-hidden="true">${LF==='done'?'🏁':'🎉'}</span><b>${LF==='done'?'لم تنجز أي درس بعد':'أنجزت كل الدروس!'}</b></div>`;
 }
 function lLessons(m){
@@ -4576,37 +4576,53 @@ Return JSON only: {"parts":[{"text":"exact words from the sentence","role":"subj
 let LX=null;
 const lvLessons=lv=>LESSONS.filter(l=>!l.ai&&l.lv.replace('+','')===lv);
 const lvComplete=lv=>{const ls=lvLessons(lv);return ls.length>0&&ls.every(l=>S.done[l.id])};
+const LXN=20,LXPASS=16;
 function buildLvExam(lv){
-  const les=lvLessons(lv),qs=[];
+  const les=lvLessons(lv),qs=[],used=new Set();
   const words=shuffle([...new Set(les.flatMap(l=>l.focus))].filter(w=>DICT[w]&&DICT[w][2]!=='اسم علم'));
-  words.slice(0,5).forEach(w=>{const o=[...new Set(shuffle(words.filter(x=>x!==w&&DICT[x][0]!==DICT[w][0])).map(x=>DICT[x][0]))].slice(0,3);if(o.length===3)qs.push({kind:'w',prompt:w,ans:DICT[w][0],opts:shuffle([DICT[w][0],...o])})});
-  const ss=shuffle(les.flatMap(l=>l.s));
-  ss.slice(0,10-qs.length).forEach(s=>{const o=shuffle(ss.filter(x=>x[1]!==s[1])).slice(0,3).map(x=>x[1]);qs.push({kind:'s',prompt:s[0],ans:s[1],opts:shuffle([s[1],...o])})});
-  return shuffle(qs);
+  const distW=w=>shuffle(words.filter(x=>x!==w&&DICT[x][0]!==DICT[w][0])).slice(0,3);
+  // 1) word -> meaning
+  words.slice(0,6).forEach(w=>{const o=distW(w);if(o.length===3){used.add(w);qs.push({kind:'w',prompt:w,ans:DICT[w][0],opts:shuffle([DICT[w][0],...o.map(x=>DICT[x][0])])})}});
+  // 2) meaning -> word
+  words.filter(w=>!used.has(w)).slice(0,4).forEach(w=>{const o=distW(w);if(o.length===3){used.add(w);qs.push({kind:'r',prompt:DICT[w][0],ans:w,opts:shuffle([w,...o])})}});
+  // 3) fill the blank with a lesson word
+  const ss=shuffle(les.flatMap(l=>l.s.map(x=>[x,l])));let fb=0;
+  for(const [x] of ss){if(fb>=5)break;const toks=x[0].split(' ');const ix=toks.findIndex(t=>{const k=lemma(t);return words.includes(k)&&t.replace(/[^A-Za-z']/g,'').toLowerCase()===k});if(ix<0)continue;
+    const k=lemma(toks[ix]);const o=distW(k);if(o.length<3)continue;const blank=toks.map((t,i)=>i===ix?t.replace(/[A-Za-z']+/,'_____'):t).join(' ');
+    qs.push({kind:'b',prompt:blank,sub:x[1],ans:k,opts:shuffle([k,...o])});fb++}
+  // 4) sentence -> translation
+  const left=LXN-qs.length;ss.filter(([x])=>!qs.some(q=>q.sub===x[1])).slice(0,left).forEach(([x])=>{const o=shuffle(ss.filter(([y])=>y[1]!==x[1])).slice(0,3).map(([y])=>y[1]);qs.push({kind:'s',prompt:x[0],ans:x[1],opts:shuffle([x[1],...o])})});
+  return qs.slice(0,LXN);
+}
+function lvExamRow(k,dn,tot){
+  const c=(S.certs||{})[k];
+  if(c)return `<button class="lrow lvxrow ok" data-act="certview" data-v="${k}"><span class="num">🎓</span><span class="t"><b>الاختبار النهائي</b><span>اجتزته · <bdi>${c.score}/${c.n||10}</bdi> · اعرض شهادتك</span></span><span class="tag done">✓</span></button>`;
+  if(dn<tot)return `<div class="lrow lvxrow lock"><span class="num">🔒</span><span class="t"><b>الاختبار النهائي</b><span>أنهِ كل دروس المستوى أولًا (<bdi>${dn}</bdi>/<bdi>${tot}</bdi>)</span></span><span class="tag">مقفل</span></div>`;
+  return `<button class="lrow lvxrow" data-act="lvx" data-v="${k}"><span class="num">🎓</span><span class="t"><b>الاختبار النهائي</b><span><bdi>${LXN}</bdi> سؤالًا · تنجح بـ <bdi>${LXPASS}</bdi> فأكثر ويُفتح المستوى التالي</span></span><span class="tag">ابدأ</span></button>`;
 }
 function lvExamCard(){
   const lv=LVO.find(k=>lvComplete(k)&&!(S.certs||{})[k]);if(!lv)return '';
-  return `<section class="card2 sec certcta"><h3>🎓 أنهيت كل دروس المستوى <bdi>${lv}</bdi>!</h3><p class="hintp">خذ اختبار نهاية المستوى (١٠ أسئلة). إذا أجبت عن ٨ أو أكثر تحصل على شهادة باسمك.</p>
+  return `<section class="card2 sec certcta"><h3>🎓 أنهيت كل دروس المستوى <bdi>${lv}</bdi>!</h3><p class="hintp">خذ الاختبار النهائي (<bdi>${LXN}</bdi> سؤالًا). إذا أجبت عن <bdi>${LXPASS}</bdi> أو أكثر يُفتح المستوى التالي وتحصل على شهادة باسمك.</p>
    <button class="btn primary" data-act="lvx" data-v="${lv}" style="margin-top:8px">ابدأ اختبار ${lv}</button></section>`;
 }
 function certsHTML(){
   const c=S.certs||{},ks=LVO.filter(k=>c[k]);if(!ks.length)return '';
-  return `<section class="card2 sec"><h3>🎓 شهاداتك</h3><div class="certlist">${ks.map(k=>`<button class="certb" data-act="certview" data-v="${k}"><b dir="ltr">${k}</b><span>${c[k].score}/10 · ${new Date(c[k].t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})}</span></button>`).join('')}</div></section>`;
+  return `<section class="card2 sec"><h3>🎓 شهاداتك</h3><div class="certlist">${ks.map(k=>`<button class="certb" data-act="certview" data-v="${k}"><b dir="ltr">${k}</b><span>${c[k].score}/${c[k].n||10} · ${new Date(c[k].t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})}</span></button>`).join('')}</div></section>`;
 }
 function rLvx(m){
-  const head=`<header class="lhead"><button class="icon" data-act="home" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>اختبار نهاية المستوى ${LX.lv}</span></div><span style="width:44px"></span></header>`;
+  const head=`<header class="lhead"><button class="icon" data-act="home" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>الاختبار النهائي للمستوى ${LX.lv}</span></div><span style="width:44px"></span></header>`;
   if(LX.i>=LX.qs.length){
-    const ok=LX.qs.filter(q=>q.ok).length,pass=ok>=8;
-    if(pass&&!LX.saved){LX.saved=true;S.certs=S.certs||{};S.certs[LX.lv]={score:ok,t:Date.now(),name:certName()};save()}
+    const ok=LX.qs.filter(q=>q.ok).length,N=LX.qs.length,pass=ok>=Math.ceil(N*.8);
+    if(pass&&!LX.saved){LX.saved=true;S.certs=S.certs||{};S.certs[LX.lv]={score:ok,n:N,t:Date.now(),name:certName()};save()}
     m.innerHTML=`${head}${band(1)}<section class="res"><h2>${pass?'🎉 نجحت في اختبار '+LX.lv:'لم تنجح هذه المرة'}</h2>
-     <div class="tiles"><div class="tile"><b><bdi>${ok}/10</bdi></b><span>إجابات صحيحة</span></div><div class="tile"><b>${pass?'✓':'٨'}</b><span>${pass?'حصلت على الشهادة':'المطلوب للنجاح'}</span></div></div>
+     <div class="tiles"><div class="tile"><b><bdi>${ok}/${N}</bdi></b><span>إجابات صحيحة</span></div><div class="tile"><b>${pass?'✓':'<bdi>'+Math.ceil(N*.8)+'</bdi>'}</b><span>${pass?'حصلت على الشهادة':'المطلوب للنجاح'}</span></div></div>
      <div class="stack">${pass?`<button class="btn primary" data-act="certview" data-v="${LX.lv}">🎓 اعرض شهادتك</button>`:`<button class="btn primary" data-act="lvx" data-v="${LX.lv}">أعد الاختبار</button>`}<button class="btn" data-act="home">الرئيسية</button></div></section>`;
     return;
   }
   const q=LX.qs[LX.i];
   m.innerHTML=`${head}${band(LX.i/LX.qs.length)}
    <div class="qhead"><span class="qtag">🎓 السؤال <bdi>${LX.i+1}</bdi> من <bdi>${LX.qs.length}</bdi></span></div>
-   ${q.kind==='w'?`<div class="qword" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">وش معناها؟</p>`:`<div class="exs" dir="ltr" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">ما الترجمة الصحيحة؟</p>`}
+   ${q.kind==='w'?`<div class="qword" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">وش معناها؟</p>`:q.kind==='r'?`<div class="qword" style="margin-top:20px;font-family:inherit">${esc(q.prompt)}</div><p class="qask">ما الكلمة الإنجليزية؟</p>`:q.kind==='b'?`<div class="exs" dir="ltr" style="margin-top:20px">${esc(q.prompt)}</div><p class="hintp" style="text-align:center">${esc(q.sub)}</p><p class="qask">اختر الكلمة المناسبة للفراغ</p>`:`<div class="exs" dir="ltr" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">ما الترجمة الصحيحة؟</p>`}
    <div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="lvxopt" data-i="${i}"><span>${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>`;
 }
 function lvxAnswer(i){
