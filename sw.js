@@ -1,5 +1,5 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION = '2026-12-18.2';
+const VERSION = '2026-12-18.3';
 const CACHE = 'lafzo-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.json',

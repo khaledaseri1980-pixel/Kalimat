@@ -338,7 +338,7 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .fc-b{transform:rotateY(180deg);background:linear-gradient(160deg,var(--accent-soft),var(--surface))}.fc-b b{font-size:1.6rem}.fc-ex{font:500 1rem/1.5 var(--en);margin:8px 0 0}.fc-exa{color:var(--mute);margin:0;font-size:.9rem}
 .fcbar{display:flex;justify-content:center;margin:12px 0}
 .fcbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fcno{border-color:var(--warn);color:var(--warn)}.fcok{background:var(--accent);color:#fff;border-color:var(--accent)}
-.tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs.t5{grid-template-columns:repeat(5,1fr)}.tabs.t5 button{font-size:.74rem;padding-inline:2px}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
 .cef{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:7px;font:700 .72rem/1 var(--en);color:#fff;background:#64748b}
 .cef.c1{background:#16a34a}.cef.c2{background:#0891b2}.cef.c3{background:#2563eb}.cef.c4{background:#7c3aed}.cef.c5{background:#db2777}
 .dhero{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
@@ -2508,7 +2508,7 @@ const MISSING=[...new Set(LESSONS.flatMap(l=>l.s.flatMap(s=>s[0].split(' ').map(
 
 /* ---------- state ---------- */
 const KEY='icanstart.v1';
-const DEF={boxes:{},added:{},rev:{},boxSort:{by:'story',dir:1},streak:{},done:{},threshold:2,log:{days:{},quizzes:[]},set:{ignoreCase:true,trans:true,bubble:true,speak:false,theme:'system',cardsMax:8,auto:true,sound:true,fx:true,goal:10,dict:false,slow:false}};
+const DEF={boxes:{},srs:{},groups:[],added:{},rev:{},boxSort:{by:'story',dir:1},streak:{},done:{},threshold:2,log:{days:{},quizzes:[]},set:{ignoreCase:true,trans:true,bubble:true,speak:false,theme:'system',cardsMax:8,auto:true,sound:true,fx:true,goal:10,dict:false,slow:false}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S=Object.assign(S,p);S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{})}}catch(e){}
 function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();checkXP()}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ();if(S.set&&S.set.remind)remState()}
@@ -2647,7 +2647,12 @@ function resumePoint(){
 }
 
 /* ----- main section ----- */
-const dueWords=()=>Object.keys(S.boxes).filter(w=>DICT[w]&&S.boxes[w]==='learn'&&S.rev[w]!==dayKey());
+/* spaced repetition: each correct answer pushes the next review further (1,3,7,14,30,60,120 days); a wrong one brings it back to tomorrow */
+const SRSI=[1,3,7,14,30,60,120];
+function srsGrade(w,ok){S.srs=S.srs||{};const r=S.srs[w]||{l:0};r.l=ok?Math.min(r.l+1,SRSI.length):0;const d=new Date();d.setDate(d.getDate()+(ok?SRSI[r.l-1]:1));r.d=dayKey(d);S.srs[w]=r}
+const srsDue=w=>{const r=S.srs&&S.srs[w];return r?r.d<=dayKey():S.boxes[w]==='learn'};
+const dueWords=()=>Object.keys(S.boxes).filter(w=>DICT[w]&&srsDue(w));
+function srsNext(w){const r=S.srs&&S.srs[w];if(!r)return '';const t=new Date(),n=Math.round((new Date(r.d+'T00:00')-new Date(dayKey(t)+'T00:00'))/864e5);return n<=0?'اليوم':n===1?'غدًا':'بعد <bdi>'+n+'</bdi> يومًا'}
 function rHome(m){
   if(DEVONB){rOnb(m);return}
   if(!S.onb){const fresh=!Object.keys(S.done).length&&!Object.keys(S.boxes).length&&!S.placed;if(fresh){rOnb(m);return}S.onb=1}
@@ -2674,7 +2679,7 @@ function rHome(m){
    <div class="stackbar" role="progressbar" aria-valuemin="0" aria-valuemax="${S.set.goal||10}" aria-valuenow="${Math.min(t.sents,S.set.goal||10)}"><i class="k" style="width:${Math.min(1,t.sents/(S.set.goal||10))*100}%"></i></div></section>
   ${lvExamCard()}
   ${weeklyHTML()}
-  ${c.l?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>مراجعة اليوم</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} من «أتعلمها» تنتظر مراجعتك اليوم.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">راجعت كل كلمات «أتعلمها» اليوم ✓</p>'}</section>`})():''}
+  ${(c.l||c.k)?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>🔁 المراجعة المتباعدة</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} حان موعد مراجعتها. كل إجابة صحيحة تؤجّل الكلمة مدة أطول، والخطأ يعيدها غدًا.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">لا مراجعات مستحقة اليوم ✓</p>'}</section>`})():''}
   <ol class="steps">
    <li><span class="n">1</span><div><b>اكتب</b><span>تكتب جمل الدرس حرفًا بحرف، وتضغط على أي كلمة لترى معناها وتسمع نطقها.</span></div></li>
    <li><span class="n">2</span><div><b>افرز</b><span>بعد الدرس تظهر بطاقات للكلمات التي يتوقع الموقع أنها جديدة عليك، وتضعها في «أعرفها» أو «أتعلمها».</span></div></li>
@@ -2686,7 +2691,9 @@ function rHome(m){
 }
 
 /* ----- learning and testing section ----- */
-let learnTab='lessons',testSrc='learn',testN=6,testType='mean';
+let learnTab='lessons',testSrc='learn',testN=6,testType='mean';let TPICK=new Set();
+function testPool(){if(testSrc==='due')return dueWords();if(testSrc.startsWith('g:')){const g=grpGet(testSrc.slice(2));return g?g.w.filter(w=>DICT[w]):[]}return Object.keys(S.boxes).filter(w=>DICT[w]&&(testSrc==='all'||S.boxes[w]===testSrc))}
+function testWords(){const p=testPool();const k=p.filter(w=>TPICK.has(w));return k.length?k:p}
 function rLessons(m){
   m.innerHTML=`<header class="top"><h1 class="pg">الدروس</h1></header><div id="lbody"></div>`;
   lLessons($('#lbody'));
@@ -2698,9 +2705,10 @@ function rLearn(m){
   <div id="lbody"></div>`;
   ({test:lTest,boxes:lBoxes})[learnTab]($('#lbody'));
 }
-const openLv={};const srcName={learn:'أتعلمها',know:'أعرفها',all:'الكل',due:'المراجعة'};
+const openLv={};const srcName={learn:'أتعلمها',know:'أعرفها',all:'الكل',due:'المراجعة',grp:'مجموعة'};
 function lTest(m){
-  const c=counts(),all=c.k+c.l,pool=testSrc==='all'?all:(testSrc==='know'?c.k:c.l);
+  if(testSrc.startsWith('g:')&&!grpGet(testSrc.slice(2)))testSrc='learn';
+  const c=counts(),all=c.k+c.l,PL=testPool(),pool=PL.length,TW=testWords(),dn=dueWords().length;
   const last=S.log.quizzes.slice(-3).reverse(),qs=S.log.quizzes,avg=qs.length?Math.round(qs.reduce((a,q)=>a+q.ok/q.n,0)/qs.length*100):0;
   const best=(S.best&&S.best.blitz)||0,cn=Object.keys(S.conf||{}).length;
   const mode=(act,ic,t,d,col,extra)=>`<button class="tmode" data-act="${act}" style="--mc:${col}"><span class="tm-ic">${ic}</span><span class="tm-t"><b>${t}</b><small>${d}</small></span>${extra?`<span class="tm-x">${extra}</span>`:''}</button>`;
@@ -2715,10 +2723,12 @@ function lTest(m){
   <section class="tset" id="tset"><h3>⚙️ إعدادات التمرين</h3>
    <div class="lab">الكلمات</div>
    <div class="lseg">${[['learn','أتعلمها',c.l],['know','أعرفها',c.k],['all','الكل',all]].map(([v,t,n])=>`<button data-act="tsrc" data-v="${v}" aria-pressed="${testSrc===v}">${t} <bdi>${n}</bdi></button>`).join('')}</div>
+   <div class="sortchips" style="margin-top:8px"><button data-act="tsrc" data-v="due" aria-pressed="${testSrc==='due'}">🔁 المستحقة <bdi>${dn}</bdi></button>${(S.groups||[]).map(g=>`<button data-act="tsrc" data-v="g:${g.id}" aria-pressed="${testSrc==='g:'+g.id}">🗂️ ${esc(g.n)} <bdi>${g.w.length}</bdi></button>`).join('')}</div>
+   ${pool?`<details class="tv tpick" ${TPICK.size?'open':''}><summary>اختر كلمات محددة (${TPICK.size?`<bdi>${PL.filter(w=>TPICK.has(w)).length}</bdi>&nbsp;مختارة`:'الكل'})</summary><div class="sortchips" dir="ltr" style="margin-top:8px;flex-wrap:wrap;overflow:visible">${PL.map(w=>`<button data-act="tpick" data-w="${esc(w)}" aria-pressed="${TPICK.has(w)}">${esc(w)}</button>`).join('')}</div>${TPICK.size?`<button class="btn" data-act="tpickclr" style="margin-top:8px">إلغاء الاختيار</button>`:''}</details>`:''}
    <div class="lab">نوع الاختبار</div>
    <div class="lseg lseg2">${[['mean','المعنى'],['rev','الكلمة'],['type','إملاء'],['mix','متنوع']].map(([v,t])=>`<button data-act="ttype" data-v="${v}" aria-pressed="${testType===v}">${t}</button>`).join('')}</div>
    <div class="lab">عدد الأسئلة</div>
-   <div class="lseg">${[5,10].map(n=>`<button data-act="tn" data-v="${n}" aria-pressed="${testN===n}">${n}</button>`).join('')}</div>
+   <div class="lseg" style="grid-template-columns:repeat(5,1fr)">${[5,10,20].map(n=>`<button data-act="tn" data-v="${n}" aria-pressed="${testN===n}">${n}</button>`).join('')}<button data-act="tn" data-v="0" aria-pressed="${testN===0}">الكل <bdi>${TW.length}</bdi></button><input id="tnin" type="number" inputmode="numeric" min="1" max="200" placeholder="عدد" value="${[0,5,10,20].includes(testN)?'':testN}" aria-label="عدد مخصص" style="width:100%;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit"></div>
    <p class="hintp" style="margin:10px 0">${testSrc==='learn'?'أي كلمة تجيب عنها صحيحًا ٣ مرات تنتقل إلى «أعرفها».':'الإجابة الخاطئة عن كلمة من «أعرفها» تنقلها إلى «أتعلمها».'}</p>
    ${pool?`<div class="tgo"><button class="btn primary" data-act="starttest">${I.spark} ابدأ الاختبار</button><button class="btn" data-act="fcopen">🃏 البطاقات</button></div>`:'<div class="empty emp2"><span>📭</span><b>لا كلمات هنا بعد</b><p>أنهِ درسًا وافرز كلماته، أو أضف كلمات من «القاموس».</p></div>'}
   </section>
@@ -2726,8 +2736,8 @@ function lTest(m){
 }
 /* ----- flashcards ----- */
 let FC=null;
-function fcStart(){
-  const ws=Object.keys(S.boxes).filter(w=>DICT[w]&&(testSrc==='all'||S.boxes[w]===testSrc));
+function fcStart(list){
+  const ws=list?list.filter(w=>DICT[w]):Object.keys(S.boxes).filter(w=>DICT[w]&&(testSrc==='all'||S.boxes[w]===testSrc));
   if(!ws.length){FX.warn('لا توجد كلمات في هذا الاختيار');return}
   FC={q:shuffle(ws).slice(0,20),i:0,flip:false,ok:0,no:0,seen:{},promoted:[],demoted:[],total:0};FC.total=FC.q.length;go('fc');
 }
@@ -2752,7 +2762,7 @@ function rFc(m){
   if(!FC.flip&&!FC.said){FC.said=1;setTimeout(()=>{if(V==='fc')say(w)},200)}
 }
 function fcAns(ok){
-  const w=FC.q[FC.i],was=S.boxes[w];S.rev[w]=dayKey();
+  const w=FC.q[FC.i],was=S.boxes[w];S.rev[w]=dayKey();if(!FC.seen[w])srsGrade(w,ok);
   if(ok){if(!FC.seen[w]){FC.ok++;if(was==='learn'){S.streak[w]=(S.streak[w]||0)+1;if(S.streak[w]>=3){S.boxes[w]='know';S.added[w]=Date.now();delete S.streak[w];FC.promoted.push(w)}}}}
   else{if(!FC.seen[w]){FC.no++;S.streak[w]=0;if(was==='know'){S.boxes[w]='learn';S.added[w]=Date.now();FC.demoted.push(w)}}FC.q.push(w)}
   FC.seen[w]=1;FC.i++;FC.flip=false;FC.said=0;bump('quiz');save();render();
@@ -3035,6 +3045,8 @@ document.addEventListener('input',e=>{
   if(e.target.id==='addw'){ADD.w=e.target.value;ADD.edited=false;addLookup()}
   else if(e.target.id==='addm')ADD.edited=true;
 });
+document.addEventListener('change',e=>{if(e.target.id==='tnin'){const n=Math.max(1,Math.min(200,parseInt(e.target.value)||0));if(n){testN=n;render()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='gw'||e.target.id==='gn')){e.preventDefault();act(e.target.id==='gw'?'gadd':'gnew',e.target)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='addw'||e.target.id==='addm')){e.preventDefault();addWord()}});
 integrateCustom();checkBadges(true);
 
@@ -3071,12 +3083,14 @@ function lBoxes(m){
   const ws=all0.filter(w=>S.boxes[w]===boxTab&&DICT[w]).sort((a,b)=>cmp(a,b)*dir);
   const SORTS=[['story','ترتيب الدروس'],['new','الأحدث'],['alpha','أبجدي'],['level','المستوى']],LV={1:'سهل',2:'متوسط',3:'صعب'};
   const dirTxt={story:['من الأولى','من الأخيرة'],new:['الأحدث أولًا','الأقدم أولًا'],alpha:['A ← Z','Z ← A'],level:['الأصعب أولًا','الأسهل أولًا']}[bs.by]||['',''];
-  const tabsH=`<div class="tabs t4" role="tablist" style="margin-top:14px">
+  const tabsH=`<div class="tabs t5" role="tablist" style="margin-top:14px">
    <button role="tab" aria-selected="${boxTab==='know'}" data-act="tab" data-t="know">أعرفها (<bdi>${c.k}</bdi>)</button>
    <button role="tab" aria-selected="${boxTab==='learn'}" data-act="tab" data-t="learn">أتعلمها (<bdi>${c.l}</bdi>)</button>
    <button role="tab" aria-selected="${boxTab==='dict'}" data-act="tab" data-t="dict">القاموس</button>
+   <button role="tab" aria-selected="${boxTab==='grp'}" data-act="tab" data-t="grp">المجموعات</button>
    <button role="tab" aria-selected="${boxTab==='phr'}" data-act="tab" data-t="phr">التعابير</button></div>`;
   if(boxTab==='phr'){m.innerHTML=tabsH+phrasesTab();return}
+  if(boxTab==='grp'){m.innerHTML=tabsH+grpTab();return}
   if(boxTab==='dict'){m.innerHTML=tabsH+dictTab();return}
   m.innerHTML=`${tabsH}
   ${boxTab==='learn'?addHTML():''}
@@ -3086,6 +3100,35 @@ function lBoxes(m){
    :`<div class="empty emp2"><span aria-hidden="true">${boxTab==='know'?'✅':'📚'}</span><b>${boxTab==='know'?'لا كلمات تعرفها بعد':'قائمتك فارغة'}</b><p>${boxTab==='know'?'بعد إنهاء الدرس افرز بطاقاته، والكلمات التي تعرفها تظهر هنا.':'أضف كلمة من الأعلى، أو افرز بطاقات الدرس بعد إنهائه.'}</p></div>`}
   ${boxTab==='learn'&&c.l?`<div style="margin-top:18px"><button class="btn primary" data-act="quiz">${I.spark} اختبر هذه الكلمات</button></div>`:''}`;
 }
+
+
+/* ----- word groups (e.g. "السفر": travel, fly, passport) ----- */
+let GRP=null;
+const GPRE=[['✈️ السفر',['travel','trip','fly','flight','passport','airport','ticket','hotel','luggage','suitcase','visa','tourist','journey','map','reservation']],
+ ['🍽️ الطعام',['food','breakfast','lunch','dinner','bread','rice','chicken','fish','fruit','vegetable','juice','menu','restaurant','delicious','hungry']],
+ ['💼 العمل',['job','work','office','manager','meeting','salary','career','colleague','interview','company','project','deadline','employee','boss']],
+ ['🏠 المنزل',['house','kitchen','bedroom','bathroom','sofa','table','chair','door','window','garden','pillow','mattress','drawer','balcony']]];
+const grpGet=id=>(S.groups||[]).find(g=>g.id===id);
+function grpNew(n,ws){n=(n||'').trim().slice(0,30);if(!n){FX.warn('اكتب اسم المجموعة');return null}S.groups=S.groups||[];
+ if(S.groups.some(g=>g.n===n)){FX.warn('عندك مجموعة بهذا الاسم');return null}
+ const g={id:Date.now().toString(36),n,w:(ws||[]).filter(w=>DICT[w])};S.groups.push(g);save();return g}
+function grpAddWords(g,txt){const ws=String(txt).toLowerCase().split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean);let ok=0;const bad=[];
+ ws.forEach(w=>{if(!DICT[w]){const l=lemma(w);if(DICT[l])w=l;else if(DICT[w.replace(/e?s$/,'')])w=w.replace(/e?s$/,'');else if(DICT[w.replace(/s$/,'')])w=w.replace(/s$/,'')}if(!DICT[w]){bad.push(w);return}if(!g.w.includes(w)){g.w.push(w);ok++}});
+ if(ok)save();if(bad.length)FX.warn('ليست في القاموس: '+bad.join(', '));else if(ok)FX.good(null,{msg:'أضفت '+ok+(ok===1?' كلمة':' كلمات')});}
+function grpTab(){
+ const G=S.groups||[],g=GRP&&grpGet(GRP);
+ if(g)return `<section class="card2 sec"><div style="display:flex;align-items:center;gap:8px"><button class="icon" data-act="gback" aria-label="رجوع">→</button><h3 style="margin:0;flex:1">${esc(g.n)} <small style="color:var(--muted)">(<bdi>${g.w.length}</bdi>)</small></h3><button class="btn" data-act="gren" style="margin:0;padding:6px 10px">✏️</button><button class="btn danger" data-act="gdel" style="margin:0;padding:6px 10px">🗑️</button></div>
+  <div class="addrow" style="margin-top:12px"><input id="gw" class="gin" dir="ltr" placeholder="travel, fly, passport" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300"><button class="btn primary" data-act="gadd" style="margin:0">أضف</button></div>
+  <p class="hintp" style="margin-top:6px">اكتب كلمة أو عدة كلمات تفصلها فاصلة.</p>
+  ${g.w.length?`<div class="tgo" style="margin-top:10px"><button class="btn primary" data-act="gquiz">${I.spark} اختبرها</button><button class="btn" data-act="gfc">🃏 البطاقات</button></div>`:''}</section>
+  ${g.w.length?`<ol class="wlist">${g.w.filter(w=>DICT[w]).map(w=>{const d=DICT[w],r=S.srs&&S.srs[w];return `<li style="display:flex;gap:6px;align-items:center"><button class="wrow" data-act="chip" data-w="${esc(w)}"><span class="cef c${d[3]}">${CEF[d[3]]||''}</span><span class="wm"><b>${esc(w)}</b><span>${esc(d[0])}</span></span>${r?`<span class="ws">🔁 ${srsNext(w)}</span>`:''}</button><button class="icon" data-act="grm" data-w="${esc(w)}" aria-label="احذف ${esc(w)} من المجموعة">${I.x}</button></li>`}).join('')}</ol>`
+   :'<div class="empty emp2"><span>🗂️</span><b>المجموعة فارغة</b><p>أضف كلمات من الأعلى، أو من بطاقة أي كلمة.</p></div>'}`;
+ return `<section class="card2 sec"><h3>🗂️ مجموعة جديدة</h3><p class="hintp">رتّب كلماتك حسب الموضوع، مثل «السفر»: travel, fly, passport.</p>
+  <div class="addrow" style="margin-top:10px"><input id="gn" class="gin" placeholder="اسم المجموعة" maxlength="30"><button class="btn primary" data-act="gnew" style="margin:0">أنشئ</button></div>
+  <div class="lab" style="margin-top:12px">أو ابدأ بمجموعة جاهزة</div><div class="sortchips">${GPRE.map((p,i)=>`<button data-act="gpre" data-v="${i}">${p[0]}</button>`).join('')}</div></section>
+  ${G.length?`<ol class="wlist">${G.map(g=>{const due=g.w.filter(w=>DICT[w]&&S.srs&&S.srs[w]&&S.srs[w].d<=dayKey()).length;return `<li><button class="wrow" data-act="gopen" data-v="${g.id}"><span class="cef">🗂️</span><span class="wm"><b style="font-family:inherit">${esc(g.n)}</b><span><bdi>${g.w.length}</bdi> ${g.w.length===1?'كلمة':'كلمات'}</span></span>${due?`<span class="ws learn">🔁 <bdi>${due}</bdi> للمراجعة</span>`:''}</button></li>`}).join('')}</ol>`:''}`;
+}
+function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<div><div class="lab">المجموعات</div><div class="sortchips">${G.map(g=>`<button data-act="gtog" data-v="${g.id}" data-w="${esc(w)}" aria-pressed="${g.w.includes(w)}">${g.w.includes(w)?'✓ ':''}${esc(g.n)}</button>`).join('')}</div></div>`}
 
 /* ----- statistics section ----- */
 function chartSVG(days){
@@ -3436,7 +3479,7 @@ function makeQ(w,type){
   return{w,type:'mean',opts:shuffle([d[0],...ks.map(k=>DICT[k][0])]),ans:d[0],picked:null};
 }
 function applyGrade(q,ok,was){
-  bump('quiz');S.rev[q.w]=dayKey();
+  bump('quiz');S.rev[q.w]=dayKey();srsGrade(q.w,ok);
   if(ok){
     Q.ok++;
     if(was==='learn'){S.streak[q.w]=(S.streak[q.w]||0)+1;
@@ -3462,7 +3505,7 @@ function answerTyped(){
 }
 function startQuiz(o){
   o=o||{src:'learn',n:6};
-  const ws=Object.keys(S.boxes).filter(w=>DICT[w]&&(o.src==='all'||S.boxes[w]===o.src)&&(!o.due||S.rev[w]!==dayKey()));
+  const ws=o.ws?o.ws.filter(w=>DICT[w]):o.due?dueWords():Object.keys(S.boxes).filter(w=>DICT[w]&&(o.src==='all'||S.boxes[w]===o.src));
   if(!ws.length)return;
   const pick=shuffle(ws).sort((a,b)=>(S.streak[a]||0)-(S.streak[b]||0)).slice(0,o.n);
   Q={list:pick.map(w=>makeQ(w,o.type||'mean')),i:0,ok:0,promoted:[],demoted:[],src:o.src,logged:false};go('quiz');
@@ -3535,7 +3578,8 @@ function wordSheet(w){
   openSheet(w,`<div style="display:grid;gap:12px;padding-bottom:6px">
    <div style="display:flex;align-items:center;gap:10px"><button class="speak" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><span class="pron" style="font-weight:500">${esc(d[1])}</span>${d[2]?`<span class="tag">${esc(d[2])}</span>`:''}</div>
    <div style="font-size:1.5rem;font-weight:600">${esc(d[0])}</div>
-   ${verbHTML(w)}${noteHTML(w)}
+   ${S.srs&&S.srs[w]?`<p class="hintp" style="margin:0">🔁 المراجعة القادمة: ${srsNext(w)}</p>`:''}
+   ${verbHTML(w)}${noteHTML(w)}${grpSheetHTML(w)}
    <button class="btn ${k==='know'?'learn':'know'}" data-act="move" data-w="${esc(w)}">انقلها إلى «${k==='know'?'أتعلمها':'أعرفها'}»</button>
    ${S.mydict&&S.mydict[w]&&!WSRC[w]?`<button class="btn danger" data-act="delword" data-w="${esc(w)}" style="margin-top:0">احذف الكلمة</button>`:''}</div>`);
 }
@@ -4731,7 +4775,18 @@ function act(a,el){
   case 'home':go('home');break;
   case 'open':openLesson(+el.dataset.i,+el.dataset.s||0);break;
   case 'boxes':if(el.dataset.t)boxTab=el.dataset.t;learnTab='boxes';go('learn');break;
-  case 'tab':boxTab=el.dataset.t;render();break;
+  case 'tab':boxTab=el.dataset.t;GRP=null;render();break;
+  case 'gnew':{const g=grpNew(($('#gn')||{}).value);if(g){GRP=g.id;render()}break}
+  case 'gpre':{const p=GPRE[+el.dataset.v];const g=grpNew(p[0].replace(/^\S+\s/,''),p[1]);if(g){GRP=g.id;render()}break}
+  case 'gopen':GRP=el.dataset.v;render();break;
+  case 'gback':GRP=null;render();break;
+  case 'gadd':{const g=grpGet(GRP),i=$('#gw');if(g&&i&&i.value.trim()){grpAddWords(g,i.value);render();const j=$('#gw');if(j)j.focus()}break}
+  case 'grm':{const g=grpGet(GRP);if(g){g.w=g.w.filter(x=>x!==el.dataset.w);save();render()}break}
+  case 'gren':{const g=grpGet(GRP);const n=g&&prompt('اسم المجموعة',g.n);if(n&&n.trim()){g.n=n.trim().slice(0,30);save();render()}break}
+  case 'gdel':{const g=grpGet(GRP);if(g&&confirm('تحذف مجموعة «'+g.n+'»؟ الكلمات نفسها تبقى.')){S.groups=S.groups.filter(x=>x!==g);GRP=null;save();render()}break}
+  case 'gquiz':{const g=grpGet(GRP);if(g)startQuiz({ws:g.w,n:10,type:testType,src:'grp'});break}
+  case 'gfc':{const g=grpGet(GRP);if(g)fcStart(g.w);break}
+  case 'gtog':{const g=grpGet(el.dataset.v),w=el.dataset.w;if(g){g.w.includes(w)?g.w=g.w.filter(x=>x!==w):g.w.push(w);save();el.setAttribute('aria-pressed',g.w.includes(w));el.textContent=(g.w.includes(w)?'✓ ':'')+g.n;if(V==='learn'&&boxTab==='grp')render()}break}
   case 'dsrc':DSRC=el.dataset.v;DN=40;render();break;
   case 'dlv':DLV=el.dataset.v;DN=40;render();break;
   case 'dmore':DN+=40;{const b=$('#dres');if(b)b.innerHTML=dictRows()}break;
@@ -4764,18 +4819,20 @@ function act(a,el){
   case 'nav':if(el.dataset.v==='learn'&&learnTab==='lessons')learnTab='boxes';go(el.dataset.v);break;
   case 'lvtoggle':openLv[el.dataset.v]=!openLv[el.dataset.v];if($('#llist'))$('#llist').innerHTML=lessonsListHTML();else render();break;
   case 'ltab':learnTab=el.dataset.t;render();break;
-  case 'tsrc':testSrc=el.dataset.v;render();break;
+  case 'tsrc':testSrc=el.dataset.v;TPICK.clear();render();break;
   case 'tn':testN=+el.dataset.v;render();break;
-  case 'fcopen':fcStart();break;
+  case 'fcopen':fcStart(V==='learn'&&learnTab==='test'?testWords():null);break;
   case 'fcflip':if(FC){FC.flip=!FC.flip;render()}break;
   case 'fcans':fcAns(el.dataset.v==='1');break;
   case 'tquiz':{const t=$('#tset');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1200)}}break;
-  case 'starttest':startQuiz({src:testSrc,n:testN,type:testType});break;
+  case 'starttest':{const ws=testWords();startQuiz({ws,n:testN||ws.length,type:testType,src:testSrc.startsWith('g:')?'grp':testSrc});break}
+  case 'tpick':{const w=el.dataset.w;TPICK.has(w)?TPICK.delete(w):TPICK.add(w);render();break}
+  case 'tpickclr':TPICK.clear();render();break;
   case 'quizclose':learnTab='test';go('learn');break;
   case 'level':S.threshold=+el.dataset.v;save();render();break;
   case 'cards':S.set.cardsMax=+el.dataset.v;save();render();break;
   case 'quiz':startQuiz();break;
-  case 'quizdue':startQuiz({src:'learn',n:10,due:true,type:'mix'});break;
+  case 'quizdue':startQuiz({src:'due',n:10,due:true,type:'mix'});break;
   case 'ttype':testType=el.dataset.v;render();break;
   case 'goal':S.set.goal=+el.dataset.v;save();render();break;
   case 'check':answerTyped();break;
