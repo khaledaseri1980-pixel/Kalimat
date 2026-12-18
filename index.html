@@ -3323,7 +3323,7 @@ function rLesson(m){
 function loadSentence(){
   const les=LESSONS[L.li],s=les.s[L.si];
   S.last={li:L.li,si:L.si,id:les.id};save();
-  T.target=s[0].replace(/[.,!?;:]/g,'');T.typed='';T.pin=null;T.done=false;T.k0=L.keys;T.w0=L.wrong;T.t0=Date.now();
+  T.target=s[0].replace(/[“”«»]/g,'"').replace(/[‘’ʼ`´]/g,"'").replace(/\s*[—–]\s*/g,' - ').replace(/…/g,'...').replace(/\s+/g,' ').trim();T.typed='';T.pin=null;T.done=false;T.k0=L.keys;T.w0=L.wrong;T.t0=Date.now();
   const inp=$('#inp');inp.value='';
   $('#nextrow').innerHTML=nextBtn(false,L.si>=les.s.length-1);
   $('#fin').innerHTML='';
@@ -3373,6 +3373,10 @@ function onInput(){if(V!=='lesson'||!L){const i=$('#inp');if(i){i.value='';i.blu
   const inp=$('#inp'),nl=/[\r\n]/.test(inp.value);
   if(T.done){inp.value=T.target;if(nl)onEnter();return}
   let v=inp.value.replace(/\n/g,'').replace(/[‘’ʼ`´]/g,"'").replace(/ /g,' ');
+  {const P=/[.,!?;:"()\-]/;let o=v.slice(0,T.typed.length),j=o.length;
+   for(let i=T.typed.length;i<v.length;i++){const c=v[i];while(j<T.target.length&&P.test(T.target[j])&&c!==T.target[j]&&!(T.target[j]==='"'&&/[“”]/.test(c))){o+=T.target[j];j++}o+=(T.target[j]==='"'&&/[“”]/.test(c))?'"':c;j++}
+   while(o.length&&o.length<T.target.length&&P.test(T.target[o.length])&&same(o[o.length-1],T.target[o.length-1])&&(o.length===v.length||v.length>T.typed.length))o+=T.target[o.length];
+   if(o.length>=v.length&&v.length>T.typed.length)v=o}
   if(v.length>T.target.length)v=v.slice(0,T.target.length);
   if(v!==inp.value)inp.value=v;
   let bad=-1;
