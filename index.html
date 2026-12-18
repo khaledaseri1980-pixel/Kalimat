@@ -2679,7 +2679,7 @@ function rHome(m){
    <div class="stackbar" role="progressbar" aria-valuemin="0" aria-valuemax="${S.set.goal||10}" aria-valuenow="${Math.min(t.sents,S.set.goal||10)}"><i class="k" style="width:${Math.min(1,t.sents/(S.set.goal||10))*100}%"></i></div></section>
   ${lvExamCard()}
   ${weeklyHTML()}
-  ${(c.l||c.k)?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>🔁 المراجعة المتباعدة</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} حان موعد مراجعتها. كل إجابة صحيحة تؤجّل الكلمة مدة أطول، والخطأ يعيدها غدًا.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">لا مراجعات مستحقة اليوم ✓</p>'}</section>`})():''}
+  ${(c.l||c.k)?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>🔁 المراجعة المتباعدة</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} حان موعد مراجعتها. كل إجابة صحيحة تؤجّل الكلمة مدة أطول، والخطأ يعيدها غدًا.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">لا مراجعات مستحقة اليوم ✓</p>'}${weekKnown().length?`<button class="btn" data-act="quizweek" style="margin-top:8px">📅 راجع ما تعلّمته هذا الأسبوع (<bdi>${weekKnown().length}</bdi>)</button>`:''}</section>`})():''}
   <ol class="steps">
    <li><span class="n">1</span><div><b>اكتب</b><span>تكتب جمل الدرس حرفًا بحرف، وتضغط على أي كلمة لترى معناها وتسمع نطقها.</span></div></li>
    <li><span class="n">2</span><div><b>افرز</b><span>بعد الدرس تظهر بطاقات للكلمات التي يتوقع الموقع أنها جديدة عليك، وتضعها في «أعرفها» أو «أتعلمها».</span></div></li>
@@ -2692,7 +2692,8 @@ function rHome(m){
 
 /* ----- learning and testing section ----- */
 let learnTab='lessons',testSrc='learn',testN=6,testType='mean';let TPICK=new Set();
-function testPool(){if(testSrc==='due')return dueWords();if(testSrc.startsWith('g:')){const g=grpGet(testSrc.slice(2));return g?g.w.filter(w=>DICT[w]):[]}return Object.keys(S.boxes).filter(w=>DICT[w]&&(testSrc==='all'||S.boxes[w]===testSrc))}
+const weekKnown=()=>Object.keys(S.boxes).filter(w=>DICT[w]&&S.boxes[w]==='know'&&(S.added[w]||0)>Date.now()-7*864e5);
+function testPool(){if(testSrc==='due')return dueWords();if(testSrc==='week')return weekKnown();if(testSrc.startsWith('g:')){const g=grpGet(testSrc.slice(2));return g?g.w.filter(w=>DICT[w]):[]}return Object.keys(S.boxes).filter(w=>DICT[w]&&(testSrc==='all'||S.boxes[w]===testSrc))}
 function testWords(){const p=testPool();const k=p.filter(w=>TPICK.has(w));return k.length?k:p}
 function rLessons(m){
   m.innerHTML=`<header class="top"><h1 class="pg">الدروس</h1></header><div id="lbody"></div>`;
@@ -2705,7 +2706,7 @@ function rLearn(m){
   <div id="lbody"></div>`;
   ({test:lTest,boxes:lBoxes})[learnTab]($('#lbody'));
 }
-const openLv={};const srcName={learn:'أتعلمها',know:'أعرفها',all:'الكل',due:'المراجعة',grp:'مجموعة'};
+const openLv={};const srcName={learn:'أتعلمها',know:'أعرفها',all:'الكل',due:'المراجعة',grp:'مجموعة',week:'تعلّمتها هذا الأسبوع'};
 function lTest(m){
   if(testSrc.startsWith('g:')&&!grpGet(testSrc.slice(2)))testSrc='learn';
   const c=counts(),all=c.k+c.l,PL=testPool(),pool=PL.length,TW=testWords(),dn=dueWords().length;
@@ -2723,7 +2724,7 @@ function lTest(m){
   <section class="tset" id="tset"><h3>⚙️ إعدادات التمرين</h3>
    <div class="lab">الكلمات</div>
    <div class="lseg">${[['learn','أتعلمها',c.l],['know','أعرفها',c.k],['all','الكل',all]].map(([v,t,n])=>`<button data-act="tsrc" data-v="${v}" aria-pressed="${testSrc===v}">${t} <bdi>${n}</bdi></button>`).join('')}</div>
-   <div class="sortchips" style="margin-top:8px"><button data-act="tsrc" data-v="due" aria-pressed="${testSrc==='due'}">🔁 المستحقة <bdi>${dn}</bdi></button>${(S.groups||[]).map(g=>`<button data-act="tsrc" data-v="g:${g.id}" aria-pressed="${testSrc==='g:'+g.id}">🗂️ ${esc(g.n)} <bdi>${g.w.length}</bdi></button>`).join('')}</div>
+   <div class="sortchips" style="margin-top:8px"><button data-act="tsrc" data-v="due" aria-pressed="${testSrc==='due'}">🔁 المستحقة <bdi>${dn}</bdi></button><button data-act="tsrc" data-v="week" aria-pressed="${testSrc==='week'}">📅 تعلّمتها هذا الأسبوع <bdi>${weekKnown().length}</bdi></button>${(S.groups||[]).map(g=>`<button data-act="tsrc" data-v="g:${g.id}" aria-pressed="${testSrc==='g:'+g.id}">🗂️ ${esc(g.n)} <bdi>${g.w.length}</bdi></button>`).join('')}</div>
    ${pool?`<details class="tv tpick" ${TPICK.size?'open':''}><summary>اختر كلمات محددة (${TPICK.size?`<bdi>${PL.filter(w=>TPICK.has(w)).length}</bdi>&nbsp;مختارة`:'الكل'})</summary><div class="sortchips" dir="ltr" style="margin-top:8px;flex-wrap:wrap;overflow:visible">${PL.map(w=>`<button data-act="tpick" data-w="${esc(w)}" aria-pressed="${TPICK.has(w)}">${esc(w)}</button>`).join('')}</div>${TPICK.size?`<button class="btn" data-act="tpickclr" style="margin-top:8px">إلغاء الاختيار</button>`:''}</details>`:''}
    <div class="lab">نوع الاختبار</div>
    <div class="lseg lseg2">${[['mean','المعنى'],['rev','الكلمة'],['type','إملاء'],['mix','متنوع']].map(([v,t])=>`<button data-act="ttype" data-v="${v}" aria-pressed="${testType===v}">${t}</button>`).join('')}</div>
@@ -4832,6 +4833,7 @@ function act(a,el){
   case 'level':S.threshold=+el.dataset.v;save();render();break;
   case 'cards':S.set.cardsMax=+el.dataset.v;save();render();break;
   case 'quiz':startQuiz();break;
+  case 'quizweek':startQuiz({ws:weekKnown(),n:20,type:'mix',src:'week'});break;
   case 'quizdue':startQuiz({src:'due',n:10,due:true,type:'mix'});break;
   case 'ttype':testType=el.dataset.v;render();break;
   case 'goal':S.set.goal=+el.dataset.v;save();render();break;
