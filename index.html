@@ -5135,7 +5135,7 @@ function lbLeft(){const e=weekStart();e.setDate(e.getDate()+7);const h=Math.max(
 function lbAv(n){n=(n||'م').trim();return esc(n.charAt(0).toUpperCase())}
 function lbHTML(){
   if(window.claude)return '';
-  const hd=sub=>`<div class="lbhd"><div class="lbtr">🏆</div><div><h3>متصدرو الأسبوع</h3><p>${sub}</p></div></div>`;
+  const hd=sub=>`<div class="lbhd"><div class="lbtr">🏆</div><div><h3>الدوري الأسبوعي</h3><p>${sub}</p></div></div>`;
   if(!ACC.user)return `<section class="lbx" id="lbsec">${hd('نافس المتعلّمين على نقاط هذا الأسبوع')}<div class="lbbody"><p class="hintp">سجّل الدخول من صفحة «الحساب» لتدخل المنافسة.</p><button class="btn primary" data-act="nav" data-v="settings">تسجيل الدخول</button></div></section>`;
   if(!S.lbOn)return `<section class="lbx" id="lbsec">${hd('نافس المتعلّمين على نقاط هذا الأسبوع')}<div class="lbbody"><p class="hintp">يظهر اسمك الأول ونقاط الأسبوع فقط، ويمكنك الخروج متى شئت.</p><button class="btn primary" data-act="lbjoin">انضم إلى المنافسة</button></div></section>`;
   const me=ACC.user.uid,rows=LB&&LB.rows,wx=weekXP();
@@ -5158,7 +5158,7 @@ function lbHTML(){
 function lbCount(){const e=weekStart();e.setDate(e.getDate()+7);const ms=Math.max(0,e-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4);
   return [[d,'يوم'],[h,'ساعة'],[mi,'دقيقة']].map(([n,t])=>`<div><b><bdi>${String(n).padStart(2,'0')}</bdi></b><span>${t}</span></div>`).join('')}
 function rLb(m){
-  const head=`<header class="lhead"><button class="icon" data-act="nav" data-v="stats" aria-label="رجوع">${I.x}</button><div class="ltitle"><span>🏆 متصدرو الأسبوع</span></div><button class="icon" data-act="lbretry" aria-label="تحديث">↻</button></header>`;
+  const head=`<header class="lhead"><button class="icon" data-act="nav" data-v="stats" aria-label="رجوع">${I.x}</button><div class="ltitle"><span>🏆 الدوري الأسبوعي</span></div><button class="icon" data-act="lbretry" aria-label="تحديث">↻</button></header>`;
   if(window.claude||!ACC.user||!S.lbOn){m.innerHTML=head+lbHTML();return}
   const me=ACC.user.uid,rows=LB&&LB.rows;let wx=weekXP();
   let body='';
