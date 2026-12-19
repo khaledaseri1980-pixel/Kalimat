@@ -1237,11 +1237,12 @@ async function chHome(){if(chNeedLogin())return;const F=S.friends||[];
   <div id="frrank">${frRankHTML()}</div><div class="lab">أصدقاؤك <bdi>${F.length||''}</bdi></div><div id="frlist">${frListHTML()}</div>
   <div id="chinv"><p class="hintp">جارٍ تحميل التحديات…</p></div>
 `);frRefresh();frReqLoad();
-  try{const [I,O]=await Promise.all([ACC.chInbox(),ACC.chMine()]);ACC.frInbox().then(R=>{invSet(R,I)}).catch(()=>{});const el=$('#chinv');if(!el)return;
+  try{let [I,O]=await Promise.all([ACC.chInbox(),ACC.chMine()]);ACC.frInbox().then(R=>{invSet(R,I)}).catch(()=>{});const el=$('#chinv');if(!el)return;
     const row=(c,mine)=>{const me=mine?c.s1:c.s2,ot=mine?c.s2:c.s1,who=mine?c.toName:c.name;
       let st=c.st==='pending'?(mine?'⏳ بانتظار قبول '+esc(who):'📩 دعوة من '+esc(who)):me<0?'جاهز، ابدأ!':ot<0?'⏳ بانتظار '+esc(who):(me>ot?'🏆 فزت':me===ot?'🤝 تعادل':'💪 خسرت')+` <bdi>${me}</bdi>–<bdi>${ot}</bdi>`;
       const btn=c.st==='pending'?(mine?'':`<button class="btn primary" data-act="chacc" data-id="${c.id}">قبول</button> <button class="btn" data-act="chrej" data-id="${c.id}">رفض</button>`):me<0?`<button class="btn primary" data-act="chplay" data-id="${c.id}">ابدأ</button>`:'';
       return `<div class="dashrow"><span>⚔️ ${esc(who)} · ${CHTN[chType(c.q)][0]}${chType(c.q)==='bz'?'':' · <bdi>'+c.n+'</bdi> '+CHTN[chType(c.q)][1]}<br><small>${st}</small></span><span>${btn}</span></div>`};
+    const old=c=>{const a=Date.now()-c.t;return a>14*864e5||(a>3*864e5&&c.s1>=0&&c.s2>=0)};[I,O]=[I,O].map(L=>L.filter(c=>{if(!old(c))return true;ACC.chDel(c.id).catch(()=>{});return false}));
     const all=I.map(c=>[c,0]).concat(O.map(c=>[c,1])).sort((a,b)=>b[0].t-a[0].t).slice(0,15);CHL=Object.fromEntries(all.map(([c,m])=>[c.id,Object.assign(c,{mine:m})]));
     el.innerHTML=all.length?'<div class="lab">التحديات</div>'+all.map(([c,m])=>row(c,m)).join(''):''}catch(e){const el=$('#chinv');if(el)el.innerHTML='<p class="hintp">تعذّر تحميل الدعوات.</p>'}}
 let CHL={};
@@ -1261,7 +1262,7 @@ function chPick(uid){CHF=(S.friends||[]).find(f=>f.uid===uid);const L=chSrcW().l
   <div style="text-align:center;font-size:42px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">`:''}
   <button class="btn primary block" data-act="chinvite" style="margin-top:12px">📩 أرسل الدعوة</button>`)}
 function chTabs(){return `<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="chtype" data-v="${k}" data-u="${CHF.uid}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>`}
-async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}try{const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length});FX.good(null,{msg:'أُرسلت الدعوة إلى '+CHF.name});chHome()}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
+async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}if(Object.values(CHL).filter(c=>c.mine&&c.to===CHF.uid&&!(c.s1>=0&&c.s2>=0)&&Date.now()-c.t<14*864e5).length>=5){FX.good(null,{msg:'عندك ٥ تحديات مفتوحة مع '+CHF.name+'، انتظر حتى ينهيها'});return}try{const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length});FX.good(null,{msg:'أُرسلت الدعوة إلى '+CHF.name});chHome()}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
 function chPlay(id){const c=CHL[id],t=chType(c.q);clearTimeout(CH&&CH.bt);clearInterval(CH&&CH.tm);CH={id,q:c.q,t,i:0,s:0,bs:0,mine:c.mine,by:c.mine?c.toName:c.name,bot:id==='bot'?BOTK:0};openSheet(CHTN[t][0]+' مع '+CH.by,'');const sh=$('#host .sheet');if(sh)sh.classList.add('chfull');
   if(CH.bot&&t==='bz'){const L=BOTL[CH.bot];CH.bn=Date.now()+60000/((L[2][0]+L[2][1])/2)*(.7+Math.random()*.6)}
   if(t==='bz'){CH.end=Date.now()+60000;clearInterval(CH.tm);CH.tm=setInterval(()=>{const b=$('#chtime');if(!b||!CH){clearInterval(CH&&CH.tm);return}const l=Math.max(0,Math.ceil((CH.end-Date.now())/1000));b.textContent=l;const c=CH;if(c.bot&&Date.now()>=c.bn){const L=BOTL[c.bot];c.bs++;c.bn+=60000/(L[2][0]+Math.random()*(L[2][1]-L[2][0]))*(.6+Math.random()*.8);const e=$('#chbs');if(e)e.textContent=c.bs}if(!l){clearInterval(CH.tm);chEnd()}},250)}
@@ -7581,7 +7582,8 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   async function pubSet(){try{const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20),k=user.uid+n+dayKey();if(localStorage.getItem('lf.pub')===k)return;
     await FS().doc('pub/'+user.uid).set({name:n,u:S.uname||'',xp:Math.min(1e7,xpTotal()),st:streak(),ls:LDN(),wd:counts().k,tr:treeStage(),fr:S.frame||'',gd:gPack(),wk:weekKey(),wx:weekXP(),t:Date.now()});localStorage.setItem('lf.pub',k)}catch(e){}}
   async function pubGet(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?numz(d.data(),['xp','st','ls','wd','tr','wx','t']):null}
-  async function frSend(to){await FS().doc('frq/'+user.uid+'_'+to).set({from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,st:'pending',t:Date.now()})}
+  async function frSend(to){const r=FS().doc('frq/'+user.uid+'_'+to),o={from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,st:'pending',t:Date.now()};
+    try{await r.set(o)}catch(e){const d=await r.get();if(!d.exists||d.data().st==='pending')throw e;await r.delete();await r.set(o)}}
   async function frInbox(){const q=await FS().collection('frq').where('to','==',user.uid).where('st','==','pending').limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   async function frOut(){const q=await FS().collection('frq').where('from','==',user.uid).limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   async function giftSend(to,gm,sh,w){const o={from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,gm,sh,t:Date.now()};if(w)o.w=1;await FS().collection('gifts').add(o)}
@@ -7599,7 +7601,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   async function unameFind(u){const d=await FS().doc('unames/'+u).get();return d.exists?d.data().uid:null}
   async function pubName(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?d.data().name:null}
   async function chCreate(o){await FS().collection('challenges').add(Object.assign({by:user.uid,name:(user.displayName||'صديقك').split(' ')[0].slice(0,20),s1:-1,s2:-1,st:'pending',t:Date.now()},o))}
-  const chQ=async(f)=>{const q=await FS().collection('challenges').where(f,'==',user.uid).limit(20).get();return q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['n','s1','s2','t'])))};
+  const chQ=async(f)=>{const q=await FS().collection('challenges').where(f,'==',user.uid).limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['n','s1','s2','t'])))};
   const chInbox=()=>chQ('to'),chMine=()=>chQ('by');
   const chAccept=id=>FS().doc('challenges/'+id).update({st:'accepted'});
   const chScore=(id,mine,s)=>FS().doc('challenges/'+id).update(mine?{s1:s}:{s2:s});
