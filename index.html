@@ -392,6 +392,7 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 :root[data-theme=dark] .pcard{background:linear-gradient(160deg,#2a1a0b,#3b2410);border-color:#7c2d12;color:#fed7aa}:root[data-theme=dark] .pc-dates div{background:#00000033}:root[data-theme=dark] .pc-bar{background:#7c2d12}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcard{background:linear-gradient(160deg,#2a1a0b,#3b2410);border-color:#7c2d12;color:#fed7aa}:root:not([data-theme=light]) .pc-dates div{background:#00000033}:root:not([data-theme=light]) .pc-bar{background:#7c2d12}}
 .offchip{align-self:center;font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:99px;background:#fef3c7;color:#92400e;white-space:nowrap}
+.sth{margin:18px 4px 8px;font-size:1rem}
 .acctabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px;padding-bottom:2px;scrollbar-width:none}.acctabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;font-size:.88rem;color:var(--mute);cursor:pointer;position:relative}.acctabs button[aria-selected=true]{background:#16a34a;border-color:#16a34a;color:#fff}
 .prochip{border:0;cursor:pointer;font-family:var(--en);font-size:1rem!important;font-weight:900;min-width:38px;background:#d97706;color:#fff;border-radius:99px;padding:6px 10px;font-weight:700;font-size:.8rem;white-space:nowrap}
 .gemhero{display:grid;justify-items:center;padding:6px 0 10px}.gemhero b{font:800 2.6rem var(--en);color:#b37a00}.gemhero b::before{content:'';display:inline-block;width:.8em;height:.8em;margin-inline-end:.15em;vertical-align:-.05em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23f2b705' stroke='%238a5a00' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='%238a5a00' stroke-width='3'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='46' font-weight='900' fill='%237a4c00' font-family='Georgia'%3EL%3C/text%3E%3C/svg%3E") center/contain no-repeat}.gemhero span{color:var(--mute)}
@@ -3468,7 +3469,7 @@ Object.assign(I,{
 I.words=svg('<path d="M3 19l4-12 4 12M4.5 15h5"/><path d="M14.5 11c.7-.8 1.6-1.2 2.6-1.2 1.7 0 2.4 1 2.4 2.6V19M19.5 15c-3.3-.2-5.3.5-5.3 2.1 0 1 .8 1.7 2 1.7 1.5 0 2.7-.9 3.3-2.4"/>');
 I.listen=svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/>');
 const TOP=['home','lessons','learn','stats','settings'];
-const NAV=[['home','الرئيسية','home'],['lessons','الدروس','learn'],['learn','الكلمات','words'],['stats','الإحصائيات','stats'],['settings','الحساب','set']];
+const NAV=[['home','الرئيسية','home'],['lessons','الدروس','learn'],['learn','الكلمات','words'],['stats','تقدّمي','stats'],['settings','الحساب','set']];
 const WS=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 const WL=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 
@@ -4174,28 +4175,29 @@ function rStats(m){
   const c=counts(),tot=c.k+c.l,qz=S.log.quizzes,qn=qz.reduce((a,q)=>a+q.n,0),qa=qn?Math.round(qz.reduce((a,q)=>a+q.ok,0)/qn*100)+'%':'—';
   const targets=[...new Set(LESSONS.flatMap(l=>l.focus))],tk=targets.filter(w=>S.boxes[w]==='know').length;
   const doneN=LESSONS.filter(l=>S.done[l.id]).length,week=days.reduce((a,d)=>a+d.n,0),td=days[6];
-  m.innerHTML=`<header class="top"><h1 class="pg">الإحصائيات</h1></header>${recHTML()}
+  m.innerHTML=`<header class="top"><h1 class="pg">تقدّمي</h1></header>
   ${lbHTML()}
-  <div class="tiles" style="margin-top:14px">
+  ${xpHTML()}
+  <section class="card2 sec"><h3>آخر ٧ أيام</h3><p class="hintp"><bdi>${week}</bdi> ${week===1?'جملة':'جمل'} هذا الأسبوع</p>
+   ${chartSVG(days)}<div class="chrd" id="chrd" aria-live="polite">${td.full} · ${td.n} ${td.n===1?'جملة':'جمل'}</div>
+   <details class="tv"><summary>عرض الأرقام</summary><table><tbody>${days.slice().reverse().map(d=>`<tr><th scope="row">${d.full}</th><td><bdi>${d.n}</bdi></td></tr>`).join('')}</tbody></table></details>
+   <button class="btn wsumbtn" data-act="wsum" style="margin-top:10px">🗓️ ملخّص أسبوعك</button></section>
+  ${weekHTML()}
+  ${recHTML()}
+  <h3 class="sth">أرقامك</h3><div class="tiles">
    <div class="tile"><b>${sum('sents')}</b><span>جمل مكتوبة</span></div>
    <div class="tile"><b><bdi>${acc}</bdi></b><span>دقة الكتابة</span></div>
    <div class="tile"><b>${mins}<small> د</small></b><span>وقت الكتابة</span></div>
    <div class="tile"><b>${streak()}</b><span>${streak()===1?'يوم متتالٍ':'أيام متتالية'}</span></div>
    <div class="tile"><b><bdi>${doneN}/${LESSONS.length}</bdi></b><span>دروس منجزة</span></div>
    <div class="tile"><b><bdi>${qa}</bdi></b><span>دقة الاختبارات</span></div></div>
-  <section class="card2 sec"><h3>الجمل في آخر ٧ أيام</h3><p class="hintp"><bdi>${week}</bdi> ${week===1?'جملة':'جمل'} هذا الأسبوع</p>
-   ${chartSVG(days)}<div class="chrd" id="chrd" aria-live="polite">${td.full} · ${td.n} ${td.n===1?'جملة':'جمل'}</div>
-   <details class="tv"><summary>عرض الأرقام</summary><table><tbody>${days.slice().reverse().map(d=>`<tr><th scope="row">${d.full}</th><td><bdi>${d.n}</bdi></td></tr>`).join('')}</tbody></table></details></section>
+  ${heatHTML()}
   <section class="card2 sec"><h3>كلماتك</h3>
    <div class="stackbar" role="img" aria-label="أعرفها ${c.k} وأتعلمها ${c.l}"><i class="k" style="width:${tot?c.k/tot*100:0}%"></i><i class="l" style="width:${tot?c.l/tot*100:0}%"></i></div>
    <div class="legend"><span><i style="background:var(--accent)"></i>أعرفها <bdi>${c.k}</bdi></span><span><i style="background:var(--warn)"></i>أتعلمها <bdi>${c.l}</bdi></span></div>
    <p class="hintp" style="margin-top:12px">عرفت <bdi>${tk}</bdi> من <bdi>${targets.length}</bdi> كلمة مستهدفة في الدروس.</p></section>
-  ${certsHTML()}
-  <button class="btn wsumbtn" data-act="wsum">🗓️ ملخّص أسبوعك</button>
-  ${xpHTML()}
-  ${heatHTML()}
-  ${weekHTML()}
-  ${badgesHTML()}`;
+  ${badgesHTML()}
+  ${certsHTML()}`;
 }
 
 /* preset buttons plus a field for any number */
