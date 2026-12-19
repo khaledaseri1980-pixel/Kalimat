@@ -39,6 +39,7 @@
 .xpranks li.cur{border-color:var(--accent);background:var(--accent-soft)}.xpranks li.cur em{color:var(--accent);font-weight:700}.xpranks li.done em{color:var(--accent)}
 .hero2{gap:8px;padding:14px 16px;border-radius:20px}.hero2 .hgreet{font-size:.85rem;opacity:.85}.hero2 .hnext{padding:8px 10px}.hero2 .hgo{min-height:42px;padding:8px}.hero2 .hprog small{font-size:.75rem}.hero2+*{margin-top:12px}
 .hitem{margin:10px 0;padding:12px;border-radius:16px;background:var(--card,#fff);opacity:.6}.hitem.cur{opacity:1;box-shadow:0 2px 10px rgba(0,0,0,.06)}.hitem .note{margin-top:8px}
+.fclist{display:grid;gap:6px}.fcrow{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1.5px solid var(--line,#e5e7eb);border-radius:14px;background:var(--card,#fff);font:inherit;color:inherit;text-align:start;cursor:pointer}.fcrow b{flex:1;font-weight:600}.fcrow bdi{opacity:.6}.fcrad{width:18px;height:18px;border-radius:50%;border:2px solid #bbb;flex:none}.fcrow[aria-pressed=true]{border-color:#0f9d58}.fcrow[aria-pressed=true] .fcrad{border:5px solid #0f9d58}.fcnum{display:grid;grid-template-columns:48px 1fr 48px auto;gap:8px}.fcnum input{text-align:center;font:inherit;font-size:1.1rem;border:1.5px solid var(--line,#e5e7eb);border-radius:12px;min-width:0}.fcnum .btn[aria-pressed=true]{border-color:#0f9d58;color:#0f9d58}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
 <meta name="claude:search" content="موقع لتعلّم الإنجليزية للمتحدثين بالعربية. تكتب درسًا قصيرًا جملة بجملة وتضغط على أي كلمة لترى معناها ونطقها، ثم تفرز بطاقات الكلمات الجديدة في صندوقين: أعرفها وأتعلمها، وتراجع كلمات صندوق التعلّم باختبار قصير. فيه أقسام للدروس والاختبار والإحصائيات والإعدادات. تصميم داكن بشريط زخرفة تراثي يمتلئ مع التقدم. يشبه تطبيقات تعلّم اللغة وتمارين الكتابة السريعة.">
@@ -3827,10 +3828,15 @@ let FCS='learn',FCN=20;
 function fcPool(){const L=FCS==='due'?dueWords():FCS.startsWith('g:')?((grpGet(FCS.slice(2))||{w:[]}).w):Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn');return L.filter(w=>DICT[w])}
 function fcSheet(){
   if(FCS.startsWith('g:')&&!grpGet(FCS.slice(2)))FCS='learn';
-  const n=fcPool().length,ch=(v,t,k)=>`<button data-act="fcsrc" data-v="${v}" aria-pressed="${FCS===v}">${t} <bdi>${k}</bdi></button>`;
-  const body=`<div class="lab">من أين؟</div><div class="sortchips" style="flex-wrap:wrap;overflow:visible">${ch('learn','أتعلمها',Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w]).length)}${ch('due','المراجعة المتباعدة',dueWords().length)}${(S.groups||[]).map(g=>ch('g:'+g.id,esc(g.n),g.w.length)).join('')}</div>
-  <div class="lab" style="margin-top:12px">كم بطاقة؟</div><div class="lseg" style="grid-template-columns:repeat(4,1fr)">${[10,20,30].map(k=>`<button data-act="fcn" data-v="${k}" aria-pressed="${FCN===k}">${k}</button>`).join('')}<button data-act="fcn" data-v="0" aria-pressed="${FCN===0}">الكل <bdi>${n}</bdi></button></div>
-  <button class="btn primary" style="width:100%;margin-top:14px" data-act="fcgo" ${n?'':'disabled'}>${n?'ابدأ <bdi>'+(FCN?Math.min(FCN,n):n)+'</bdi> بطاقة':'لا كلمات هنا'}</button>`;
+  const cnt=v=>{const o=FCS;FCS=v;const n=fcPool().length;FCS=o;return n};
+  const n=fcPool().length,k=FCN?Math.min(FCN,n):n;
+  const row=(v,t,c)=>`<button class="fcrow" data-act="fcsrc" data-v="${v}" aria-pressed="${FCS===v}"><span class="fcrad"></span><b>${t}</b><bdi>${c}</bdi></button>`;
+  const gs=(S.groups||[]).map(g=>[g,cnt('g:'+g.id)]).filter(x=>x[1]);
+  const body=`<div class="lab">من أين؟</div><div class="fclist">${row('learn','أتعلمها',cnt('learn'))}${row('due','المراجعة المتباعدة',cnt('due'))}</div>
+  ${gs.length?`<div class="lab" style="margin-top:12px">مجموعاتي</div><div class="fclist">${gs.map(([g,c])=>row('g:'+g.id,esc(g.n),c)).join('')}</div>`:''}
+  <div class="lab" style="margin-top:12px">كم بطاقة؟</div>
+  <div class="fcnum"><button class="btn" data-act="fcn" data-v="${Math.max(1,k-1)}" aria-label="أقل">−</button><input id="fcnin" type="number" inputmode="numeric" min="1" max="${n}" value="${k}"><button class="btn" data-act="fcn" data-v="${Math.min(n,k+1)}" aria-label="أكثر">+</button><button class="btn" data-act="fcn" data-v="0" aria-pressed="${!FCN}">الكل</button></div>
+  <button class="btn primary" style="width:100%;margin-top:14px" data-act="fcgo" ${n?'':'disabled'}>${n?'ابدأ <bdi>'+k+'</bdi> '+(k===1?'بطاقة':k===2?'بطاقتين':k<=10?'بطاقات':'بطاقة'):'لا كلمات هنا'}</button>`;
   if($('#fcsh'))$('#fcsh').innerHTML=body;else openSheet('البطاقات',`<div id="fcsh">${body}</div>`);
 }
 function fcStart(list){
@@ -4123,7 +4129,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='addw'){ADD.w=e.target.value;ADD.edited=false;addLookup()}
   else if(e.target.id==='addm')ADD.edited=true;
 });
-document.addEventListener('change',e=>{if(e.target.id==='tnin'){const n=Math.max(1,Math.min(200,parseInt(e.target.value)||0));if(n){testN=n;render()}}});
+document.addEventListener('change',e=>{if(e.target.id==='fcnin'){const v=parseInt(e.target.value)||0;FCN=Math.max(1,Math.min(fcPool().length||1,v));fcSheet();return}if(e.target.id==='tnin'){const n=Math.max(1,Math.min(200,parseInt(e.target.value)||0));if(n){testN=n;render()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='gw'||e.target.id==='gn')){e.preventDefault();act(e.target.id==='gw'?'gadd':'gnew',e.target)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='addw'||e.target.id==='addm')){e.preventDefault();addWord()}});
 integrateCustom();checkBadges(true);
