@@ -44,7 +44,7 @@
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
 <meta name="claude:search" content="موقع لتعلّم الإنجليزية للمتحدثين بالعربية. تكتب درسًا قصيرًا جملة بجملة وتضغط على أي كلمة لترى معناها ونطقها، ثم تفرز بطاقات الكلمات الجديدة في صندوقين: أعرفها وأتعلمها، وتراجع كلمات صندوق التعلّم باختبار قصير. فيه أقسام للدروس والاختبار والإحصائيات والإعدادات. تصميم داكن بشريط زخرفة تراثي يمتلئ مع التقدم. يشبه تطبيقات تعلّم اللغة وتمارين الكتابة السريعة.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="script" href="vendor/firebase-app-compat.js?v=10.14.1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"></noscript>
 <style>
 /* Layout: one centered column (max 680px). Dark charcoal-green ground, mint accent for "known", amber for "learning".
    Signature: a Sadu-style diamond band that fills as the learner progresses. */
@@ -6580,7 +6580,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   }
   async function signOut(){if(fb){await push();await fb.auth().signOut()}}
   async function init(){
-    if(!window.claude||!window.claude.use)return fbInit();
+    if(!window.claude||!window.claude.use)return new Promise(r=>{const go=()=>setTimeout(()=>r(fbInit()),300);document.readyState==='complete'?go():addEventListener('load',go,{once:true})});
     bootHad=hasData(S);state='wait';refresh();
     try{db=await window.claude.use('db')}catch(e){db=null}
     if(!db){state='local';refresh();return}
