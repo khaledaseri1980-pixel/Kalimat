@@ -6556,7 +6556,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
       bootHad=hasData(S);await pull();
       refTick(u);ACC.pubSet();setTimeout(chTick,800);setTimeout(famTick,2400);setTimeout(grTick,1600);if(S.dev)tkAdmTick();
       try{const lt=+localStorage.getItem('lf.tkc')||0;if(S.tkAny&&Date.now()-lt>432e5){localStorage.setItem('lf.tkc',Date.now());tkMine().then(L=>{const r=L.reduce((a,t)=>Math.max(a,t.rts||0),0);if(r>(S.tkSeen||0)){S.tkNew=1;save(true);if(V==='settings')render();FX.good(null,{msg:'💬 وصلك رد على رسالتك في صفحة الحساب'})}}).catch(()=>{})}}catch(e){}
-      if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e5)pull()});addEventListener('online',()=>{if(state==='err')push()})}
+      if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e4)pull()});addEventListener('online',()=>{if(state==='err')push()})}
     });
   }
   /* a small per-user summary the owner can list (name, email, minutes, lessons): written only when it changes meaningfully */
@@ -6604,7 +6604,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   }
   async function syncNow(){if(!doc)return;await pull(true);if(state==='ok')FX.good(null,{msg:'تمت المزامنة'});else FX.bad(null,'تعذّرت المزامنة')}
   window.ACCQ=queue;
-  setInterval(()=>{if(doc&&!busy&&document.visibilityState==='visible'&&V!=='lesson'&&V!=='quiz')pull()},60000);
+  setInterval(()=>{if(doc&&!busy&&document.visibilityState==='visible'&&V!=='lesson'&&V!=='quiz')pull()},300000);
   addEventListener('pagehide',()=>{if(doc&&pushT){clearTimeout(pushT);push()}});
   async function lbGroup(){const b=lbK();S.lbGs=S.lbGs||{};if(S.lbGs[b]!=null)return;const f=fb.firestore(),ref=f.doc('lbc/'+b);
     const g=await f.runTransaction(t=>t.get(ref).then(d=>{const n=d.exists?(d.data().n||0):0;t.set(ref,{n:n+1});return Math.floor(n/LBG)}));
