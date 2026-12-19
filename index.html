@@ -5564,7 +5564,7 @@ function lvExamCard(){
 }
 function certsHTML(){
   const c=S.certs||{},ks=LVO.filter(k=>c[k]);if(!ks.length)return '';
-  return `<section class="card2 sec"><h3>🎓 شهاداتك</h3><div class="certlist">${ks.map(k=>`<button class="certb" data-act="certview" data-v="${k}"><b dir="ltr">${k}</b><span>${c[k].score}/${c[k].n||10} · ${new Date(c[k].t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})}</span></button>`).join('')}</div></section>`;
+  return `<section class="card2 sec"><details class="tv"><summary><b>🎓 شهاداتك</b> · <bdi>${ks.length}</bdi></summary><div class="certlist">${ks.map(k=>`<button class="certb" data-act="certview" data-v="${k}"><b dir="ltr">${k}</b><span>${c[k].score}/${c[k].n||10} · ${new Date(c[k].t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})}</span></button>`).join('')}</div></details></section>`;
 }
 function rLvx(m){
   const head=`<header class="lhead"><button class="icon" data-act="home" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>الاختبار النهائي للمستوى ${LX.lv}</span></div><span style="width:44px"></span></header>`;
@@ -6163,7 +6163,7 @@ function act(a,el){
   case 'lbjoin':S.lbOn=1;save(true);LB=null;render();lbRefresh();break;
   case 'lbretry':LB=null;lbRefresh.force=1;render();lbRefresh();break;
   case 'lbopen':go('lb');lbRefresh();break;
-  case 'lbleave':S.lbOn=0;save(true);ACC.lbLeave();render();break;
+  case 'lbleave':if(!confirm('متأكد تبغى تخرج من المنافسة الأسبوعية؟'))break;S.lbOn=0;save(true);ACC.lbLeave();render();break;
   case 'exstart':closeSheet();startEx(+el.dataset.i);break;
   case 'exopt':exOpt(+el.dataset.i);break;
   case 'extile':exTile(+el.dataset.k,false);break;
