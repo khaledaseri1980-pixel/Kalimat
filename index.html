@@ -3814,18 +3814,6 @@ function lTest(m){
    ${mode('huntopen','🔎','صيد الأخطاء','اكتشف الكلمة الخاطئة في الجملة','#dc2626',isPro()?'':'<bdi>'+gLeft('h')+'</bdi> اليوم')}
    ${mode('chhome','🤝','تحدّي صديق','تحدَّ أصدقاءك بكلمات «أتعلمها»','#db2777','')}
   </div>
-  <section class="tset" id="tset"><h3>⚙️ إعدادات التمرين</h3>
-   <div class="lab">الكلمات</div>
-   <div class="lseg">${[['learn','أتعلمها',c.l],['know','أعرفها',c.k],['all','الكل',all]].map(([v,t,n])=>`<button data-act="tsrc" data-v="${v}" aria-pressed="${testSrc===v}">${t} <bdi>${n}</bdi></button>`).join('')}</div>
-   <div class="sortchips" style="margin-top:8px"><button data-act="tsrc" data-v="due" aria-pressed="${testSrc==='due'}">🔁 المستحقة <bdi>${dn}</bdi></button><button data-act="tsrc" data-v="week" aria-pressed="${testSrc==='week'}">📅 تعلّمتها هذا الأسبوع <bdi>${weekKnown().length}</bdi></button>${(S.groups||[]).map(g=>`<button data-act="tsrc" data-v="g:${g.id}" aria-pressed="${testSrc==='g:'+g.id}">🗂️ ${esc(g.n)} <bdi>${g.w.length}</bdi></button>`).join('')}</div>
-   ${pool?`<details class="tv tpick" ${TPICK.size?'open':''}><summary>اختر كلمات محددة (${TPICK.size?`<bdi>${PL.filter(w=>TPICK.has(w)).length}</bdi>&nbsp;مختارة`:'الكل'})</summary><div class="sortchips" dir="ltr" style="margin-top:8px;flex-wrap:wrap;overflow:visible">${PL.map(w=>`<button data-act="tpick" data-w="${esc(w)}" aria-pressed="${TPICK.has(w)}">${esc(w)}</button>`).join('')}</div>${TPICK.size?`<button class="btn" data-act="tpickclr" style="margin-top:8px">إلغاء الاختيار</button>`:''}</details>`:''}
-   <div class="lab">نوع الاختبار</div>
-   <div class="lseg lseg2">${[['mean','المعنى'],['rev','الكلمة'],['type','إملاء'],['mix','متنوع']].map(([v,t])=>`<button data-act="ttype" data-v="${v}" aria-pressed="${testType===v}">${t}</button>`).join('')}</div>
-   <div class="lab">عدد الأسئلة</div>
-   <div class="lseg" style="grid-template-columns:repeat(5,1fr)">${[5,10,20].map(n=>`<button data-act="tn" data-v="${n}" aria-pressed="${testN===n}">${n}</button>`).join('')}<button data-act="tn" data-v="0" aria-pressed="${testN===0}">الكل <bdi>${TW.length}</bdi></button><input id="tnin" type="number" inputmode="numeric" min="1" max="200" placeholder="عدد" value="${[0,5,10,20].includes(testN)?'':testN}" aria-label="عدد مخصص" style="width:100%;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit"></div>
-   <p class="hintp" style="margin:10px 0">${testSrc==='learn'?'أي كلمة تجيب عنها صحيحًا ٣ مرات تنتقل إلى «أعرفها».':'الإجابة الخاطئة عن كلمة من «أعرفها» تنقلها إلى «أتعلمها».'}</p>
-   ${pool?`<div class="tgo"><button class="btn primary" data-act="starttest">${I.spark} ابدأ الاختبار</button><button class="btn" data-act="fcopen">البطاقات</button></div>`:'<div class="empty emp2"><span>📭</span><b>لا كلمات هنا بعد</b><p>أنهِ درسًا وافرز كلماته، أو أضف كلمات من «القاموس».</p></div>'}
-  </section>
   ${last.length?`<section class="sec"><h2>آخر الاختبارات</h2><div class="lessons">${last.map(q=>`<div class="lrow qlog"><span class="num"><bdi>${Math.round(q.ok/q.n*100)}%</bdi></span><span class="t"><b><bdi>${q.ok}</bdi> من <bdi>${q.n}</bdi></b><span>${fmtDate(q.t)} · ${srcName[q.src]||''}</span></span></div>`).join('')}</div></section>`:''}`;
 }
 let FC=null;
@@ -3857,7 +3845,7 @@ function rFc(m){
     const pc=Math.round(FC.ok/Math.max(1,FC.ok+FC.no)*100);
     m.innerHTML=`${head}${band(1)}<section class="res" style="text-align:center"><div class="pi-badge">${pc>=80?'🏆':pc>=50?'👏':'💪'}</div><h2>أنهيت البطاقات!</h2>
      <div class="pcard prow"><div><b style="color:var(--accent)"><bdi>${FC.ok}</bdi></b><small>عرفتها</small></div><div><b style="color:var(--warn)"><bdi>${FC.no}</bdi></b><small>لم أعرفها</small></div></div>
-     ${FC.promoted.length?`<p class="hintp">انتقلت إلى «أعرفها»: <b dir="ltr">${FC.promoted.map(esc).join(', ')}</b></p>`:''}${FC.demoted.length?`<p class="hintp">رجعت إلى «أتعلمها»: <b dir="ltr">${FC.demoted.map(esc).join(', ')}</b></p>`:''}
+     ${FC.promoted.length?`<p class="hintp">انتقلت إلى «أعرفها»: <b dir="ltr">${FC.promoted.map(esc).join(', ')}</b></p>`:''}${FC.demoted.length?`<p class="hintp">رجعت إلى «أتعلمها»: <b dir="ltr">${FC.demoted.map(esc).join(', ')}</b></p>`:''}${nextRevHTML(Object.keys(FC.seen).concat(FC.q))}
      <div class="stack"><button class="btn primary" data-act="fcopen">جولة جديدة</button><button class="btn" data-act="ltabgo" data-t="test">رجوع</button></div></section>`;return}
   const w=FC.q[FC.i],d=DICT[w],ex=fcEx(w),done=FC.ok+FC.no;
   m.innerHTML=`${head}${band(done/(done+FC.q.length-FC.i))}
@@ -4817,6 +4805,10 @@ function answerTyped(){
   else FX.bad(inp,'إجابة خاطئة');
   $('#qnext').innerHTML=`<button class="btn primary" data-act="qnext">${Q.i+1>=Q.list.length?'النتيجة':'التالي'} <kbd>Enter</kbd></button>`;
 }
+function nextRevHTML(ws){const t=new Date(dayKey()).getTime(),c={};[...new Set(ws)].forEach(w=>{const r=S.srs&&S.srs[w];if(!r)return;const d=Math.round((new Date(r.d).getTime()-t)/864e5);c[d]=(c[d]||0)+1});
+  const ks=Object.keys(c).map(Number).sort((a,b)=>a-b);if(!ks.length)return'';
+  const lab=d=>d<=0?'اليوم':d===1?'غدًا':d===2?'بعد يومين':d<=10?'بعد <bdi>'+d+'</bdi> أيام':'بعد <bdi>'+d+'</bdi> يومًا',cw=n=>n===1?'كلمة':n===2?'كلمتان':n<=10?'<bdi>'+n+'</bdi> كلمات':'<bdi>'+n+'</bdi> كلمة';
+  return `<div class="pcard" style="text-align:start"><b>موعد المراجعة القادمة</b>${ks.map(d=>`<div class="setrow" style="display:flex;justify-content:space-between;padding:6px 0"><span>${lab(d)}</span><span>${cw(c[d])}</span></div>`).join('')}</div>`}
 function startQuiz(o){
   o=o||{src:'learn',n:6};
   const ws=o.ws?o.ws.filter(w=>DICT[w]):o.due?dueWords():Object.keys(S.boxes).filter(w=>DICT[w]&&(o.src==='all'||S.boxes[w]===o.src));
@@ -4831,7 +4823,7 @@ function rQuiz(m){
     const names=a=>`<b style="font-family:var(--en);direction:ltr;unicode-bidi:isolate">${a.join(', ')}</b>`;
     m.innerHTML=`${head('نتيجة الاختبار')}${band(1)}
     <section class="res"><h2><bdi>${Q.ok}</bdi> من <bdi>${Q.list.length}</bdi> إجابات صحيحة</h2>
-    ${Q.promoted.length?`<div class="note">انتقلت هذه الكلمات إلى «أعرفها» بعد ٣ إجابات صحيحة: ${names(Q.promoted)}</div>`:''}
+    ${nextRevHTML(Q.list.map(q=>q.w))}${Q.promoted.length?`<div class="note">انتقلت هذه الكلمات إلى «أعرفها» بعد ٣ إجابات صحيحة: ${names(Q.promoted)}</div>`:''}
     ${Q.demoted.length?`<div class="note">انتقلت هذه الكلمات إلى «أتعلمها» بعد الخطأ فيها: ${names(Q.demoted)}</div>`:''}
     ${!Q.promoted.length&&!Q.demoted.length?'<div class="note">أي كلمة من «أتعلمها» تجيب عنها صحيحًا ٣ مرات تنتقل تلقائيًا إلى «أعرفها».</div>':''}
     <div class="stack"><button class="btn primary" data-act="boxes" data-t="learn">الكلمات</button><button class="btn" data-act="quizclose">اختبار آخر</button><button class="btn" data-act="home">الرئيسية</button></div></section>`;return}
