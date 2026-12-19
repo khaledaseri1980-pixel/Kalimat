@@ -1,8 +1,8 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION = '2026-12-19.1';
+const VERSION = '2026-12-19.2';
 const CACHE = 'lafzo-' + VERSION;
 const FILES = [
-  './', 'index.html', 'manifest.json',
+  './', 'index.html', 'manifest.json', 'whyd.json', 'audio/words.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
   'vendor/firebase-app-compat.js', 'vendor/firebase-auth-compat.js', 'vendor/firebase-firestore-compat.js'
 ];
@@ -15,20 +15,36 @@ self.addEventListener('install', e => {
 /* remove caches from older versions */
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('lafzo-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('lafzo-') && k !== CACHE && k !== AUD && k !== 'lafzo-state').map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
-/* same-site files: network first so updates arrive, the cache when offline */
+/* audio, icons and libraries never change at the same path: cache first (fast and offline).
+   pages and data: network first so updates arrive, with the cache after 4 seconds on slow networks or when offline */
+const AUD = 'lafzo-audio';
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || req.headers.has('range') || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(
-    fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+  if (req.method !== 'GET' || req.headers.has('range')) return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  if (/\/(audio\/(us|gb)|icons|vendor)\//.test(url.pathname)) {
+    e.respondWith(caches.match(req, {ignoreSearch: true}).then(r => r || fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(/\/audio\//.test(url.pathname) ? AUD : CACHE).then(c => c.put(req, copy)); }
       return res;
-    }).catch(() => caches.match(req, {ignoreSearch: true}).then(r => r || (req.mode === 'navigate' ? caches.match('index.html') : undefined)))
-  );
+    })));
+    return;
+  }
+  const net = fetch(req).then(res => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+    return res;
+  });
+  const fallback = () => caches.match(req, {ignoreSearch: true}).then(r => r || (req.mode === 'navigate' ? caches.match('index.html') : undefined));
+  e.respondWith(new Promise(resolve => {
+    let done = false;
+    const t = setTimeout(() => fallback().then(r => { if (r && !done) { done = true; resolve(r); } }), 4000);
+    net.then(r => { clearTimeout(t); if (!done) { done = true; resolve(r); } })
+       .catch(() => { clearTimeout(t); fallback().then(r => { if (!done) { done = true; resolve(r || Response.error()); } }); });
+  }));
 });
 
 /* daily reminder: the page keeps its state in cache 'lafzo-state'; Chrome wakes us with periodic sync */
