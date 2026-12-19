@@ -22,6 +22,13 @@
 .ios .set-sec .seg button:first-child{border-start-start-radius:10px;border-end-start-radius:10px}
 .ios .set-sec .seg button:last-child{border-start-end-radius:10px;border-end-end-radius:10px}
 .ios .set-sec .hintp{margin:0;padding:0 14px 10px;font-size:.78rem}
+.tkseg{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:4px}
+.tktx{width:100%;min-height:96px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;resize:vertical}
+.tk{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.tk p{margin:6px 0;white-space:pre-wrap}.tkh{display:flex;justify-content:space-between;align-items:center}.tkh small,.tk>small{color:var(--mute)}
+.tkb{font-size:.78rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tkr{margin-top:8px;padding:10px;border-radius:12px;background:var(--surface2);border-inline-start:3px solid var(--accent)}.tkr small{color:var(--mute)}
+.tkw{color:var(--warn)}.tkdot{margin-inline-start:6px;font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--bad);color:#fff}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
 <meta name="claude:search" content="موقع لتعلّم الإنجليزية للمتحدثين بالعربية. تكتب درسًا قصيرًا جملة بجملة وتضغط على أي كلمة لترى معناها ونطقها، ثم تفرز بطاقات الكلمات الجديدة في صندوقين: أعرفها وأتعلمها، وتراجع كلمات صندوق التعلّم باختبار قصير. فيه أقسام للدروس والاختبار والإحصائيات والإعدادات. تصميم داكن بشريط زخرفة تراثي يمتلئ مع التقدم. يشبه تطبيقات تعلّم اللغة وتمارين الكتابة السريعة.">
@@ -3444,6 +3451,24 @@ function swhOn(k,t){return swRow(k,t,S.set[k]!==false,'toggleOn')}
 function swh(k,t){return swRow(k,t,!!S.set[k],'toggle')}
 function themeSeg(){return `<div class="seg">${[['system','تلقائي'],['light','فاتح'],['dark','داكن']].map(([v,t])=>`<button data-act="theme" data-v="${v}" aria-pressed="${S.set.theme===v}">${t}</button>`).join('')}</div>`}
 let SETP='acc';
+
+const TKT={complaint:'شكوى',report:'بلاغ',question:'استفسار',idea:'اقتراح'};
+const tkDate=t=>new Date(t).toLocaleString('ar-SA-u-nu-latn',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+let TKSEL='question';
+function supHTML(list){
+  const form=`<div class="seg tkseg">${Object.entries(TKT).map(([k,t])=>`<button data-act="tktype" data-v="${k}" aria-pressed="${TKSEL===k}">${t}</button>`).join('')}</div>
+   <textarea id="tktx" class="tktx" maxlength="1500" placeholder="اكتب رسالتك هنا…"></textarea>
+   <button class="btn primary" data-act="tksend" style="width:100%;margin-top:8px">إرسال</button>`;
+  const L=list===null?'<p class="hintp">جارٍ تحميل رسائلك…</p>':list.length?list.map(t=>`<div class="tk"><div class="tkh"><span class="tkb">${TKT[t.type]||t.type}</span><small>${tkDate(t.ts)}</small></div><p>${esc(t.text)}</p>${t.reply?`<div class="tkr"><b>💬 رد فريق Lafzo</b><p>${esc(t.reply)}</p><small>${tkDate(t.rts)}</small></div>`:'<small class="tkw">⏳ بانتظار الرد</small>'}</div>`).join(''):'<p class="hintp">لا توجد رسائل سابقة.</p>';
+  return form+'<div class="lab">رسائلك</div>'+L;
+}
+function supOpen(){if(!ACC.user){openSheet('🛟 تواصل معنا','<p class="hintp">سجّل الدخول بحساب Google أولًا حتى نتمكن من الرد عليك داخل التطبيق.</p><button class="btn primary" data-act="accin" style="width:100%;margin-top:8px">تسجيل الدخول</button>');return}
+  openSheet('🛟 تواصل معنا',supHTML(null));
+  ACC.tkMine().then(L=>{SUPL=L;const b=$('#sbody');if(b)b.innerHTML=supHTML(L);const r=L.filter(t=>t.rts).reduce((a,t)=>Math.max(a,t.rts),0);S.tkSeen=r;S.tkNew=0;save(true)}).catch(e=>{const b=$('#sbody');if(b)b.innerHTML=supHTML([])+'<p class="hintp">تعذّر تحميل الرسائل السابقة.</p>'})}
+let SUPL=[];
+function adminTk(){openSheet('📨 الرسائل الواردة','<p class="hintp">جارٍ التحميل…</p>');
+  ACC.tkAll().then(L=>{const b=$('#sbody');if(!b)return;b.innerHTML=L.length?L.map(t=>`<div class="tk"><div class="tkh"><span class="tkb">${TKT[t.type]||t.type}</span><small>${tkDate(t.ts)}</small></div><small dir="ltr">${esc(t.name)} · ${esc(t.email)}</small><p>${esc(t.text)}</p>${t.reply?`<div class="tkr"><b>ردّك</b><p>${esc(t.reply)}</p></div>`:''}<textarea class="tktx" id="rp_${t.id}" placeholder="اكتب الرد…">${esc(t.reply||'')}</textarea><button class="btn sm primary" data-act="tkrep" data-v="${t.id}">${t.reply?'تعديل الرد':'إرسال الرد'}</button></div>`).join(''):'<p class="hintp">لا توجد رسائل.</p>'})
+  .catch(e=>{const b=$('#sbody');if(b)b.innerHTML='<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>تأكد من إضافة قاعدة tickets في Firestore.</p>'})}
 function rSettings(m){
   rstArmed=false;
   if(SETP==='acc'){const c=counts(),G=(S.groups||[]).length,dn=dueWords().length,qs=S.log.quizzes||[],avg=qs.length?Math.round(qs.reduce((a,q)=>a+q.ok/q.n,0)/qs.length*100):0,done=Object.keys(S.done||{}).length;
@@ -3456,8 +3481,9 @@ function rSettings(m){
   <section class="set-sec"><h2><i>🎯</i>مستواك</h2>
    <div class="setrow"><span class="lvbadge" dir="ltr">${S.placed?S.placed.lv:'—'}</span><span class="st"><b>${S.placed?'مستواك الحالي '+S.placed.lv:'لم تحدد مستواك بعد'}</b><small>${S.placed?'آخر اختبار: '+new Date(S.placed.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'اختبار من ٢٠ سؤالًا في القواعد والمفردات'}</small></span></div>
    <button class="btn primary" data-act="place" style="width:100%;margin-top:10px">${S.placed?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى'}</button></section>
+  <section class="set-sec"><h2><i>🛟</i>الدعم والتواصل</h2><p class="hintp">أرسل شكوى أو بلاغًا أو استفسارًا أو اقتراحًا، وسيصلك الرد هنا داخل التطبيق.</p><button class="btn primary" data-act="sup" style="width:100%;margin-top:8px">💬 تواصل معنا ${S.tkNew?'<span class="tkdot">جديد</span>':''}</button></section>
   ${aboutHTML()}
-  <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button></section>`;return}
+  <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button>${ACC.user?'<button class="btn danger" data-act="delacc" id="dela" style="width:100%">🗑️ حذف حسابي نهائيًا</button>':''}</section>`;return}
   m.innerHTML=`<header class="top" style="display:flex;align-items:center;gap:8px"><button class="icon" data-act="setp" data-v="acc" aria-label="رجوع إلى الحساب">→</button><h1 class="pg">الإعدادات</h1></header><div class="ios">
   <section class="set-sec"><h2><i>⌨️</i>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
    <div class="lab">لهجة النطق</div>${accentSeg()}</section>
@@ -5240,6 +5266,16 @@ function act(a,el){
   case 'accsync':ACC.syncNow();break;
   case 'accin':ACC.signIn();break;
   case 'install':INST.go();break;
+  case 'sup':supOpen();break;
+  case 'tktype':TKSEL=el.dataset.v;document.querySelectorAll('.tkseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===TKSEL));break;
+  case 'tksend':{const x=$('#tktx'),t=(x&&x.value||'').trim();if(t.length<5){FX.bad(null,'اكتب رسالة أوضح');break}el.disabled=true;
+    ACC.tkSend(TKSEL,t).then(()=>{S.tkAny=1;save(true);FX.good(null,{msg:'وصلتنا رسالتك، سنرد عليك هنا'});SUPL=[{type:TKSEL,text:t,ts:Date.now(),reply:''}].concat(SUPL);const b=$('#sbody');if(b)b.innerHTML=supHTML(SUPL)}).catch(()=>{el.disabled=false;FX.bad(null,'تعذّر الإرسال، تأكد من الإنترنت')});break}
+  case 'tkrep':{const id=el.dataset.v,x=$('#rp_'+id),t=(x&&x.value||'').trim();if(!t)break;el.disabled=true;ACC.tkReply(id,t).then(()=>{FX.good(null,{msg:'تم إرسال الرد'});el.textContent='✓ أُرسل'}).catch(e=>{el.disabled=false;FX.bad(null,'تعذّر: '+((e&&e.code)||''))});break}
+  case 'devtk':adminTk();break;
+  case 'delacc':if(el.dataset.armed!=='1'){el.dataset.armed='1';el.textContent='⚠️ اضغط مرة أخرى: سيُحذف حسابك وكل بياناتك نهائيًا';break}
+    el.disabled=true;el.textContent='جارٍ الحذف…';
+    ACC.delData().then(()=>ACC.delAcc()).then(()=>{S=JSON.parse(JSON.stringify(DEF));save(true);try{localStorage.removeItem('lf.us')}catch(e){}applyTheme();FX.good(null,{msg:'تم حذف حسابك وبياناتك'});go('home')})
+    .catch(e=>{el.disabled=false;el.dataset.armed='';el.textContent='🗑️ حذف حسابي نهائيًا';FX.bad(null,'تعذّر الحذف، سجّل الدخول من جديد ثم حاول')});break;
   case 'accout':ACC.signOut();break;
   case 'toggleOn':{const k=el.dataset.k;S.set[k]=S.set[k]===false;save();el.setAttribute('aria-checked',S.set[k]!==false);if(V==='lesson'&&!sheetOpen)focusInp();break}
   case 'genmode':{const t=$('#pastetxt');if(t)pasteTxt=t.value;const g=$('#gentopic');if(g)genTopic=g.value;genMode=el.dataset.v;render();break}
@@ -5281,7 +5317,7 @@ function act(a,el){
     ACC.stats().then(r=>{const a=r.all,T=r.d.reduce((x,[,v])=>x+(v.users||0),0);
       const h=`<div class="tiles"><div class="tile"><b><bdi>${a.users||0}</bdi></b><span>مستخدم (جهاز) منذ البداية</span></div><div class="tile"><b><bdi>${(r.d[0][1].users)||0}</bdi></b><span>مستخدمون اليوم</span></div><div class="tile"><b><bdi>${T}</bdi></b><span>مجموع آخر ٧ أيام</span></div></div>
       <table class="dst"><tbody>${r.d.map(([k,v])=>`<tr><th>${k}</th><td><bdi>${v.users||0}</bdi> مستخدم</td></tr>`).join('')}</tbody></table>
-      <button class="btn primary" data-act="devusers" style="width:100%;margin-top:12px">👥 المستخدمون المسجّلون</button>`;{const b=$('#sbody');if(b)b.innerHTML=h}})
+      <button class="btn primary" data-act="devusers" style="width:100%;margin-top:12px">👥 المستخدمون المسجّلون</button><button class="btn" data-act="devtk" style="width:100%;margin-top:8px">📨 الشكاوى والاقتراحات</button>`;{const b=$('#sbody');if(b)b.innerHTML=h}})
     .catch(e=>{const b=$('#sbody');if(b)b.innerHTML=('<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>الحساب الحالي: <bdi dir="ltr">'+esc((ACC.user&&ACC.user.email)||'غير مسجّل')+'</bdi><br>يجب أن يطابق هذا الإيميل حرفيًا الإيميل المكتوب في قواعد Firestore.</p>')});break;
   case 'devoff':S.dev=0;save(true);render();break;
   case 'devonb':DEVONB=1;OB=0;go('home');break;
@@ -5423,6 +5459,7 @@ const ACC=(()=>{
       const ref=fb.firestore().doc('users/'+u.uid);
       doc={get:async()=>{const x=await ref.get();return{exists:x.exists,data:()=>x.data(),metadata:x.metadata}},set:o=>ref.set(o)};
       bootHad=hasData(S);await pull();
+      try{const lt=+localStorage.getItem('lf.tkc')||0;if(S.tkAny&&Date.now()-lt>432e5){localStorage.setItem('lf.tkc',Date.now());tkMine().then(L=>{const r=L.reduce((a,t)=>Math.max(a,t.rts||0),0);if(r>(S.tkSeen||0)){S.tkNew=1;save(true);if(V==='settings')render();FX.good(null,{msg:'💬 وصلك رد على رسالتك في صفحة الحساب'})}}).catch(()=>{})}}catch(e){}
       if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e5)pull()});addEventListener('online',()=>{if(state==='err')push()})}
     });
   }
@@ -5473,7 +5510,18 @@ const ACC=(()=>{
   async function stats(){const a=await fb.firestore().doc('stats/all').get(),A=a.exists?a.data():{},d=[];
     for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);d.push([k,{users:A['d_'+k]||0}])}
     return{all:A,d}}
-  return{stats,usList,usDel,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
+  const FS=()=>fb.firestore();
+  async function tkSend(type,text){if(!fb||!user)throw new Error('out');await FS().collection('tickets').add({uid:user.uid,name:user.displayName||'',email:user.email||'',type,text,ts:Date.now(),reply:'',rts:0})}
+  async function tkMine(){const q=await FS().collection('tickets').where('uid','==',user.uid).get();return q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((x,y)=>y.ts-x.ts)}
+  async function tkAll(){const q=await FS().collection('tickets').orderBy('ts','desc').limit(100).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
+  async function tkReply(id,reply){await FS().doc('tickets/'+id).update({reply,rts:Date.now()})}
+  async function delAcc(){if(!fb||!user)return;const u=user,id=u.uid;
+    try{await u.delete()}catch(e){if(e&&e.code==='auth/requires-recent-login'){await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());await u.delete()}else throw e}
+  }
+  async function delData(){if(!fb||!user)return;const id=user.uid,f=FS();clearTimeout(pushT);pushT=0;doc=null;
+    const ts=await f.collection('tickets').where('uid','==',id).get().catch(()=>null);
+    await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('leaderboard/'+weekKey()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us')}
+  return{tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
 /* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */
