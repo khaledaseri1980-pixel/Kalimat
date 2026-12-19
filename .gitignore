@@ -1,3 +1,4 @@
 tools/*.onnx
 tools/*.bin
 *.wav
+promo/
