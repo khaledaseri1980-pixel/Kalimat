@@ -479,6 +479,8 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .slowsay{background:var(--accent-soft)!important;border-radius:6px;transition:background .2s}
 .certcta{border:1px solid #c8a64b;background:linear-gradient(135deg,#fffaf0,#f6efd9)}[data-theme="dark"] .certcta{background:#2a2515}
 .certlist{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.certb{display:grid;gap:2px;padding:10px 16px;border-radius:14px;border:1px solid #c8a64b;background:var(--surface)}.certb b{font:800 1.3rem var(--en);color:#a17d1e}.certb span{font-size:.78rem;color:var(--mute)}
+.lgrule{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px auto 4px;max-width:320px}.lgrule span{border-radius:10px;padding:6px 4px;font-size:.75rem;background:rgba(255,255,255,.9);color:#475569;display:flex;flex-direction:column;align-items:center;font-weight:600}.lgrule b{font-size:1.05rem}.lgrule .up{color:#15803d}.lgrule .dn{color:#b91c1c}.lbzl.up{color:#15803d}
+.lb li.lbzl{display:block;background:none;padding:6px 4px 0;font-size:.72rem;font-weight:700;border-top:1px dashed var(--line);border-radius:0}.lbzl.st{color:var(--muted)}.lbzl.dn{color:#b91c1c}.lb li.z-up{box-shadow:inset -3px 0 0 #16a34a}.lb li.z-dn{box-shadow:inset -3px 0 0 #dc2626}
 .lbx{margin-top:14px;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.06)}
 .lbhd{display:flex;gap:12px;align-items:center;padding:16px 16px 14px;background:linear-gradient(135deg,#f59e0b,#d97706 55%,#b45309);color:#fff}
 .lbhd h3{margin:0;font-size:1.1rem;color:#fff}.lbhd p{margin:2px 0 0;font-size:.82rem;opacity:.92}
@@ -5778,7 +5780,7 @@ function lbLeft(){const e=weekStart();e.setDate(e.getDate()+7);const h=Math.max(
 function lbAv(n){n=(n||'م').trim();return esc(n.charAt(0).toUpperCase())}
 function lbHTML(){
   if(window.claude)return '';
-  const hd=sub=>`<div class="lbhd"><div class="lbtr">🏆</div><div><h3>الدوري الأسبوعي</h3><p>${sub}</p></div></div>`;
+  const hd=sub=>`<div class="lbhd"><div class="lbtr">${S.lbOn&&ACC.user?LGS[S.league||0][0]:'🏆'}</div><div><h3>${S.lbOn&&ACC.user?'الدوري '+LGS[S.league||0][1]:'الدوري الأسبوعي'}</h3><p>${sub}</p></div></div>`;
   if(!ACC.user)return `<section class="lbx" id="lbsec">${hd('نافس المتعلّمين على نقاط هذا الأسبوع')}<div class="lbbody"><p class="hintp">سجّل الدخول من صفحة «الحساب» لتدخل المنافسة.</p><button class="btn primary" data-act="nav" data-v="settings">تسجيل الدخول</button></div></section>`;
   if(!S.lbOn)return `<section class="lbx" id="lbsec">${hd('نافس المتعلّمين على نقاط هذا الأسبوع')}<div class="lbbody"><p class="hintp">يظهر اسمك الأول ونقاط الأسبوع فقط، ويمكنك الخروج متى شئت.</p><button class="btn primary" data-act="lbjoin">انضم إلى المنافسة</button></div></section>`;
   const me=ACC.user.uid,rows=LB&&LB.rows,wx=weekXP();
@@ -5794,7 +5796,7 @@ function lbHTML(){
   }
   const gap=rows&&!LB.err&&rows.length&&myI>0?rows[myI-1].xp-rows[myI].xp+1:0;
   return `<section class="lbx" id="lbsec">${hd(`ينتهي الأسبوع بعد ${lbLeft()}`)}
-   <div class="lbme"><div><span>ترتيبك</span><b>${myI>=0?'#<bdi>'+(myI+1)+'</bdi>':'—'}</b></div><div><span>نقاطك</span><b><bdi>${wx}</bdi></b></div><div><span>${myI===0?'أنت المتصدر':'للتقدّم'}</span><b>${myI===0?'🥇':gap?'+<bdi>'+gap+'</bdi>':'—'}</b></div></div>
+   <div class="lbme"><div><span>ترتيبك</span><b>${myI>=0?'#<bdi>'+(myI+1)+'</bdi>':'—'}</b></div><div><span>نقاطك</span><b><bdi>${wx}</bdi></b></div><div><span>منطقتك</span><b>${myI<0?'—':{up:'صعود',dn:'هبوط'}[lbZone(myI,rows.length)]||'بقاء'}</b></div></div>
    <div class="lbbody">${body}<button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div></section>`;
 }
 function lbCount(){const e=weekStart();e.setDate(e.getDate()+7);const ms=Math.max(0,e-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4);
@@ -5810,11 +5812,12 @@ function rLb(m){
   else{
     const top=rows[0].xp||1,myI=rows.findIndex(r=>r.id===me);if(myI>=0)wx=Math.max(wx,rows[myI].xp);
     const pod=[1,0,2].filter(i=>rows[i]).map(i=>{const r=rows[i];return `<div class="pd p${i+1}${r.id===me?' me':''}"><div class="pav">${i===0?'<span class="crown">👑</span>':''}${lbAv(r.name)}<em>${i+1}</em></div><b class="pnm">${esc(r.name||'متعلّم')}${r.pro?' <span class="prost" title="Premium">⭐</span>':''}${r.id===me?' (أنت)':''}</b><span class="pxp"><bdi>${r.xp}</bdi> نقطة</span><div class="pst"><span>${['🥇','🥈','🥉'][i]}</span></div></div>`}).join('');
-    const rest=rows.slice(3).map((r,j)=>`<li class="${r.id===me?'me':''}"><span class="rk"><bdi>${j+4}</bdi></span><span class="av">${lbAv(r.name)}</span><span class="nm">${esc(r.name||'متعلّم')}${r.pro?' <span class="prost" title="Premium">⭐</span>':''}${r.id===me?' (أنت)':`<button class="lbrep" data-act="lbrep" data-v="${esc(r.id)}" data-n="${esc(r.name||'')}" aria-label="إبلاغ عن الاسم" title="إبلاغ عن اسم مسيء">⚑</button>`}<i class="lbbar"><i style="width:${Math.round(r.xp/top*100)}%"></i></i></span><b><bdi>${r.xp}</bdi></b></li>`).join('');
+    const N=rows.length,zl={up:'منطقة الصعود',dn:'منطقة الهبوط'};let pz='-';const rest=rows.slice(3).map((r,j)=>{const z=lbZone(j+3,N),h=z!==pz?`<li class="lbzl ${z||'st'}">${z?zl[z]:'منطقة البقاء'}</li>`:'';pz=z;return h+`<li class="${r.id===me?'me ':''}z-${z||'st'}"><span class="rk"><bdi>${j+4}</bdi></span><span class="av">${lbAv(r.name)}</span><span class="nm">${esc(r.name||'متعلّم')}${r.pro?' <span class="prost" title="Premium">⭐</span>':''}${r.id===me?' (أنت)':`<button class="lbrep" data-act="lbrep" data-v="${esc(r.id)}" data-n="${esc(r.name||'')}" aria-label="إبلاغ عن الاسم" title="إبلاغ عن اسم مسيء">⚑</button>`}<i class="lbbar"><i style="width:${Math.round(r.xp/top*100)}%"></i></i></span><b><bdi>${r.xp}</bdi></b></li>`}).join('');
     const gap=myI>0?rows[myI-1].xp-rows[myI].xp+1:0;
-    const msg=myI===0?'أنت في الصدارة! حافظ على مكانك 🔥':myI>0?`تحتاج <b><bdi>${gap}</bdi></b> نقطة لتتجاوز ${esc(rows[myI-1].name||'متعلّم')}`:'اجمع النقاط لتظهر في القائمة';
+    const mz=myI>=0?lbZone(myI,N):'',lgTop=(S.league||0)===LGS.length-1,mzs=mz==='up'?(lgTop?'أنت في منطقة الفوز':'أنت في منطقة الصعود'):mz==='dn'?'أنت في منطقة الهبوط':'أنت في منطقة البقاء';
+    const msg=myI===0?mzs+' · أنت المتصدر':myI>0?`${mzs} · تحتاج <b><bdi>${gap}</bdi></b> نقطة لتتجاوز ${esc(rows[myI-1].name||'متعلّم')}`:'اجمع النقاط لتظهر في القائمة';
     body=`<div class="lbstage"><div class="podium big">${pod}</div></div>
-     ${rest?`<div class="lbbody"><h4 class="lbh4">بقية المتسابقين</h4><ol class="lb">${rest}</ol></div>`:''}
+     ${rest?`<div class="lbbody"><h4 class="lbh4">مجموعتك · <bdi>${N}</bdi> من <bdi>${LBG}</bdi> لاعب</h4><ol class="lb">${rest}</ol></div>`:''}
      <div class="lbmine"><span class="rk"><bdi>${myI>=0?myI+1:'—'}</bdi></span><div><b>ترتيبك هذا الأسبوع</b><small>${msg}</small></div><b class="pts"><bdi>${wx}</bdi><small>نقطة</small></b></div>`;
   }
   m.innerHTML=`${head}<section class="lbhero">${lgHTML()}<p>ينتهي الأسبوع بعد</p><div class="lbcd">${lbCount()}</div></section>${body}
@@ -5823,7 +5826,7 @@ function rLb(m){
 }
 /* weekly prize: once per week, read last week's top 3 (3 docs) */
 function lgHTML(){const lg=S.league||0,L=LGS[lg],msg=S.lgMsg==='diam'?'فزت بالدوري الماسي، وصار عندك إطار «بطل الماسي» في المتجر':S.lgMsg==='up'?'🎉 صعدت إلى الدوري '+L[1]+'!':S.lgMsg==='down'?'نزلت إلى الدوري '+L[1]+'، تقدر ترجع هذا الأسبوع 💪':'';S.lgMsg=0;
-  return `<div class="lgrow">${LGS.map((x,i)=>`<span class="lgb${i===lg?' on':''}${i>lg?' lk':''}" style="--lc:${x[2]}">${x[0]}</span>`).join('')}</div><b class="lgname">الدوري ${L[1]}</b>${msg?`<div class="lgmsg">${msg}</div>`:''}<small class="lghint">${lg<LGS.length-1?'أول ٣ يصعدون للدوري التالي':'أعلى دوري! أول ٣ يكسبون العملات'}${lg>0?' · آخر ٣ ينزلون':''}</small>`}
+  return `<div class="lgrow">${LGS.map((x,i)=>`<span class="lgb${i===lg?' on':''}${i>lg?' lk':''}" style="--lc:${x[2]}">${x[0]}</span>`).join('')}</div><b class="lgname">الدوري ${L[1]}</b>${msg?`<div class="lgmsg">${msg}</div>`:''}<div class="lgrule"><span class="up"><b>١٠</b>${lg<LGS.length-1?'يصعدون':'أبطال الماسي'}</span><span><b>١٠</b>يبقون</span><span class="dn"><b>١٠</b>${lg>0?'ينزلون':'يبقون'}</span></div><small class="lghint">كل مجموعة ٣٠ لاعب من نفس دوريك${lg===LGS.length-1?' · أول ٣ يكسبون العملات وإطار البطل':' · أول ٣ يكسبون العملات'}</small>`}
 function wsumData(){const w=weekData(),t0=+weekStart();let best=null,bn=0;
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];const n=(v&&v.sents)||0;if(n>bn){bn=n;best=d}}
   return{w,best,bn,xp:weekXP(),st:streak()}}
@@ -5878,12 +5881,12 @@ function dashDraw(){const b=$('#sbody');if(!b||!DASH)return;const {U,st}=DASH,no
 function lbPrize(){const p=new Date(weekStart());p.setDate(p.getDate()-7);const pk=dayKey(p);S.gemGot=S.gemGot||{};
   if(!ACC.user||S.lbChk===pk||!(S.lbSent&&S.lbSent.w===pk))return;S.lbChk=pk;save(true);
   const lg=S.league||0;
-  ACC.lbTopW(lbK(pk),20).then(ids=>{const r=ids.indexOf(ACC.user.uid);if(r>=0&&r<3)gemAdd('win'+(r+1),'w_'+pk);if(r>=0&&r<3&&lg===LGS.length-1){S.own=S.own||{};if(!S.own['frame.diam']){S.own['frame.diam']=1;S.lgMsg='diam';save(true)}}
-    let nl=lg;if(r>=0&&r<3&&lg<LGS.length-1)nl=lg+1;else if(lg>0&&ids.length>=8&&(r<0||r>=ids.length-3))nl=lg-1;
+  ACC.lbTopW(lbGK(pk),LBG).then(ids=>{const r=ids.indexOf(ACC.user.uid),z=r>=0?lbZone(r,ids.length):'dn';if(r>=0&&r<3)gemAdd('win'+(r+1),'w_'+pk);if(r>=0&&r<3&&lg===LGS.length-1){S.own=S.own||{};if(!S.own['frame.diam']){S.own['frame.diam']=1;S.lgMsg='diam';save(true)}}
+    let nl=lg;if(z==='up'&&lg<LGS.length-1)nl=lg+1;else if(z==='dn'&&lg>0&&ids.length>=8)nl=lg-1;
     if(nl!==lg){S.league=nl;S.lgMsg=nl>lg?'up':'down';save(true);LB=null;if(V==='lb')render()}}).catch(()=>{S.lbChk=0})}
 async function lbRefresh(){
   if(!ACC.user||!S.lbOn)return;lbPrize();
-  const wk=weekKey(),xp=weekXP(),c=lbRefresh.c;
+  const wk=weekKey(),xp=lbXP(),c=lbRefresh.c;
   if(!lbRefresh.force&&c&&c.wk===wk&&c.xp===xp&&Date.now()-c.t<6e5&&!c.err){LB={rows:c.rows};}
   else try{const sent=S.lbSent||{};if(sent.w!==wk||sent.xp!==xp||!!sent.p!==!!S.pro){await ACC.lbSubmit(xp);S.lbSent={w:wk,xp,p:S.pro?1:0};save(true)}
     const rows=await ACC.lbTop();const me=rows.find(r=>r.id===ACC.user.uid);if(me)me.xp=xp;LB={rows};lbRefresh.c={wk,xp,rows,t:Date.now()}}
@@ -5921,6 +5924,9 @@ function weekStart(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDa
 const weekKey=()=>dayKey(weekStart());
 const LGS=[['🥉','البرونزي','#b45309'],['🥈','الفضي','#64748b'],['🥇','الذهبي','#ca8a04'],['💎','الماسي','#0891b2']];
 const lbK=(w=weekKey())=>w+(S.league?'_'+S.league:'');
+const LBG=30,lbGK=(w)=>{const b=lbK(w),g=(S.lbGs||{})[b];return g==null?b:b+'_g'+g};
+const lbXP=()=>{const b=S.lbBase;return Math.max(0,weekXP()-(b&&b.w===weekKey()?b.x:0))};
+const lbZone=(i,n)=>{const k=Math.floor(n/3);return n<8?(i<Math.max(1,k)?'up':''):i<k?'up':i>=n-k?'dn':''};
 function weekData(){
   const t0=+weekStart(),t1=t0+7*864e5,r={sents:0,quiz:0,ex:0,pron:0,blitz:0,conf:0,sorted:0,lsec:0,listen:0,days:0};
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];if(!v)continue;for(const k in r)if(k!=='days')r[k]+=v[k]||0;if(active(v))r.days++}
@@ -6164,7 +6170,8 @@ function act(a,el){
   case 'lbjoin':S.lbOn=1;save(true);LB=null;render();lbRefresh();break;
   case 'lbretry':LB=null;lbRefresh.force=1;render();lbRefresh();break;
   case 'lbopen':go('lb');lbRefresh();break;
-  case 'lbleave':if(!confirm('متأكد تبغى تخرج من المنافسة الأسبوعية؟'))break;S.lbOn=0;save(true);ACC.lbLeave();render();break;
+  case 'lbleave':openSheet('الخروج من الدوري',`<p>إذا خرجت ينحذف تقدّمك في الدوري: نقاط هذا الأسبوع في الدوري، ومكانك في مجموعتك، ودوريك يرجع إلى البرونزي.</p><p class="hintp">نقاط الخبرة ودروسك ما تتأثر.</p><button class="btn danger" data-act="lbleavego" style="width:100%;margin-top:10px">نعم، اخرج واحذف تقدّمي</button><button class="btn" data-act="sheetx" style="width:100%;margin-top:8px">إلغاء</button>`);break;
+  case 'lbleavego':{const b=lbK();ACC.lbLeave().then(()=>{if(S.lbGs){delete S.lbGs[b];save(true)}})}S.lbOn=0;S.league=0;S.lbSent=null;S.lbBase={w:weekKey(),x:weekXP()};LB=null;lbRefresh.c=null;save(true);closeSheet();render();break;
   case 'exstart':closeSheet();startEx(+el.dataset.i);break;
   case 'exopt':exOpt(+el.dataset.i);break;
   case 'extile':exTile(+el.dataset.k,false);break;
@@ -6351,10 +6358,13 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   window.ACCQ=queue;
   setInterval(()=>{if(doc&&!busy&&document.visibilityState==='visible'&&V!=='lesson'&&V!=='quiz')pull()},60000);
   addEventListener('pagehide',()=>{if(doc&&pushT){clearTimeout(pushT);push()}});
-  async function lbSubmit(xp){if(!fb||!user||S.ban)return;const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20);await fb.firestore().doc('leaderboard/'+lbK()+'/users/'+user.uid).set({name:n,xp,t:Date.now(),pro:S.pro?1:0})}
+  async function lbGroup(){const b=lbK();S.lbGs=S.lbGs||{};if(S.lbGs[b]!=null)return;const f=fb.firestore(),ref=f.doc('lbc/'+b);
+    const g=await f.runTransaction(t=>t.get(ref).then(d=>{const n=d.exists?(d.data().n||0):0;t.set(ref,{n:n+1});return Math.floor(n/LBG)}));
+    S.lbGs[b]=g;const ks=Object.keys(S.lbGs);if(ks.length>8)delete S.lbGs[ks.sort()[0]];save(true)}
+  async function lbSubmit(xp){if(!fb||!user||S.ban)return;const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20);await lbGroup();await fb.firestore().doc('leaderboard/'+lbGK()+'/users/'+user.uid).set({name:n,xp,t:Date.now(),pro:S.pro?1:0})}
   async function lbTopW(wk,n){const q=await fb.firestore().collection('leaderboard/'+wk+'/users').orderBy('xp','desc').limit(n).get();return q.docs.map(d=>d.id)}
-  async function lbTop(){const q=await fb.firestore().collection('leaderboard/'+lbK()+'/users').orderBy('xp','desc').limit(15).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
-  async function lbLeave(){try{if(fb&&user)await fb.firestore().doc('leaderboard/'+lbK()+'/users/'+user.uid).delete()}catch(e){}}
+  async function lbTop(){const q=await fb.firestore().collection('leaderboard/'+lbGK()+'/users').orderBy('xp','desc').limit(LBG).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
+  async function lbLeave(){try{if(fb&&user)await fb.firestore().doc('leaderboard/'+lbGK()+'/users/'+user.uid).delete()}catch(e){}}
   async function stats(){const a=await fb.firestore().doc('stats/all').get(),A=a.exists?a.data():{},d=[];
     for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);d.push([k,{users:A['d_'+k]||0}])}
     return{all:A,d}}
@@ -6369,7 +6379,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   }
   async function delData(){if(!fb||!user)return;const id=user.uid,f=FS();clearTimeout(pushT);pushT=0;doc=null;
     const ts=await f.collection('tickets').where('uid','==',id).get().catch(()=>null);
-    await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('leaderboard/'+lbK()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us')}
+    await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('leaderboard/'+lbGK()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us')}
   async function pubSet(){try{const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20),k=user.uid+n+dayKey();if(localStorage.getItem('lf.pub')===k)return;
     await FS().doc('pub/'+user.uid).set({name:n,u:S.uname||'',xp:Math.min(1e7,xpTotal()),st:streak(),ls:LDN(),wd:counts().k,tr:treeStage(),fr:S.frame||'',gd:gPack(),wk:weekKey(),wx:weekXP(),t:Date.now()});localStorage.setItem('lf.pub',k)}catch(e){}}
   async function pubGet(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?d.data():null}
@@ -6396,7 +6406,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   const chAccept=id=>FS().doc('challenges/'+id).update({st:'accepted'});
   const chScore=(id,mine,s)=>FS().doc('challenges/'+id).update(mine?{s1:s}:{s2:s});
   const chDel=id=>FS().doc('challenges/'+id).delete();
-  return{get fs(){return fb&&fb.firestore()},lbK:()=>lbK(),pubGet,frSend,frInbox,frOut,frAnswer,frDel,famGet,famOpen,famJoin,famInvite,famInbox,famInvDel,giftSend,giftInbox,giftDel,unameSet,unameFind,pubSet,pubName,chCreate,chInbox,chMine,chAccept,chScore,chDel,tkNewCount,lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
+  return{get fs(){return fb&&fb.firestore()},lbK:()=>lbGK(),pubGet,frSend,frInbox,frOut,frAnswer,frDel,famGet,famOpen,famJoin,famInvite,famInbox,famInvDel,giftSend,giftInbox,giftDel,unameSet,unameFind,pubSet,pubName,chCreate,chInbox,chMine,chAccept,chScore,chDel,tkNewCount,lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
 /* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */
