@@ -1477,7 +1477,7 @@ function mboxHTML(){return mboxReady()?`<button class="bcard mbox" data-act="mbo
 function mboxOpen(){if(!mboxReady())return;S.boxD=dayKey();const r=Math.random();let ic,t;
   if(r<.01){if(isPro()){S.gems=(S.gems||0)+15;ic='💎';t='١٥ عملة (جائزة نادرة!)'}else{S.proUntil=Math.max(S.proUntil||0,Date.now())+864e5;ic='⭐';t='يوم Premium مجانًا! (نادرة)'}}
   else if(r<.21){S.shields=(S.shields||0)+1;ic='🛡️';t='درع حماية للسلسلة'}
-  else{const n=2+Math.floor(Math.random()*5);S.gems=(S.gems||0)+n;ic='💎';t=n+' عملات'}
+  else{const n=1+Math.floor(Math.random()*3);S.gems=(S.gems||0)+n;ic='💎';t=n+' عملات'}
   save(true);render();openSheet('🎁 صندوق المفاجأة',`<div class="mbx"><div class="mbx-b">🎁</div><div class="mbx-r"><div style="font-size:64px">${ic}</div><h2>${t}</h2><p class="hintp">عد غدًا بعد تحقيق هدفك لصندوق جديد</p></div></div><button class="btn primary block" data-act="closeSheet">رائع!</button>`);setTimeout(()=>{const b=document.querySelector('.mbx');if(b)b.classList.add('open');FX.good(null,{big:true,msg:'🎉 '+t})},900)}
 function wbTick(){const now=Date.now();if(isPro()){S.proSeen=now;return}
   if(S.proSeen&&now-S.proSeen>7*864e5&&!S.wb){S.wb=now+72*36e5;save(true)}}
@@ -5146,7 +5146,7 @@ function grpTab(){
 function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<div><div class="lab">المجموعات</div><div class="sortchips">${G.map(g=>`<button data-act="gtog" data-v="${g.id}" data-w="${esc(w)}" aria-pressed="${g.w.includes(w)}">${g.w.includes(w)?'✓ ':''}${esc(g.n)}</button>`).join('')}</div></div>`}
 
 
-const FREE={lessons:3,groups:2,gemCost:10};
+const FREE={lessons:3,groups:2,gemCost:15};
 const ADMIN='khaled.aseri1980@gmail.com';
 const isAdm=()=>!!(ACC.user&&ACC.user.email===ADMIN&&ACC.user.emailVerified);
 /* daily missions: 3 a day picked by date; 1 gem each, +2 for all three */
