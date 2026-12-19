@@ -3757,7 +3757,7 @@ function rHome(m){
    <button class="btn hgo" data-act="open" data-i="${ni}" data-s="${rp.si}">${allDone&&!S.last?'أعد الدرس الأول':(doneN||S.last)?'تابع الدرس':'ابدأ الدرس'} ←</button>
    ${!S.placed&&!doneN?'<button class="hplace" data-act="place">لا تعرف مستواك؟ اختبار تحديد المستوى (٣٠ سؤالًا)</button>':''}
   </section>
-  ${treeHTML()}
+  <div style="margin-top:14px">${treeHTML()}</div>
   ${(()=>{const g=S.set.goal||10,pc=Math.min(1,t.sents/g);return `<section class="card2 sec todayc"><div class="gring" style="--p:${pc*360}deg"><b><bdi>${t.sents}</bdi></b><small>من <bdi>${g}</bdi></small></div><div class="tc-r"><h3>هدف اليوم${pc>=1?' 🎉':''}</h3><div class="tc-n"><span>✍️ <bdi>${t.sents}</bdi> جملة</span><span>🗂️ <bdi>${t.sorted}</bdi> كلمة</span><span>🔥 <bdi>${st}</bdi> ${st===1?'يوم':'أيام'}</span></div>${shieldHTML()}</div></section>`})()}
   ${misHTML()}${mistHTML()}
   ${lvExamCard()}
