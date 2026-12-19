@@ -3759,7 +3759,6 @@ function rHome(m){
   ${(()=>{const g=S.set.goal||10,pc=Math.min(1,t.sents/g);return `<section class="card2 sec todayc"><div class="gring" style="--p:${pc*360}deg"><b><bdi>${t.sents}</bdi></b><small>من <bdi>${g}</bdi></small></div><div class="tc-r"><h3>هدف اليوم${pc>=1?' 🎉':''}</h3><div class="tc-n"><span>✍️ <bdi>${t.sents}</bdi> جملة</span><span>🗂️ <bdi>${t.sorted}</bdi> كلمة</span><span>🔥 <bdi>${st}</bdi> ${st===1?'يوم':'أيام'}</span></div>${shieldHTML()}</div></section>`})()}
   ${misHTML()}${mistHTML()}
   ${lvExamCard()}
-  ${(c.l||c.k)?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>🔁 المراجعة المتباعدة</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} حان موعد مراجعتها. كل إجابة صحيحة تؤجّل الكلمة مدة أطول، والخطأ يعيدها غدًا.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">لا مراجعات مستحقة اليوم ✓</p>'}${weekKnown().length?`<button class="btn" data-act="quizweek" style="margin-top:8px">📅 راجع ما تعلّمته هذا الأسبوع (<bdi>${weekKnown().length}</bdi>)</button>`:''}</section>`})():''}
   ${treeHTML()}
   ${weeklyHTML()}
   ${doneN?'':`<details class="card2 sec tv"><summary>كيف يعمل التطبيق؟</summary><ol class="steps">
