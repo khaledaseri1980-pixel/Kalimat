@@ -722,6 +722,29 @@ body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
 .lstext.hide .lsx:not(.done):not(.cur),.lstext.hide .lsa:not(.done){filter:blur(6px);user-select:none}
 .lsqq{margin-top:14px}.lsqq b{display:block;font-weight:600;margin-bottom:8px}.lsqq .opt{min-height:46px;font-size:1rem}
 .lsbar{display:block;height:4px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:4px}.lsbar i{display:block;height:100%;background:var(--accent)}
+
+/* ===== modern interaction layer ===== */
+button,.btn,a.btn{transition:transform .14s cubic-bezier(.3,.7,.4,1.4),box-shadow .14s,background .15s,color .15s,border-color .15s}
+button:active:not(:disabled){transform:scale(.965)}
+.btn.primary{box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 70%,#000),0 8px 18px -8px color-mix(in srgb,var(--accent) 60%,transparent)}
+.btn.primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 70%,#000)}
+.hero .btn{box-shadow:0 4px 0 rgba(0,0,0,.18)}.hero .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.set-sec,.card2,.tk,.lvh,.lvc{box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -12px rgba(0,0,0,.18)}
+.ios .set-sec{box-shadow:none}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:-40% -20%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent 70%);animation:heroGlow 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes heroGlow{from{transform:translate(-25%,-10%)}to{transform:translate(25%,15%)}}
+.nav{background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}
+.nav button svg{padding:3px 16px;border-radius:999px;box-sizing:content-box;transition:background .25s,transform .3s cubic-bezier(.3,.7,.4,1.6)}
+.nav button[aria-current="page"] svg{background:var(--accent-soft);transform:translateY(-1px)}
+.nav button:hover{background:none}
+#view.enter>*{animation:upIn .5s cubic-bezier(.2,.8,.2,1) both}
+#view.enter>*:nth-child(2){animation-delay:.05s}#view.enter>*:nth-child(3){animation-delay:.1s}#view.enter>*:nth-child(4){animation-delay:.15s}#view.enter>*:nth-child(5){animation-delay:.2s}#view.enter>*:nth-child(n+6){animation-delay:.25s}
+@keyframes upIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#view.enter i[style*="width"]{animation:barIn .9s .2s cubic-bezier(.2,.8,.2,1) both;transform-origin:right}
+@keyframes barIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.gemchip,.xpchip,.prochip{transition:transform .2s}.gemchip:active,.xpchip:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){#view.enter>*,#view.enter i[style*="width"],.hero::after{animation:none}}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -2832,7 +2855,7 @@ document.addEventListener('mousedown',e=>{
 /* ---------- navigation ---------- */
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb})[V](m);drawNav();const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
+function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb})[V](m);drawNav();uiEnter(m);const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 /* ---------- home ---------- */
 Object.assign(I,{
@@ -2845,6 +2868,14 @@ const TOP=['home','lessons','learn','stats','settings'];
 const NAV=[['home','الرئيسية','home'],['lessons','الدروس','learn'],['learn','الكلمات','words'],['stats','الإحصائيات','stats'],['settings','الحساب','set']];
 const WS=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 const WL=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+/* modern feel: entrance animation, count-up numbers, haptics */
+let _pv='';
+function uiEnter(m){if(V===_pv)return;_pv=V;if(!TOP.includes(V)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');setTimeout(()=>m.classList.remove('enter'),900);
+  m.querySelectorAll('b>bdi,b bdi:only-child').forEach(e=>{const t=e.textContent.trim();if(!/^\d{1,5}$/.test(t))return;const n=+t;if(n<2)return;
+    const t0=performance.now(),d=Math.min(900,300+n*4);const f=now=>{const k=Math.min(1,(now-t0)/d),v=Math.round(n*(1-Math.pow(1-k,3)));e.textContent=v;if(k<1)requestAnimationFrame(f)};e.textContent='0';requestAnimationFrame(f)})}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.nav button,.btn.primary');if(b&&S.set&&S.set.fx!==false&&navigator.vibrate)try{navigator.vibrate(6)}catch(x){}},{passive:true});
 function drawNav(){
   const n=$('#nav'),on=TOP.includes(V);
   n.hidden=!on;$('#root').classList.toggle('has-nav',on);
