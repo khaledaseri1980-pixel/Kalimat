@@ -4142,7 +4142,7 @@ function dictRows(){
   else ws.sort((a,b)=>a.localeCompare(b));
   const tot=ws.length;ws=ws.slice(0,DN);
   if(!tot)return '<div class="empty empty2 emp2"><span aria-hidden="true">🔎</span><b>لا نتائج</b><p>جرّب كلمة أخرى أو غيّر المستوى.</p></div>';
-  return `<p class="dcount"><bdi>${tot}</bdi> كلمة${locked?` · <button class="linkb" data-act="paywall">🔒 <bdi>${locked}</bdi> كلمة أخرى في Premium</button>`:''}</p><ul class="dlist">${ws.map(w=>{const d=DICT[w],st=S.boxes[w];
+  return `<p class="dcount"><bdi>${tot}</bdi> كلمة · تقدر تضيف اليوم <bdi>${Math.max(0,DADDMAX-dAddDay().n)}</bdi>${locked?` · <button class="linkb" data-act="paywall">🔒 <bdi>${locked}</bdi> كلمة أخرى في Premium</button>`:''}</p><ul class="dlist">${ws.map(w=>{const d=DICT[w],st=S.boxes[w];
    return `<li class="drow"><button class="speak sm" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><button class="dmain" data-act="chip" data-w="${esc(w)}"><b dir="ltr">${esc(w)}</b><span>${esc(d[0])}${d[2]?` · <small>${esc(d[2])}</small>`:''}</span></button><span class="cef c${d[3]}">${SRC[w]}</span>${st==='learn'?'<span class="dadd on" aria-label="في أتعلمها">✓</span>':st==='know'?'<span class="dadd kn" title="تعرفها">✓</span>':`<button class="dadd" data-act="dadd" data-w="${esc(w)}" aria-label="أضف إلى أتعلمها">＋</button>`}</li>`}).join('')}</ul>${tot>DN?'<button class="btn ghost dmore" data-act="dmore">اعرض المزيد</button>':''}`;
 }
 function dictTab(){
@@ -4153,7 +4153,8 @@ function dictTab(){
    <div id="dres">${dictRows()}</div>`;
 }
 document.addEventListener('input',e=>{if(e.target.id==='dq'){DQ=e.target.value;DN=40;const b=$('#dres');if(b)b.innerHTML=dictRows()}});
-function dictAdd(w){if(!DICT[w])return;S.boxes[w]='learn';S.added[w]=Date.now();delete S.streak[w];save();const b=$('#dres');if(b)b.innerHTML=dictRows();FX.good(null,{msg:'أضفت «'+w+'» إلى «أتعلمها»'})}
+const DADDMAX=60,dAddDay=()=>{const d=dayKey();if(!S.dadd||S.dadd.d!==d)S.dadd={d,n:0};return S.dadd};
+function dictAdd(w){if(!DICT[w])return;if(!S.boxes[w]){const g=dAddDay();if(g.n>=DADDMAX){FX.bad(null,'وصلت حد اليوم: '+DADDMAX+' كلمة من القاموس. أكمل غدًا');return}g.n++}S.boxes[w]='learn';S.added[w]=Date.now();delete S.streak[w];save();const b=$('#dres');if(b)b.innerHTML=dictRows();FX.good(null,{msg:'أضفت «'+w+'» إلى «أتعلمها»'})}
 function lBoxes(m){
   const c=counts(),all0=Object.keys(S.boxes),ord={};all0.forEach((w,i)=>ord[w]=i);
   const bs=S.boxSort,dir=bs.dir===-1?-1:1,story=(a,b)=>{const x=WSRC[a],y=WSRC[b];return (x?x.li:99)-(y?y.li:99)||(x?x.o:0)-(y?y.o:0)||a.localeCompare(b)};
