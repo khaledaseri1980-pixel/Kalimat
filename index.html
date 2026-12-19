@@ -3590,6 +3590,7 @@ function applyTheme(){const r=document.documentElement;if(S.set.theme==='system'
 applyTheme();
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const numz=(o,ks)=>{o=Object.assign({},o);(ks||Object.keys(o)).forEach(k=>{if(k in o){const v=+o[k];o[k]=Number.isFinite(v)?v:0}});return o};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const svg=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const I={x:svg('<path d="M6 6l12 12M18 6L6 18"/>'),list:svg('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),
@@ -6542,7 +6543,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     try{const lt=+localStorage.getItem('lf.rfc')||0;if(Date.now()-lt<864e5)return;localStorage.setItem('lf.rfc',Date.now());
       const q=await f.collection('refs').where('by','==',me).get(),n=q.size,old=S.refN||0;
       if(n>old){S.refN=n;S.proUntil=Math.max(S.proUntil||0,Date.now())+(n-old)*3*864e5;save(true);FX.good(null,{big:true,msg:'🎉 انضم '+(n-old)+' من أصدقائك! أُضيفت '+((n-old)*3)+' أيام Premium'});render()}}catch(e){}}
-  async function usList(){const q=await fb.firestore().collection('ustats').orderBy('last','desc').limit(300).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
+  async function usList(){const q=await fb.firestore().collection('ustats').orderBy('last','desc').limit(300).get();return q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['first','last','lessons','words','known','min','streak','xp','pro','trial','pu','lg','refN','gems','days','sents','acc'])))}
   async function usDel(){try{if(fb&&user){await fb.firestore().doc('ustats/'+user.uid).delete();localStorage.removeItem('lf.us')}}catch(e){}}
   async function signIn(){
     if(!fb){FX.bad(null,'تعذّر الاتصال، تأكد من الإنترنت');return}
@@ -6583,9 +6584,9 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     S.lbGs[b]=g;const ks=Object.keys(S.lbGs);if(ks.length>8)delete S.lbGs[ks.sort()[0]];save(true)}
   async function lbSubmit(xp){if(!fb||!user||S.ban)return;const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20);await lbGroup();await fb.firestore().doc('leaderboard/'+lbGK()+'/users/'+user.uid).set({name:n,xp,t:Date.now(),pro:S.pro?1:0})}
   async function lbTopW(wk,n){const q=await fb.firestore().collection('leaderboard/'+wk+'/users').orderBy('xp','desc').limit(n).get();return q.docs.map(d=>d.id)}
-  async function lbTop(){const q=await fb.firestore().collection('leaderboard/'+lbGK()+'/users').orderBy('xp','desc').limit(LBG).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
+  async function lbTop(){const q=await fb.firestore().collection('leaderboard/'+lbGK()+'/users').orderBy('xp','desc').limit(LBG).get();return q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['xp','t','pro'])))}
   async function lbLeave(){try{if(fb&&user)await fb.firestore().doc('leaderboard/'+lbGK()+'/users/'+user.uid).delete()}catch(e){}}
-  async function stats(){const a=await fb.firestore().doc('stats/all').get(),A=a.exists?a.data():{},d=[];
+  async function stats(){const a=await fb.firestore().doc('stats/all').get(),A=a.exists?numz(a.data()):{},d=[];
     for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);d.push([k,{users:A['d_'+k]||0}])}
     return{all:A,d}}
   const FS=()=>fb.firestore();
@@ -6602,7 +6603,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('leaderboard/'+lbGK()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us')}
   async function pubSet(){try{const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20),k=user.uid+n+dayKey();if(localStorage.getItem('lf.pub')===k)return;
     await FS().doc('pub/'+user.uid).set({name:n,u:S.uname||'',xp:Math.min(1e7,xpTotal()),st:streak(),ls:LDN(),wd:counts().k,tr:treeStage(),fr:S.frame||'',gd:gPack(),wk:weekKey(),wx:weekXP(),t:Date.now()});localStorage.setItem('lf.pub',k)}catch(e){}}
-  async function pubGet(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?d.data():null}
+  async function pubGet(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?numz(d.data(),['xp','st','ls','wd','tr','wx','t']):null}
   async function frSend(to){await FS().doc('frq/'+user.uid+'_'+to).set({from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,st:'pending',t:Date.now()})}
   async function frInbox(){const q=await FS().collection('frq').where('to','==',user.uid).where('st','==','pending').limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   async function frOut(){const q=await FS().collection('frq').where('from','==',user.uid).limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
@@ -6621,7 +6622,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   async function unameFind(u){const d=await FS().doc('unames/'+u).get();return d.exists?d.data().uid:null}
   async function pubName(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?d.data().name:null}
   async function chCreate(o){await FS().collection('challenges').add(Object.assign({by:user.uid,name:(user.displayName||'صديقك').split(' ')[0].slice(0,20),s1:-1,s2:-1,st:'pending',t:Date.now()},o))}
-  const chQ=async(f)=>{const q=await FS().collection('challenges').where(f,'==',user.uid).limit(20).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))};
+  const chQ=async(f)=>{const q=await FS().collection('challenges').where(f,'==',user.uid).limit(20).get();return q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['n','s1','s2','t'])))};
   const chInbox=()=>chQ('to'),chMine=()=>chQ('by');
   const chAccept=id=>FS().doc('challenges/'+id).update({st:'accepted'});
   const chScore=(id,mine,s)=>FS().doc('challenges/'+id).update(mine?{s1:s}:{s2:s});
