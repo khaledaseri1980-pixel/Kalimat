@@ -4178,10 +4178,6 @@ function rStats(m){
   m.innerHTML=`<header class="top"><h1 class="pg">تقدّمي</h1></header>
   ${lbHTML()}
   ${xpHTML()}
-  <section class="card2 sec"><h3>آخر ٧ أيام</h3><p class="hintp"><bdi>${week}</bdi> ${week===1?'جملة':'جمل'} هذا الأسبوع</p>
-   ${chartSVG(days)}<div class="chrd" id="chrd" aria-live="polite">${td.full} · ${td.n} ${td.n===1?'جملة':'جمل'}</div>
-   <details class="tv"><summary>عرض الأرقام</summary><table><tbody>${days.slice().reverse().map(d=>`<tr><th scope="row">${d.full}</th><td><bdi>${d.n}</bdi></td></tr>`).join('')}</tbody></table></details>
-   <button class="btn wsumbtn" data-act="wsum" style="margin-top:10px">🗓️ ملخّص أسبوعك</button></section>
   ${weekHTML()}
   ${recHTML()}
   <h3 class="sth">أرقامك</h3><div class="tiles">
