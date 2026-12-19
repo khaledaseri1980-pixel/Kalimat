@@ -1,4 +1,28 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.ios .set-sec{margin-top:26px;padding:0;border:none;background:none}
+.ios .set-sec>h2{margin:0 16px 6px!important;padding:0!important;font-size:.8rem!important;font-weight:600!important;color:var(--mute)!important;letter-spacing:.02em}
+.ios .set-sec>h2 i{display:none}
+.ios .set-sec>*:not(h2){margin-inline:0}
+.ios .set-sec>*:not(h2){background:var(--surface)}
+.ios .set-sec{--r:14px}
+.ios .set-sec>:nth-child(2){border-radius:var(--r) var(--r) 0 0}
+.ios .set-sec>:last-child{border-radius:0 0 var(--r) var(--r);padding-bottom:12px}
+.ios .set-sec>:nth-child(2):last-child{border-radius:var(--r)}
+.ios .set-sec .sw{min-height:58px;padding:8px 14px;gap:12px;border-bottom:none;position:relative;justify-content:flex-start}
+.ios .set-sec .sw+.sw::before{content:"";position:absolute;top:0;inset-inline-start:58px;inset-inline-end:0;border-top:1px solid var(--line)}
+.ios .sico{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:.9rem;color:#fff;font-weight:700}
+.ios .stx{flex:1;display:flex;flex-direction:column;gap:1px;text-align:start}
+.ios .stx b{font-weight:500;font-size:.98rem}.ios .stx small{color:var(--mute);font-size:.78rem}
+.ios .sw i{width:46px;height:28px}.ios .sw i::after{width:24px;height:24px}.ios .sw[aria-checked="true"] i::after{transform:translateX(-18px)}
+.ios .sw[aria-checked="true"] i{background:#34c759}
+.ios .set-sec .lab{margin:0;padding:12px 14px 2px;font-size:.82rem;border-top:1px solid var(--line)}
+.ios .set-sec .seg:not(.numseg){margin:0;padding:6px 14px 10px;border-radius:0;background:var(--surface)}.ios .set-sec .numseg{margin:6px 14px 12px}
+.ios .set-sec .seg:not(.numseg){display:flex;gap:0}.ios .set-sec .numseg{display:grid;padding:3px;border-radius:10px;background:rgba(120,120,128,.12)}.ios .set-sec .numseg button{background:transparent!important;border-radius:8px!important}.ios .set-sec .numseg button[aria-pressed="true"]{background:var(--surface)!important}
+.ios .set-sec .seg:not(.numseg) button{flex:1;background:rgba(120,120,128,.12);border-radius:0}
+.ios .set-sec .seg button:first-child{border-start-start-radius:10px;border-end-start-radius:10px}
+.ios .set-sec .seg button:last-child{border-start-end-radius:10px;border-end-end-radius:10px}
+.ios .set-sec .hintp{margin:0;padding:0 14px 10px;font-size:.78rem}
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
 <meta name="claude:search" content="موقع لتعلّم الإنجليزية للمتحدثين بالعربية. تكتب درسًا قصيرًا جملة بجملة وتضغط على أي كلمة لترى معناها ونطقها، ثم تفرز بطاقات الكلمات الجديدة في صندوقين: أعرفها وأتعلمها، وتراجع كلمات صندوق التعلّم باختبار قصير. فيه أقسام للدروس والاختبار والإحصائيات والإعدادات. تصميم داكن بشريط زخرفة تراثي يمتلئ مع التقدم. يشبه تطبيقات تعلّم اللغة وتمارين الكتابة السريعة.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -338,7 +362,11 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .fc-b{transform:rotateY(180deg);background:linear-gradient(160deg,var(--accent-soft),var(--surface))}.fc-b b{font-size:1.6rem}.fc-ex{font:500 1rem/1.5 var(--en);margin:8px 0 0}.fc-exa{color:var(--mute);margin:0;font-size:.9rem}
 .fcbar{display:flex;justify-content:center;margin:12px 0}
 .fcbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fcno{border-color:var(--warn);color:var(--warn)}.fcok{background:var(--accent);color:#fff;border-color:var(--accent)}
-.tabs.t4{grid-template-columns:repeat(4,1fr)}.setbar{width:100%;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;padding:10px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}.setbar small{color:var(--muted);font-size:.78rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.setbar i{font-style:normal;color:var(--muted);font-size:1.3rem}.lvxrow{border-style:dashed;border-width:2px}.lvxrow.lock{opacity:.7}.lvxrow.ok{border-style:solid}.ulist{display:grid;gap:8px;margin-top:12px}.urow{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:6px}.urow small{display:block;color:var(--mute);font-size:.78rem;word-break:break-all;text-align:start}.unums{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--mute)}.tabs.t5{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}.tabs.t5::-webkit-scrollbar{display:none}.tabs.t5 button{flex:1 0 auto;font-size:.8rem;padding-inline:10px;white-space:nowrap}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}.setbar{width:100%;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;padding:10px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}.setbar small{color:var(--muted);font-size:.78rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.setbar i{font-style:normal;color:var(--muted);font-size:1.3rem}.lvxrow{border-style:dashed;border-width:2px}.lvxrow.lock{opacity:.7}.lvxrow.ok{border-style:solid}.ulist{display:grid;gap:8px;margin-top:12px}.urow{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:6px}.urow small{display:block;color:var(--mute);font-size:.78rem;word-break:break-all;text-align:start}.unums{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--mute)}.hchips{display:flex;align-items:center;gap:6px}.gemchip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 10px;font:inherit;font-weight:700;color:#0e7490;cursor:pointer;white-space:nowrap}.prochip{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-radius:99px;padding:6px 10px;font-weight:700;font-size:.8rem;white-space:nowrap}
+.gemhero{display:grid;justify-items:center;padding:6px 0 10px}.gemhero b{font:800 2.6rem var(--en);color:#0e7490}.gemhero b::before{content:'💎 '}.gemhero span{color:var(--mute)}
+.gemhow{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.gemhow li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface2,var(--surface));border:1px solid var(--line);font-size:.9rem}.gemhow b{white-space:nowrap;color:#0e7490}.prolist b{color:var(--accent)}
+.pricebox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pricebox>div{position:relative;display:grid;justify-items:center;gap:2px;padding:14px 8px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.pricebox b{font-size:1.25rem}.pricebox span{color:var(--mute);font-size:.85rem}.pricebox .best{border:2px solid var(--accent)}.pricebox i{position:absolute;top:-10px;background:var(--accent);color:#fff;font-style:normal;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px}
+.tabs.t5{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}.tabs.t5::-webkit-scrollbar{display:none}.tabs.t5 button{flex:1 0 auto;font-size:.8rem;padding-inline:10px;white-space:nowrap}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
 .cef{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:7px;font:700 .72rem/1 var(--en);color:#fff;background:#64748b}
 .cef.c1{background:#16a34a}.cef.c2{background:#0891b2}.cef.c3{background:#2563eb}.cef.c4{background:#7c3aed}.cef.c5{background:#db2777}
 .dhero{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
@@ -2840,7 +2868,7 @@ function rHome(m){
   const rp=resumePoint(),ni=rp.li,nl=LESSONS[ni],doneN=LESSONS.filter(l=>S.done[l.id]).length,allDone=doneN===LESSONS.length;
   const t=today(),st=streak(),c=counts();
   m.innerHTML=`
-  <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div>${xpChip()}</header>
+  <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div><div class="hchips">${isPro()?'<span class="prochip">⭐ Premium</span>':gemChip()}${xpChip()}</div></header>
   ${band(doneN/LESSONS.length)}
   <section class="hero2">
    <div class="hgreet">${(h=>h<12?'صباح الخير':h<18?'مساء الخير':'مساء النور')(new Date().getHours())} 👋</div>
@@ -3237,12 +3265,16 @@ const CEF={1:'A1',2:'A2',3:'B1',4:'B2',5:'C1'};
 let DQ='',DLV='all',DN=40,DSRC='ox';
 function dictRows(){
   const q=DQ.trim().toLowerCase(),ar=isAr(q);
+  const lockH=t=>`<div class="empty emp2 prolock"><span aria-hidden="true">⭐</span><b>${t}</b><p>القاموس المجاني يشمل كلمات A1 و A2 من أكسفورد.</p><button class="btn primary" data-act="paywall">اكتشف Premium</button></div>`;
+  if(!isPro()&&DSRC==='gen')return lockH('«كلمات أخرى» متاحة في Premium');
+  if(!isPro()&&['B1','B2','C1'].includes(DLV))return lockH('كلمات '+DLV+' متاحة في Premium');
   const SRC=DSRC==='gen'?GEN:OX;let ws=Object.keys(SRC).filter(w=>DICT[w]&&(DLV==='all'||SRC[w]===DLV));
+  const locked=isPro()?0:ws.filter(w=>!['A1','A2'].includes(SRC[w])).length;if(locked)ws=ws.filter(w=>['A1','A2'].includes(SRC[w]));
   if(q)ws=ws.filter(w=>ar?DICT[w][0].includes(q):w.startsWith(q)||w.includes(q)).sort((a,b)=>(b.startsWith(q)-a.startsWith(q))||a.length-b.length||a.localeCompare(b));
   else ws.sort((a,b)=>a.localeCompare(b));
   const tot=ws.length;ws=ws.slice(0,DN);
   if(!tot)return '<div class="empty empty2 emp2"><span aria-hidden="true">🔎</span><b>لا نتائج</b><p>جرّب كلمة أخرى أو غيّر المستوى.</p></div>';
-  return `<p class="dcount"><bdi>${tot}</bdi> كلمة</p><ul class="dlist">${ws.map(w=>{const d=DICT[w],st=S.boxes[w];
+  return `<p class="dcount"><bdi>${tot}</bdi> كلمة${locked?` · <button class="linkb" data-act="paywall">🔒 <bdi>${locked}</bdi> كلمة أخرى في Premium</button>`:''}</p><ul class="dlist">${ws.map(w=>{const d=DICT[w],st=S.boxes[w];
    return `<li class="drow"><button class="speak sm" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><button class="dmain" data-act="chip" data-w="${esc(w)}"><b dir="ltr">${esc(w)}</b><span>${esc(d[0])}${d[2]?` · <small>${esc(d[2])}</small>`:''}</span></button><span class="cef c${d[3]}">${SRC[w]}</span>${st==='learn'?'<span class="dadd on" aria-label="في أتعلمها">✓</span>':st==='know'?'<span class="dadd kn" title="تعرفها">✓</span>':`<button class="dadd" data-act="dadd" data-w="${esc(w)}" aria-label="أضف إلى أتعلمها">＋</button>`}</li>`}).join('')}</ul>${tot>DN?'<button class="btn ghost dmore" data-act="dmore">اعرض المزيد</button>':''}`;
 }
 function dictTab(){
@@ -3290,9 +3322,9 @@ const GPRE=[['✈️ السفر',['travel','trip','fly','flight','passport','air
  ['💼 العمل',['job','work','office','manager','meeting','salary','career','colleague','interview','company','project','deadline','employee','boss']],
  ['🏠 المنزل',['house','kitchen','bedroom','bathroom','sofa','table','chair','door','window','garden','pillow','mattress','drawer','balcony']]];
 const grpGet=id=>(S.groups||[]).find(g=>g.id===id);
-function grpNew(n,ws){n=(n||'').trim().slice(0,30);if(!n){FX.warn('اكتب اسم المجموعة');return null}S.groups=S.groups||[];
+function grpNew(n,ws){n=(n||'').trim().slice(0,30);if(!n){FX.warn('اكتب اسم المجموعة');return null}if(!isPro()&&gday().n>=FREE.groups){paywall('أنشأت مجموعتين اليوم، وهو الحد المجاني. تقدر تنشئ مجموعات جديدة غدًا، أو بلا حد مع Premium.');return null}S.groups=S.groups||[];
  if(S.groups.some(g=>g.n===n)){FX.warn('عندك مجموعة بهذا الاسم');return null}
- const g={id:Date.now().toString(36),n,w:(ws||[]).filter(w=>DICT[w])};S.groups.push(g);save();return g}
+ const g={id:Date.now().toString(36),n,w:(ws||[]).filter(w=>DICT[w])};S.groups.push(g);if(!isPro())gday().n++;save();return g}
 function grpAddWords(g,txt){const ws=String(txt).toLowerCase().split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean);let ok=0;const bad=[];
  ws.forEach(w=>{if(!DICT[w]){const l=lemma(w);if(DICT[l])w=l;else if(DICT[w.replace(/e?s$/,'')])w=w.replace(/e?s$/,'');else if(DICT[w.replace(/s$/,'')])w=w.replace(/s$/,'')}if(!DICT[w]){bad.push(w);return}if(!g.w.includes(w)){g.w.push(w);ok++}});
  if(ok)save();if(bad.length)FX.warn('ليست في القاموس: '+bad.join(', '));else if(ok)FX.good(null,{msg:'أضفت '+ok+(ok===1?' كلمة':' كلمات')});}
@@ -3310,6 +3342,40 @@ function grpTab(){
   ${G.length?`<ol class="wlist">${G.map(g=>{const due=g.w.filter(w=>DICT[w]&&S.srs&&S.srs[w]&&S.srs[w].d<=dayKey()).length;return `<li><button class="wrow" data-act="gopen" data-v="${g.id}"><span class="cef">🗂️</span><span class="wm"><b style="font-family:inherit">${esc(g.n)}</b><span><bdi>${g.w.length}</bdi> ${g.w.length===1?'كلمة':'كلمات'}</span></span>${due?`<span class="ws learn">🔁 <bdi>${due}</bdi> للمراجعة</span>`:''}</button></li>`}).join('')}</ol>`:''}`;
 }
 function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<div><div class="lab">المجموعات</div><div class="sortchips">${G.map(g=>`<button data-act="gtog" data-v="${g.id}" data-w="${esc(w)}" aria-pressed="${g.w.includes(w)}">${g.w.includes(w)?'✓ ':''}${esc(g.n)}</button>`).join('')}</div></div>`}
+
+
+/* ===================== free plan, Premium and gems ===================== */
+const FREE={lessons:3,groups:2,gemCost:10};
+const isPro=()=>!!S.pro;
+const GEMR={lesson:[2,'درس تنهيه بدقة ٩٥٪ أو أكثر (أول مرة)'],goal:[1,'تحقيق هدفك اليومي'],streak:[5,'كل ٧ أيام متتالية'],quiz:[1,'اختبار كامل الدرجة من ١٠ أسئلة أو أكثر (مرة يوميًا)'],exam:[10,'اجتياز الاختبار النهائي لمستوى']};
+function gemAdd(k,key){const r=GEMR[k];if(!r)return;S.gemGot=S.gemGot||{};if(key){if(S.gemGot[key])return;S.gemGot[key]=1}
+  S.gems=(S.gems||0)+r[0];save(true);setTimeout(()=>FX.good(null,{msg:'💎 +'+r[0]+' '+(r[0]===1?'جوهرة':r[0]===2?'جوهرتان':'جواهر')+': '+r[1]}),1800);const g=$('#gemc');if(g)g.innerHTML=gemChipIn()}
+const gemChipIn=()=>`💎 <bdi>${S.gems||0}</bdi>`;
+const gemChip=()=>`<button class="gemchip" id="gemc" data-act="gems" aria-label="جواهرك">${gemChipIn()}</button>`;
+function gemsSheet(){openSheet('💎 الجواهر',`<div class="gemhero"><b><bdi>${S.gems||0}</bdi></b><span>جوهرة</span></div>
+  <p class="hintp">بالجواهر تفتح درسًا إضافيًا بعد دروسك المجانية اليومية. كل درس إضافي بـ <b><bdi>${FREE.gemCost}</bdi></b> جواهر.</p>
+  <div class="lab">كيف تجمعها؟</div><ul class="gemhow">${Object.values(GEMR).map(([n,t])=>`<li><span>${t}</span><b>💎 <bdi>${n}</bdi></b></li>`).join('')}</ul>
+  ${isPro()?'<p class="hintp">⭐ أنت مشترك في Premium: دروسك بلا حد.</p>':'<button class="btn" data-act="paywall" style="width:100%;margin-top:10px">⭐ أو اشترك في Premium بلا حدود</button>'}`)}
+/* lessons per day */
+function lday(){const d=dayKey();if(!S.lday||S.lday.d!==d)S.lday={d,ids:[],extra:0};return S.lday}
+function lessonGate(id){if(isPro())return true;const L=lday();if(L.ids.includes(id))return true;
+  if(L.ids.length<FREE.lessons+L.extra){L.ids.push(id);save(true);return true}return false}
+function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost,dn=dueWords().length;
+  openSheet('🌙 أنهيت دروس اليوم المجانية',`<p class="hintp">درست <bdi>${L.ids.length}</bdi> دروس اليوم، أحسنت! تتجدد دروسك المجانية غدًا، وتقدر الآن:</p>
+   <div class="stack" style="margin-top:12px">
+    <button class="btn primary" data-act="gemopen" data-i="${i}" ${ok?'':'disabled'}>💎 افتح هذا الدرس بـ <bdi>${FREE.gemCost}</bdi> جواهر (معك <bdi>${g}</bdi>)</button>
+    <button class="btn" data-act="limrev">🔁 راجع كلماتك مجانًا${dn?` (<bdi>${dn}</bdi> مستحقة)`:''}</button>
+    <button class="btn" data-act="limfc">🃏 البطاقات والاختبارات</button>
+    <button class="btn" data-act="paywall">⭐ Lafzo Premium: دروس بلا حد</button></div>
+   ${ok?'':`<p class="hintp" style="margin-top:10px">تحتاج <bdi>${FREE.gemCost-g}</bdi> جواهر أخرى. <button class="linkb" data-act="gems">كيف أجمعها؟</button></p>`}`)}
+/* groups per day */
+function gday(){const d=dayKey();if(!S.gday||S.gday.d!==d)S.gday={d,n:0};return S.gday}
+/* paywall: payment is not connected yet */
+function paywall(why){openSheet('⭐ Lafzo Premium',`${why?`<div class="note">${why}</div>`:''}<ul class="gemhow prolist">
+  <li><span>📚 دروس بلا حد يوميًا</span><b>✓</b></li><li><span>📖 القاموس كاملًا: B1 إلى C1 و«كلمات أخرى»</span><b>✓</b></li>
+  <li><span>🗂️ مجموعات كلمات بلا حد</span><b>✓</b></li><li><span>✨ كل الدروس والميزات الجديدة</span><b>✓</b></li></ul>
+  <div class="pricebox"><div><b><bdi>19</bdi> ريال</b><span>شهريًا</span></div><div class="best"><i>وفّر ٤٣٪</i><b><bdi>129</bdi> ريال</b><span>سنويًا</span></div></div>
+  <button class="btn primary" data-act="prosoon" style="width:100%;margin-top:12px">اشترك الآن</button><p class="hintp" style="text-align:center;margin-top:8px">الاشتراك يتوفر قريبًا.</p>`)}
 
 /* ----- statistics section ----- */
 function chartSVG(days){
@@ -3372,8 +3438,10 @@ function numSeg(act,presets,cur,min,max){
   return `<div class="seg numseg" style="grid-template-columns:repeat(${presets.length},1fr) 1.3fr">${presets.map(n=>`<button data-act="${act}" data-v="${n}" aria-pressed="${cur===n}">${n}</button>`).join('')}
    <input type="number" inputmode="numeric" class="numin${custom?' on':''}" data-num="${act}" min="${min}" max="${max}" placeholder="عدد آخر" value="${custom?cur:''}" aria-label="عدد آخر"></div>`;
 }
-function swhOn(k,t){return `<button class="sw" role="switch" aria-checked="${S.set[k]!==false}" data-act="toggleOn" data-k="${k}"><span>${t}</span><i></i></button>`}
-function swh(k,t){return `<button class="sw" role="switch" aria-checked="${S.set[k]}" data-act="toggle" data-k="${k}"><span>${t}</span><i></i></button>`}
+const SWI={ignoreCase:['Aa','#5e5ce6','تجاهل حالة الأحرف','i تُقبل مكان I'],bubble:['💬','#0a84ff','معنى الكلمة','يظهر فوق الكلمة أثناء الكتابة'],trans:['🌐','#30b0c7','ترجمة الجملة','تظهر تحت الجملة'],autoplay:['▶️','#34c759','النطق التلقائي','تُنطق الجملة عند ظهورها'],speak:['🔁','#32ade6','النطق بعد الكتابة','تُنطق الجملة بعد إكمالها'],dict:['🎧','#af52de','وضع الإملاء','استمع واكتب دون رؤية الجملة'],slow:['🐢','#ff9f0a','نطق أبطأ','سرعة أقل للمبتدئين'],sound:['🔔','#ff3b30','أصوات التنبيه','صوت للصواب والخطأ'],fx:['✨','#ff2d55','الحركة والاهتزاز','مؤثرات بصرية واهتزاز'],auto:['⚙️','#8e8e93','ضبط المستوى تلقائيًا','بعد كل درس']};
+function swRow(k,t,on,act){const m=SWI[k];return `<button class="sw" role="switch" aria-checked="${on}" data-act="${act}" data-k="${k}">${m?`<em class="sico" style="background:${m[1]}">${m[0]}</em><span class="stx"><b>${m[2]}</b><small>${m[3]}</small></span>`:`<span class="stx"><b>${t}</b></span>`}<i></i></button>`}
+function swhOn(k,t){return swRow(k,t,S.set[k]!==false,'toggleOn')}
+function swh(k,t){return swRow(k,t,!!S.set[k],'toggle')}
 function themeSeg(){return `<div class="seg">${[['system','تلقائي'],['light','فاتح'],['dark','داكن']].map(([v,t])=>`<button data-act="theme" data-v="${v}" aria-pressed="${S.set.theme===v}">${t}</button>`).join('')}</div>`}
 let SETP='acc';
 function rSettings(m){
@@ -3390,7 +3458,7 @@ function rSettings(m){
    <button class="btn primary" data-act="place" style="width:100%;margin-top:10px">${S.placed?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى'}</button></section>
   ${aboutHTML()}
   <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button></section>`;return}
-  m.innerHTML=`<header class="top" style="display:flex;align-items:center;gap:8px"><button class="icon" data-act="setp" data-v="acc" aria-label="رجوع إلى الحساب">→</button><h1 class="pg">الإعدادات</h1></header>
+  m.innerHTML=`<header class="top" style="display:flex;align-items:center;gap:8px"><button class="icon" data-act="setp" data-v="acc" aria-label="رجوع إلى الحساب">→</button><h1 class="pg">الإعدادات</h1></header><div class="ios">
   <section class="set-sec"><h2><i>⌨️</i>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
    <div class="lab">لهجة النطق</div>${accentSeg()}</section>
   <section class="set-sec"><h2><i>🗂️</i>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
@@ -3402,14 +3470,14 @@ function rSettings(m){
   <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الجمل في اليوم</div>
    ${numSeg('goal',[10,20,30,40],S.set.goal||10,1,300)}</section>
   <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
-  ${remHTML()}`;
+  ${remHTML()}</div>`;
 }
 
 /* ---------- lesson (typing) ---------- */
 let T={target:'',typed:'',pin:null};
 function lvOpen(k){if(k<=0||S.devAll)return true;if(S.placed&&LVO.indexOf(S.placed.lv)>=k)return true;return !!(S.certs||{})[LVO[k-1]]}
 function lockMsg(k){const p=LVO[k-1];openSheet('🔒 المستوى '+LVO[k]+' مقفل',`<p class="hintp">لتفتح هذا المستوى أنهِ كل دروس المستوى <b><bdi>${p}</bdi></b> ثم اجتز اختبار نهايته، أو أعد اختبار تحديد المستوى إن كنت تظن أن مستواك أعلى.</p><div class="stack" style="margin-top:12px"><button class="btn primary" data-act="place">اختبار تحديد المستوى</button></div>`)}
-function openLesson(i,si){whydLoad().catch(()=>{});
+function openLesson(i,si){{const l0=LESSONS[i];if(l0&&!l0.mine&&!l0.ai&&!lessonGate(l0.id)){limitSheet(i);return}}whydLoad().catch(()=>{});
   {const l0=LESSONS[i],k=lvIdx(l0);if(!l0.mine&&!l0.ai&&!lvOpen(k)){lockMsg(k);return}}
   L={li:i,si:si||0,keys:0,wrong:0,cards:[],ci:0,k:0,l:0,msg:''};
   go('lesson');
@@ -3524,7 +3592,7 @@ function sentenceDone(){
     try{$('#inp').blur()}catch(e){}
     hint();
   }
-  const perfect=L.wrong===T.w0,hit=today().sents===(S.set.goal||10);
+  const perfect=L.wrong===T.w0,hit=today().sents===(S.set.goal||10);if(hit)gemAdd('goal','g'+dayKey());
   FX.good(last&&$('#fin .fin')?$('#fin .fin'):$('#sentence'),{big:last||hit,pulse:$('#count'),msg:hit?'حققت هدف اليوم! 🎯':(last?'أنهيت الدرس! 🎉':(perfect?'جملة بلا أخطاء ✨':''))});
 }
 function nextBtn(on,last){
@@ -3563,7 +3631,7 @@ function nextSent(){
 }
 function finishLesson(){
   const les=LESSONS[L.li];
-  {const o=S.done[les.id],a=acc();S.done[les.id]={acc:a,best:Math.max(a,(o&&(o.best||o.acc))||0),at:Date.now()}}save();
+  {const o=S.done[les.id],a=acc();if(!o&&a>=95)gemAdd('lesson','l'+les.id);{const sn=streak();if(sn&&sn%7===0)gemAdd('streak','s'+dayKey()+'_'+sn)}S.done[les.id]={acc:a,best:Math.max(a,(o&&(o.best||o.acc))||0),at:Date.now()}}save();
   const th=S.threshold,seen=new Set(),pool=[];
   les.s.forEach(s=>s[0].split(' ').forEach(w=>{const l=lemma(w);if(!seen.has(l)){seen.add(l);pool.push(l)}}));
   /* the story's own target words come first; if the learner already sorted them, fill the rest by the learner's level */
@@ -3704,7 +3772,7 @@ function startQuiz(o){
 function rQuiz(m){
   const head=t=>`<header class="lhead"><button class="icon" data-act="quizclose" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>${t}</span></div><button class="tgl" data-act="toggle" data-k="sound" aria-pressed="${S.set.sound}" aria-label="تشغيل أو إيقاف الصوت" title="الصوت">${I.vol}</button></header>`;
   if(Q.i>=Q.list.length){
-    if(!Q.logged){Q.logged=true;S.log.quizzes.push({t:Date.now(),n:Q.list.length,ok:Q.ok,src:Q.src});S.log.quizzes=S.log.quizzes.slice(-30);save();cheerQuiz()}
+    if(!Q.logged){Q.logged=true;S.log.quizzes.push({t:Date.now(),n:Q.list.length,ok:Q.ok,src:Q.src});if(Q.list.length>=10&&Q.ok===Q.list.length)gemAdd('quiz','q'+dayKey());S.log.quizzes=S.log.quizzes.slice(-30);save();cheerQuiz()}
     const names=a=>`<b style="font-family:var(--en);direction:ltr;unicode-bidi:isolate">${a.join(', ')}</b>`;
     m.innerHTML=`${head('نتيجة الاختبار')}${band(1)}
     <section class="res"><h2><bdi>${Q.ok}</bdi> من <bdi>${Q.list.length}</bdi> إجابات صحيحة</h2>
@@ -4738,7 +4806,7 @@ function rLvx(m){
   const head=`<header class="lhead"><button class="icon" data-act="home" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>الاختبار النهائي للمستوى ${LX.lv}</span></div><span style="width:44px"></span></header>`;
   if(LX.i>=LX.qs.length){
     const ok=LX.qs.filter(q=>q.ok).length,N=LX.qs.length,pass=ok>=Math.ceil(N*.8);
-    if(pass&&!LX.saved){LX.saved=true;S.certs=S.certs||{};S.certs[LX.lv]={score:ok,n:N,t:Date.now(),name:certName()};save()}
+    if(pass&&!LX.saved){LX.saved=true;S.certs=S.certs||{};S.certs[LX.lv]={score:ok,n:N,t:Date.now(),name:certName()};gemAdd('exam','x'+LX.lv);save()}
     m.innerHTML=`${head}${band(1)}<section class="res"><h2>${pass?'🎉 نجحت في اختبار '+LX.lv:'لم تنجح هذه المرة'}</h2>
      <div class="tiles"><div class="tile"><b><bdi>${ok}/${N}</bdi></b><span>إجابات صحيحة</span></div><div class="tile"><b>${pass?'✓':'<bdi>'+Math.ceil(N*.8)+'</bdi>'}</b><span>${pass?'حصلت على الشهادة':'المطلوب للنجاح'}</span></div></div>
      <div class="stack">${pass?`<button class="btn primary" data-act="certview" data-v="${LX.lv}">🎓 اعرض شهادتك</button>`:`<button class="btn primary" data-act="lvx" data-v="${LX.lv}">أعد الاختبار</button>`}<button class="btn" data-act="home">الرئيسية</button></div></section>`;
@@ -4834,18 +4902,105 @@ const APPV='1.0';
 function aboutHTML(){
   return `<section class="set-sec"><h2><i>ℹ️</i>عن التطبيق</h2>
    <div class="setrow"><img src="icons/icon-192.png" alt="" width="52" height="52" style="border-radius:14px" onerror="this.remove()"><span class="st"><b dir="ltr" style="text-align:right">Lafzo</b><small data-act="devtap">الإصدار <bdi>${APPV}</bdi> · تعلّم الإنجليزية بالكتابة</small></span></div>
-   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>${S.dev?`<section class="set-sec devsec"><h2><i>🛠️</i>أدوات المطوّر</h2><p class="hintp">تظهر لك فقط، ولا يراها المستخدمون.</p><div class="dvlist"><button class="dvrow" data-act="devstats"><span class="dvi">📊</span><span class="dvt"><b>إحصائية المستخدمين</b><small>عدد المستخدمين ومرات الفتح</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devonb"><span class="dvi">👋</span><span class="dvt"><b>واجهة الترحيب</b><small>معاينة شاشات البداية</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devall"><span class="dvi">${S.devAll?'🔒':'🔓'}</span><span class="dvt"><b>${S.devAll?'أعد قفل المستويات':'افتح كل المستويات'}</b><small>${S.devAll?'المستويات مفتوحة الآن للتجربة':'تجربة أي مستوى دون اجتياز ما قبله'}</small></span><span class="dvc">‹</span></button><button class="dvrow dvoff" data-act="devoff"><span class="dvi">🙈</span><span class="dvt"><b>إخفاء أدوات المطوّر</b><small>تظهر مجددًا بالضغط ٥ مرات على الإصدار</small></span><span class="dvc">‹</span></button></div></section>`:''}`;
+   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>${S.dev?`<section class="set-sec devsec"><h2><i>🛠️</i>أدوات المطوّر</h2><p class="hintp">تظهر لك فقط، ولا يراها المستخدمون.</p><div class="dvlist"><button class="dvrow" data-act="devstats"><span class="dvi">📊</span><span class="dvt"><b>إحصائية المستخدمين</b><small>عدد المستخدمين ومرات الفتح</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devonb"><span class="dvi">👋</span><span class="dvt"><b>واجهة الترحيب</b><small>معاينة شاشات البداية</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devpro"><span class="dvi">⭐</span><span class="dvt"><b>${S.pro?'ألغِ Premium (تجربة)':'فعّل Premium (تجربة)'}</b><small>لتجربة الحسابات المدفوعة قبل ربط الدفع</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devgems"><span class="dvi">💎</span><span class="dvt"><b>أضف ١٠ جواهر</b><small>معك ${S.gems||0} جوهرة</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devall"><span class="dvi">${S.devAll?'🔒':'🔓'}</span><span class="dvt"><b>${S.devAll?'أعد قفل المستويات':'افتح كل المستويات'}</b><small>${S.devAll?'المستويات مفتوحة الآن للتجربة':'تجربة أي مستوى دون اجتياز ما قبله'}</small></span><span class="dvc">‹</span></button><button class="dvrow dvoff" data-act="devoff"><span class="dvi">🙈</span><span class="dvt"><b>إخفاء أدوات المطوّر</b><small>تظهر مجددًا بالضغط ٥ مرات على الإصدار</small></span><span class="dvc">‹</span></button></div></section>`:''}`;
 }
 let DEVT=0,DEVTT=0;
 const PRIVACY=`<div class="why">
-<p><b>آخر تحديث:</b> ١٩ ديسمبر ٢٠٢٦</p>
-<p><b>ما الذي نحفظه؟</b> تقدّمك في التعلّم فقط: الدروس التي أنهيتها، الكلمات التي فرزتها، إحصائياتك وإعداداتك.</p>
-<p><b>أين يُحفظ؟</b> على جهازك. وإذا سجّلت الدخول بحساب Google يُحفظ أيضًا في قاعدة بيانات Firebase (Google) ليظهر على أجهزتك الأخرى. لا يستطيع أي مستخدم آخر قراءة بياناتك.</p>
-<p><b>تسجيل الدخول:</b> نستخدم اسمك وبريدك من Google لربط تقدّمك بحسابك. ويرى مطوّر التطبيق وحده ملخّصًا عن استخدامك (اسمك، بريدك، دقائق الاستخدام، وعدد الدروس والكلمات) لتحسين التطبيق، ولا نرسل لك رسائل ولا نشاركها مع أحد.</p>
-<p><b>لوحة المتصدرين:</b> اختيارية. إذا انضممت يظهر اسمك الأول ونقاط الأسبوع للمستخدمين المسجّلين، ويمكنك الخروج منها في أي وقت.</p>
-<p><b>لا إعلانات ولا تتبّع:</b> لا نستخدم أدوات إعلانات أو تتبّع، ولا نبيع أي بيانات.</p>
-<p><b>حذف بياناتك:</b> من «الحساب ← بياناتك ← مسح تقدّمي» يُحذف تقدّمك من جهازك ومن حسابك.</p>
-<p><b>الأطفال:</b> التطبيق تعليمي ومناسب لكل الأعمار، ولا نجمع بيانات إضافية عن أي مستخدم.</p></div>`;
+<p>تاريخ آخر تحديث: 19 ديسمبر 2026</p>
+<p>نرحب بك في تطبيق Lafzo لتعلم اللغة الإنجليزية. نحن نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية، ونسعى إلى توضيح كيفية جمع المعلومات واستخدامها وتخزينها ومشاركتها.</p>
+<p>باستخدامك للتطبيق، فإنك توافق على الممارسات الموضحة في سياسة الخصوصية هذه.</p>
+<h3 style="margin:14px 0 6px;font-size:1rem">1. المعلومات التي نجمعها</h3>
+<p>قد يجمع تطبيق Lafzo بعض المعلومات اللازمة لتقديم خدماته وتحسين تجربة التعلم، وتشمل:</p>
+<p><b>أولاً: معلومات الحساب</b></p>
+<ul>
+<li>البريد الإلكتروني عند إنشاء الحساب.</li>
+<li>معرّف المستخدم الخاص بالحساب.</li>
+<li>الاسم أو اسم المستخدم إذا طلب التطبيق إدخاله.</li>
+</ul>
+<p><b>ثانياً: معلومات التعلم والاستخدام</b></p>
+<ul>
+<li>مستوى اللغة الإنجليزية الذي اختاره المستخدم.</li>
+<li>الدروس التي أكملها والتقدم التعليمي.</li>
+<li>الكلمات التي أضافها المستخدم إلى قائمته.</li>
+<li>المجموعات التي ينشئها المستخدم لتنظيم الكلمات.</li>
+<li>سجل المراجعة المتباعدة ومواعيد مراجعة الكلمات.</li>
+<li>نتائج التحديات الأسبوعية والترتيب فيها.</li>
+<li>عدد الدروس والأنشطة التعليمية التي أنجزها المستخدم.</li>
+</ul>
+<p><b>ثالثاً: معلومات الاشتراك</b></p>
+<ul>
+<li>حالة الاشتراك ونوع الباقة وتاريخ انتهائها.</li>
+<li>معلومات التحقق من صلاحية الاشتراك.</li>
+</ul>
+<p>لا نقوم بجمع بيانات البطاقات البنكية أو تفاصيل وسائل الدفع داخل التطبيق. تتم معالجة المدفوعات من خلال مزود الدفع المعتمد، مثل Google Play، وفقاً لسياساته.</p>
+<p><b>رابعاً: المعلومات التقنية</b></p>
+<p>قد يتم جمع بعض المعلومات التقنية، مثل نوع الجهاز وإصدار نظام التشغيل وبيانات الأعطال، وذلك عند تفعيل خدمات التحليلات أو تقارير الأعطال.</p>
+<h3 style="margin:14px 0 6px;font-size:1rem">2. كيف نستخدم المعلومات؟</h3>
+<p>نستخدم المعلومات التي نجمعها للأغراض التالية:</p>
+<ul>
+<li>إنشاء حساب المستخدم وإدارته.</li>
+<li>حفظ تقدم المستخدم في تعلم اللغة الإنجليزية.</li>
+<li>توفير الدروس والقاموس والأنشطة التعليمية.</li>
+<li>تنظيم الكلمات المحفوظة والمجموعات الشخصية.</li>
+<li>تشغيل نظام المراجعة المتباعدة.</li>
+<li>عرض نتائج التحديات الأسبوعية.</li>
+<li>إدارة الاشتراكات المدفوعة والتحقق منها.</li>
+<li>تحسين أداء التطبيق واكتشاف الأخطاء التقنية.</li>
+<li>حماية الحسابات ومنع إساءة استخدام الخدمات.</li>
+</ul>
+<h3 style="margin:14px 0 6px;font-size:1rem">3. تخزين البيانات والخدمات الخارجية</h3>
+<p>يستخدم تطبيق Lafzo خدمات Google Firebase لتوفير بعض الوظائف التقنية، مثل المصادقة وإدارة الحسابات وقواعد البيانات.</p>
+<p>قد تتم معالجة البيانات وتخزينها عبر خوادم هذه الخدمات وفقاً لشروطها وسياسات الخصوصية الخاصة بها.</p>
+<p>كما قد يعتمد التطبيق على خدمات Google Play لإدارة عمليات الاشتراك والمدفوعات.</p>
+<p>نحرص على استخدام الخدمات الخارجية بالقدر اللازم لتشغيل التطبيق وتقديم وظائفه.</p>
+<h3 style="margin:14px 0 6px;font-size:1rem">4. مشاركة المعلومات مع أطراف أخرى</h3>
+<p>نحن لا نبيع البيانات الشخصية للمستخدمين.</p>
+<p>قد تتم مشاركة بعض المعلومات بالقدر الضروري مع:</p>
+<ul>
+<li>Google Firebase لتشغيل خدمات الحسابات وقواعد البيانات.</li>
+<li>Google Play للتحقق من الاشتراكات وإدارة المدفوعات.</li>
+<li>مزودي الخدمات التقنية الذين يساعدون في تشغيل التطبيق وصيانته.</li>
+</ul>
+<p>لا تتم مشاركة المعلومات لأغراض أخرى إلا عند وجود موافقة المستخدم أو وجود التزام قانوني يستوجب ذلك.</p>
+<h3 style="margin:14px 0 6px;font-size:1rem">5. حماية المعلومات</h3>
+<p>نتخذ التدابير التقنية والتنظيمية المناسبة لحماية معلومات المستخدمين من الوصول غير المصرح به أو التعديل أو الفقدان أو الإفصاح غير المشروع.</p>
+<p>وتشمل هذه التدابير الاستفادة من وسائل الحماية التي توفرها الخدمات التقنية المستخدمة، مثل التشفير أثناء نقل البيانات وإدارة صلاحيات الوصول.</p>
+<p>ومع ذلك، لا يمكن ضمان أمان أي نظام إلكتروني بنسبة 100%.</p>
+<h3 style="margin:14px 0 6px;font-size:1rem">6. الاحتفاظ بالبيانات وحذف الحساب</h3>
+<p>نحتفظ ببيانات المستخدم طوال الفترة اللازمة لتقديم الخدمات التعليمية وتشغيل الحساب.</p>
+<p>يحق للمستخدم طلب حذف حسابه وبياناته المرتبطة به.</p>
+<p>عند طلب حذف الحساب:</p>
+<ul>
+<li>يتم حذف بيانات الحساب الشخصية المرتبطة به.</li>
+<li>يتم حذف التقدم التعليمي والكلمات والمجموعات المحفوظة المرتبطة بالحساب.</li>
+<li>يتم حذف البيانات الأخرى المرتبطة بالحساب متى لم يوجد سبب قانوني للاحتفاظ بها.</li>
+</ul>
+<p>قد نحتفظ ببعض السجلات المحدودة إذا كان ذلك مطلوباً بموجب القانون أو لأغراض قانونية مشروعة.</p>
+<p>يمكن للمستخدم طلب حذف حسابه من خلال خيار حذف الحساب داخل التطبيق، أو من خلال وسيلة التواصل الموضحة في هذه السياسة.</p>
+<h3 style="margin:14px 0 6px;font-size:1rem">7. حقوق المستخدم</h3>
+<p>يحق للمستخدم:</p>
+<ul>
+<li>معرفة المعلومات التي يجمعها التطبيق عنه.</li>
+<li>طلب تصحيح بياناته غير الصحيحة.</li>
+<li>طلب حذف حسابه وبياناته.</li>
+<li>الاستفسار عن كيفية استخدام معلوماته.</li>
+<li>التواصل معنا بشأن أي مسألة تتعلق بالخصوصية.</li>
+</ul>
+<h3 style="margin:14px 0 6px;font-size:1rem">8. خصوصية الأطفال</h3>
+<p>تم تصميم Lafzo ليكون تطبيقاً تعليمياً لتعلم اللغة الإنجليزية.</p>
+<p>نحرص على عدم جمع معلومات شخصية غير ضرورية، ونتعامل مع بيانات المستخدمين وفقاً للأنظمة والسياسات المعمول بها، بما في ذلك المتطلبات الخاصة بالأعمار المستهدفة عند انطباقها.</p>
+<h3 style="margin:14px 0 6px;font-size:1rem">9. التعديلات على سياسة الخصوصية</h3>
+<p>قد نقوم بتحديث سياسة الخصوصية من وقت لآخر نتيجة إضافة ميزات جديدة أو إجراء تغييرات على طريقة تشغيل التطبيق.</p>
+<p>سيتم نشر النسخة المحدثة من السياسة في هذه الصفحة مع تعديل تاريخ آخر تحديث.</p>
+<p>ننصح المستخدمين بمراجعة هذه الصفحة بشكل دوري للاطلاع على أي تغييرات.</p>
+<h3 style="margin:14px 0 6px;font-size:1rem">10. التواصل معنا</h3>
+<p>إذا كانت لديك أي أسئلة أو استفسارات أو طلبات تتعلق بسياسة الخصوصية أو بياناتك الشخصية، يمكنك التواصل معنا عبر:</p>
+<p>اسم التطبيق: Lafzo</p>
+<p>البريد الإلكتروني: [ضع بريد التواصل الرسمي هنا]</p>
+<p>الموقع الإلكتروني: https://khaledaseri1980-pixel.github.io/Kalimat/</p>
+<p>نلتزم بمراجعة الاستفسارات المتعلقة بالخصوصية والتعامل معها وفقاً للأنظمة المعمول بها.</p>
+<p>شكراً لاستخدامك Lafzo. خصوصيتك مهمة بالنسبة لنا، ونسعى دائماً إلى توفير تجربة تعليمية آمنة وموثوقة.</p>
+</div>`;
 const ABOUT=`<div class="why"><p>Lafzo تطبيق لتعلّم الإنجليزية للمتحدثين بالعربية.</p><p>• دروس قصيرة تكتبها جملة بجملة، من A1 إلى C1.</p><p>• فرز الكلمات بين «أعرفها» و«أتعلمها» ومراجعتها باختبارات.</p><p>• شرح قاعدة كل جملة، وتمارين، واختبار تحديد المستوى، وشهادات نهاية كل مستوى.</p><p>• يعمل بدون إنترنت بعد تثبيته.</p></div>`;
 
 /* ----- #6 weekly leaderboard ----- */
@@ -5002,6 +5157,14 @@ function act(a,el){
   case 'open':openLesson(+el.dataset.i,+el.dataset.s||0);break;
   case 'boxes':if(el.dataset.t)boxTab=el.dataset.t;learnTab='boxes';go('learn');break;
   case 'setp':SETP=el.dataset.v;render();scrollTo(0,0);break;
+  case 'gems':gemsSheet();break;
+  case 'paywall':paywall();break;
+  case 'prosoon':FX.warn('الاشتراك يتوفر قريبًا');break;
+  case 'gemopen':{const i=+el.dataset.i,l=LESSONS[i];if((S.gems||0)<FREE.gemCost)break;S.gems-=FREE.gemCost;const L=lday();L.extra++;L.ids.push(l.id);save(true);closeSheet();FX.good(null,{msg:'💎 فتحت درسًا إضافيًا'});openLesson(i);break}
+  case 'limrev':closeSheet();if(dueWords().length)startQuiz({src:'due',n:10,due:true,type:'mix'});else{learnTab='boxes';boxTab='learn';go('learn')}break;
+  case 'limfc':closeSheet();learnTab='test';go('learn');break;
+  case 'devpro':S.pro=S.pro?0:1;save(true);render();FX.good(null,{msg:S.pro?'⭐ فُعّل Premium (تجربة)':'أُلغي Premium'});break;
+  case 'devgems':S.gems=(S.gems||0)+10;save(true);render();break;
   case 'tab':boxTab=el.dataset.t;GRP=null;render();break;
   case 'gnew':{const g=grpNew(($('#gn')||{}).value);if(g){GRP=g.id;render()}break}
   case 'gpre':{const p=GPRE[+el.dataset.v];const g=grpNew(p[0].replace(/^\S+\s/,''),p[1]);if(g){GRP=g.id;render()}break}
