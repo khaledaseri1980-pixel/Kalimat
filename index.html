@@ -867,6 +867,15 @@ button:active:not(:disabled){transform:scale(.965)}
 .chvs>span{display:flex;flex-direction:column;align-items:center;font-size:.85rem;transition:color .2s}.chvs b{font-size:1.6rem;line-height:1.2}.chvs>span.miss{color:var(--muted);opacity:.5}
 .tmode.cok,.gw.cok{background:#2e9b5a26;border-color:#2e9b5a}.tmode.cbad,.gw.cbad{background:#e0444426;border-color:#e04444;color:#c42f2f}
 .qin.ok{border-color:#2e9b5a}
+.fracts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:14px}
+.fra{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:inherit;font-weight:700;font-size:.9rem}
+.fra svg{width:24px;height:24px}.fra.main{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+.fra:active{transform:scale(.97)}
+.frdel{display:block;margin:14px auto 0;background:none;border:0;color:#d23c3c;font-size:.88rem;padding:8px 12px}
+.cfm-bg{position:fixed;inset:0;z-index:90;background:rgba(5,8,6,.5);display:flex;align-items:center;justify-content:center;padding:24px}
+.cfm{width:100%;max-width:340px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);text-align:center}
+.cfm p{margin:0 0 16px;line-height:1.7;font-weight:600}.cfm>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cfm .btn{margin:0}
+.btn.cdanger{background:#d23c3c;border-color:#d23c3c;color:#fff}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -1328,8 +1337,8 @@ async function frOpen(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)re
    <div class="frtree">${TEM[p.tr||0]} <b>${TSN[p.tr||0]}</b></div></div>
    <div class="frcmp hd"><span></span><b>${esc(f.name)}</b><b>أنت</b></div>
    ${row('⭐','النقاط',p.xp||0,me.xp)}${row('🔥','السلسلة',p.st||0,me.st)}${row('📚','الدروس',p.ls||0,me.ls)}${row('🧠','كلمات يعرفها',p.wd||0,me.wd)}
-   <button class="btn primary block" data-act="chpick" data-u="${uid}" style="margin-top:12px">⚔️ تحدَّه</button>
-   <button class="btn block" data-act="fgarden" data-u="${uid}" style="margin-top:8px">🌳 زُر حديقته</button><button class="btn block" data-act="gift" data-u="${uid}" style="margin-top:8px">🎁 أرسل له هدية</button><button class="btn block" data-act="frdel" data-u="${uid}" style="margin-top:8px">إزالة من الأصدقاء</button>`}
+   <div class="fracts"><button class="fra main" data-act="chpick" data-u="${uid}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg><span>تحدَّ</span></button><button class="fra" data-act="fgarden" data-u="${uid}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-6M9.5 21h5M7.5 15A3.8 3.8 0 0 1 6.7 7.6 5.2 5.2 0 0 1 16.8 6.6 4.2 4.2 0 0 1 16.5 15z"/></svg><span>الحديقة</span></button><button class="fra" data-act="gift" data-u="${uid}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 110-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 100-5c-3 0-4 5-4 5z"/></svg><span>هدية</span></button></div>
+   <button class="frdel" data-act="frdel" data-u="${uid}" data-n="${esc(f.name)}">إزالة من الأصدقاء</button>`}
 const invN=()=>{const v=S.inv||{};return (v.f||[]).length+(v.c||[]).length};
 const invB=()=>{const n=invN();return n?`<span class="invb">${n}</span>`:''};
 function invSet(F,C){const old=S.inv||{f:[],c:[]},oid=new Set(old.f.map(x=>x.id).concat(old.c.map(x=>x.id)));
@@ -7202,7 +7211,7 @@ function act(a,el){
   case 'gadd':{const g=grpGet(GRP),i=$('#gw');if(g&&i&&i.value.trim()){grpAddWords(g,i.value);render();const j=$('#gw');if(j)j.focus()}break}
   case 'grm':{const g=grpGet(GRP);if(g){g.w=g.w.filter(x=>x!==el.dataset.w);save();render()}break}
   case 'gren':{const g=grpGet(GRP);const n=g&&prompt('اسم المجموعة',g.n);if(n&&n.trim()){g.n=n.trim().slice(0,30);save();render()}break}
-  case 'gdel':{const g=grpGet(GRP);if(g&&confirm('تحذف مجموعة «'+g.n+'»؟ الكلمات نفسها تبقى.')){S.groups=S.groups.filter(x=>x!==g);GRP=null;save();render()}break}
+  case 'gdel':{const g=grpGet(GRP);if(g){S.groups=S.groups.filter(x=>x!==g);GRP=null;save();render()}break}
   case 'gquiz':{const g=grpGet(GRP);if(g)startQuiz({ws:g.w,n:10,type:testType,src:'grp'});break}
   case 'gfc':{const g=grpGet(GRP);if(g)fcStart(g.w);break}
   case 'gtog':{const g=grpGet(el.dataset.v),w=el.dataset.w;if(g){g.w.includes(w)?g.w=g.w.filter(x=>x!==w):(g.w.push(w),S.gAt=S.gAt||{},S.gAt[w]=S.gAt[w]||Date.now());save();el.setAttribute('aria-pressed',g.w.includes(w));el.textContent=(g.w.includes(w)?'✓ ':'')+g.n;if(V==='learn'&&boxTab==='grp')render()}break}
@@ -7384,8 +7393,19 @@ document.addEventListener('click',e=>{
   const sw=e.target.closest('#sentence .w');
   if(sw&&V==='lesson'&&!sheetOpen){bubbleFor(sw,true);say(sw.textContent.replace(/[^a-zA-Z']/g,''));if(DICT[sw.dataset.l])pickSheet(sw.dataset.l,sw.textContent);else{const t=sw.textContent.replace(/[^A-Za-z']/g,'');openSheet(t,`<p class="hintp">«<b dir="ltr">${esc(t)}</b>» اسم علم أو كلمة غير موجودة في القاموس.</p><div class="stack" style="margin-top:10px"><button class="btn" data-act="speak" data-w="${esc(t)}">${I.vol} استمع</button></div>`)}return}
   if(V==='lesson'&&!sheetOpen&&e.target.closest('#stage')&&!e.target.closest('[data-act]')){focusInp();return}
-  const a=e.target.closest('[data-act]');if(a)act(a.dataset.act,a);
+  const a=e.target.closest('[data-act]');if(!a)return;const q=SURE[a.dataset.act];
+  if(q&&a.dataset.ok!=='1'){const m=q(a);if(m){sure(m[0],m[1],()=>{a.dataset.ok='1';if(a.dataset.act==='delacc')a.dataset.armed='1';if(a.dataset.act==='reset')rstArmed=true;act(a.dataset.act,a);delete a.dataset.ok});return}}
+  act(a.dataset.act,a);
 });
+const SURE={frdel:a=>['تزيل '+(a.dataset.n||'هذا الصديق')+' من أصدقائك؟','إزالة'],
+ frrej:()=>['ترفض طلب الصداقة؟','رفض'],chrej:()=>['ترفض هذا التحدي؟','رفض'],
+ grm:a=>['تشيل «'+a.dataset.w+'» من هذه المجموعة؟','إزالة'],
+ gdel:()=>{const g=grpGet(GRP);return g&&['تحذف مجموعة «'+g.n+'»؟ الكلمات نفسها تبقى.','حذف']},
+ delword:a=>['تحذف «'+a.dataset.w+'» من قاموسك؟','حذف'],
+ reset:()=>['تمسح كل تقدّمك وتبدأ من الصفر؟ لا يمكن التراجع.','مسح'],
+ delacc:()=>['يُحذف حسابك وكل بياناتك نهائيًا. متأكد؟','حذف الحساب']};
+function sure(msg,yes,fn){const d=document.createElement('div');d.className='cfm-bg';d.innerHTML=`<div class="cfm" role="alertdialog" aria-modal="true"><p>${esc(msg)}</p><div><button class="btn" data-c="0">إلغاء</button><button class="btn cdanger" data-c="1">${esc(yes)}</button></div></div>`;
+ d.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-c]');if(e.target===d||b){d.remove();if(b&&b.dataset.c==='1')fn()}});document.body.appendChild(d);setTimeout(()=>d.querySelector('[data-c="0"]').focus(),30)}
 document.addEventListener('pointerover',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');if(g&&V==='stats')$('#chrd').textContent=g.dataset.t});
 document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');if(g&&V==='stats')$('#chrd').textContent=g.dataset.t});
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');if(g&&V==='stats')$('#chrd').textContent=g.dataset.t});
