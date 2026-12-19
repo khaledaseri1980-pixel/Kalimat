@@ -881,16 +881,32 @@ function recHTML(){try{recScan()}catch(e){}const R=S.rec||{};return `<section cl
 const TREES={green:['🌳 الكلاسيكية','#16a34a','#22c55e','#ef4444'],palm:['🌴 النخلة','#15803d','#65a30d','#b45309'],cherry:['🌸 الكرز','#db2777','#f9a8d4','#be123c'],autumn:['🍂 الخريف','#c2410c','#f59e0b','#7c2d12']};
 const dWord=n=>n===1?'درس':n===2?'درسان':n<=10?'دروس':'درسًا';const LDN=()=>LESSONS.filter(l=>S.done[l.id]).length;function treeStage(){const n=LDN();return TSK.filter(x=>n>=x).length}
 function treeAway(){if(!Object.values(S.log.days).some(active))return 0;const d=new Date();for(let i=0;i<30;i++){if(active(S.log.days[dayKey(d)]))return i;d.setDate(d.getDate()-1)}return 30}
-function treeSVG(scene){const st=treeStage(),T=TREES[S.tree&&isPro()?S.tree:'green'],wilt=treeAway()>=3,palm=(S.tree==='palm'&&isPro());
-  const lf=wilt?'#a3a37a':T[2],lf2=wilt?'#8b8b62':T[1];const pot='<ellipse cx="60" cy="112" rx="40" ry="6" fill="#00000018"/><path d="M30 112h60l-6 -14h-48z" fill="#a16207"/>';let g='';
-  if(st===0)g+='<ellipse cx="60" cy="96" rx="7" ry="5" fill="#92400e"/><path d="M60 92q4-8 10-8" stroke="'+lf2+'" stroke-width="3" fill="none"/>';
-  else{const h=[0,20,32,44,56,62][st],kk=counts().k;g+=`<path d="M60 98V${98-h}" stroke="#78350f" stroke-width="${2+st*1.3}" stroke-linecap="round"/>`;
-    if(palm&&st>=2){for(let a=-60;a<=60;a+=30)g+=`<path d="M60 ${98-h}q${a*.6} -14 ${a} 4" stroke="${lf}" stroke-width="5" fill="none" stroke-linecap="round"/>`}
-    else if(st===1)g+=`<path d="M60 76q-14-4-16-14q12 0 16 12zM60 72q14-6 16-16q-12 0-16 14z" fill="${lf}"/>`;
-    else{const r=[0,0,16,23,29,32][st],cy=98-h;g+=`<circle cx="60" cy="${cy}" r="${r}" fill="${lf2}"/><circle cx="${60-r*.55}" cy="${cy+r*.35}" r="${r*.65}" fill="${lf}"/><circle cx="${60+r*.55}" cy="${cy+r*.3}" r="${r*.65}" fill="${lf}"/>`;
-      const nl=Math.min(14,Math.floor(kk/8));for(let q=0;q<nl;q++){const a=q*2.4,d=r*(.55+(q%3)*.15);g+=`<circle cx="${(60+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d*.8).toFixed(1)}" r="${3+(q%3)}" fill="${q%2?lf:lf2}" opacity=".9"/>`}
-      const nf=wilt||st<4?0:Math.min(10,(st===5?5:0)+Math.floor(kk/25));for(let q=0;q<nf;q++){const a=q*1.9+.5,d=r*(.3+(q%4)*.15);g+=`<circle cx="${(60+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d*.7+4).toFixed(1)}" r="3.6" fill="${T[3]}"/>`}}}
-  if(scene)return g;return `<svg viewBox="0 0 120 120" class="treesvg${wilt?' wilt':''}">${pot}<g class="tsway">${g}</g></svg>`}
+function treeSVG(scene){const st=treeStage(),T=TREES[S.tree&&isPro()?S.tree:'green'],wilt=treeAway()>=3,palm=(S.tree==='palm'&&isPro()),kk=counts().k;
+  const lf=wilt?'#b5b38a':T[2],lf2=wilt?'#8f8c64':T[1],dk=wilt?'#6f6c4c':'#00000030',tid='tg'+(scene?'s':'h');
+  const defs=`<defs><linearGradient id="${tid}b" x1="0" x2="1"><stop offset="0" stop-color="#a0522d"/><stop offset=".55" stop-color="#7c3f12"/><stop offset="1" stop-color="#5b2c0b"/></linearGradient>
+   <radialGradient id="${tid}c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${lf}"/><stop offset="1" stop-color="${lf2}"/></radialGradient>
+   <radialGradient id="${tid}f" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="${T[3]}"/><stop offset="1" stop-color="${T[3]}"/></radialGradient>
+   <linearGradient id="${tid}p" x1="0" x2="1"><stop offset="0" stop-color="#c2410c"/><stop offset=".5" stop-color="#ea580c"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs>`;
+  const pot=`<ellipse cx="60" cy="114" rx="34" ry="4" fill="#0000001c"/><path d="M38 100h44l-5 14h-34z" fill="url(#${tid}p)"/><rect x="35" y="96" width="50" height="6" rx="3" fill="#c2410c"/><rect x="35" y="96" width="50" height="2.2" rx="1.1" fill="#fff" opacity=".25"/><ellipse cx="60" cy="97" rx="22" ry="2.2" fill="#3f2a14"/>`;
+  const leaf=(x,y,a,sz,c)=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(${sz})" d="M0 0q5 -6 12 0q-7 6 -12 0z" fill="${c}"/><path transform="translate(${x} ${y}) rotate(${a}) scale(${sz})" d="M1 0h10" stroke="#ffffff55" stroke-width=".6"/>`;
+  let g='';
+  if(st===0)g+=`<ellipse cx="60" cy="94" rx="6" ry="4.2" fill="#92400e"/><ellipse cx="58.5" cy="92.8" rx="2" ry="1.2" fill="#fff" opacity=".3"/><path d="M60 91q1 -6 4 -8" stroke="${lf2}" stroke-width="2" fill="none" stroke-linecap="round"/>${leaf(63,83,-30,.55,lf)}`;
+  else if(st===1)g+=`<path d="M60 97q-1 -12 1 -22" stroke="${lf2}" stroke-width="2.6" fill="none" stroke-linecap="round"/>${leaf(61,78,-150,1.1,lf)}${leaf(60,80,-25,1.2,lf2)}${leaf(61,75,-90,.8,lf)}`;
+  else{const h=[0,0,30,40,48,52][st],w=[0,0,4,6,8,10][st],top=97-h,cy=top-2;
+    g+=`<path d="M${60-w} 97q${w*.3} ${-h*.5} ${w*.55} ${-h}h${w*.9}q${w*.25} ${h*.5} ${w*.55} ${h}z" fill="url(#${tid}b)"/>`;
+    g+=`<path d="M${60-w*.5} 92q2 -6 0 -12M${60+w*.3} 88q-1.5 -5 0 -10" stroke="#00000030" stroke-width=".8" fill="none"/>`;
+    if(st>=3)g+=`<path d="M60 ${top+h*.45}q-10 -4 -16 -14M60 ${top+h*.35}q10 -5 15 -15" stroke="#6b3410" stroke-width="${w*.35}" fill="none" stroke-linecap="round"/>`;
+    if(palm){for(let a=-150;a<=-30;a+=24){const r=(a*Math.PI)/180,x2=60+Math.cos(r)*34,y2=top+Math.sin(r)*16+14;g+=`<path d="M60 ${top}Q${(60+x2)/2} ${top-14} ${x2.toFixed(1)} ${y2.toFixed(1)}Q${(60+x2)/2} ${top-6} 60 ${top+2}z" fill="${a%48?lf:lf2}"/>`}
+      if(st>=4&&!wilt)[[-4,4],[3,5],[0,7]].forEach(([x,y])=>g+=`<circle cx="${60+x}" cy="${top+y}" r="3" fill="${T[3]}"/>`)}
+    else{const r=[0,0,15,21,26,29][st];
+      const B=[[0,0,1],[-.62,.28,.72],[.62,.25,.74],[-.32,-.45,.68],[.36,-.42,.66],[0,.42,.7]];
+      B.forEach(([x,y,k])=>g+=`<circle cx="${60+x*r}" cy="${cy+y*r+3}" r="${r*k}" fill="${dk}"/>`);
+      B.forEach(([x,y,k])=>g+=`<circle cx="${60+x*r}" cy="${cy+y*r}" r="${r*k}" fill="url(#${tid}c)"/>`);
+      [[-.35,-.5,.32],[.2,-.62,.22],[-.7,0,.2]].forEach(([x,y,k])=>g+=`<circle cx="${60+x*r}" cy="${cy+y*r}" r="${r*k}" fill="#fff" opacity="${wilt?.08:.18}"/>`);
+      const nl=Math.min(16,Math.floor(kk/8));for(let q=0;q<nl;q++){const a=q*2.4,d=r*(.75+(q%3)*.12);g+=leaf((60+Math.cos(a)*d).toFixed(1),(cy+Math.sin(a)*d*.85).toFixed(1),(a*57)%360,.45+(q%3)*.1,q%2?lf:lf2)}
+      const nf=wilt||st<4?0:Math.min(10,(st===5?5:0)+Math.floor(kk/25));for(let q=0;q<nf;q++){const a=q*1.9+.5,d=r*(.25+(q%4)*.17),x=(60+Math.cos(a)*d).toFixed(1),y=(cy+Math.sin(a)*d*.75+3).toFixed(1);
+        g+=`<path d="M${x} ${y-3.6}v-2" stroke="#5b2c0b" stroke-width=".7"/><circle cx="${x}" cy="${y}" r="3.6" fill="url(#${tid}f)"/>`}}}
+  if(scene)return defs+g;return `<svg viewBox="0 0 120 120" class="treesvg${wilt?' wilt':''}">${defs}${pot}<g class="tsway">${g}</g></svg>`}
 const TSN=['بذرة','برعم','شتلة','شجيرة','شجرة','شجرة مثمرة'],TSK=[1,5,15,35,60];
 function treeHTML(){const st=treeStage(),k=LDN(),nx=TSK[st],pv=st?TSK[st-1]:0,wilt=treeAway()>=3,sn=streak(),pc=nx?Math.min(100,(k-pv)/(nx-pv)*100):100;
   return `<section class="treehero${wilt?' wilt':''}" data-act="treeopen"><div class="th-top"><div class="th-t"><small>شجرتك</small><b>${TSN[st]}</b><span>${wilt?'ذبلت لغيابك 🥀 تعلّم اليوم لتعود خضراء':st===5?'وصلت لأعلى مرحلة 🎉':'كل درس تنهيه يكبّرها، وكل كلمة تعرفها تضيف أوراقًا 🍃'}</span></div>${treeSVG()}</div>
