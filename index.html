@@ -881,9 +881,9 @@ function huntItem(g,cur){const h=g.h,a=g.ans;
   ${a!==null?`<div class="note">${a===h.i?'صحيح.':'الخطأ كان في <b dir="ltr">'+esc(h.W[h.i])+'</b>'}<br>الصواب: <b dir="ltr">${esc(h.fix)}</b> — ${esc(h.why)}<br><span dir="ltr">${esc(g.q.en)}</span></div>`:''}</div>`}
 function huntDraw(){const b=$('#hbody');if(!b)return;const g=GH,n=GHL.length+(g?1:0);
   $('#hcnt').innerHTML=`<bdi>${Math.min(n,GHN)}</bdi> / <bdi>${GHN}</bdi>`;
-  if(!g){const ok=GHL.filter(x=>x.ans===x.h.i).length;b.innerHTML=`${GHL.map(x=>huntItem(x,0)).join('')}<section class="res" style="text-align:center"><h2>أصبت <bdi>${ok}</bdi> من <bdi>${GHL.length}</bdi></h2><button class="btn primary block" data-act="huntagain">جولة جديدة</button></section>`;return}
-  b.innerHTML=`${GHL.map(x=>huntItem(x,0)).join('')}${huntItem(g,1)}${g.ans!==null?'<button class="btn primary block" data-act="huntnext">'+(GHL.length+1>=GHN?'النتيجة':'التالي ←')+'</button>':''}<p class="hintp" style="text-align:center;margin-top:10px">${isPro()?'':'المتبقي اليوم: <bdi>'+gLeft('h')+'</bdi>'}</p>`;
-  const c=b.querySelector('.hitem.cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}
+  if(!g){const ok=GHL.filter(x=>x.ans===x.h.i).length;b.innerHTML=`<section class="res" style="text-align:center"><h2>أصبت <bdi>${ok}</bdi> من <bdi>${GHL.length}</bdi></h2><button class="btn primary block" data-act="huntagain">جولة جديدة</button></section>`;return}
+  b.innerHTML=`${huntItem(g,1)}${g.ans!==null?'<button class="btn primary block" data-act="huntnext">'+(GHL.length+1>=GHN?'النتيجة':'التالي ←')+'</button>':''}<p class="hintp" style="text-align:center;margin-top:10px">${isPro()?'':'المتبقي اليوم: <bdi>'+gLeft('h')+'</bdi>'}</p>`;
+  window.scrollTo(0,0)}
 function rHunt(m){m.innerHTML=`<header class="lhead"><button class="icon" data-act="ltabgo" data-t="test" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>صيد الأخطاء</span></div><span id="hcnt" style="min-width:44px"></span></header><p class="hintp" style="text-align:center">في كل جملة كلمة واحدة خاطئة. اضغط عليها.</p><div id="hbody"></div>`;huntDraw()}
 function huntTap(i){if(GH.ans!==null)return;GH.ans=i;GM().h++;S.huntOk=(S.huntOk||0)+(i===GH.h.i?1:0);save(true);if(i===GH.h.i){FX.good(null,{msg:'أحسنت'});say(GH.q.en)}else FX.bad&&FX.bad();huntDraw()}
 const RECN={fast:['⚡','أسرع جملة رتّبتها','ث'],acc:['🎯','أعلى دقة في درس','٪'],streak:['🔥','أطول سلسلة','يوم'],day:['✍️','أكثر جمل في يوم','جملة'],blitz:['⏱️','أفضل تحدّي دقيقة','كلمة']};
@@ -3824,7 +3824,7 @@ function lTest(m){
   ${last.length?`<section class="sec"><h2>آخر الاختبارات</h2><div class="lessons">${last.map(q=>`<div class="lrow qlog"><span class="num"><bdi>${Math.round(q.ok/q.n*100)}%</bdi></span><span class="t"><b><bdi>${q.ok}</bdi> من <bdi>${q.n}</bdi></b><span>${fmtDate(q.t)} · ${srcName[q.src]||''}</span></span></div>`).join('')}</div></section>`:''}`;
 }
 let FC=null;
-let FCS='learn',FCN=20;
+let FCS='learn',FCN=20,FCM='fc';
 function fcPool(){const L=FCS==='due'?dueWords():FCS.startsWith('g:')?((grpGet(FCS.slice(2))||{w:[]}).w):Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn');return L.filter(w=>DICT[w])}
 function fcSheet(){
   if(FCS.startsWith('g:')&&!grpGet(FCS.slice(2)))FCS='learn';
@@ -3834,10 +3834,11 @@ function fcSheet(){
   const gs=(S.groups||[]).map(g=>[g,cnt('g:'+g.id)]).filter(x=>x[1]);
   const body=`<div class="lab">من أين؟</div><div class="fclist">${row('learn','أتعلمها',cnt('learn'))}${row('due','المراجعة المتباعدة',cnt('due'))}</div>
   ${gs.length?`<div class="lab" style="margin-top:12px">مجموعاتي</div><div class="fclist">${gs.map(([g,c])=>row('g:'+g.id,esc(g.n),c)).join('')}</div>`:''}
-  <div class="lab" style="margin-top:12px">كم بطاقة؟</div>
+  ${FCM==='q'?`<div class="lab" style="margin-top:12px">نوع الأسئلة</div><div class="lseg lseg2">${[['mean','المعنى'],['rev','الكلمة'],['type','إملاء'],['mix','متنوع']].map(([v,t])=>`<button data-act="fctype" data-v="${v}" aria-pressed="${testType===v}">${t}</button>`).join('')}</div>`:''}
+  <div class="lab" style="margin-top:12px">${FCM==='q'?'كم سؤال؟':'كم بطاقة؟'}</div>
   <div class="fcnum"><button class="btn" data-act="fcn" data-v="${Math.max(1,k-1)}" aria-label="أقل">−</button><input id="fcnin" type="number" inputmode="numeric" min="1" max="${n}" value="${k}"><button class="btn" data-act="fcn" data-v="${Math.min(n,k+1)}" aria-label="أكثر">+</button><button class="btn" data-act="fcn" data-v="0" aria-pressed="${!FCN}">الكل</button></div>
-  <button class="btn primary" style="width:100%;margin-top:14px" data-act="fcgo" ${n?'':'disabled'}>${n?'ابدأ <bdi>'+k+'</bdi> '+(k===1?'بطاقة':k===2?'بطاقتين':k<=10?'بطاقات':'بطاقة'):'لا كلمات هنا'}</button>`;
-  if($('#fcsh'))$('#fcsh').innerHTML=body;else openSheet('البطاقات',`<div id="fcsh">${body}</div>`);
+  <button class="btn primary" style="width:100%;margin-top:14px" data-act="fcgo" ${n?'':'disabled'}>${n?'ابدأ <bdi>'+k+'</bdi> '+(FCM==='q'?(k===1?'سؤال':k===2?'سؤالين':k<=10?'أسئلة':'سؤالًا'):(k===1?'بطاقة':k===2?'بطاقتين':k<=10?'بطاقات':'بطاقة')):'لا كلمات هنا'}</button>`;
+  if($('#fcsh'))$('#fcsh').innerHTML=body;else openSheet(FCM==='q'?'اختبار الكلمات':'البطاقات',`<div id="fcsh">${body}</div>`);
 }
 function fcStart(list){
   const ws=list?list.filter(w=>DICT[w]):Object.keys(S.boxes).filter(w=>DICT[w]&&(testSrc==='all'||S.boxes[w]===testSrc));
@@ -6313,13 +6314,13 @@ function act(a,el){
   case 'ltab':learnTab=el.dataset.t;render();break;
   case 'tsrc':testSrc=el.dataset.v;TPICK.clear();render();break;
   case 'tn':testN=+el.dataset.v;render();break;
-  case 'fcopen':fcSheet();break;
+  case 'fcopen':FCM='fc';fcSheet();break;
   case 'fcsrc':FCS=el.dataset.v;fcSheet();break;
   case 'fcn':FCN=+el.dataset.v;fcSheet();break;
-  case 'fcgo':{const ws=fcPool();closeSheet();fcStart(ws)}break;
+  case 'fcgo':{const ws=fcPool();closeSheet();if(FCM==='q'){const k=FCN?Math.min(FCN,ws.length):ws.length;startQuiz({ws,n:k,type:testType,src:FCS.startsWith('g:')?'grp':FCS})}else fcStart(ws)}break;
   case 'fcflip':if(FC){FC.flip=!FC.flip;render()}break;
   case 'fcans':fcAns(el.dataset.v==='1');break;
-  case 'tquiz':{const t=$('#tset');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1200)}}break;
+  case 'tquiz':FCM='q';fcSheet();break;case 'fctype':testType=el.dataset.v;fcSheet();break;
   case 'starttest':{const ws=testWords();startQuiz({ws,n:testN||ws.length,type:testType,src:testSrc.startsWith('g:')?'grp':testSrc});break}
   case 'tpick':{const w=el.dataset.w;TPICK.has(w)?TPICK.delete(w):TPICK.add(w);render();break}
   case 'tpickclr':TPICK.clear();render();break;
