@@ -1032,11 +1032,13 @@ function treeOpen(){const st=treeStage(),k=LDN(),wilt=treeAway()>=3,nx=TSK[st];
   <p class="hintp" style="text-align:center">🍃 أوراق من <bdi>${counts().k}</bdi> كلمة تعرفها · 🐦 عصافير من سلسلة <bdi>${streak()}</bdi> أيام</p><div class="tstages">${TSN.map((n,i)=>`<div class="${i<=st?'on':''}"><b>${n}</b><small>${i?'<bdi>'+TSK[i-1]+'</bdi> درس':'البداية'}</small></div>`).join('')}</div>
   <div class="th-b"><button data-act="treeshare">📤 شارك</button><button data-act="treepick">🎨 النوع</button><button data-act="shop">🛍️ زيّنها</button></div>`)}
 function treePick(){openSheet('🎨 نوع الشجرة',`<div class="lseg lseg2">${Object.keys(TREES).map(k=>`<button data-act="treeset" data-v="${k}" aria-pressed="${(S.tree||'green')===k}">${TREES[k][0]}${k!=='green'&&!isPro()?' 🔒':''}</button>`).join('')}</div><p class="hintp">الأنواع الإضافية لمشتركي ⭐ Premium</p>`)}
-function treeShare(){const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d');x.fillStyle='#ecfdf5';x.fillRect(0,0,1080,1080);
-  const img=new Image(),svg=treeSVG().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" ');
-  img.onload=()=>{x.drawImage(img,180,120,720,720);x.direction='rtl';x.textAlign='center';x.fillStyle='#14532d';x.font='bold 64px system-ui,sans-serif';x.fillText('شجرتي: '+TSN[treeStage()],540,920);
-    x.font='500 40px system-ui,sans-serif';x.fillText(counts().k+' كلمة أعرفها · Lafzo',540,990);
-    c.toBlob(async b=>{const f=new File([b],'lafzo-tree.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Lafzo'})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lafzo-tree.png';a.click()}},'image/png')};
+/* a still frame of the garden: animated groups are placed at their first position */
+function gStill(svg){return svg.replace(/<circle class="flash"[^>]*\/>/g,'').replace(/<g><animateMotion[^>]*?(?:values="([-\d.]+),([-\d.]+)[^"]*"|path="M([-\d.]+) ([-\d.]+)[^"]*")[^>]*\/>/g,(m,a,b,c,d)=>`<g transform="translate(${a||c} ${b||d})">`).replace(/<animate(Motion|Transform)?\b[^>]*\/>/g,'').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" ')}
+function treeShare(){const c=document.createElement('canvas');c.width=1080;c.height=1080;const x=c.getContext('2d');x.fillStyle='#ecfdf5';x.fillRect(0,0,1080,1080);
+  const img=new Image(),svg=gStill(treeScene());
+  img.onload=()=>{x.drawImage(img,0,0,1080,810);x.direction='rtl';x.textAlign='center';x.fillStyle='#14532d';x.font='bold 72px system-ui,sans-serif';x.fillText('حديقتي في Lafzo',540,935);
+    x.font='500 38px system-ui,sans-serif';x.fillStyle='#15803d';x.fillText('تعلّم الإنجليزية وازرع حديقتك',540,1005);
+    c.toBlob(async b=>{const f=new File([b],'lafzo-garden.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Lafzo'})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lafzo-garden.png';a.click()}},'image/png')};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 const CHMAX=()=>isPro()?50:10;let CH=null,CHN=5,CHF=null;
 function chWords(n){return gShuf(Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w])).slice(0,n)}
