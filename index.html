@@ -464,11 +464,25 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .dvt{flex:1;min-width:0}.dvt b{display:block;font-size:.95rem}.dvt small{color:var(--mute);font-size:.78rem}.dvc{color:var(--mute);font-size:1.3rem}.dvrow.dvoff b{color:var(--bad)}
 .lsrc{display:block;font-size:.7rem;color:var(--muted);opacity:.85}
 .lb{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.lb li{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--surface2)}.lb li.me{background:var(--accent-soft);font-weight:700}.lb .rk{text-align:center}.lb b{font:700 1rem var(--en)}
-.onb{min-height:calc(100dvh - 40px);display:grid;grid-template-rows:auto 1fr auto auto auto auto;gap:14px;text-align:center;padding:10px 4px 24px}
-.onbtop{display:flex;justify-content:space-between;align-items:center}.onbtop .logo{font:800 1.4rem var(--en);color:var(--accent)}
-.onbart{align-self:end;font-size:5.5rem;line-height:1;margin-top:30px}.onb h1{font-size:1.7rem;margin:0}.onb p{color:var(--mute);max-width:34ch;margin:0 auto;line-height:1.8}
-.onbdots{display:flex;gap:8px;justify-content:center;margin:10px 0}.onbdots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .2s}.onbdots i.on{width:24px;background:var(--accent)}
-.onbbtn{display:grid;gap:10px}.onbbtn .btn{min-height:52px;width:100%}
+.onb{min-height:calc(100dvh - 40px);display:flex;flex-direction:column;gap:16px;text-align:center;padding:6px 4px 20px;animation:obIn .35s ease}
+@keyframes obIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.onbtop{display:flex;justify-content:space-between;align-items:center}
+.ob-logo{display:flex;align-items:center;gap:8px}.ob-logo img{border-radius:10px}.ob-logo b{font:800 1.35rem var(--en);color:var(--accent)}
+.ob-skip{border:1px solid var(--line);background:var(--surface);color:var(--mute);border-radius:99px;padding:7px 16px;font:inherit;font-weight:600;cursor:pointer}
+.ob-art{position:relative;flex:1;min-height:250px;display:grid;place-items:center;margin-top:6px;border-radius:28px;background:radial-gradient(circle at 30% 20%,var(--accent-soft),transparent 60%),radial-gradient(circle at 80% 90%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 55%),var(--surface);border:1px solid var(--line);overflow:hidden}
+.ob-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.08);padding:18px 22px}
+.ob-type{font:600 1.7rem var(--en)}.ob-type .ok{color:var(--accent)}.ob-type .cur{border-bottom:3px solid var(--accent);animation:blink 1s steps(2) infinite}.ob-type .rest{color:var(--line)}
+@keyframes blink{50%{border-color:transparent}}
+.ob-sort{display:grid;gap:12px;min-width:220px}.ob-w{font:700 1.6rem var(--en)}.ob-bx{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ob-bx span{padding:9px;border-radius:12px;font-weight:700;font-size:.9rem}.ob-bx .l{background:#fdf0d5;color:#9a6200}.ob-bx .k{background:var(--accent-soft);color:var(--accent);outline:2px solid var(--accent)}
+.ob-lv{display:flex;align-items:flex-end;gap:10px;height:150px;padding:16px 20px}.ob-lv i{width:34px;height:var(--h);border-radius:10px 10px 6px 6px;background:var(--accent-soft);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}.ob-lv i b{font:700 .75rem var(--en);color:var(--accent)}.ob-lv i.me{background:var(--accent)}.ob-lv i.me b{color:#fff}
+.ob-chip{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:.8rem;font-weight:600;box-shadow:0 6px 16px rgba(0,0,0,.07);animation:float 4s ease-in-out infinite}
+.ob-c1{top:18px;inset-inline-start:14px}.ob-c2{bottom:18px;inset-inline-end:14px;animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-6px)}}
+.ob-txt h1{font-size:1.65rem;margin:0 0 8px}.ob-txt p{color:var(--mute);max-width:34ch;margin:0 auto;line-height:1.8}
+.ob-f{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ob-f li{display:grid;gap:4px;justify-items:center;padding:10px 6px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.76rem;font-weight:600;line-height:1.4}.ob-f li span{font-size:1.3rem}
+.onbdots{display:flex;gap:8px;justify-content:center}.onbdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--line);transition:width .25s;cursor:pointer}.onbdots button.on{width:26px;background:var(--accent)}
+.onbbtn{display:grid;gap:10px}.onbbtn .btn{min-height:52px;width:100%;margin:0}.ob-nav{display:flex;gap:10px}.ob-nav .btn:first-child:not(.primary){width:60px;flex:none}
+@media (prefers-reduced-motion:reduce){.onb,.ob-chip,.ob-type .cur{animation:none}}
 body:has(.onb) .nav{display:none}
 .setrow{display:flex;align-items:center;gap:12px;padding:6px 0}
 .lvbadge{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;font:700 1.1rem var(--en);flex:none}
@@ -4791,15 +4805,27 @@ document.addEventListener('change',e=>{if(e.target.id==='remtime'){S.set.remTime
 let OB=0;
 function rOnb(m){
   const pages=[
-    ['👋','أهلًا بك في Lafzo','تعلّم الإنجليزية بطريقة مختلفة: تكتب دروسًا قصيرة جملة بجملة، فتحفظ الكلمات والقواعد وأنت تكتب.'],
-    ['✍️','اكتب، ثم افرز كلماتك','بعد كل درس تفرز الكلمات الجديدة بين «أعرفها» و«أتعلمها»، ونراجع معك ما تتعلمه حتى تحفظه.'],
-    ['🎯','لنبدأ من مستواك','اختبار قصير (٢٠ سؤالًا) يحدد مستواك ويقترح عليك الدروس المناسبة. أو ابدأ من الدرس الأول مباشرة.']];
-  const p=pages[OB];
-  m.innerHTML=`<section class="onb">
-   <div class="onbtop">${OB<2?'<button class="linkb" data-act="onbskip">تخطَّ</button>':'<span></span>'}<b class="logo" dir="ltr">Lafzo</b></div>
-   <div class="onbart">${p[0]}</div><h1>${p[1]}</h1><p>${p[2]}</p>
-   <div class="onbdots">${pages.map((_,i)=>`<i class="${i===OB?'on':''}"></i>`).join('')}</div>
-   <div class="onbbtn">${OB<2?'<button class="btn primary" data-act="onbnext">التالي</button>':'<button class="btn primary" data-act="onbplace">🎯 حدّد مستواي</button><button class="btn" data-act="onbstart">ابدأ الدرس الأول</button>'}</div></section>`;
+   {t:'تعلّم الإنجليزية بالكتابة',d:'دروس وقصص قصيرة تكتبها جملة بجملة، فتحفظ الكلمات والقواعد وأنت تكتب.',
+    art:`<div class="ob-card ob-type" dir="ltr"><span class="ok">I can&nbsp;</span><span class="cur">s</span><span class="rest">tart.</span></div><div class="ob-chip ob-c1">🔊 نطق أمريكي وبريطاني</div><div class="ob-chip ob-c2">💬 معنى كل كلمة</div>`,
+    f:[['📚','أكثر من ٩٠ درسًا من A1 إلى C1'],['🎧','صوت لكل جملة وكلمة'],['📴','يعمل بدون إنترنت']]},
+   {t:'كلماتك تبقى في ذاكرتك',d:'بعد كل درس تفرز الكلمات الجديدة، والمراجعة المتباعدة تذكّرك بها في الوقت المناسب.',
+    art:`<div class="ob-card ob-sort"><div class="ob-w" dir="ltr">passport</div><div class="ob-bx"><span class="l">أتعلمها</span><span class="k">أعرفها ✓</span></div></div><div class="ob-chip ob-c1">🔁 مراجعة بعد ١ ← ٣ ← ٧ أيام</div><div class="ob-chip ob-c2">🗂️ مجموعاتك الخاصة</div>`,
+    f:[['🃏','بطاقات واختبارات متنوعة'],['🔁','مراجعة متباعدة ذكية'],['📊','إحصائيات تقدّمك']]},
+   {t:'ابدأ من مستواك الحقيقي',d:'اختبار قصير يحدد مستواك ويفتح لك الدروس المناسبة، أو ابدأ من الدرس الأول مباشرة.',
+    art:`<div class="ob-card ob-lv" dir="ltr">${['A1','A2','B1','B2','C1'].map((k,i)=>`<i style="--h:${30+i*15}%" class="${i===2?'me':''}"><b dir="ltr">${k}</b></i>`).join('')}</div><div class="ob-chip ob-c1">🎯 ٣٠ سؤالًا متكيّفًا</div><div class="ob-chip ob-c2">🎓 شهادة لكل مستوى</div>`,
+    f:[['⏱️','أقل من ١٠ دقائق'],['🎯','دروس على مقاسك'],['🔓','تنتقل للمستوى التالي باختبار']]}];
+  const p=pages[OB],last=OB===pages.length-1;
+  m.innerHTML=`<section class="onb" id="onb">
+   <div class="onbtop"><span class="ob-logo"><img src="icons/icon-192.png" alt="" width="34" height="34"><b dir="ltr">Lafzo</b></span><button class="ob-skip" data-act="onbskip">تخطّي</button></div>
+   <div class="ob-art" aria-hidden="true">${p.art}</div>
+   <div class="ob-txt"><h1>${p.t}</h1><p>${p.d}</p></div>
+   <ul class="ob-f">${p.f.map(([i,t])=>`<li><span>${i}</span>${t}</li>`).join('')}</ul>
+   <div class="onbdots" role="tablist">${pages.map((_,i)=>`<button class="${i===OB?'on':''}" data-act="onbgo" data-v="${i}" aria-label="الصفحة ${i+1}" aria-selected="${i===OB}"></button>`).join('')}</div>
+   <div class="onbbtn">${last?'<button class="btn primary" data-act="onbplace">🎯 حدّد مستواي</button><button class="btn" data-act="onbstart">ابدأ الدرس الأول</button>':`<div class="ob-nav">${OB?'<button class="btn" data-act="onbprev" aria-label="السابق">→</button>':''}<button class="btn primary" data-act="onbnext">التالي</button></div>`}</div></section>`;
+  const el=$('#onb');let x0=null;
+  el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;
+    if(dx>0&&OB<pages.length-1){OB++;render()}else if(dx<0&&OB>0){OB--;render()}},{passive:true});
 }
 let DEVONB=0;
 function onbDone(){DEVONB=0;S.onb=1;save(true)}
@@ -5078,6 +5104,8 @@ function act(a,el){
   case 'certname':{const v=($('#certnm').value||'').trim().slice(0,40);if(!v)break;S.name=v;const c=S.certs[el.dataset.v];if(c)c.name=v;save(true);closeSheet();setTimeout(()=>certView(el.dataset.v),250);break}
   case 'remind':{const on=el.getAttribute('aria-checked')!=='true';remEnable(on).then(ok=>{if(ok&&V==='settings')render()});break}
   case 'onbnext':OB++;render();break;
+  case 'onbprev':OB=Math.max(0,OB-1);render();break;
+  case 'onbgo':OB=+el.dataset.v;render();break;
   case 'devtap':{const n=Date.now();DEVT=n-DEVTT<1500?DEVT+1:1;DEVTT=n;if(DEVT>=5&&!S.dev){S.dev=1;save(true);render();FX.good(null,{msg:'فُعّلت أدوات المطوّر'})}}break;
   case 'lvlock':lockMsg(+el.dataset.v);break;
   case 'devall':S.devAll=S.devAll?0:1;save(true);render();break;
@@ -5088,7 +5116,7 @@ function act(a,el){
     .catch(e=>{const b=$('#sbody');if(b)b.innerHTML=('<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>الحساب الحالي: <bdi dir="ltr">'+esc((ACC.user&&ACC.user.email)||'غير مسجّل')+'</bdi><br>يجب أن يطابق هذا الإيميل حرفيًا الإيميل المكتوب في قواعد Firestore.</p>')});break;
   case 'devoff':S.dev=0;save(true);render();break;
   case 'devonb':DEVONB=1;OB=0;go('home');break;
-  case 'onbskip':onbDone();render();break;
+  case 'onbskip':onbDone();go('home');break;
   case 'onbplace':onbDone();newPlace();go('place');break;
   case 'onbstart':onbDone();openLesson(0,0);break;
   case 'privacy':openSheet('سياسة الخصوصية',PRIVACY);break;
