@@ -1,4 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .ios .set-sec{margin-top:26px;padding:0;border:none;background:none}
 .ios .set-sec>h2{margin:0 16px 6px!important;padding:0!important;font-size:.8rem!important;font-weight:600!important;color:var(--mute)!important;letter-spacing:.02em}
 .ios .set-sec>h2 i{display:none}
@@ -3091,7 +3094,9 @@ function addLesson(l){
   let o=0;const seen={};
   l.s.forEach(s=>s[0].split(' ').forEach(w=>{const x=lemma(w);if(seen[x]!==undefined)return;seen[x]=o++;if(!WSRC[x])WSRC[x]={li,o:seen[x]}}));
 }
-const integrateCustom=()=>{(S.custom||[]).forEach(addLesson);Object.assign(DICT,S.mydict||{})};
+/* user-made content is stripped of markup before it reaches the page (blocks injected HTML/scripts) */
+const noTag=o=>typeof o==='string'?o.replace(/[<>]/g,''):Array.isArray(o)?o.map(noTag):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,noTag(v)])):o;
+const integrateCustom=()=>{S.custom=noTag(S.custom||[]);S.mydict=noTag(S.mydict||{});(S.custom||[]).forEach(addLesson);Object.assign(DICT,S.mydict||{})};
 let genLv=null,genBusy=false,genTopic='';
 function cleanEn(t){return String(t).replace(/[“”"«»]/g,'').replace(/[‘’ʼ`´]/g,"'").replace(/\s*[—–]\s*/g,', ').replace(/…/g,'...').replace(/[^A-Za-z0-9' .,!?;:-]/g,'').replace(/\s+/g,' ').trim()}
 function suggestLv(){const d=LESSONS.filter(l=>S.done[l.id]).map(l=>l.lv.replace('+',''));const o=['A1','A2','B1','B2','C1'];return d.length?o[Math.max(...d.map(x=>o.indexOf(x)))]:'A1'}
