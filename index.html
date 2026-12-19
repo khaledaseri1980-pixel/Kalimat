@@ -1141,8 +1141,8 @@ async function admAct(a,el){const f=ACC.fs,uid=ADM.sel;switch(a){
 function mboxReady(){const t=today();return t.sents>=(S.set.goal||10)&&S.boxD!==dayKey()}
 function mboxHTML(){return mboxReady()?`<button class="bcard mbox" data-act="mboxopen"><span class="mb-ic">🎁</span><span><b>حققت هدف اليوم! افتح صندوق المفاجأة</b><small>جواهر، درع، أو يوم Premium نادر ✨</small></span></button>`:''}
 function mboxOpen(){if(!mboxReady())return;S.boxD=dayKey();const r=Math.random();let ic,t;
-  if(r<.06){if(isPro()){S.gems=(S.gems||0)+15;ic='💎';t='١٥ جوهرة (جائزة نادرة!)'}else{S.proUntil=Math.max(S.proUntil||0,Date.now())+864e5;ic='⭐';t='يوم Premium مجانًا! (نادرة)'}}
-  else if(r<.26){S.shields=(S.shields||0)+1;ic='🛡️';t='درع حماية للسلسلة'}
+  if(r<.01){if(isPro()){S.gems=(S.gems||0)+15;ic='💎';t='١٥ جوهرة (جائزة نادرة!)'}else{S.proUntil=Math.max(S.proUntil||0,Date.now())+864e5;ic='⭐';t='يوم Premium مجانًا! (نادرة)'}}
+  else if(r<.21){S.shields=(S.shields||0)+1;ic='🛡️';t='درع حماية للسلسلة'}
   else{const n=2+Math.floor(Math.random()*5);S.gems=(S.gems||0)+n;ic='💎';t=n+' جواهر'}
   save(true);render();openSheet('🎁 صندوق المفاجأة',`<div class="mbx"><div class="mbx-b">🎁</div><div class="mbx-r"><div style="font-size:64px">${ic}</div><h2>${t}</h2><p class="hintp">عد غدًا بعد تحقيق هدفك لصندوق جديد</p></div></div><button class="btn primary block" data-act="closeSheet">رائع!</button>`);setTimeout(()=>{const b=document.querySelector('.mbx');if(b)b.classList.add('open');FX.good(null,{big:true,msg:'🎉 '+t})},900)}
 /* --- عرض العودة --- */
