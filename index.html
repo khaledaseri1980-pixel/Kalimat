@@ -842,13 +842,17 @@ const gNorm=w=>w.toLowerCase().replace(/[^a-z']/g,'');
 function gLimit(k){if(isPro())return false;if(GM()[k]>=GLIM[k]){closeSheet();paywall(k==='o'?'رتّب الجملة: '+GLIM.o+' جمل يوميًا مجانًا':'صيد الأخطاء: '+GLIM.h+' جمل يوميًا مجانًا');return true}return false}
 function gLeft(k){return isPro()?'∞':Math.max(0,GLIM[k]-GM()[k])}
 let GO=null,GOL='';
-function ordNew(){if(gLimit('o'))return;let P=gSents(GOL).filter(x=>x.en.split(' ').length>=3);const q=gPick(P),T=q.en.split(' ');let sh=gShuf(T.map((t,i)=>({t,i})));if(sh.every((x,i)=>x.i===i))sh=sh.reverse();GO={q,T,sh,got:[],t0:Date.now(),err:0,done:0};ordDraw()}
-function ordDraw(){const o=GO,fin=o.done;
+let GON=0,GOK=0;const GOMAX=10;
+function ordNew(){if(GO&&GO.done){GON++;if(!GO.err)GOK++}if(GON>=GOMAX){GO=null;ordDraw();return}if(gLimit('o')){if(GON){GO=null;ordDraw()}return}let P=gSents(GOL).filter(x=>x.en.split(' ').length>=3);const q=gPick(P),T=q.en.split(' ');let sh=gShuf(T.map((t,i)=>({t,i})));if(sh.every((x,i)=>x.i===i))sh=sh.reverse();GO={q,T,sh,got:[],t0:Date.now(),err:0,done:0};if(V!=='ord')go('ord');else ordDraw()}
+function rOrd(m){m.innerHTML=`<header class="lhead"><button class="icon" data-act="ltabgo" data-t="test" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>رتّب الجملة</span></div><span id="ocnt" style="min-width:44px"></span></header><div id="obody" class="hitem cur"></div>`;ordDraw()}
+function ordDraw(){const B=$('#obody');if(!B)return;const o=GO;$('#ocnt').innerHTML=`<bdi>${Math.min(GON+(o?1:0),GOMAX)}</bdi> / <bdi>${GOMAX}</bdi>`;
+  if(!o){B.innerHTML=`<section class="res" style="text-align:center"><h2>رتّبت <bdi>${GON}</bdi> ${GON===1?'جملة':GON===2?'جملتين':GON<=10?'جمل':'جملة'}</h2><p class="hintp">بدون أخطاء: <bdi>${GOK}</bdi></p><button class="btn primary block" data-act="ordagain">جولة جديدة</button></section>`;return}
+  const fin=o.done;
   const lessons=LESSONS.filter(l=>S.done[l.id]);
-  $('#sbody').innerHTML=`<p class="hintp">${esc(o.q.ar)}</p>
+  B.innerHTML=`<p class="hintp">${esc(o.q.ar)}</p>
   <div class="gline" dir="ltr">${o.got.map(i=>`<span class="gw ok">${esc(o.T[i])}</span>`).join(' ')||'<span class="gph">اضغط الكلمات بالترتيب…</span>'}</div>
   <div class="gpool" dir="ltr">${o.sh.map((x,k)=>o.got.includes(x.i)?'':`<button class="gw" data-act="ordtap" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>
-  ${fin?`<div class="note">✅ أحسنت! ${o.err?'':'بدون أخطاء'}</div><button class="btn primary block" data-act="ordnext">الجملة التالية ←</button>`:''}
+  ${fin?`<div class="note">✅ أحسنت! ${o.err?'':'بدون أخطاء'}</div><button class="btn primary block" data-act="ordnext">${GON+1>=GOMAX?'النتيجة':'التالي ←'}</button>`:''}
   <p class="hintp" style="text-align:center;margin-top:10px">المتبقي اليوم: <bdi>${gLeft('o')}</bdi></p>
   ${isPro()&&lessons.length?`<div class="lab">اختر الدرس</div><select class="gsel" data-act="ordles"><option value="">كل الدروس المنتهية</option>${lessons.map(l=>`<option value="${l.id}" ${GOL==l.id?'selected':''}>${esc(LBL[l.id]||'')} · ${esc(l.ar)}</option>`).join('')}</select>`:(!isPro()?'<p class="hintp" style="text-align:center">⭐ Premium: بلا حدود + اختيار الدرس</p>':'')}`}
 function ordTap(el){const o=GO,k=+el.dataset.k,x=o.sh[k],need=o.got.length;
@@ -1280,7 +1284,7 @@ function gAct(a,el){const FL={ordopen:'order',huntopen:'hunt',chhome:'fr',chpick
   if(S.ban&&['chhome','chpick','chinvite','fradd'].includes(a)){FX.good(null,{msg:'🚫 حسابك موقوف عن هذه الميزة'});return 1}
   if(/^adm|^bcx$|^codeopen$|^cdgo$|^dropgo$|^msgopen$/.test(a)){admAct(a,el);return 1}
   switch(a){
-  case 'ordopen':openSheet('🧩 رتّب الجملة','');ordNew();return 1;
+  case 'ordopen':case 'ordagain':GO=null;GON=0;GOK=0;ordNew();return 1;
   case 'ordnext':ordNew();return 1;case 'ordtap':ordTap(el);return 1;
   case 'huntopen':GHL=[];GH=null;huntNew();return 1;case 'huntagain':GHL=[];GH=null;huntNew();return 1;
   case 'huntnext':huntNew();return 1;case 'hunttap':huntTap(+el.dataset.i);return 1;
@@ -3692,7 +3696,7 @@ document.addEventListener('mousedown',e=>{
 });
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb,hunt:rHunt})[V](m);drawNav();uiEnter(m);const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
+function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb,hunt:rHunt,ord:rOrd})[V](m);drawNav();uiEnter(m);const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 Object.assign(I,{
  home:svg('<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>'),
