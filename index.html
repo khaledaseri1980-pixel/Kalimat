@@ -4187,7 +4187,6 @@ function rStats(m){
    <div class="tile"><b>${streak()}</b><span>${streak()===1?'يوم متتالٍ':'أيام متتالية'}</span></div>
    <div class="tile"><b><bdi>${doneN}/${LESSONS.length}</bdi></b><span>دروس منجزة</span></div>
    <div class="tile"><b><bdi>${qa}</bdi></b><span>دقة الاختبارات</span></div></div>
-  ${heatHTML()}
   <section class="card2 sec"><h3>كلماتك</h3>
    <div class="stackbar" role="img" aria-label="أعرفها ${c.k} وأتعلمها ${c.l}"><i class="k" style="width:${tot?c.k/tot*100:0}%"></i><i class="l" style="width:${tot?c.l/tot*100:0}%"></i></div>
    <div class="legend"><span><i style="background:var(--accent)"></i>أعرفها <bdi>${c.k}</bdi></span><span><i style="background:var(--warn)"></i>أتعلمها <bdi>${c.l}</bdi></span></div>
