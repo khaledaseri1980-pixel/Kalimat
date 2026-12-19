@@ -432,7 +432,8 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.9rem;color:var(--mute)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
 .tv{margin-top:10px;color:var(--mute);font-size:.9rem}
-.tv summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
+.tv summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+details.card2>summary{justify-content:space-between;gap:8px;font-weight:700;list-style:none}details.card2>summary::-webkit-details-marker{display:none}details.card2[open]>summary{margin-bottom:8px}
 .tv table{width:100%;border-collapse:collapse}
 .tv th,.tv td{text-align:start;padding:6px 4px;border-bottom:1px solid var(--line);font-weight:400;font-variant-numeric:tabular-nums}
 .lrow.qlog{grid-template-columns:56px 1fr}
@@ -3744,27 +3745,28 @@ function rHome(m){
   m.innerHTML=`
   <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div><div class="hchips">${netBadge()}${isPro()?'<button class="prochip" data-act="proinfo" aria-label="Premium">P</button>':''}${gemChip()}${xpChip()}</div></header>${offerOn()&&!isPro()?`<button class="promo" data-act="paywall">🎁 خصم ٣٠٪ على أول اشتراك<small>ينتهي خلال <b dir="ltr">${offerLeft()}</b> ‹</small></button>`:trialLeft()&&!S.pro?`<button class="promo pt" data-act="paywall">⭐ تجربة Premium<small>باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'} ‹</small></button>`:''}
   ${band(doneN/LESSONS.length)}
-  ${msgHome()}${mboxHTML()}${wbHTML()}${bcHTML()}${invHTML()}${treeHTML()}
+  ${msgHome()}${mboxHTML()}${wbHTML()}${bcHTML()}${invHTML()}
   <section class="hero2">
-   <div class="hgreet">${(h=>h<12?'صباح الخير':h<18?'مساء الخير':'مساء النور')(new Date().getHours())} 👋</div>
+   <div class="hgreet">${(h=>h<12?'صباح الخير':h<18?'مساء الخير':'مساء النور')(new Date().getHours())}</div>
    <h1>${allDone&&!S.last?'أنهيت كل الدروس 🎉':(doneN||S.last)?'تابع من حيث توقفت':'ابدأ رحلتك في الإنجليزية'}</h1>
    <div class="hnext">
     <span class="hlv" dir="ltr">${LBL[nl.id]}</span>
     <span class="ht"><b>${nl.ar}</b><small dir="ltr">${nl.en}</small></span></div>
    <div class="hprog"><div class="hbar"><i style="width:${doneN/LESSONS.length*100}%"></i></div><small>أنجزت <bdi>${doneN}</bdi> من <bdi>${LESSONS.length}</bdi> درسًا</small></div>
    <button class="btn hgo" data-act="open" data-i="${ni}" data-s="${rp.si}">${allDone&&!S.last?'أعد الدرس الأول':(doneN||S.last)?'تابع الدرس':'ابدأ الدرس'} ←</button>
-   ${!S.placed&&!doneN?'<button class="hplace" data-act="place">لا تعرف مستواك؟ اختبار تحديد المستوى (٢٠ سؤالًا)</button>':''}
+   ${!S.placed&&!doneN?'<button class="hplace" data-act="place">لا تعرف مستواك؟ اختبار تحديد المستوى (٣٠ سؤالًا)</button>':''}
   </section>
   ${(()=>{const g=S.set.goal||10,pc=Math.min(1,t.sents/g);return `<section class="card2 sec todayc"><div class="gring" style="--p:${pc*360}deg"><b><bdi>${t.sents}</bdi></b><small>من <bdi>${g}</bdi></small></div><div class="tc-r"><h3>هدف اليوم${pc>=1?' 🎉':''}</h3><div class="tc-n"><span>✍️ <bdi>${t.sents}</bdi> جملة</span><span>🗂️ <bdi>${t.sorted}</bdi> كلمة</span><span>🔥 <bdi>${st}</bdi> ${st===1?'يوم':'أيام'}</span></div>${shieldHTML()}</div></section>`})()}
   ${misHTML()}${mistHTML()}
   ${lvExamCard()}
   ${(c.l||c.k)?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>🔁 المراجعة المتباعدة</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} حان موعد مراجعتها. كل إجابة صحيحة تؤجّل الكلمة مدة أطول، والخطأ يعيدها غدًا.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">لا مراجعات مستحقة اليوم ✓</p>'}${weekKnown().length?`<button class="btn" data-act="quizweek" style="margin-top:8px">📅 راجع ما تعلّمته هذا الأسبوع (<bdi>${weekKnown().length}</bdi>)</button>`:''}</section>`})():''}
+  ${treeHTML()}
   ${weeklyHTML()}
-  ${doneN?'':`<ol class="steps">
+  ${doneN?'':`<details class="card2 sec tv"><summary>كيف يعمل التطبيق؟</summary><ol class="steps">
    <li><span class="n">1</span><div><b>اكتب</b><span>تكتب جمل الدرس حرفًا بحرف، وتضغط على أي كلمة لترى معناها وتسمع نطقها.</span></div></li>
    <li><span class="n">2</span><div><b>افرز</b><span>بعد الدرس تظهر بطاقات للكلمات التي يتوقع الموقع أنها جديدة عليك، وتضعها في «أعرفها» أو «أتعلمها».</span></div></li>
    <li><span class="n">3</span><div><b>راجع</b><span>كلمات «أتعلمها» تعود في اختبار قصير، وبعد ٣ إجابات صحيحة تنتقل إلى «أعرفها».</span></div></li>
-  </ol>`}`;
+  </ol></details>`}`;
 }
 
 let learnTab='lessons',testSrc='learn',testN=6,testType='mean';let TPICK=new Set();
@@ -4205,7 +4207,7 @@ function misState(){const t=today(),les=LESSONS.filter(l=>S.done[l.id]&&dayKey(n
   return misToday().map(m=>({...m,v:Math.min(m.n,m.f(a)),ok:m.f(a)>=m.n}))}
 function misCheck(){const k=dayKey(),L=misState();L.forEach(m=>{if(m.ok)gemAdd('mission','m_'+k+'_'+m.id)});if(L.every(m=>m.ok))gemAdd('mission3','m3_'+k)}
 function misHTML(){const L=misState(),dn=L.filter(m=>m.ok).length;
-  return `<section class="card2 sec mis"><h3>🎯 مهام اليوم <small dir="ltr">${dn}/3</small></h3>${L.map(m=>`<div class="misr${m.ok?' ok':''}"><span class="mi">${m.ok?'✅':m.ic}</span><div><b>${m.t.replace('{n}','<bdi>'+m.n+'</bdi>')}</b><i class="xpb"><i style="width:${m.v/m.n*100}%"></i></i></div><small><span dir="ltr">${m.v}/${m.n}</span> · 💎1</small></div>`).join('')}
+  return `<section class="card2 sec mis"><h3>🎯 مهام اليوم <small dir="ltr">${dn}/3</small></h3>${L.map(m=>`<div class="misr${m.ok?' ok':''}"><span class="mi">${m.ok?'✅':m.ic}</span><div><b>${(m.t==='أنهِ {n} درس'?(m.n===1?'أنهِ درسًا':m.n===2?'أنهِ درسين':m.t.replace('{n}','<bdi>'+m.n+'</bdi>')):m.t==='العب تحدّي الدقيقة {n} مرة'&&m.n===1?'العب تحدّي الدقيقة':m.t.replace('{n}','<bdi>'+m.n+'</bdi>'))}</b><i class="xpb"><i style="width:${m.v/m.n*100}%"></i></i></div><small><span dir="ltr">${m.v}/${m.n}</span> · 💎1</small></div>`).join('')}
    <p class="hintp" style="margin:6px 0 0">${dn===3?'🎉 أنجزت كل مهام اليوم!':'أنجز الثلاث واكسب 💎 ٢ إضافية · تتجدد كل يوم'}</p></section>`}
 function mistHTML(){const W=mistWords(),SS=(S.mistS||[]).filter(x=>LESSONS.some(l=>l.id===x.id));if(!W.length&&!SS.length)return '';
   return `<section class="card2 sec"><h3>❌ أخطائي</h3><p class="hintp"><bdi>${W.length}</bdi> كلمة و<bdi>${SS.length}</bdi> جملة أخطأت فيها. تختفي الكلمة بعد إجابتين صحيحتين متتاليتين.</p>
@@ -4464,7 +4466,7 @@ function rSettings(m){
    <p class="hintp" style="margin-top:8px">أنهيت <bdi>${done}</bdi> ${done===1?'درسًا':'دروس'} · <bdi>${qs.length}</bdi> اختبار بمتوسط دقة <bdi>${avg}%</bdi></p></section>
   ${INST.html()}
   <section class="set-sec"><h2><i>🎯</i>مستواك</h2>
-   <div class="setrow"><span class="lvbadge" dir="ltr">${S.placed?S.placed.lv:'—'}</span><span class="st"><b>${S.placed?'مستواك الحالي '+S.placed.lv:'لم تحدد مستواك بعد'}</b><small>${S.placed?'آخر اختبار: '+new Date(S.placed.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'اختبار من ٢٠ سؤالًا في القواعد والمفردات'}</small></span></div>
+   <div class="setrow"><span class="lvbadge" dir="ltr">${S.placed?S.placed.lv:'—'}</span><span class="st"><b>${S.placed?'مستواك الحالي '+S.placed.lv:'لم تحدد مستواك بعد'}</b><small>${S.placed?'آخر اختبار: '+new Date(S.placed.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'اختبار من ٣٠ سؤالًا في المفردات والقواعد والاستماع'}</small></span></div>
    <button class="btn primary" data-act="place" style="width:100%;margin-top:10px">${S.placed?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى'}</button></section>
   <section class="set-sec frsec"><h2><i>👥</i>أصدقائي</h2><p class="hintp">${(S.friends||[]).length?'لديك <bdi>'+S.friends.length+'</bdi> '+(S.friends.length===1?'صديق':'أصدقاء')+'. ':''}أضف أصدقاءك، تابع تقدّمهم وتنافسوا.</p><button class="btn primary block" data-act="chhome">👥 أصدقائي${invB()}</button></section>
   <section class="set-sec"><h2><i>📬</i>صندوق الرسائل ${msgB()}</h2><p class="hintp">رسائل فريق Lafzo والهدايا التي وصلتك.</p><button class="btn block" data-act="msgopen">📬 افتح الرسائل ${msgB()}</button></section>
@@ -5472,8 +5474,8 @@ function weekHTML(){
   const sum=!a.days?'لم تتعلّم هذا الأسبوع بعد. ابدأ بدرس قصير اليوم.':better>=worse?'أسبوعك أفضل من الأسبوع الماضي في '+better+' من '+rows.length+' مؤشرات. استمر 👏':'أسبوعك أقل من الأسبوع الماضي في '+worse+' مؤشرات. خصص ١٠ دقائق يوميًا لتعود للمسار.';
   return `<section class="card2 sec"><h3>📅 تقرير الأسبوع</h3><p class="hintp">آخر ٧ أيام (${d.getDate()}/${d.getMonth()+1} إلى ${e.getDate()}/${e.getMonth()+1}) مقارنة بالأيام السبعة قبلها</p>
    <div class="note small" style="margin:10px 0">${sum}</div>
-   <table class="wk"><thead><tr><th></th><th>هذا الأسبوع</th><th>السابق</th><th></th></tr></thead><tbody>
-   ${rows.map(([k,t,u])=>`<tr><th scope="row">${t}</th><td><bdi>${fmt(a[k],u)}</bdi></td><td><bdi>${fmt(b[k],u)}</bdi></td><td>${delta(a[k],b[k])}</td></tr>`).join('')}</tbody></table></section>`;
+   <details class="tv"><summary>عرض المقارنة</summary><table class="wk"><thead><tr><th></th><th>هذا الأسبوع</th><th>السابق</th><th></th></tr></thead><tbody>
+   ${rows.map(([k,t,u])=>`<tr><th scope="row">${t}</th><td><bdi>${fmt(a[k],u)}</bdi></td><td><bdi>${fmt(b[k],u)}</bdi></td><td>${delta(a[k],b[k])}</td></tr>`).join('')}</tbody></table></details></section>`;
 }
 
 function streakInfo(){
@@ -5862,10 +5864,10 @@ function rOnb(m){
   const pages=[
    {t:'تعلّم الإنجليزية بالكتابة',d:'دروس وقصص قصيرة تكتبها جملة بجملة، فتحفظ الكلمات والقواعد وأنت تكتب.',
     art:`<div class="ob-card ob-type" dir="ltr"><span class="ok">I can&nbsp;</span><span class="cur">s</span><span class="rest">tart.</span></div><div class="ob-chip ob-c1">🔊 نطق أمريكي وبريطاني</div><div class="ob-chip ob-c2">💬 معنى كل كلمة</div>`,
-    f:[['📚','أكثر من ٩٠ درسًا من A1 إلى C1'],['🎧','صوت لكل جملة وكلمة'],['📴','يعمل بدون إنترنت']]},
+    f:[['📚','أكثر من ١٠٠ درس من A1 إلى C1'],['🎧','صوت لكل جملة وكلمة'],['✈️','يعمل بدون إنترنت']]},
    {t:'كلماتك تبقى في ذاكرتك',d:'بعد كل درس تفرز الكلمات الجديدة، والمراجعة المتباعدة تذكّرك بها في الوقت المناسب.',
     art:`<div class="ob-card ob-sort"><div class="ob-w" dir="ltr">passport</div><div class="ob-bx"><span class="l">أتعلمها</span><span class="k">أعرفها ✓</span></div></div><div class="ob-chip ob-c1">🔁 مراجعة بعد ١ ← ٣ ← ٧ أيام</div><div class="ob-chip ob-c2">🗂️ مجموعاتك الخاصة</div>`,
-    f:[['🃏','بطاقات واختبارات متنوعة'],['🔁','مراجعة متباعدة ذكية'],['📊','إحصائيات تقدّمك']]},
+    f:[['🗂️','بطاقات واختبارات متنوعة'],['🔁','مراجعة متباعدة ذكية'],['📊','إحصائيات تقدّمك']]},
    {t:'ابدأ من مستواك الحقيقي',d:'اختبار قصير يحدد مستواك ويفتح لك الدروس المناسبة، أو ابدأ من الدرس الأول مباشرة.',
     art:`<div class="ob-card ob-lv" dir="ltr">${['A1','A2','B1','B2','C1'].map((k,i)=>`<i style="--h:${30+i*15}%" class="${i===2?'me':''}"><b dir="ltr">${k}</b></i>`).join('')}</div><div class="ob-chip ob-c1">🎯 ٣٠ سؤالًا متكيّفًا</div><div class="ob-chip ob-c2">🎓 شهادة لكل مستوى</div>`,
     f:[['⏱️','أقل من ١٠ دقائق'],['🎯','دروس على مقاسك'],['🔓','تنتقل للمستوى التالي باختبار']]}];
@@ -6178,8 +6180,8 @@ function checkWeekly(){
 }
 function weeklyHTML(){
   const ch=weekChallenges(),done=(S.weekly||{})[weekKey()],left=7-new Date().getDay();
-  return `<section class="card2 sec"><h3>🏁 تحديات الأسبوع</h3><p class="hintp">${done?'أنجزتها كلها ✓ ترجع تحديات جديدة يوم الأحد.':'باقي <bdi>'+left+'</bdi> '+(left===1?'يوم':'أيام')+' · أنجز الثلاثة لتحصل على ١٠٠ نقطة'}</p>
-   <div class="wch">${ch.map(c=>`<div class="wc ${c.v>=c.n?'ok':''}"><span class="wi">${c.v>=c.n?'✓':c.ic}</span><div><b>${c.t}</b><div class="xpb"><i style="width:${c.v/c.n*100}%"></i></div></div><bdi class="wv">${c.v}/${c.n}</bdi></div>`).join('')}</div></section>`;
+  return `<details class="card2 sec tv"><summary>🏁 تحديات الأسبوع <small dir="ltr">${ch.filter(c=>c.v>=c.n).length}/3</small></summary><p class="hintp">${done?'أنجزتها كلها ✓ ترجع تحديات جديدة يوم الأحد.':'باقي <bdi>'+left+'</bdi> '+(left===1?'يوم':'أيام')+' · أنجز الثلاثة لتحصل على ١٠٠ نقطة'}</p>
+   <div class="wch">${ch.map(c=>`<div class="wc ${c.v>=c.n?'ok':''}"><span class="wi">${c.v>=c.n?'✓':c.ic}</span><div><b>${c.t}</b><div class="xpb"><i style="width:${c.v/c.n*100}%"></i></div></div><bdi class="wv">${c.v}/${c.n}</bdi></div>`).join('')}</div></details>`;
 }
 
 function heatHTML(){
