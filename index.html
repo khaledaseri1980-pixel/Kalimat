@@ -3751,8 +3751,8 @@ function checkBadges(silent){
 }
 function badgesHTML(){
   const b=S.badges||{},n=BADGES.filter(x=>b[x[0]]).length;
-  return `<section class="card2 sec"><h3>الإنجازات</h3><p class="hintp"><bdi>${n}</bdi> من <bdi>${BADGES.length}</bdi></p>
-   <div class="badges">${BADGES.map(([id,ic,t,d])=>`<div class="badge ${b[id]?'on':''}" title="${esc(d)}"><span class="bi" aria-hidden="true">${ic}</span><b>${t}</b><span>${b[id]?fmtDate(b[id]):esc(d)}</span></div>`).join('')}</div></section>`;
+  return `<section class="card2 sec"><details class="tv"><summary><b>الإنجازات</b> · <bdi>${n}</bdi> من <bdi>${BADGES.length}</bdi></summary>
+   <div class="badges">${BADGES.map(([id,ic,t,d])=>`<div class="badge ${b[id]?'on':''}" title="${esc(d)}"><span class="bi" aria-hidden="true">${ic}</span><b>${t}</b><span>${b[id]?fmtDate(b[id]):esc(d)}</span></div>`).join('')}</div></details></section>`;
 }
 /* light up Claude features once the viewer answers */
 if(window.claude&&window.claude.use){
