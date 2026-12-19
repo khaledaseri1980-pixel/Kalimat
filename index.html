@@ -776,8 +776,8 @@ button:active:not(:disabled){transform:scale(.965)}
 .dbars{display:flex;gap:6px;align-items:flex-end;height:120px;margin-top:8px}.dbars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
 .dbars i{width:100%;min-height:3px;border-radius:6px 6px 2px 2px;background:var(--accent)}.dbars b{font-size:.75rem}.dbars small{font-size:.68rem;color:var(--mute)}
 .dchip{padding:4px 10px;border-radius:999px;background:var(--surface2);font-size:.8rem}
-.dlist{display:grid;gap:6px;margin-top:8px;max-height:50vh;overflow:auto}.drow{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:4px}
-.drow small{color:var(--mute);font-size:.75rem;display:block;text-align:right}.dmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.75rem;color:var(--mute)}
+.dlist{display:grid;gap:6px;margin-top:8px;max-height:50vh;overflow:auto}.dashrow{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:4px}
+.dashrow small{color:var(--mute);font-size:.75rem;display:block;text-align:right}.dmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.75rem;color:var(--mute)}
 .paynote{text-align:center;margin-top:8px;font-size:.75rem;line-height:1.6}.paynote .linkb{font-size:.75rem}
 .lbrep{margin-inline-start:4px;padding:0 4px;font-size:.8rem;color:var(--mute);opacity:.6;border-radius:6px}.lbrep:hover{opacity:1}
 .mis h3{display:flex;justify-content:space-between;align-items:center}.mis h3 small{font-size:.85rem;color:var(--mute)}
@@ -5287,7 +5287,7 @@ function dashDraw(){const b=$('#sbody');if(!b||!DASH)return;const {U,st}=DASH,no
    <div class="lab">📅 الزيارات آخر ٧ أيام</div><div class="dbars">${days.map(([k,v])=>`<div><i style="height:${Math.round((v.users||0)/mx*100)}%"></i><b><bdi>${v.users||0}</bdi></b><small>${k.slice(8)}</small></div>`).join('')}</div>
    <div class="lab">🎯 المستويات والأجهزة</div><div class="sortchips">${Object.entries(lv).map(([k,n])=>`<span class="dchip">${k}: <bdi>${n}</bdi></span>`).join('')}${Object.entries(pl).map(([k,n])=>`<span class="dchip">${k}: <bdi>${n}</bdi></span>`).join('')}<span class="dchip">متوسط الدروس: <bdi>${avgL}</bdi></span></div>
    <div class="lab">📋 القائمة</div><div class="sortchips">${Object.entries(F).map(([k,[t,a]])=>`<button data-act="dashf" data-v="${k}" aria-pressed="${DASHF===k}">${t} (<bdi>${a.length}</bdi>)</button>`).join('')}</div>
-   <div class="dlist">${L.length?L.map(u=>`<div class="drow"><div><b>${esc(u.name||'—')}${u.pro?' ⭐':''}</b><small dir="ltr">${esc(u.email||'')}</small></div><div class="dmeta"><span>آخر دخول ${fd(u.last)}</span><span><bdi>${u.lessons||0}</bdi> درس · <bdi>${u.min||0}</bdi> د · 🔥<bdi>${u.streak||0}</bdi></span><span>انضم ${fd(u.first)}</span></div></div>`).join(''):'<p class="hintp">لا أحد.</p>'}</div>
+   <div class="dlist">${L.length?L.map(u=>`<div class="dashrow"><div><b>${esc(u.name||'—')}${u.pro?' ⭐':''}</b><small dir="ltr">${esc(u.email||'')}</small></div><div class="dmeta"><span>آخر دخول ${fd(u.last)}</span><span><bdi>${u.lessons||0}</bdi> درس · <bdi>${u.min||0}</bdi> د · 🔥<bdi>${u.streak||0}</bdi></span><span>انضم ${fd(u.first)}</span></div></div>`).join(''):'<p class="hintp">لا أحد.</p>'}</div>
    <p class="hintp" style="margin-top:10px">الدخل تقديري (المشتركون × ٢١ ﷼) حتى يُربط الدفع. البيانات تُحدّث عند استخدام كل مستخدم للتطبيق.</p>`}
 function lbPrize(){const p=new Date(weekStart());p.setDate(p.getDate()-7);const pk=dayKey(p);S.gemGot=S.gemGot||{};
   if(!ACC.user||S.lbChk===pk||!(S.lbSent&&S.lbSent.w===pk))return;S.lbChk=pk;save(true);
