@@ -994,7 +994,7 @@ async function frOpen(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)re
    <div class="frcmp hd"><span></span><b>${esc(f.name)}</b><b>أنت</b></div>
    ${row('⭐','النقاط',p.xp||0,me.xp)}${row('🔥','السلسلة',p.st||0,me.st)}${row('📚','الدروس',p.ls||0,me.ls)}${row('🧠','كلمات يعرفها',p.wd||0,me.wd)}
    <button class="btn primary block" data-act="chpick" data-u="${uid}" style="margin-top:12px">⚔️ تحدَّه</button>
-   <button class="btn block" data-act="gift" data-u="${uid}" style="margin-top:8px">🎁 أهدِه عملات أو درعًا</button><button class="btn block" data-act="frdel" data-u="${uid}" style="margin-top:8px">إزالة من الأصدقاء</button>`}
+   <button class="btn block" data-act="gift" data-u="${uid}" style="margin-top:8px">🎁 أرسل له هدية</button><button class="btn block" data-act="frdel" data-u="${uid}" style="margin-top:8px">إزالة من الأصدقاء</button>`}
 const invN=()=>{const v=S.inv||{};return (v.f||[]).length+(v.c||[]).length};
 const invB=()=>{const n=invN();return n?`<span class="invb">${n}</span>`:''};
 function invSet(F,C){const old=S.inv||{f:[],c:[]},oid=new Set(old.f.map(x=>x.id).concat(old.c.map(x=>x.id)));
@@ -3891,24 +3891,24 @@ function gemAdd(k,key){const r=GEMR[k];if(!r)return;S.gemGot=S.gemGot||{};if(key
 const gemChipIn=()=>`💎 <bdi>${S.gems||0}</bdi>`;
 const gemChip=()=>`<button class="gemchip" id="gemc" data-act="shop" aria-label="عملاتك">${gemChipIn()}</button>`;
 const SHOP=[
- {k:'xb',ic:'⚡',n:'مضاعف الخبرة',d:'ضعف النقاط لمدة ١٥ دقيقة (مرتين يوميًا)',c:20},
- {k:'sh',ic:'🛡️',n:'درع السلسلة',d:'يحمي سلسلتك إذا فاتك يوم (حتى ٣)',c:15},
- {g:'fruit',k:'orange',ic:'🍊',n:'ثمار برتقال',d:'لون ثمار شجرتك',c:25},{g:'fruit',k:'lemon',ic:'🍋',n:'ثمار ليمون',d:'لون ثمار شجرتك',c:25},{g:'fruit',k:'cherry',ic:'🍒',n:'ثمار كرز',d:'لون ثمار شجرتك',c:25},{g:'fruit',k:'plum',ic:'🫐',n:'ثمار برقوق',d:'لون ثمار شجرتك',c:25},
- {g:'deco',k:'house',ic:'🏠',n:'بيت عصافير',d:'على جذع الشجرة',c:30},{g:'deco',k:'swing',ic:'🪢',n:'أرجوحة',d:'تتدلى من الغصن',c:35},{g:'deco',k:'lamp',ic:'🏮',n:'فانوس',d:'يضيء بجانب الشجرة',c:30},{g:'deco',k:'fount',ic:'⛲',n:'نافورة صغيرة',d:'بجانب الشجرة',c:40},
- {g:'sky',k:'sunset',ic:'🌅',n:'خلفية الغروب',d:'سماء برتقالية',c:35},{g:'sky',k:'night',ic:'🌙',n:'خلفية الليل',d:'قمر ونجوم',c:35},
- {g:'frame',k:'gold',ic:'🟡',n:'إطار ذهبي',d:'حول صورتك عند أصدقائك',c:30},{g:'frame',k:'blue',ic:'🔵',n:'إطار أزرق',d:'حول صورتك عند أصدقائك',c:30},{g:'frame',k:'purp',ic:'🟣',n:'إطار بنفسجي',d:'حول صورتك عند أصدقائك',c:30},{g:'frame',k:'fire',ic:'🔥',n:'إطار ناري',d:'إطار متوهّج',c:45},{g:'frame',k:'rain',ic:'🌈',n:'إطار قوس قزح',d:'الأكثر تميزًا',c:60}];
+ {k:'xb',ic:'⚡',n:'نقاط مضاعفة',d:'كل نقطة تكسبها تنحسب مرتين لربع ساعة. مرتين في اليوم',c:20},
+ {k:'sh',ic:'🛡️',n:'درع السلسلة',d:'لو فاتك يوم ما تنقطع سلسلتك. تقدر تحتفظ بثلاثة',c:15},
+ {g:'fruit',k:'orange',ic:'🍊',n:'ثمار برتقال',d:'تتغير ثمار شجرتك',c:25},{g:'fruit',k:'lemon',ic:'🍋',n:'ثمار ليمون',d:'تتغير ثمار شجرتك',c:25},{g:'fruit',k:'cherry',ic:'🍒',n:'ثمار كرز',d:'تتغير ثمار شجرتك',c:25},{g:'fruit',k:'plum',ic:'🫐',n:'ثمار برقوق',d:'تتغير ثمار شجرتك',c:25},
+ {g:'deco',k:'house',ic:'🏠',n:'بيت عصافير',d:'يتعلق على الجذع',c:30},{g:'deco',k:'swing',ic:'🪢',n:'أرجوحة',d:'معلقة في أحد الأغصان',c:35},{g:'deco',k:'lamp',ic:'🏮',n:'فانوس',d:'جنب الشجرة',c:30},{g:'deco',k:'fount',ic:'⛲',n:'نافورة صغيرة',d:'تحت الشجرة',c:40},
+ {g:'sky',k:'sunset',ic:'🌅',n:'خلفية الغروب',d:'وقت المغرب',c:35},{g:'sky',k:'night',ic:'🌙',n:'خلفية الليل',d:'هلال ونجوم',c:35},
+ {g:'frame',k:'gold',ic:'🟡',n:'إطار ذهبي',d:'يشوفه أصدقاؤك حول صورتك',c:30},{g:'frame',k:'blue',ic:'🔵',n:'إطار أزرق',d:'يشوفه أصدقاؤك حول صورتك',c:30},{g:'frame',k:'purp',ic:'🟣',n:'إطار بنفسجي',d:'يشوفه أصدقاؤك حول صورتك',c:30},{g:'frame',k:'fire',ic:'🔥',n:'إطار ناري',d:'برتقالي يلمع',c:45},{g:'frame',k:'rain',ic:'🌈',n:'إطار قوس قزح',d:'كل الألوان',c:60}];
 const xbLeft=()=>Math.max(0,(S.xb||0)-Date.now()),xbToday=()=>S.xbd&&S.xbd.d===dayKey()?S.xbd.n:0;
 function shopOn(i){const D=S.deco||{};return i.g==='fruit'?S.fruit===i.k:i.g==='frame'?S.frame===i.k:i.g==='sky'?D.sky===i.k:!!D[i.k]}
 function shopSheet(){const O=S.own||{},g=S.gems||0;
   const row=(i,ix)=>{let b;if(i.k==='xb'){const l=xbLeft();b=l?`<button class="btn sm" disabled>⚡ <bdi>${Math.ceil(l/6e4)}</bdi> د</button>`:`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c&&xbToday()<2?'':'disabled'}>💎 <bdi>${i.c}</bdi></button>`}
     else if(i.k==='sh')b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c&&(S.shields||0)<3?'':'disabled'}>💎 <bdi>${i.c}</bdi></button>`;
-    else if(O[i.g+'.'+i.k])b=`<button class="btn sm ${shopOn(i)?'primary':''}" data-act="shopuse" data-i="${ix}">${shopOn(i)?'مفعّل ✓':'استخدم'}</button>`;
+    else if(O[i.g+'.'+i.k])b=`<button class="btn sm ${shopOn(i)?'primary':''}" data-act="shopuse" data-i="${ix}">${shopOn(i)?'مستخدم':'استخدمه'}</button>`;
     else b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c?'':'disabled'}>💎 <bdi>${i.c}</bdi></button>`;
     return `<div class="shopi"><span class="sic">${i.ic}</span><span><b>${i.n}</b><small>${i.d}${i.k==='sh'?' · معك <bdi>'+(S.shields||0)+'</bdi>':''}</small></span>${b}</div>`};
   const sec=(t,f)=>`<div class="lab">${t}</div>`+SHOP.map((i,ix)=>f(i)?row(i,ix):'').join('');
-  openSheet('🛍️ المتجر',`<div class="gemhero"><b><bdi>${g}</bdi></b><span>💎 عملة</span></div>
-  ${sec('⚡ تعزيزات',i=>!i.g)}${sec('🌳 زينة الشجرة',i=>i.g==='fruit'||i.g==='deco'||i.g==='sky')}${sec('🖼️ إطار صورتك',i=>i.g==='frame')}
-  <button class="btn block" data-act="gems" style="margin-top:10px">💎 كيف أجمع العملات؟</button>`)}
+  openSheet('🛍️ المتجر',`<div class="gemhero"><b><bdi>${g}</bdi></b><span>عملة معك</span></div>
+  ${sec('للتعلّم',i=>!i.g)}${sec('لشجرتك',i=>i.g==='fruit'||i.g==='deco'||i.g==='sky')}${sec('لصورتك',i=>i.g==='frame')}
+  <button class="btn block" data-act="gems" style="margin-top:10px">من وين أجمع العملات؟</button>`)}
 function shopBuy(ix){const i=SHOP[ix];if(!i||(S.gems||0)<i.c)return;
   if(i.k==='xb'){if(xbLeft()||xbToday()>=2)return;S.xb=Date.now()+15*6e4;S.xbd={d:dayKey(),n:xbToday()+1}}
   else if(i.k==='sh'){if((S.shields||0)>=3)return;S.shields=(S.shields||0)+1}
@@ -3919,14 +3919,14 @@ function shopUse(ix,on){const i=SHOP[ix],D=S.deco=S.deco||{};const t=on||!shopOn
   save(true);if(!on)shopSheet()}
 const GFW=30;function gftW(){const w=weekKey();if(!S.gfw||S.gfw.w!==w)S.gfw={w,gm:0,sh:0};return S.gfw}
 function giftSheet(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)return;const W=gftW(),left=GFW-W.gm;
-  openSheet('🎁 أهدِ '+f.name,`<p class="hintp">تُخصم من رصيدك وتصل لصديقك داخل التطبيق. الحد الأسبوعي: <bdi>${GFW}</bdi> عملة ودرع واحد.</p>
+  openSheet('🎁 أهدِ '+f.name,`<p class="hintp">تنقص من رصيدك وتوصله داخل التطبيق. تقدر تهدي في الأسبوع <bdi>${GFW}</bdi> عملة ودرعًا واحدًا.</p>
   <div class="lseg">${[5,10,20].map(n=>`<button data-act="giftgo" data-u="${uid}" data-g="${n}" ${n<=left&&(S.gems||0)>=n?'':'disabled'}>💎 <bdi>${n}</bdi></button>`).join('')}</div>
-  <button class="btn block" data-act="giftgo" data-u="${uid}" data-s="1" style="margin-top:10px" ${W.sh<1&&(S.shields||0)>0?'':'disabled'}>🛡️ أهدِه درعًا من دروعك</button>
-  <p class="hintp">متبقٍ هذا الأسبوع: <bdi>${left}</bdi> عملة · <bdi>${1-W.sh}</bdi> درع</p>`)}
+  <button class="btn block" data-act="giftgo" data-u="${uid}" data-s="1" style="margin-top:10px" ${W.sh<1&&(S.shields||0)>0?'':'disabled'}>🛡️ أهده درع</button>
+  <p class="hintp">باقي لك هالأسبوع: <bdi>${left}</bdi> عملة · <bdi>${1-W.sh}</bdi> درع</p>`)}
 async function giftGo(uid,gm,sh){const f=(S.friends||[]).find(x=>x.uid===uid),W=gftW();if(!f)return;
   if(gm&&(gm>GFW-W.gm||(S.gems||0)<gm))return;if(sh&&(W.sh>=1||(S.shields||0)<1))return;
   try{if(!f.fake){if(!ACC.user)return FX.good(null,{msg:'سجّل الدخول أولًا'});await ACC.giftSend(uid,gm,sh)}
-    if(gm){S.gems-=gm;W.gm+=gm}if(sh){S.shields--;W.sh++}save(true);closeSheet();FX.good(null,{big:true,msg:'🎁 وصلت هديتك إلى '+f.name})}catch(e){FX.good(null,{msg:'تعذّر الإرسال، حاول لاحقًا'})}}
+    if(gm){S.gems-=gm;W.gm+=gm}if(sh){S.shields--;W.sh++}save(true);closeSheet();FX.good(null,{big:true,msg:'🎁 وصلت هديتك لـ'+f.name})}catch(e){FX.good(null,{msg:'تعذّر الإرسال، حاول لاحقًا'})}}
 function gemsSheet(){openSheet('💎 العملات',`<div class="gemhero"><b><bdi>${S.gems||0}</bdi></b><span>عملة</span></div>
   <p class="hintp">بالعملات تفتح درسًا إضافيًا بعد دروسك المجانية اليومية. كل درس إضافي بـ <b><bdi>${FREE.gemCost}</bdi></b> عملات.</p>
   <div class="shbuy"><span>🛡️ دروع السلسلة: <b><bdi>${S.shields||0}</bdi></b><small>تحمي سلسلتك تلقائيًا إذا فاتك يوم${isPro()?' · Premium يعطيك ٢ كل شهر':''}</small></span><button class="btn sm" data-act="buyshield" ${(S.gems||0)>=SHCOST?'':'disabled'}>اشترِ بـ 💎 <bdi>${SHCOST}</bdi></button></div>
