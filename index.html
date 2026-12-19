@@ -38,6 +38,7 @@
 .xpranks em{font-style:normal;font-size:.78rem;color:var(--mute)}.xpranks li:not(.cur):not(.done){opacity:.6}
 .xpranks li.cur{border-color:var(--accent);background:var(--accent-soft)}.xpranks li.cur em{color:var(--accent);font-weight:700}.xpranks li.done em{color:var(--accent)}
 .hero2{gap:8px;padding:14px 16px;border-radius:20px}.hero2 .hgreet{font-size:.85rem;opacity:.85}.hero2 .hnext{padding:8px 10px}.hero2 .hgo{min-height:42px;padding:8px}.hero2 .hprog small{font-size:.75rem}.hero2+*{margin-top:12px}
+.hitem{margin:10px 0;padding:12px;border-radius:16px;background:var(--card,#fff);opacity:.6}.hitem.cur{opacity:1;box-shadow:0 2px 10px rgba(0,0,0,.06)}.hitem .note{margin-top:8px}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
 <meta name="claude:search" content="موقع لتعلّم الإنجليزية للمتحدثين بالعربية. تكتب درسًا قصيرًا جملة بجملة وتضغط على أي كلمة لترى معناها ونطقها، ثم تفرز بطاقات الكلمات الجديدة في صندوقين: أعرفها وأتعلمها، وتراجع كلمات صندوق التعلّم باختبار قصير. فيه أقسام للدروس والاختبار والإحصائيات والإعدادات. تصميم داكن بشريط زخرفة تراثي يمتلئ مع التقدم. يشبه تطبيقات تعلّم اللغة وتمارين الكتابة السريعة.">
@@ -872,12 +873,17 @@ function huntMake(en){const T=en.split(' '),R=[];
   });
   if(!R.length)return null;const r=gPick(R),W=T.slice();W[r.i]=r.bad;return{W,i:r.i,fix:T[r.i],why:r.why}}
 let GH=null;
-function huntNew(){if(gLimit('h'))return;let h=null,q;for(let n=0;n<40&&!h;n++){q=gPick(gSents());h=huntMake(q.en)}if(!h){FX.good(null,{msg:'لا توجد جمل مناسبة بعد'});return}GH={q,h,ans:null};huntDraw()}
-function huntDraw(){const g=GH,h=g.h,a=g.ans;
-  $('#sbody').innerHTML=`<p class="hintp">في الجملة كلمة واحدة خاطئة. اضغط عليها.</p>
-  <div class="gpool" dir="ltr">${h.W.map((t,i)=>`<button class="gw ${a!==null?(i===h.i?'ok':i===a?'bad':''):''}" data-act="hunttap" data-i="${i}" ${a!==null?'disabled':''}>${esc(t)}</button>`).join('')}</div>
-  ${a!==null?`<div class="note">${a===h.i?'🎯 صحيح!':'❌ الخطأ كان في <b dir="ltr">'+esc(h.W[h.i])+'</b>'}<br>الصواب: <b dir="ltr">${esc(h.fix)}</b> — ${esc(h.why)}<br><span dir="ltr">${esc(g.q.en)}</span></div><button class="btn primary block" data-act="huntnext">التالي ←</button>`:''}
-  <p class="hintp" style="text-align:center;margin-top:10px">المتبقي اليوم: <bdi>${gLeft('h')}</bdi>${isPro()?'':' · ⭐ Premium بلا حدود'}</p>`}
+let GHL=[],GHN=10;
+function huntNew(){if(GH&&GH.ans!==null)GHL.push(GH);if(GHL.length>=GHN){GH=null;render();return}if(gLimit('h')){GH=null;if(GHL.length)render();return}let h=null,q;for(let n=0;n<40&&!h;n++){q=gPick(gSents());h=huntMake(q.en)}if(!h){FX.good(null,{msg:'لا توجد جمل مناسبة بعد'});return}GH={q,h,ans:null};if(V!=='hunt')go('hunt');else huntDraw()}
+function huntItem(g,cur){const h=g.h,a=g.ans;
+  return `<div class="hitem${cur?' cur':''}"><div class="gpool" dir="ltr">${h.W.map((t,i)=>`<button class="gw ${a!==null?(i===h.i?'ok':i===a?'bad':''):''}" data-act="hunttap" data-i="${i}" ${a!==null||!cur?'disabled':''}>${esc(t)}</button>`).join('')}</div>
+  ${a!==null?`<div class="note">${a===h.i?'صحيح.':'الخطأ كان في <b dir="ltr">'+esc(h.W[h.i])+'</b>'}<br>الصواب: <b dir="ltr">${esc(h.fix)}</b> — ${esc(h.why)}<br><span dir="ltr">${esc(g.q.en)}</span></div>`:''}</div>`}
+function huntDraw(){const b=$('#hbody');if(!b)return;const g=GH,n=GHL.length+(g?1:0);
+  $('#hcnt').innerHTML=`<bdi>${Math.min(n,GHN)}</bdi> / <bdi>${GHN}</bdi>`;
+  if(!g){const ok=GHL.filter(x=>x.ans===x.h.i).length;b.innerHTML=`${GHL.map(x=>huntItem(x,0)).join('')}<section class="res" style="text-align:center"><h2>أصبت <bdi>${ok}</bdi> من <bdi>${GHL.length}</bdi></h2><button class="btn primary block" data-act="huntagain">جولة جديدة</button></section>`;return}
+  b.innerHTML=`${GHL.map(x=>huntItem(x,0)).join('')}${huntItem(g,1)}${g.ans!==null?'<button class="btn primary block" data-act="huntnext">'+(GHL.length+1>=GHN?'النتيجة':'التالي ←')+'</button>':''}<p class="hintp" style="text-align:center;margin-top:10px">${isPro()?'':'المتبقي اليوم: <bdi>'+gLeft('h')+'</bdi>'}</p>`;
+  const c=b.querySelector('.hitem.cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}
+function rHunt(m){m.innerHTML=`<header class="lhead"><button class="icon" data-act="ltabgo" data-t="test" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>صيد الأخطاء</span></div><span id="hcnt" style="min-width:44px"></span></header><p class="hintp" style="text-align:center">في كل جملة كلمة واحدة خاطئة. اضغط عليها.</p><div id="hbody"></div>`;huntDraw()}
 function huntTap(i){if(GH.ans!==null)return;GH.ans=i;GM().h++;S.huntOk=(S.huntOk||0)+(i===GH.h.i?1:0);save(true);if(i===GH.h.i){FX.good(null,{msg:'أحسنت'});say(GH.q.en)}else FX.bad&&FX.bad();huntDraw()}
 const RECN={fast:['⚡','أسرع جملة رتّبتها','ث'],acc:['🎯','أعلى دقة في درس','٪'],streak:['🔥','أطول سلسلة','يوم'],day:['✍️','أكثر جمل في يوم','جملة'],blitz:['⏱️','أفضل تحدّي دقيقة','كلمة']};
 function recSet(k,v,dir,quiet){if(!(v>0))return;S.rec=S.rec||{};const o=S.rec[k];v=Math.round(v*10)/10;
@@ -1275,7 +1281,7 @@ function gAct(a,el){const FL={ordopen:'order',huntopen:'hunt',chhome:'fr',chpick
   switch(a){
   case 'ordopen':openSheet('🧩 رتّب الجملة','');ordNew();return 1;
   case 'ordnext':ordNew();return 1;case 'ordtap':ordTap(el);return 1;
-  case 'huntopen':openSheet('🔎 صيد الأخطاء','');huntNew();return 1;
+  case 'huntopen':GHL=[];GH=null;huntNew();return 1;case 'huntagain':GHL=[];GH=null;huntNew();return 1;
   case 'huntnext':huntNew();return 1;case 'hunttap':huntTap(+el.dataset.i);return 1;
   case 'mboxopen':mboxOpen();return 1;case 'wbopen':paywall('عرض العودة: خصم ٤٠٪');return 1;
   case 'treeopen':treeOpen();return 1;case 'treepoke':treePoke();return 1;case 'fgarden':frGarden(el.dataset.u);return 1;case 'gwater':gWater(el.dataset.u);return 1;case 'gtap':gTap(el.dataset.k,el);return 1;case 'gup':gUp(el.dataset.k);return 1;case 'ghide':gHide(el.dataset.k);return 1;case 'treeshare':treeShare();return 1;case 'treepick':treePick();return 1;
@@ -3685,7 +3691,7 @@ document.addEventListener('mousedown',e=>{
 });
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
-function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb})[V](m);drawNav();uiEnter(m);const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
+function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb,hunt:rHunt})[V](m);drawNav();uiEnter(m);const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 Object.assign(I,{
  home:svg('<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>'),
