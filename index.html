@@ -4067,7 +4067,7 @@ function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost,dn=dueWords
    ${ok?'':`<p class="hintp" style="margin-top:10px">تحتاج <bdi>${FREE.gemCost-g}</bdi> عملات أخرى. <button class="linkb" data-act="gems">كيف أجمعها؟</button></p>`}`)}
 function gday(){const d=dayKey();if(!S.gday||S.gday.d!==d)S.gday={d,n:0};return S.gday}
 /* paywall: payment is not connected yet */
-const PLANS={one:[['m',21,'شهريًا',''],['q',59,'٣ أشهر','وفّر ٦٪'],['y',229,'سنويًا','وفّر ٩٪']],fam:[['m',49,'شهريًا',''],['q',109,'٣ أشهر','وفّر ٢٦٪'],['y',399,'سنويًا','وفّر ٣٢٪']]};let PLSEL='y',PLFAM='one';
+const PLANS={one:[['m',21,'شهريًا',''],['q',59,'٣ أشهر','وفّر ٦٪'],['y',229,'سنويًا','وفّر ٩٪']],fam:[['m',49,'شهريًا',''],['q',129,'٣ أشهر','وفّر ١٢٪'],['y',399,'سنويًا','وفّر ٣٢٪']]};let PLSEL='y',PLFAM='one';
 const plPrice=p=>offerOn()?Math.round(p*0.7):p;
 const plBtn=()=>{const p=PLANS[PLFAM].find(x=>x[0]===PLSEL);return 'اشترك الآن · '+plPrice(p[1])+' ريال '+p[2]};
 const CMP=[['الدروس يوميًا','٣','بلا حد'],['القاموس','A1–A2','كاملًا + كلمات أخرى'],['المجموعات يوميًا','٢','بلا حد'],['دروع السلسلة','بالعملات','٢ كل شهر'],['شارة ⭐ في التحدي','—','✓'],['الدروس الجديدة','✓','✓']];
