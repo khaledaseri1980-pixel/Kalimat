@@ -3745,8 +3745,9 @@ function mistOk(w){const m=S.mist&&S.mist[w];if(!m)return;if(++m.ok>=2)delete S.
 const mistWords=()=>Object.entries(S.mist||{}).sort((a,b)=>b[1].t-a[1].t).map(x=>x[0]);
 function mistSent(id,si,on){S.mistS=(S.mistS||[]).filter(x=>!(x.id===id&&x.si===si));if(on){S.mistS.unshift({id,si,t:Date.now()});S.mistS=S.mistS.slice(0,60)}}
 function srsGrade(w,ok){if((S.mist&&S.mist[w])||(S.srs&&S.srs[w]&&S.srs[w].d<=dayKey()))bump('rev');if(ok)mistOk(w);else mistAdd(w);S.srs=S.srs||{};const r=S.srs[w]||{l:0};r.l=ok?Math.min(r.l+1,SRSI.length):0;const d=new Date();d.setDate(d.getDate()+(ok?SRSI[r.l-1]:1));r.d=dayKey(d);S.srs[w]=r}
-const srsDue=w=>{const r=S.srs&&S.srs[w];return r?r.d<=dayKey():S.boxes[w]==='learn'};
-const dueWords=()=>Object.keys(S.boxes).filter(w=>DICT[w]&&srsDue(w));
+const grpW=()=>{const o={};(S.groups||[]).forEach(g=>g.w.forEach(w=>o[w]=1));return o};
+const srsDue=(w,G)=>{const r=S.srs&&S.srs[w];if(r)return r.d<=dayKey();G=G||grpW();const ts=[];if(S.boxes[w]==='learn')ts.push(S.added[w]||0);if(G[w])ts.push((S.gAt||{})[w]||0);return ts.length>0&&Math.min(...ts)<=Date.now()-7*864e5};
+const dueWords=()=>{const G=grpW();return [...new Set([...Object.keys(S.boxes),...Object.keys(G)])].filter(w=>DICT[w]&&(S.boxes[w]==='learn'||G[w]||(S.srs&&S.srs[w]))&&srsDue(w,G))};
 function srsNext(w){const r=S.srs&&S.srs[w];if(!r)return '';const t=new Date(),n=Math.round((new Date(r.d+'T00:00')-new Date(dayKey(t)+'T00:00'))/864e5);return n<=0?'اليوم':n===1?'غدًا':'بعد <bdi>'+n+'</bdi> يومًا'}
 function rHome(m){
   if(DEVONB){rOnb(m);return}
@@ -4204,7 +4205,7 @@ function grpNew(n,ws){n=(n||'').trim().slice(0,30);if(!n){FX.warn('اكتب اس
  if(S.groups.some(g=>g.n===n)){FX.warn('عندك مجموعة بهذا الاسم');return null}
  const g={id:Date.now().toString(36),n,w:(ws||[]).filter(w=>DICT[w])};S.groups.push(g);if(!isPro())gday().n++;save();return g}
 function grpAddWords(g,txt){const ws=String(txt).toLowerCase().split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean);let ok=0;const bad=[];
- ws.forEach(w=>{if(!DICT[w]){const l=lemma(w);if(DICT[l])w=l;else if(DICT[w.replace(/e?s$/,'')])w=w.replace(/e?s$/,'');else if(DICT[w.replace(/s$/,'')])w=w.replace(/s$/,'')}if(!DICT[w]){bad.push(w);return}if(!g.w.includes(w)){g.w.push(w);ok++}});
+ ws.forEach(w=>{if(!DICT[w]){const l=lemma(w);if(DICT[l])w=l;else if(DICT[w.replace(/e?s$/,'')])w=w.replace(/e?s$/,'');else if(DICT[w.replace(/s$/,'')])w=w.replace(/s$/,'')}if(!DICT[w]){bad.push(w);return}if(!g.w.includes(w)){g.w.push(w);S.gAt=S.gAt||{};S.gAt[w]=S.gAt[w]||Date.now();ok++}});
  if(ok)save();if(bad.length)FX.warn('ليست في القاموس: '+bad.join(', '));else if(ok)FX.good(null,{msg:'أضفت '+ok+(ok===1?' كلمة':' كلمات')});}
 function grpTab(){
  const G=S.groups||[],g=GRP&&grpGet(GRP);
@@ -6282,7 +6283,7 @@ function act(a,el){
   case 'gdel':{const g=grpGet(GRP);if(g&&confirm('تحذف مجموعة «'+g.n+'»؟ الكلمات نفسها تبقى.')){S.groups=S.groups.filter(x=>x!==g);GRP=null;save();render()}break}
   case 'gquiz':{const g=grpGet(GRP);if(g)startQuiz({ws:g.w,n:10,type:testType,src:'grp'});break}
   case 'gfc':{const g=grpGet(GRP);if(g)fcStart(g.w);break}
-  case 'gtog':{const g=grpGet(el.dataset.v),w=el.dataset.w;if(g){g.w.includes(w)?g.w=g.w.filter(x=>x!==w):g.w.push(w);save();el.setAttribute('aria-pressed',g.w.includes(w));el.textContent=(g.w.includes(w)?'✓ ':'')+g.n;if(V==='learn'&&boxTab==='grp')render()}break}
+  case 'gtog':{const g=grpGet(el.dataset.v),w=el.dataset.w;if(g){g.w.includes(w)?g.w=g.w.filter(x=>x!==w):(g.w.push(w),S.gAt=S.gAt||{},S.gAt[w]=S.gAt[w]||Date.now());save();el.setAttribute('aria-pressed',g.w.includes(w));el.textContent=(g.w.includes(w)?'✓ ':'')+g.n;if(V==='learn'&&boxTab==='grp')render()}break}
   case 'dsrc':DSRC=el.dataset.v;DN=40;render();break;
   case 'dlv':DLV=el.dataset.v;DN=40;render();break;
   case 'dmore':DN+=40;{const b=$('#dres');if(b)b.innerHTML=dictRows()}break;
