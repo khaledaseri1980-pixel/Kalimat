@@ -362,7 +362,7 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;padding:12px 6px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-align:center}.tstats b{display:block;font-size:1.25rem}.tstats small{color:var(--mute);font-size:.72rem}
 .tsec{font-size:1rem;margin:20px 2px 10px}
 .tmodes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gline{min-height:48px;padding:10px;border:2px dashed var(--line,#ddd);border-radius:14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gph{opacity:.5;font-size:14px}.gpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.gw{font-family:var(--en);font-size:17px;padding:9px 13px;border-radius:12px;border:1px solid var(--line,#ddd);background:var(--card,#fff);color:inherit}.gw.ok{background:#16a34a22;border-color:#16a34a}.gw.bad{background:#dc262622;border-color:#dc2626;animation:gshk .4s}@keyframes gshk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.gsel{width:100%;padding:10px;border-radius:12px;margin-top:6px}.treerow{display:flex;gap:12px;align-items:center}.treerow>div{flex:1}.treesvg{width:110px;height:110px;flex:none}.treesvg.wilt{filter:saturate(.4);transform:rotate(-4deg)}.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.recs>div{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:14px;background:var(--soft,#f5f5f4);text-align:center}.recs b{font-size:20px}.recs small{opacity:.7;font-size:12px}
+.gline{min-height:48px;padding:10px;border:2px dashed var(--line,#ddd);border-radius:14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gph{opacity:.5;font-size:14px}.gpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.gw{font-family:var(--en);font-size:17px;padding:9px 13px;border-radius:12px;border:1px solid var(--line,#ddd);background:var(--card,#fff);color:inherit}.gw.ok{background:#16a34a22;border-color:#16a34a}.gw.bad{background:#dc262622;border-color:#dc2626;animation:gshk .4s}@keyframes gshk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.gsel{width:100%;padding:10px;border-radius:12px;margin-top:6px}.treehero{margin:0 0 14px;padding:16px;border-radius:24px;background:linear-gradient(160deg,#ecfdf5,#d1fae5);color:#14532d;box-shadow:0 6px 20px #16a34a22}.treehero.wilt{background:linear-gradient(160deg,#f5f5f4,#e7e5e4);color:#57534e}:root[data-theme="dark"] .treehero{background:linear-gradient(160deg,#064e3b,#022c22);color:#d1fae5}.th-top{display:flex;align-items:center;gap:10px}.th-t{flex:1;display:flex;flex-direction:column;gap:2px}.th-t small{opacity:.7}.th-t b{font-size:26px}.th-t span{font-size:14px;opacity:.85}.treehero .treesvg{width:140px;height:140px}.th-st{display:flex;gap:6px;margin:6px 0}.th-st i{flex:1;height:6px;border-radius:9px;background:#16a34a33}.th-st i.on{background:#16a34a}.th-bar{height:10px;border-radius:9px;background:#ffffff99;overflow:hidden}.th-bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:9px}.th-f{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}.th-b{display:flex;gap:8px;margin-top:10px}.th-b button{flex:1;padding:8px;border-radius:12px;border:0;background:#ffffffaa;color:inherit;font:inherit;font-size:14px}.todayc{display:flex;gap:14px;align-items:center}.gring{flex:none;width:84px;height:84px;border-radius:50%;background:conic-gradient(#16a34a var(--p),#16a34a22 0);display:grid;place-content:center;text-align:center;position:relative}.gring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card,#fff)}.gring b,.gring small{position:relative}.gring b{font-size:22px;line-height:1}.gring small{font-size:11px;opacity:.7}.tc-r{flex:1}.tc-r h3{margin:0 0 6px}.tc-n{display:flex;flex-wrap:wrap;gap:10px;font-size:14px}.treerow{display:flex;gap:12px;align-items:center}.treerow>div{flex:1}.treesvg{width:110px;height:110px;flex:none}.treesvg.wilt{filter:saturate(.4);transform:rotate(-4deg)}.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.recs>div{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:14px;background:var(--soft,#f5f5f4);text-align:center}.recs b{font-size:20px}.recs small{opacity:.7;font-size:12px}
 .tmode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;min-height:132px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-align:start;color:inherit;overflow:hidden}
 .tmode::after{content:"";position:absolute;inset:auto -30px -30px auto;width:90px;height:90px;border-radius:50%;background:var(--mc);opacity:.12}
 .tm-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:color-mix(in srgb,var(--mc) 18%,transparent)}
@@ -889,11 +889,12 @@ function treeSVG(){const st=treeStage(),T=TREES[S.tree&&isPro()?S.tree:'green'],
       if(st===4&&!wilt)[[-14,-6],[12,-12],[2,8],[-22,12],[20,10]].forEach(([x,y])=>g+=`<circle cx="${60+x}" cy="${cy+y}" r="4.5" fill="${T[3]}"/>`)}}
   return `<svg viewBox="0 0 120 120" class="treesvg${wilt?' wilt':''}">${g}</svg>`}
 const TSN=['بذرة','برعم','شجيرة','شجرة','شجرة مثمرة'],TSK=[10,40,120,300];
-function treeHTML(){const st=treeStage(),k=counts().k,nx=TSK[st],wilt=treeAway()>=3;
-  return `<section class="card2 sec treecard"><div class="treerow">${treeSVG()}<div><h3>🌱 شجرتك: ${TSN[st]}</h3>
-  <p class="hintp">${wilt?'شجرتك ذابلة 🥀 تعلّم اليوم لتعود خضراء.':nx?'<bdi>'+(nx-k)+'</bdi> كلمة في «أعرفها» للمرحلة التالية':'وصلت لأعلى مرحلة 🎉'}</p>
-  ${nx?`<div class="hbar"><i style="width:${Math.min(100,k/nx*100)}%"></i></div>`:''}
-  <div class="sortchips" style="margin-top:8px"><button data-act="treeshare">📤 شارك</button><button data-act="treepick">🎨 نوع الشجرة</button></div></div></div></section>`}
+function treeHTML(){const st=treeStage(),k=counts().k,nx=TSK[st],pv=st?TSK[st-1]:0,wilt=treeAway()>=3,sn=streak(),pc=nx?Math.min(100,(k-pv)/(nx-pv)*100):100;
+  return `<section class="treehero${wilt?' wilt':''}"><div class="th-top"><div class="th-t"><small>شجرتك</small><b>${TSN[st]}</b><span>${wilt?'ذبلت لغيابك 🥀 تعلّم اليوم لتعود خضراء':st===4?'وصلت لأعلى مرحلة 🎉':'كل كلمة تعرفها تسقيها 💧'}</span></div>${treeSVG()}</div>
+  <div class="th-st">${TSN.map((n,i)=>`<i class="${i<=st?'on':''}" title="${n}"></i>`).join('')}</div>
+  <div class="th-bar"><i style="width:${pc}%"></i></div>
+  <div class="th-f"><span>${nx?`<bdi>${nx-k}</bdi> كلمة للمرحلة التالية: ${TSN[st+1]}`:`<bdi>${k}</bdi> كلمة تعرفها`}</span><span>🔥 <bdi>${sn}</bdi></span></div>
+  <div class="th-b"><button data-act="treeshare">📤 شارك</button><button data-act="treepick">🎨 النوع</button></div></section>`}
 function treePick(){openSheet('🎨 نوع الشجرة',`<div class="lseg lseg2">${Object.keys(TREES).map(k=>`<button data-act="treeset" data-v="${k}" aria-pressed="${(S.tree||'green')===k}">${TREES[k][0]}${k!=='green'&&!isPro()?' 🔒':''}</button>`).join('')}</div><p class="hintp">الأنواع الإضافية لمشتركي ⭐ Premium</p>`)}
 function treeShare(){const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d');x.fillStyle='#ecfdf5';x.fillRect(0,0,1080,1080);
   const img=new Image(),svg=treeSVG().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" ');
@@ -3184,6 +3185,7 @@ function rHome(m){
   m.innerHTML=`
   <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div><div class="hchips">${isPro()?'<span class="prochip">⭐ Premium</span>':gemChip()}${xpChip()}</div></header>${offerOn()&&!isPro()?`<button class="promo" data-act="paywall">🎁 خصم ٣٠٪ على أول اشتراك<small>ينتهي خلال <b dir="ltr">${offerLeft()}</b> ‹</small></button>`:trialLeft()&&!S.pro?`<button class="promo pt" data-act="paywall">⭐ تجربة Premium<small>باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'} ‹</small></button>`:''}
   ${band(doneN/LESSONS.length)}
+  ${treeHTML()}
   <section class="hero2">
    <div class="hgreet">${(h=>h<12?'صباح الخير':h<18?'مساء الخير':'مساء النور')(new Date().getHours())} 👋</div>
    <h1>${allDone&&!S.last?'أنهيت كل الدروس 🎉':(doneN||S.last)?'تابع من حيث توقفت':'ابدأ رحلتك في الإنجليزية'}</h1>
@@ -3194,24 +3196,16 @@ function rHome(m){
    <button class="btn hgo" data-act="open" data-i="${ni}" data-s="${rp.si}">${allDone&&!S.last?'أعد الدرس الأول':(doneN||S.last)?'تابع الدرس':'ابدأ الدرس'} ←</button>
    ${!S.placed&&!doneN?'<button class="hplace" data-act="place">لا تعرف مستواك؟ اختبار تحديد المستوى (٢٠ سؤالًا)</button>':''}
   </section>
-  <section class="sec"><h2>اليوم</h2><div class="tstrip">
-   <div><span class="ti">✍️</span><b>${t.sents}</b><small>جمل كتبتها</small></div>
-   <div><span class="ti">🗂️</span><b>${t.sorted}</b><small>كلمات فرزتها</small></div>
-   <div><span class="ti">🔥</span><b>${st}</b><small>${st===1?'يوم متتالٍ':'أيام متتالية'}</small></div></div>${shieldHTML()}</section>
-  <section class="card2 sec"><h3>الهدف اليومي</h3><p class="hintp"><bdi>${t.sents}</bdi> من <bdi>${S.set.goal||10}</bdi> جمل${t.sents>=(S.set.goal||10)?' · حققت هدف اليوم 🎉':''}</p>
-   <div class="stackbar" role="progressbar" aria-valuemin="0" aria-valuemax="${S.set.goal||10}" aria-valuenow="${Math.min(t.sents,S.set.goal||10)}"><i class="k" style="width:${Math.min(1,t.sents/(S.set.goal||10))*100}%"></i></div></section>
+  ${(()=>{const g=S.set.goal||10,pc=Math.min(1,t.sents/g);return `<section class="card2 sec todayc"><div class="gring" style="--p:${pc*360}deg"><b><bdi>${t.sents}</bdi></b><small>من <bdi>${g}</bdi></small></div><div class="tc-r"><h3>هدف اليوم${pc>=1?' 🎉':''}</h3><div class="tc-n"><span>✍️ <bdi>${t.sents}</bdi> جملة</span><span>🗂️ <bdi>${t.sorted}</bdi> كلمة</span><span>🔥 <bdi>${st}</bdi> ${st===1?'يوم':'أيام'}</span></div>${shieldHTML()}</div></section>`})()}
+  ${misHTML()}${mistHTML()}
   ${lvExamCard()}
-  ${weeklyHTML()}
-  ${treeHTML()}${misHTML()}${mistHTML()}
   ${(c.l||c.k)?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>🔁 المراجعة المتباعدة</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} حان موعد مراجعتها. كل إجابة صحيحة تؤجّل الكلمة مدة أطول، والخطأ يعيدها غدًا.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">لا مراجعات مستحقة اليوم ✓</p>'}${weekKnown().length?`<button class="btn" data-act="quizweek" style="margin-top:8px">📅 راجع ما تعلّمته هذا الأسبوع (<bdi>${weekKnown().length}</bdi>)</button>`:''}</section>`})():''}
-  <ol class="steps">
+  ${weeklyHTML()}
+  ${doneN?'':`<ol class="steps">
    <li><span class="n">1</span><div><b>اكتب</b><span>تكتب جمل الدرس حرفًا بحرف، وتضغط على أي كلمة لترى معناها وتسمع نطقها.</span></div></li>
    <li><span class="n">2</span><div><b>افرز</b><span>بعد الدرس تظهر بطاقات للكلمات التي يتوقع الموقع أنها جديدة عليك، وتضعها في «أعرفها» أو «أتعلمها».</span></div></li>
    <li><span class="n">3</span><div><b>راجع</b><span>كلمات «أتعلمها» تعود في اختبار قصير، وبعد ٣ إجابات صحيحة تنتقل إلى «أعرفها».</span></div></li>
-  </ol>
-  <section class="sec"><div class="stack">
-   <button class="btn" data-act="nav" data-v="lessons">كل الدروس</button>
-   <button class="btn" data-act="quiz" ${c.l?'':'disabled'}>${I.spark} اختبر كلمات «أتعلمها»</button></div></section>`;
+  </ol>`}`;
 }
 
 /* ----- learning and testing section ----- */
