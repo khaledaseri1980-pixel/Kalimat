@@ -1167,7 +1167,7 @@ function treePoke(){const sv=document.querySelector('.tscene');if(!sv||sv.classL
 function gFx(h,ms){const g=document.getElementById('gfx');if(!g)return;const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.innerHTML=h;g.appendChild(e);setTimeout(()=>e.remove(),ms)}
 const GDECO=()=>SHOP.filter(i=>i.g==='deco');
 function gInfo(k){const box=$('#gpop');if(!box||GFRV)return;const D=S.deco||{},O=S.own||{},i=SHOP.find(x=>x.k===k&&x.g==='deco');if(!i)return;
-  const own=!!O['deco.'+k],on=!!D[k],lv=i.cs?(+O['deco.'+k]||0):0,[n,d]=GINFO[k]||[i.n,''],g=S.gems||0,cost=i.cs?i.cs[lv]:i.c;
+  const own=!!O['deco.'+k],on=!!D[k],lv=i.cs?(+O['deco.'+k]||0):0,[n,d]=GINFO[k]||[i.n,''],g=S.gems||0,cost=gPc(i,i.cs?i.cs[lv]:i.c);
   const dots=i.cs&&own?`<span class="glv">${[1,2,3,4,5].map(x=>`<i class="${x<=lv?'on':''}"></i>`).join('')}</span>`:'';
   let btn='';if(!own)btn=`<button class="btn sm primary" data-act="gbuy" data-k="${k}" ${g>=cost?'':'disabled'}>اشترِ 💎 <bdi>${cost}</bdi></button>`;
   else{if(i.cs&&lv<5)btn+=`<button class="btn sm primary" data-act="gup" data-k="${k}" ${g>=cost?'':'disabled'}>طوّر 💎 <bdi>${cost}</bdi></button>`;btn+=on?`<button class="btn sm" data-act="ghide" data-k="${k}">إخفاء</button>`:`<button class="btn sm primary" data-act="gshow" data-k="${k}">أظهره</button>`}
@@ -1179,7 +1179,7 @@ function gTap(k,el){if(k==='tree')treePoke();else{let w=el.querySelector(':scope
   const box=$('#gpop');if(!box||GFRV)return;const st=treeStage();
   if(k==='tree'){const nx=TSK[st];box.innerHTML=`<span class="gtx"><b>${TSN[st]}</b><small>${nx?'باقي <bdi>'+(nx-LDN())+'</bdi> '+dWord(nx-LDN())+' وتصير «'+TSN[st+1]+'»':'وصلت لأعلى مرحلة'} · 🍃 <bdi>${counts().k}</bdi> كلمة تعرفها</small></span>`;document.querySelectorAll('.gitems button').forEach(b=>b.classList.remove('sel'));return}
   gInfo(k)}
-function gItems(){const D=S.deco||{},O=S.own||{};return `<div class="gitems">${GDECO().map(i=>{const own=!!O['deco.'+i.k],on=own&&!!D[i.k];return `<button data-act="gitem" data-k="${i.k}" class="${on?'on':own?'off':'lock'}" aria-label="${i.n}">${shopIco(i)}<small>${on?'✓':own?'مخفي':'💎 <bdi>'+i.c+'</bdi>'}</small></button>`}).join('')}</div>`}
+function gItems(){const D=S.deco||{},O=S.own||{};return `<div class="gitems">${GDECO().map(i=>{const own=!!O['deco.'+i.k],on=own&&!!D[i.k];return `<button data-act="gitem" data-k="${i.k}" class="${on?'on':own?'off':'lock'}" aria-label="${i.n}">${shopIco(i)}<small>${on?'✓':own?'مخفي':'💎 <bdi>'+gPc(i,i.c)+'</bdi>'}</small></button>`}).join('')}</div>`}
 function gItem(k){const D=S.deco||{},el=D[k]&&document.querySelector(`.tscene [data-k="${k}"]`);if(el)gTap(k,el);else gInfo(k)}
 function gBuy(k){const ix=SHOP.findIndex(i=>i.g==='deco'&&i.k===k);if(ix<0)return;const b=S.gems||0;shopBuy(ix);if((S.gems||0)!==b){S.gnew=k;S.deco=S.deco||{};S.deco[k]=1;save(true);treeOpen(k)}}
 function gShow(k){const D=S.deco=S.deco||{};D[k]=1;S.gnew=k;save(true);treeOpen(k)}
@@ -1285,11 +1285,11 @@ function chDraw(){const c=CH;if(!c||c.done)return;if(c.i>=c.q.length)return chEn
 const BOTL={e:['سهل',[.65,.75],[10,14],1],m:['متوسط',[.8,.88],[15,20],2],h:['صعب',[.92,.97],[23,29],3],x:['بطل',[.97,1],[28,35],5]};let BOTK='m';
 function botPick(){const L=chWords(50,!CHG).length,mx=CHT==='or'?10:CHT==='bz'?0:Math.max(1,Math.min(CHMAX(),L||10));if(mx)CHN=Math.max(1,Math.min(CHN,mx));
   openSheet('🎯 تحدّي المنافس',`<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="bottype" data-v="${k}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>
-  ${chSrc('botPick()')}<div class="lab">مستوى الصعوبة</div><div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(BOTL).map(k=>`<button data-act="botlv" data-v="${k}" aria-pressed="${BOTK===k}">${BOTL[k][0]}</button>`).join('')}</div>
+  ${chSrc('botPick()')}<div class="lab">مستوى الصعوبة</div><div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(BOTL).map(k=>`<button data-act="botlv" data-v="${k}" aria-pressed="${BOTK===k}">${BOTL[k][0]}${k==='x'&&!isPro()?' 🔒':''}</button>`).join('')}</div>
   <p class="hintp" style="text-align:center">${CHT==='bz'?'المنافس يكتب '+BOTL[BOTK][2][0]+'–'+BOTL[BOTK][2][1]+' كلمة في الدقيقة':'المنافس يصيب '+Math.round(BOTL[BOTK][1][0]*100)+'–'+Math.round(BOTL[BOTK][1][1]*100)+'٪ من الأسئلة'}</p>
   ${mx?`<p class="hintp">${CHT==='or'?'عدد الجمل':'عدد الكلمات'}</p><div style="text-align:center;font-size:36px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">`:''}
   <button class="btn primary block" data-act="botgo" style="margin-top:12px">ابدأ</button>`)}
-function botGo(){const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}CHL.bot={id:'bot',q,mine:1,toName:'المنافس',name:'المنافس'};chPlay('bot');CH.bot=BOTK}
+function botGo(){if(BOTK==='x'&&!isPro())BOTK='h';const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}CHL.bot={id:'bot',q,mine:1,toName:'المنافس',name:'المنافس'};chPlay('bot');CH.bot=BOTK}
 const BOTT={e:[4,6],m:[2.5,4],h:[1.3,2.1],x:[.9,1.6]};
 function botArm(c){c.bq=c.i;clearTimeout(c.bt);const T=BOTT[c.bot],q=c.q[c.i],k=c.t==='or'?1+String(q.e).split(' ').length*.25:c.t==='sp'?1.3:1;
   c.bt=setTimeout(()=>{if(CH!==c||c.done||c.lk||c.bq!==c.i||!$('#sbody'))return;const L=BOTL[c.bot];if(Math.random()<L[1][0]+Math.random()*(L[1][1]-L[1][0]))botHit(c);else{const e=$('#chbs');if(e){e.parentNode.classList.add('miss');setTimeout(()=>e.parentNode&&e.parentNode.classList.remove('miss'),700)}}},(T[0]+Math.random()*(T[1]-T[0]))*k*1000)}
@@ -1498,7 +1498,7 @@ function gAct(a,el){const FL={ordopen:'order',huntopen:'hunt',chhome:'fr',chpick
   case 'mboxopen':mboxOpen();return 1;case 'wbopen':paywall('عرض العودة: خصم ٤٠٪');return 1;
   case 'treeopen':treeOpen();return 1;case 'treepoke':treePoke();return 1;case 'fgarden':frGarden(el.dataset.u);return 1;case 'gwater':gWater(el.dataset.u);return 1;case 'gtap':gTap(el.dataset.k,el);return 1;case 'gitem':gItem(el.dataset.k);return 1;case 'gbuy':gBuy(el.dataset.k);return 1;case 'gshow':gShow(el.dataset.k);return 1;case 'gup':gUp(el.dataset.k);return 1;case 'ghide':gHide(el.dataset.k);return 1;case 'treeshare':treeShare();return 1;case 'treepick':treePick();return 1;
   case 'treeset':if(el.dataset.v!=='green'&&!isPro()){closeSheet();paywall('أنواع الأشجار الإضافية');return 1}S.tree=el.dataset.v;save(true);closeSheet();render();return 1;
-  case 'chhome':chHome();return 1;case 'chans':chAns(+el.dataset.k);return 1;case 'chpick':chPick(el.dataset.u);return 1;case 'chinvite':chInvite();return 1;case 'botpick':botPick();return 1;case 'bottype':CHT=el.dataset.v;botPick();return 1;case 'botlv':BOTK=el.dataset.v;botPick();return 1;case 'botgo':botGo();return 1;case 'chtype':CHT=el.dataset.v;chPick(el.dataset.u);return 1;case 'chsp':chSp();return 1;case 'chskip':chSkip();return 1;case 'chord':chOrd(+el.dataset.k);return 1;case 'chnext':chNx(CH);return 1;
+  case 'chhome':chHome();return 1;case 'chans':chAns(+el.dataset.k);return 1;case 'chpick':chPick(el.dataset.u);return 1;case 'chinvite':chInvite();return 1;case 'botpick':botPick();return 1;case 'bottype':CHT=el.dataset.v;botPick();return 1;case 'botlv':if(el.dataset.v==='x'&&!isPro()){paywall('مستوى «بطل» للمشتركين. جرّب «صعب» أو اشترك لتحدي البطل.');return 1}BOTK=el.dataset.v;botPick();return 1;case 'botgo':botGo();return 1;case 'chtype':CHT=el.dataset.v;chPick(el.dataset.u);return 1;case 'chsp':chSp();return 1;case 'chskip':chSkip();return 1;case 'chord':chOrd(+el.dataset.k);return 1;case 'chnext':chNx(CH);return 1;
   case 'chplay':chPlay(el.dataset.id);return 1;case 'chacc':{const id=el.dataset.id;if(!CHL[id]){const c=((S.inv||{}).c||[]).find(x=>x.id===id);if(c)CHL[id]=Object.assign({},c,{mine:0})}ACC.chAccept(id).then(()=>{invDrop(id);CHL[id].st='accepted';chPlay(id)}).catch(()=>FX.good(null,{msg:'تعذّر القبول'}));return 1}
   case 'chrej':invDrop(el.dataset.id);ACC.chDel(el.dataset.id).then(()=>V==='home'?render():chHome()).catch(()=>{});return 1;case 'fradd':frAdd($('#frin').value);return 1;
   case 'fropen':frOpen(el.dataset.u);return 1;case 'fracc':frAccept(el);return 1;case 'frrej':invDrop(el.dataset.id);ACC.frAnswer(el.dataset.id,'no').then(()=>V==='home'?render():chHome()).catch(()=>{});return 1;
@@ -5188,6 +5188,7 @@ function gemAdd(k,key){const r=GEMR[k];if(!r)return;S.gemGot=S.gemGot||{};if(key
   S.gems=(S.gems||0)+r[0];save(true);setTimeout(()=>FX.good(null,{msg:'💎 +'+r[0]+' '+(r[0]===1?'عملة':r[0]===2?'جوهرتان':'عملات')+': '+r[1]}),1800);const g=$('#gemc');if(g)g.innerHTML=gemChipIn()}
 const gemChipIn=()=>`💎 <bdi>${S.gems||0}</bdi>`;
 const gemChip=()=>`<button class="gemchip" id="gemc" data-act="shop" aria-label="عملاتك">${gemChipIn()}</button>`;
+const gPc=(i,c)=>/^(deco|sky|fruit)$/.test(i.g||'')&&isPro()?Math.ceil(c*.7):c;
 const SHOP=[
  {k:'xb',ic:'⚡',n:'نقاط مضاعفة',d:'١٥ دقيقة، مرتين باليوم',c:20},
  {k:'sh',ic:'🛡️',n:'درع السلسلة',d:'يحفظ سلسلتك لو غبت يوم',c:15},
@@ -5218,20 +5219,20 @@ function shopOn(i){const D=S.deco||{};return i.g==='fruit'?S.fruit===i.k:i.g==='
 function shopSheet(){const O=S.own||{},g=S.gems||0;
   const row=(i,ix)=>{let b;if(i.k==='xb'){const l=xbLeft();b=l?`<button class="btn sm" disabled>⚡ <bdi>${Math.ceil(l/6e4)}</bdi> د</button>`:`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c&&xbToday()<2?'':'disabled'}>💎 <bdi>${i.c}</bdi></button>`}
     else if(i.k==='sh')b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c&&(S.shields||0)<3?'':'disabled'}>💎 <bdi>${i.c}</bdi></button>`;
-    else if(i.cs){const l=+O[i.g+'.'+i.k]||0,nx=i.cs[l];b=(l?`<button class="btn sm ${shopOn(i)?'primary':''}" data-act="shopuse" data-i="${ix}">${shopOn(i)?'ظاهر':'أظهره'}</button>`:'')+(l<5?`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=nx?'':'disabled'}>${l?'طوّر ':''}💎 <bdi>${nx}</bdi></button>`:'')}
+    else if(i.cs){const l=+O[i.g+'.'+i.k]||0,nx=gPc(i,i.cs[l]);b=(l?`<button class="btn sm ${shopOn(i)?'primary':''}" data-act="shopuse" data-i="${ix}">${shopOn(i)?'ظاهر':'أظهره'}</button>`:'')+(l<5?`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=nx?'':'disabled'}>${l?'طوّر ':''}💎 <bdi>${nx}</bdi></button>`:'')}
     else if(O[i.g+'.'+i.k])b=`<button class="btn sm ${shopOn(i)?'primary':''}" data-act="shopuse" data-i="${ix}">${shopOn(i)?'مستخدم':'استخدمه'}</button>`;
     else if(i.win)b=`<small>🔒 فز بالدوري الماسي</small>`;
-    else b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c?'':'disabled'}>💎 <bdi>${i.c}</bdi></button>`;
+    else b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=gPc(i,i.c)?'':'disabled'}>💎 <bdi>${gPc(i,i.c)}</bdi></button>`;
     return `<div class="shopi"><span class="sic">${shopIco(i)}</span><span><b>${i.n}</b>${i.cs?`<small>${(+O[i.g+'.'+i.k]||0)?'المستوى '+(+O[i.g+'.'+i.k])+' من ٥':'٥ مستويات، كل مستوى يضيف أكثر'}</small>`:''}${i.d||i.k==='sh'?`<small>${i.d}${i.k==='sh'?' · عندك <bdi>'+(S.shields||0)+'</bdi>':''}</small>`:''}</span>${b}</div>`};
   const sec=(t,f)=>`<div class="lab">${t}</div>`+SHOP.map((i,ix)=>f(i)?row(i,ix):'').join('');
   openSheet('المتجر',`<div class="gemhero"><b><bdi>${g}</bdi></b><span>عملة معك</span></div>
-  ${sec('للتعلّم',i=>!i.g)}${sec('ثمار الشجرة',i=>i.g==='fruit')}${sec('حديقتك',i=>i.g==='deco')}${sec('السماء',i=>i.g==='sky')}${sec('إطار صورتك',i=>i.g==='frame')}<p class="hintp">أصدقاؤك يشوفون الإطار حول صورتك.</p>
+  ${sec('للتعلّم',i=>!i.g)}${sec('ثمار الشجرة',i=>i.g==='fruit')}${sec(isPro()?'حديقتك · خصم المشتركين ٣٠٪':'حديقتك',i=>i.g==='deco')}${sec('السماء',i=>i.g==='sky')}${sec('إطار صورتك',i=>i.g==='frame')}<p class="hintp">أصدقاؤك يشوفون الإطار حول صورتك.</p>
   <button class="btn block" data-act="gems" style="margin-top:10px">من وين أجمع العملات؟</button>`)}
-function shopBuy(ix){const i=SHOP[ix];if(!i||i.win)return;if(i.cs){S.own=S.own||{};const key=i.g+'.'+i.k,l=+S.own[key]||0;if(l>=5||(S.gems||0)<i.cs[l])return;S.gems-=i.cs[l];S.own[key]=l+1;shopUse(ix,1);save(true);FX.good(null,{msg:i.n+': المستوى '+(l+1)});return shopSheet()}if((S.gems||0)<i.c)return;
+function shopBuy(ix){const i=SHOP[ix];if(!i||i.win)return;if(i.cs){S.own=S.own||{};const key=i.g+'.'+i.k,l=+S.own[key]||0;if(l>=5||(S.gems||0)<gPc(i,i.cs[l]))return;S.gems-=gPc(i,i.cs[l]);S.own[key]=l+1;shopUse(ix,1);save(true);FX.good(null,{msg:i.n+': المستوى '+(l+1)});return shopSheet()}if((S.gems||0)<gPc(i,i.c))return;
   if(i.k==='xb'){if(xbLeft()||xbToday()>=2)return;S.xb=Date.now()+15*6e4;S.xbd={d:dayKey(),n:xbToday()+1}}
   else if(i.k==='sh'){if((S.shields||0)>=3)return;S.shields=(S.shields||0)+1}
   else{S.own=S.own||{};if(S.own[i.g+'.'+i.k])return;S.own[i.g+'.'+i.k]=1}
-  S.gems-=i.c;if(i.g)shopUse(ix,1);save(true);FX.good(null,{msg:i.ic+' '+i.n});shopSheet()}
+  S.gems-=gPc(i,i.c);if(i.g)shopUse(ix,1);save(true);FX.good(null,{msg:i.ic+' '+i.n});shopSheet()}
 function shopUse(ix,on){const i=SHOP[ix],D=S.deco=S.deco||{};const t=on||!shopOn(i);
   if(i.g==='fruit')S.fruit=t?i.k:'';else if(i.g==='frame'){S.frame=t?i.k:'';localStorage.removeItem('lf.pub');if(ACC.user)ACC.pubSet()}else if(i.g==='sky')D.sky=t?i.k:'';else D[i.k]=t?1:0;
   save(true);if(!on)shopSheet()}
