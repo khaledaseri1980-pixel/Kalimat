@@ -5916,7 +5916,7 @@ function xpHow(){const it=[['✍️','جملة تكتبها',2],['📘','درس 
 function xpHTML(){const x=xpLevel(xpTotal());
   return `<section class="card2 sec"><h3>⭐ مستوى الخبرة</h3>
    <div class="xprow"><span class="xpn"><bdi>${x.n}</bdi></span><div style="flex:1"><b>${x.title}</b><div class="xpb big"><i style="width:${x.p*100}%"></i></div><p class="hintp"><bdi>${x.xp-x.lo}</bdi> من <bdi>${x.hi-x.lo}</bdi> نقطة للمستوى التالي · المجموع <bdi>${x.xp}</bdi></p></div></div>
-   <details class="tv" open><summary>مستويات الخبرة</summary>${xpRanks(x)}</details>
+   <details class="tv"><summary>مستويات الخبرة</summary>${xpRanks(x)}</details>
    <details class="tv"><summary>كيف أجمع النقاط؟</summary>${xpHow()}</details></section>`}
 function xpRanks(x){return `<ul class="xpranks">${XPT.map((t,i)=>{const cur=x.n-1===i||(i===XPT.length-1&&x.n>XPT.length),done=x.n-1>i&&!cur;
   return `<li class="${cur?'cur':done?'done':''}"><span class="ri">${XPI[i]}</span><span class="rt"><b>${t}</b><small>المستوى <bdi>${i+1}</bdi>${i===XPT.length-1?' فما فوق':''} · من <bdi>${xpNeed(i)}</bdi> نقطة</small></span><em>${cur?'أنت هنا':done?'✓':'🔒'}</em></li>`}).join('')}</ul>`}
