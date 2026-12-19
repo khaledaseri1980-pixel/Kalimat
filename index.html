@@ -5143,11 +5143,11 @@ function xpTotal(){
   return sum('sents')*2+sum('sorted')+sum('quiz')+sum('ex')*2+sum('pron')*2+sum('blitz')*5+sum('conf')*5
     +Object.keys(S.done).length*20+Object.keys(S.weekly||{}).length*100+Object.keys(S.badges||{}).length*25;
 }
-const xpNeed=n=>50*n*(n+1);/* xp needed to reach level n+1 */
+const xpNeed=n=>n<=0?0:Math.round(150*Math.pow(n,2.2)/50)*50;/* xp needed to reach level n+1 */
 function xpLevel(xp){let n=0;while(xp>=xpNeed(n+1))n++;const lo=xpNeed(n),hi=xpNeed(n+1);return{n:n+1,title:XPT[Math.min(n,XPT.length-1)],xp,lo,hi,p:(xp-lo)/(hi-lo)}}
 function checkXP(){
   const L1=xpLevel(xpTotal());
-  if(S.lvl===undefined){S.lvl=L1.n;return}
+  if(S.lvl===undefined||L1.n<S.lvl){S.lvl=L1.n;return}
   if(L1.n>S.lvl){S.lvl=L1.n;setTimeout(()=>FX.good(null,{big:true,msg:'⭐ وصلت إلى المستوى '+L1.n+': '+L1.title}),2600)}
 }
 function xpChip(){const x=xpLevel(xpTotal());return `<button class="xpchip" data-act="nav" data-v="stats" aria-label="مستوى الخبرة ${x.n}"><b>⭐ <bdi>${x.n}</bdi></b><span>${x.title}</span><i class="xpb"><i style="width:${x.p*100}%"></i></i></button>`}
