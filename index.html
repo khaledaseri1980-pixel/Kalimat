@@ -3986,7 +3986,7 @@ function lessonsListHTML(){
     if(!items.length&&(k==='other'||LF==='all'))return '';
     const op=!!openTp[k],dn=items.filter(([l])=>S.done[l.id]).length;
     return `<section class="sec" style="margin-top:14px"><button class="lvh" data-act="tptoggle" data-v="${k}" aria-expanded="${op}"><span>${ic} ${t} <bdi>(${LF==='all'?dn+'/':''}${items.length})</bdi></span><i aria-hidden="true">${op?'▴':'▾'}</i></button>${op?(items.length?`<div class="lessons" style="margin-top:10px">${items.map(([l,i])=>lessonRow(l,i)).join('')}</div>`:empty):''}</section>`}).join('');
-  const LV=[['A1','مبتدئ','#16a34a'],['A2','أساسي','#0891b2'],['B1','متوسط','#2563eb'],['B2','فوق المتوسط','#7c3aed'],['C1','متقدم','#db2777']];
+  const LV=[['A1','أساسي','#16a34a'],['A2','مبتدئ','#0891b2'],['B1','متوسط','#2563eb'],['B2','فوق المتوسط','#7c3aed'],['C1','متقدم','#db2777']];
   const secs=LV.map(([k,t,c])=>{
     const items=all.filter(([l])=>l.lv.replace('+','')===k),op=LF!=='all'?items.length>0:!!openLv[k],tot=LESSONS.filter(l=>l.lv.replace('+','')===k),dn=tot.filter(l=>S.done[l.id]).length,pc=tot.length?Math.round(dn*100/tot.length):0,me=S.placed&&S.placed.lv===k;
     if(LF!=='all'&&!items.length)return '';
@@ -4074,7 +4074,7 @@ function rPlace(m){
   if(P.done){
     if(!P.saved){P.saved=true;P.res=placeLevel();S.placed={lv:P.res.lv,t:Date.now(),sk:P.res.sk,vs:P.res.vs};LVO.forEach(k=>openLv[k]=k===P.res.lv);save()}
     const r=P.res,li=firstAtLevel(r.lv),l=LESSONS[li],ix=LVO.indexOf(r.lv);
-    const desc={A1:'مبتدئ: تفهم وتستخدم عبارات يومية مألوفة وجملًا بسيطة جدًا.',A2:'أساسي: تتواصل في مواقف يومية بسيطة وتصف محيطك وحاجاتك.',B1:'متوسط: تفهم الأفكار الرئيسية في المواضيع المألوفة وتعبّر عن آرائك.',B2:'فوق المتوسط: تفهم نصوصًا معقّدة وتتحدث بطلاقة وعفوية معقولة.',C1:'متقدم: تفهم نصوصًا طويلة وصعبة وتعبّر بمرونة ودقة.'}[r.lv];
+    const desc={A1:'أساسي: تفهم وتستخدم عبارات يومية مألوفة وجملًا بسيطة جدًا.',A2:'مبتدئ: تتواصل في مواقف يومية بسيطة وتصف محيطك وحاجاتك.',B1:'متوسط: تفهم الأفكار الرئيسية في المواضيع المألوفة وتعبّر عن آرائك.',B2:'فوق المتوسط: تفهم نصوصًا معقّدة وتتحدث بطلاقة وعفوية معقولة.',C1:'متقدم: تفهم نصوصًا طويلة وصعبة وتعبّر بمرونة ودقة.'}[r.lv];
     const skl=(t,ic,v)=>`<div class="pskill"><span>${ic} ${t}</span><i class="lvb"><b style="width:${(v+1)/5*100}%"></b></i><bdi>${LVO[Math.round(v)]}</bdi></div>`;
     m.innerHTML=`${head}${band(1)}<section class="res pres"><p class="hintp" style="margin:0">مستواك في الإنجليزية</p><div class="pbig"><span class="cef c${ix+1}">${r.lv}</span></div><p>${desc}</p>
      <div class="pscale">${LVO.map((k,i)=>`<span class="${i<=ix?'on':''} c${i+1}">${k}</span>`).join('')}</div>
