@@ -1224,23 +1224,54 @@ async function chHome(){if(chNeedLogin())return;const F=S.friends||[];
     const row=(c,mine)=>{const me=mine?c.s1:c.s2,ot=mine?c.s2:c.s1,who=mine?c.toName:c.name;
       let st=c.st==='pending'?(mine?'⏳ بانتظار قبول '+esc(who):'📩 دعوة من '+esc(who)):me<0?'جاهز، ابدأ!':ot<0?'⏳ بانتظار '+esc(who):(me>ot?'🏆 فزت':me===ot?'🤝 تعادل':'💪 خسرت')+` <bdi>${me}</bdi>–<bdi>${ot}</bdi>`;
       const btn=c.st==='pending'?(mine?'':`<button class="btn primary" data-act="chacc" data-id="${c.id}">قبول</button> <button class="btn" data-act="chrej" data-id="${c.id}">رفض</button>`):me<0?`<button class="btn primary" data-act="chplay" data-id="${c.id}">ابدأ</button>`:'';
-      return `<div class="dashrow"><span>⚔️ ${esc(who)} · <bdi>${c.n}</bdi> كلمات<br><small>${st}</small></span><span>${btn}</span></div>`};
+      return `<div class="dashrow"><span>⚔️ ${esc(who)} · ${CHTN[chType(c.q)][0]}${chType(c.q)==='bz'?'':' · <bdi>'+c.n+'</bdi> '+CHTN[chType(c.q)][1]}<br><small>${st}</small></span><span>${btn}</span></div>`};
     const all=I.map(c=>[c,0]).concat(O.map(c=>[c,1])).sort((a,b)=>b[0].t-a[0].t).slice(0,15);CHL=Object.fromEntries(all.map(([c,m])=>[c.id,Object.assign(c,{mine:m})]));
     el.innerHTML=all.length?'<div class="lab">التحديات</div>'+all.map(([c,m])=>row(c,m)).join(''):''}catch(e){const el=$('#chinv');if(el)el.innerHTML='<p class="hintp">تعذّر تحميل الدعوات.</p>'}}
 let CHL={};
-function chPick(uid){CHF=(S.friends||[]).find(f=>f.uid===uid);const L=Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w]).length,mx=Math.min(CHMAX(),L);
-  if(mx<1){openSheet('⚔️ تحدٍّ','<p class="hintp">لا توجد كلمات في «أتعلمها» بعد.</p>');return}CHN=Math.min(CHN,mx);
-  openSheet('⚔️ تحدَّ '+CHF.name,`<p class="hintp">عدد الكلمات من «أتعلمها» (حتى <bdi>${mx}</bdi>${isPro()?'':' · Premium حتى ٥٠'})</p>
-  <div style="text-align:center;font-size:42px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">
+const CHTN={mc:['المعاني','كلمات'],sp:['الإملاء','كلمات'],bz:['الدقيقة','دقيقة'],or:['ترتيب الجمل','جمل']};let CHT='mc';
+const chType=q=>(q&&q[0]&&q[0].k)||'mc';
+function chMake(t,n){if(t==='mc')return chBuild(n);
+  if(t==='sp')return chWords(n).map(w=>({k:'sp',w,m:DICT[w][0]}));
+  if(t==='bz'){const L=chWords(40),A=gShuf(blitzPool().filter(w=>!L.includes(w)));return L.concat(A).slice(0,40).map(w=>({k:'bz',w,m:DICT[w][0]}))}
+  return gShuf(gSents().filter(x=>{const k=x.en.split(' ').length;return k>=3&&k<=10})).slice(0,n).map(x=>({k:'or',e:x.en,a:x.ar}))}
+function chPick(uid){CHF=(S.friends||[]).find(f=>f.uid===uid);const L=Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w]).length;
+  const mx=CHT==='or'?10:CHT==='bz'?0:Math.min(CHMAX(),L);
+  if((CHT==='mc'||CHT==='sp')&&mx<1){openSheet('⚔️ تحدَّ '+CHF.name,`${chTabs()}<p class="hintp">لا توجد كلمات في «أتعلمها» بعد. جرّب تحدي الدقيقة أو ترتيب الجمل.</p>`);return}
+  if(mx)CHN=Math.max(1,Math.min(CHN,mx));
+  const desc={mc:'كلمة إنجليزية وتختار معناها من ٤ خيارات',sp:'يظهر المعنى بالعربي وتكتب الكلمة بالإنجليزي',bz:'دقيقة واحدة: أكثر عدد كلمات صحيحة يفوز',or:'نفس الجمل لكما، رتّب كلماتها بدون أخطاء'}[CHT];
+  openSheet('⚔️ تحدَّ '+CHF.name,`${chTabs()}<p class="hintp" style="text-align:center">${desc}</p>
+  ${mx?`<p class="hintp">${CHT==='or'?'عدد الجمل (حتى ١٠)':'عدد الكلمات من «أتعلمها» (حتى <bdi>'+mx+'</bdi>'+(isPro()?'':' · Premium حتى ٥٠')+')'}</p>
+  <div style="text-align:center;font-size:42px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">`:''}
   <button class="btn primary block" data-act="chinvite" style="margin-top:12px">📩 أرسل الدعوة</button>`)}
-async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}try{const q=chBuild(CHN);await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length});FX.good(null,{msg:'أُرسلت الدعوة إلى '+CHF.name});chHome()}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
-function chPlay(id){const c=CHL[id];CH={id,q:c.q,i:0,s:0,mine:c.mine,by:c.mine?c.toName:c.name};openSheet('⚔️ تحدٍّ مع '+CH.by,'');chDraw()}
-function chDraw(){const c=CH;if(c.i>=c.q.length)return chEnd();const q=c.q[c.i];
-  $('#sbody').innerHTML=`<p class="hintp">سؤال <bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></p><h2 dir="ltr" style="text-align:center;font-family:var(--en)">${esc(q.w)}</h2>
-  <div class="tmodes">${q.c.map((t,k)=>`<button class="tmode" data-act="chans" data-k="${k}"><span class="tm-t"><b>${esc(t)}</b></span></button>`).join('')}</div>`}
+function chTabs(){return `<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="chtype" data-v="${k}" data-u="${CHF.uid}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>`}
+async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}try{const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length});FX.good(null,{msg:'أُرسلت الدعوة إلى '+CHF.name});chHome()}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
+function chPlay(id){const c=CHL[id],t=chType(c.q);CH={id,q:c.q,t,i:0,s:0,mine:c.mine,by:c.mine?c.toName:c.name};openSheet('⚔️ '+CHTN[t][0]+' مع '+CH.by,'');
+  if(t==='bz'){CH.end=Date.now()+60000;clearInterval(CH.tm);CH.tm=setInterval(()=>{const b=$('#chtime');if(!b||!CH){clearInterval(CH&&CH.tm);return}const l=Math.max(0,Math.ceil((CH.end-Date.now())/1000));b.textContent=l;if(!l){clearInterval(CH.tm);chEnd()}},250)}
+  if(t==='or')CH.o=null;chDraw()}
+function chDraw(){const c=CH;if(!c||c.done)return;if(c.i>=c.q.length)return chEnd();const q=c.q[c.i],B=$('#sbody');if(!B)return;
+  const top=c.t==='bz'?`<div class="bhead"><span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span><span class="bscore">✓ <b>${c.s}</b></span></div>`:`<p class="hintp">${c.t==='or'?'جملة':'سؤال'} <bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></p>`;
+  if(c.t==='mc'){B.innerHTML=`${top}<h2 dir="ltr" style="text-align:center;font-family:var(--en)">${esc(q.w)}</h2>
+  <div class="tmodes">${q.c.map((t,k)=>`<button class="tmode" data-act="chans" data-k="${k}"><span class="tm-t"><b>${esc(t)}</b></span></button>`).join('')}</div>`;return}
+  if(c.t==='sp'||c.t==='bz'){const w=String(q.w);B.innerHTML=`${top}<div class="bmean">${esc(q.m)}</div><div class="bhint" id="chh" dir="ltr">${w[0]} ${'_ '.repeat(w.length-1).trim()}</div>
+   <input id="chin" class="qin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة">
+   ${c.t==='sp'?'<button class="btn primary block" data-act="chsp" style="margin-top:10px">تحقق</button>':'<button class="btn block" data-act="chskip" style="margin-top:10px">تخطَّ</button>'}`;
+   const i=$('#chin');setTimeout(()=>{try{i.focus()}catch(e){}},50);
+   i.addEventListener('input',()=>{const v=i.value.trim().toLowerCase();if(c.t==='bz'&&v===w){c.s++;FX.sound&&FX.sound('ok');c.i++;chDraw();return}
+     const full=v.length>=w.length;i.classList.toggle('bad',!!v&&(full||!w.startsWith(v)));if(c.t==='bz')$('#chh').innerHTML=full?[...v].map((x,k)=>`<span class="${x===w[k]?'bok':'bx'}">${esc(x)}</span>`).join(' '):esc(w[0]+' '+'_ '.repeat(w.length-1).trim())});
+   i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();c.t==='sp'?chSp():chSkip()}});return}
+  if(!c.o){const T=String(q.e).split(' ');let sh=gShuf(T.map((t,i)=>({t,i})));if(sh.length>1&&sh.every((x,i)=>x.i===i))sh=sh.reverse();c.o={T,sh,got:[],err:0}}const o=c.o,fin=o.got.length===o.T.length;
+  B.innerHTML=`${top}<p class="hintp">${esc(q.a||'')}</p><div class="gline" dir="ltr">${o.got.map(i=>`<span class="gw ok">${esc(o.T[i])}</span>`).join(' ')||'<span class="gph">اضغط الكلمات بالترتيب…</span>'}</div>
+  <div class="gpool" dir="ltr">${o.sh.map((x,k)=>o.got.includes(x.i)?'':`<button class="gw" data-act="chord" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>
+  ${fin?`<div class="note">${o.err?'رتّبتها بأخطاء ('+o.err+')':'✅ بدون أخطاء'}</div><button class="btn primary block" data-act="chnext">${c.i+1>=c.q.length?'النتيجة':'التالي ←'}</button>`:''}`}
+function chSp(){const c=CH,q=c.q[c.i],i=$('#chin');if(!i)return;const v=i.value.trim().toLowerCase();if(!v)return;
+  if(v===q.w){c.s++;FX.good(null,{msg:'صح'})}else{FX.bad&&FX.bad();FX.good(null,{msg:'الصحيح: '+q.w})}c.i++;setTimeout(chDraw,v===q.w?250:900)}
+function chSkip(){const c=CH;if(!c||c.t!=='bz')return;c.i++;chDraw()}
+function chOrd(k){const o=CH&&CH.o;if(!o)return;const x=o.sh[k],need=o.got.length;if(!x||o.got.includes(x.i))return;
+  if(o.T[x.i]===o.T[need]){o.got.push(need);if(o.got.length===o.T.length&&!o.err)CH.s++}else{o.err++;FX.bad&&FX.bad()}chDraw()}
+function chNextOrd(){CH.i++;CH.o=null;chDraw()}
 function chAns(k){const c=CH,q=c.q[c.i];if(k===q.a){c.s++;FX.good(null,{msg:'صح'})}else FX.bad&&FX.bad();c.i++;setTimeout(chDraw,250)}
-async function chEnd(){const c=CH;$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
-  $('#sbody').innerHTML=`<div class="note">نتيجتك: <b><bdi>${c.s}</bdi>/<bdi>${c.q.length}</bdi></b><br>ستظهر المقارنة عندما ينهي ${esc(c.by)} التحدي.</div><button class="btn primary block" data-act="chhome">رجوع للتحديات</button>`}catch(e){$('#sbody').innerHTML='<p class="hintp">تعذّر الحفظ.</p>'}}
+async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
+  $('#sbody').innerHTML=`<div class="note">نتيجتك: <b><bdi>${c.s}</bdi>${c.t==='bz'?' كلمة في دقيقة':'/<bdi>'+c.q.length+'</bdi>'}</b><br>ستظهر المقارنة عندما ينهي ${esc(c.by)} التحدي.</div><button class="btn primary block" data-act="chhome">رجوع للتحديات</button>`}catch(e){$('#sbody').innerHTML='<p class="hintp">تعذّر الحفظ.</p>'}}
 const UNRE=/^[a-z0-9_]{3,20}$/;
 async function unSet(){const u=($('#unin').value||'').trim().toLowerCase().replace(/^@/,'');if(!UNRE.test(u)){FX.good(null,{msg:'اسم غير صالح'});return}
   try{const ok=await ACC.unameSet(u);if(!ok){FX.good(null,{msg:'الاسم محجوز، اختر غيره'});return}S.uname=u;save(true);localStorage.removeItem('lf.pub');ACC.pubSet();FX.good(null,{msg:'تم حفظ @'+u});chHome()}catch(e){FX.good(null,{msg:'تعذّر الحفظ'})}}
@@ -1426,7 +1457,7 @@ function gAct(a,el){const FL={ordopen:'order',huntopen:'hunt',chhome:'fr',chpick
   case 'mboxopen':mboxOpen();return 1;case 'wbopen':paywall('عرض العودة: خصم ٤٠٪');return 1;
   case 'treeopen':treeOpen();return 1;case 'treepoke':treePoke();return 1;case 'fgarden':frGarden(el.dataset.u);return 1;case 'gwater':gWater(el.dataset.u);return 1;case 'gtap':gTap(el.dataset.k,el);return 1;case 'gitem':gItem(el.dataset.k);return 1;case 'gbuy':gBuy(el.dataset.k);return 1;case 'gshow':gShow(el.dataset.k);return 1;case 'gup':gUp(el.dataset.k);return 1;case 'ghide':gHide(el.dataset.k);return 1;case 'treeshare':treeShare();return 1;case 'treepick':treePick();return 1;
   case 'treeset':if(el.dataset.v!=='green'&&!isPro()){closeSheet();paywall('أنواع الأشجار الإضافية');return 1}S.tree=el.dataset.v;save(true);closeSheet();render();return 1;
-  case 'chhome':chHome();return 1;case 'chans':chAns(+el.dataset.k);return 1;case 'chpick':chPick(el.dataset.u);return 1;case 'chinvite':chInvite();return 1;
+  case 'chhome':chHome();return 1;case 'chans':chAns(+el.dataset.k);return 1;case 'chpick':chPick(el.dataset.u);return 1;case 'chinvite':chInvite();return 1;case 'chtype':CHT=el.dataset.v;chPick(el.dataset.u);return 1;case 'chsp':chSp();return 1;case 'chskip':chSkip();return 1;case 'chord':chOrd(+el.dataset.k);return 1;case 'chnext':chNextOrd();return 1;
   case 'chplay':chPlay(el.dataset.id);return 1;case 'chacc':{const id=el.dataset.id;if(!CHL[id]){const c=((S.inv||{}).c||[]).find(x=>x.id===id);if(c)CHL[id]=Object.assign({},c,{mine:0})}ACC.chAccept(id).then(()=>{invDrop(id);CHL[id].st='accepted';chPlay(id)}).catch(()=>FX.good(null,{msg:'تعذّر القبول'}));return 1}
   case 'chrej':invDrop(el.dataset.id);ACC.chDel(el.dataset.id).then(()=>V==='home'?render():chHome()).catch(()=>{});return 1;case 'fradd':frAdd($('#frin').value);return 1;
   case 'fropen':frOpen(el.dataset.u);return 1;case 'fracc':frAccept(el);return 1;case 'frrej':invDrop(el.dataset.id);ACC.frAnswer(el.dataset.id,'no').then(()=>V==='home'?render():chHome()).catch(()=>{});return 1;
