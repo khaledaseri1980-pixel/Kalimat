@@ -3111,7 +3111,7 @@ function checkBadges(silent){
   if(!S.badges)S.badges={};
   const f=badgeFacts(),fresh=BADGES.filter(b=>!S.badges[b[0]]&&b[4](f));
   if(!fresh.length)return;
-  fresh.forEach(b=>S.badges[b[0]]=Date.now());save(true);
+  fresh.forEach(b=>{S.badges[b[0]]=Date.now();if(typeof gemAdd==='function')gemAdd('badge','b_'+b[0])});save(true);
   if(!silent)setTimeout(()=>{FX.good(null,{big:true,msg:'🏅 إنجاز جديد: '+fresh[0][2]+(fresh.length>1?' (+'+(fresh.length-1)+')':'')})},2300);
 }
 function badgesHTML(){
@@ -3354,7 +3354,7 @@ function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<di
 /* ===================== free plan, Premium and gems ===================== */
 const FREE={lessons:3,groups:2,gemCost:10};
 const isPro=()=>!!S.pro;
-const GEMR={lesson:[2,'درس تنهيه بدقة ٩٥٪ أو أكثر (أول مرة)'],goal:[1,'تحقيق هدفك اليومي'],streak:[5,'كل ٧ أيام متتالية'],quiz:[1,'اختبار كامل الدرجة من ١٠ أسئلة أو أكثر (مرة يوميًا)'],exam:[10,'اجتياز الاختبار النهائي لمستوى']};
+const GEMR={lesson:[2,'درس تنهيه بدقة ٩٥٪ أو أكثر (أول مرة)'],goal:[1,'تحقيق هدفك اليومي'],streak:[5,'كل ٧ أيام متتالية'],quiz:[1,'اختبار كامل الدرجة من ١٠ أسئلة أو أكثر (مرة يوميًا)'],exam:[10,'اجتياز الاختبار النهائي لمستوى'],badge:[3,'فتح وسام جديد'],win1:[15,'المركز الأول في التحدي الأسبوعي'],win2:[10,'المركز الثاني في التحدي الأسبوعي'],win3:[5,'المركز الثالث في التحدي الأسبوعي']};
 function gemAdd(k,key){const r=GEMR[k];if(!r)return;S.gemGot=S.gemGot||{};if(key){if(S.gemGot[key])return;S.gemGot[key]=1}
   S.gems=(S.gems||0)+r[0];save(true);setTimeout(()=>FX.good(null,{msg:'💎 +'+r[0]+' '+(r[0]===1?'جوهرة':r[0]===2?'جوهرتان':'جواهر')+': '+r[1]}),1800);const g=$('#gemc');if(g)g.innerHTML=gemChipIn()}
 const gemChipIn=()=>`💎 <bdi>${S.gems||0}</bdi>`;
@@ -5084,8 +5084,12 @@ function rLb(m){
    <details class="tv lbhow"><summary>كيف أجمع النقاط؟</summary>${xpHow()}</details>
    <div style="text-align:center;margin:8px 0 24px"><button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div>`;
 }
+/* weekly prize: once per week, read last week's top 3 (3 docs) */
+function lbPrize(){const p=new Date(weekStart());p.setDate(p.getDate()-7);const pk=dayKey(p);S.gemGot=S.gemGot||{};
+  if(!ACC.user||S.lbChk===pk||!(S.lbSent&&S.lbSent.w))return;S.lbChk=pk;save(true);
+  ACC.lbTopW(pk,3).then(ids=>{const r=ids.indexOf(ACC.user.uid);if(r>=0)gemAdd('win'+(r+1),'w_'+pk)}).catch(()=>{S.lbChk=0})}
 async function lbRefresh(){
-  if(!ACC.user||!S.lbOn)return;
+  if(!ACC.user||!S.lbOn)return;lbPrize();
   const wk=weekKey(),xp=weekXP(),c=lbRefresh.c;
   if(!lbRefresh.force&&c&&c.wk===wk&&c.xp===xp&&Date.now()-c.t<6e5&&!c.err){LB={rows:c.rows};}
   else try{const sent=S.lbSent||{};if(sent.w!==wk||sent.xp!==xp){await ACC.lbSubmit(xp);S.lbSent={w:wk,xp};save(true)}
@@ -5506,6 +5510,7 @@ const ACC=(()=>{
   setInterval(()=>{if(doc&&!busy&&document.visibilityState==='visible'&&V!=='lesson'&&V!=='quiz')pull()},60000);
   addEventListener('pagehide',()=>{if(doc&&pushT){clearTimeout(pushT);push()}});
   async function lbSubmit(xp){if(!fb||!user)return;const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20);await fb.firestore().doc('leaderboard/'+weekKey()+'/users/'+user.uid).set({name:n,xp,t:Date.now()})}
+  async function lbTopW(wk,n){const q=await fb.firestore().collection('leaderboard/'+wk+'/users').orderBy('xp','desc').limit(n).get();return q.docs.map(d=>d.id)}
   async function lbTop(){const q=await fb.firestore().collection('leaderboard/'+weekKey()+'/users').orderBy('xp','desc').limit(15).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   async function lbLeave(){try{if(fb&&user)await fb.firestore().doc('leaderboard/'+weekKey()+'/users/'+user.uid).delete()}catch(e){}}
   async function stats(){const a=await fb.firestore().doc('stats/all').get(),A=a.exists?a.data():{},d=[];
@@ -5522,7 +5527,7 @@ const ACC=(()=>{
   async function delData(){if(!fb||!user)return;const id=user.uid,f=FS();clearTimeout(pushT);pushT=0;doc=null;
     const ts=await f.collection('tickets').where('uid','==',id).get().catch(()=>null);
     await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('leaderboard/'+weekKey()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us')}
-  return{tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
+  return{lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
 /* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */
