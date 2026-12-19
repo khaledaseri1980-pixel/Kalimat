@@ -5124,9 +5124,9 @@ const GPRE=[['✈️ السفر',['travel','trip','fly','flight','passport','air
  ['💼 العمل',['job','work','office','manager','meeting','salary','career','colleague','interview','company','project','deadline','employee','boss']],
  ['🏠 المنزل',['house','kitchen','bedroom','bathroom','sofa','table','chair','door','window','garden','pillow','mattress','drawer','balcony']]];
 const grpGet=id=>(S.groups||[]).find(g=>g.id===id);
-function grpNew(n,ws){n=(n||'').trim().slice(0,30);if(!n){FX.warn('اكتب اسم المجموعة');return null}if(!isPro()&&gday().n>=FREE.groups){paywall('أنشأت مجموعتين اليوم، وهو الحد المجاني. تقدر تنشئ مجموعات جديدة غدًا، أو بلا حد مع Premium.');return null}S.groups=S.groups||[];
+function grpNew(n,ws){n=(n||'').trim().slice(0,30);if(!n){FX.warn('اكتب اسم المجموعة');return null}{const L=isPro()?FREE.proGroups:FREE.groups;if(gweek().n>=L){if(isPro())FX.warn('وصلت حد ٢٠ مجموعة هذا الأسبوع. تقدر تنشئ مجموعات جديدة الأسبوع الجاي.');else paywall('أنشأت ٥ مجموعات هذا الأسبوع، وهو الحد المجاني. تقدر تنشئ مجموعات جديدة الأسبوع الجاي، أو ٢٠ مجموعة أسبوعيًا مع Premium.');return null}}S.groups=S.groups||[];
  if(S.groups.some(g=>g.n===n)){FX.warn('عندك مجموعة بهذا الاسم');return null}
- const g={id:Date.now().toString(36),n,w:(ws||[]).filter(w=>DICT[w])};S.groups.push(g);if(!isPro())gday().n++;save();return g}
+ const g={id:Date.now().toString(36),n,w:(ws||[]).filter(w=>DICT[w])};S.groups.push(g);gweek().n++;save();return g}
 function grpAddWords(g,txt){const ws=String(txt).toLowerCase().split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean);let ok=0;const bad=[];
  ws.forEach(w=>{if(!DICT[w]){const l=lemma(w);if(DICT[l])w=l;else if(DICT[w.replace(/e?s$/,'')])w=w.replace(/e?s$/,'');else if(DICT[w.replace(/s$/,'')])w=w.replace(/s$/,'')}if(!DICT[w]){bad.push(w);return}if(!g.w.includes(w)){g.w.push(w);S.gAt=S.gAt||{};S.gAt[w]=S.gAt[w]||Date.now();ok++}});
  if(ok)save();if(bad.length)FX.warn('ليست في القاموس: '+bad.join(', '));else if(ok)FX.good(null,{msg:'أضفت '+ok+(ok===1?' كلمة':' كلمات')});}
@@ -5146,7 +5146,7 @@ function grpTab(){
 function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<div><div class="lab">المجموعات</div><div class="sortchips">${G.map(g=>`<button data-act="gtog" data-v="${g.id}" data-w="${esc(w)}" aria-pressed="${g.w.includes(w)}">${g.w.includes(w)?'✓ ':''}${esc(g.n)}</button>`).join('')}</div></div>`}
 
 
-const FREE={lessons:3,groups:2,gemCost:15};
+const FREE={lessons:3,groups:5,proGroups:20,gemCost:15};
 const ADMIN='khaled.aseri1980@gmail.com';
 const isAdm=()=>!!(ACC.user&&ACC.user.email===ADMIN&&ACC.user.emailVerified);
 /* daily missions: 3 a day picked by date; 1 gem each, +2 for all three */
@@ -5262,12 +5262,13 @@ function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost,dn=dueWords
     <button class="btn" data-act="limfc">🃏 البطاقات والاختبارات</button>
     <button class="btn" data-act="paywall">⭐ Lafzo Premium: دروس بلا حد</button></div>
    ${ok?'':`<p class="hintp" style="margin-top:10px">تحتاج <bdi>${FREE.gemCost-g}</bdi> عملات أخرى. <button class="linkb" data-act="gems">كيف أجمعها؟</button></p>`}`)}
+function gweek(){const w=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5+3)/7|0;if(!S.gweek||S.gweek.w!==w)S.gweek={w,n:0};return S.gweek}
 function gday(){const d=dayKey();if(!S.gday||S.gday.d!==d)S.gday={d,n:0};return S.gday}
 /* paywall: payment is not connected yet */
 const PLANS={one:[['m',21,'شهريًا',''],['q',59,'٣ أشهر','وفّر ٦٪'],['y',229,'سنويًا','وفّر ٩٪']],fam:[['m',49,'شهريًا',''],['q',129,'٣ أشهر','وفّر ١٢٪'],['y',399,'سنويًا','وفّر ٣٢٪']]};let PLSEL='y',PLFAM='one';
 const plPrice=p=>offerOn()?Math.round(p*0.7):p;
 const plBtn=()=>{const p=PLANS[PLFAM].find(x=>x[0]===PLSEL);return 'اشترك الآن · '+plPrice(p[1])+' ريال '+p[2]};
-const CMP=[['الدروس يوميًا','٣','بلا حد'],['القاموس','A1–A2','كاملًا + كلمات أخرى'],['المجموعات يوميًا','٢','بلا حد'],['دروع السلسلة','بالعملات','٢ كل شهر'],['شارة ⭐ في التحدي','—','✓'],['الدروس الجديدة','✓','✓']];
+const CMP=[['الدروس يوميًا','٣','بلا حد'],['القاموس','A1–A2','كاملًا'],['مجموعات الكلمات أسبوعيًا','٥','٢٠'],['تمارين الجمل يوميًا','محدودة','بلا حد'],['مراجعة أخطاء الجمل','—','✓'],['دروع السلسلة','بالعملات','٢ كل شهر']];
 function payBody(why){const P=PLANS[PLFAM];return `${why?`<div class="note">${why}</div>`:''}
   ${offerOn()?`<div class="offerbar">🎁 خصم ٣٠٪ على أول اشتراك · ينتهي خلال <b dir="ltr">${offerLeft()}</b></div>`:''}
   ${trialLeft()?`<div class="offerbar">⭐ أنت في التجربة المجانية · باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'}</div>`:''}
