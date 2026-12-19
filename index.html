@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .ios .set-sec{margin-top:26px;padding:0;border:none;background:none}
@@ -5629,13 +5629,15 @@ const ACC=(()=>{
   }
   /* outside Claude (GitHub Pages / the Android app): Google sign-in and Firestore */
   const FBC={apiKey:"AIzaSyCo9WR4PTE50JKPyi1aVRp3qigsIWnrM4Q",authDomain:"lafzo-a0ebd.firebaseapp.com",projectId:"lafzo-a0ebd",storageBucket:"lafzo-a0ebd.firebasestorage.app",messagingSenderId:"1037455447223",appId:"1:1037455447223:web:2306457dcc80d231942932"};
-  const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+  /* App Check: reCAPTCHA v3 site key (public). Empty = off */
+const APPCHECK='';
+const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
   let fb=null,user=null,lsn=false,lastPull=0;
   async function fbInit(){
     if(!/^https?:$/.test(location.protocol))return;
     state='wait';refresh();
-    try{for(const m of ['app','auth','firestore'])await js(`vendor/firebase-${m}-compat.js?v=${FBV}`);
-      fb=firebase.initializeApp(FBC);try{fb.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}}
+    try{for(const m of ['app','auth','firestore'].concat(APPCHECK?['app-check']:[]))await js(`vendor/firebase-${m}-compat.js?v=${FBV}`);
+      fb=firebase.initializeApp(FBC);if(APPCHECK&&/github\.io$/.test(location.hostname)){try{firebase.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(APPCHECK),true)}catch(e){}}try{fb.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}}
     catch(e){state='local';refresh();return}
     fb.auth().getRedirectResult().catch(()=>{});
     try{const td=dayKey();if(localStorage.getItem('lf.visd')!==td){const inc=firebase.firestore.FieldValue.increment,neu=!localStorage.getItem('lf.vis'),o={['d_'+td]:inc(1)};if(neu)o.users=inc(1);
