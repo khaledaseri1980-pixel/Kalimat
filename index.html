@@ -3889,7 +3889,7 @@ const GEMR={lesson:[2,'درس تنهيه بدقة ٩٥٪ أو أكثر (أول �
 function gemAdd(k,key){const r=GEMR[k];if(!r)return;S.gemGot=S.gemGot||{};if(key){if(S.gemGot[key])return;S.gemGot[key]=1}
   S.gems=(S.gems||0)+r[0];save(true);setTimeout(()=>FX.good(null,{msg:'💎 +'+r[0]+' '+(r[0]===1?'عملة':r[0]===2?'جوهرتان':'عملات')+': '+r[1]}),1800);const g=$('#gemc');if(g)g.innerHTML=gemChipIn()}
 const gemChipIn=()=>`💎 <bdi>${S.gems||0}</bdi>`;
-const gemChip=()=>`<button class="gemchip" id="gemc" data-act="gems" aria-label="عملاتك">${gemChipIn()}</button>`;
+const gemChip=()=>`<button class="gemchip" id="gemc" data-act="shop" aria-label="عملاتك">${gemChipIn()}</button>`;
 const SHOP=[
  {k:'xb',ic:'⚡',n:'مضاعف الخبرة',d:'ضعف النقاط لمدة ١٥ دقيقة (مرتين يوميًا)',c:20},
  {k:'sh',ic:'🛡️',n:'درع السلسلة',d:'يحمي سلسلتك إذا فاتك يوم (حتى ٣)',c:15},
