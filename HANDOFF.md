@@ -79,13 +79,209 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
-    match /leaderboard/{week}/users/{uid} { allow read: if request.auth != null; allow write: if request.auth != null && request.auth.uid == uid; }
-    match /ustats/{uid} { allow write: if request.auth != null && request.auth.uid == uid; allow read: if request.auth != null && request.auth.token.email == 'OWNER_EMAIL'; }
-    match /stats/{d} {
-      allow read: if request.auth != null && request.auth.token.email == 'OWNER_EMAIL';
-      allow create: if request.resource.data.keys().size() <= 2;
-      allow update: if request.resource.data.diff(resource.data).affectedKeys().size() <= 2;
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() { return signedIn() && request.auth.token.email == 'khaled.aseri1980@gmail.com' && request.auth.token.email_verified == true; }
+    function notBanned() { return !exists(/databases/$(database)/documents/ban/$(request.auth.uid)); }
+    function optNum(d, k) { return !(k in d) || d[k] is number; }
+    function optStr(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['data','ts'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 900000;
+    }
+
+    match /leaderboard/{week}/users/{uid} {
+      allow read: if signedIn();
+      allow delete: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid) && notBanned()
+        && request.resource.data.keys().hasOnly(['name','xp','t','pro'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp <= 20000
+        && optNum(request.resource.data, 't')
+        && (!('pro' in request.resource.data) || request.resource.data.pro in [0, 1]);
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']);
+    }
+
+    match /lbc/{k} {
+      allow read: if signedIn();
+      allow create: if signedIn() && notBanned()
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n == 1;
+      allow update: if signedIn() && notBanned()
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n == resource.data.n + 1;
+    }
+
+    match /ustats/{uid} {
+      allow read: if isAdmin();
+      allow delete: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['name','email','first','last','lessons','words','known','min','streak','xp','lv','lvl','pro','trial','pu','lg','refN','gems','plat','days','sents','acc','v','u','mw'])
+        && optStr(request.resource.data, 'name', 100) && optStr(request.resource.data, 'email', 120)
+        && optStr(request.resource.data, 'u', 20) && optStr(request.resource.data, 'mw', 80)
+        && optStr(request.resource.data, 'lv', 4) && optStr(request.resource.data, 'plat', 10)
+        && optNum(request.resource.data, 'first') && optNum(request.resource.data, 'last')
+        && optNum(request.resource.data, 'lessons') && optNum(request.resource.data, 'words')
+        && optNum(request.resource.data, 'min') && optNum(request.resource.data, 'streak')
+        && optNum(request.resource.data, 'gems') && optNum(request.resource.data, 'refN')
+        && optNum(request.resource.data, 'pro') && optNum(request.resource.data, 'lg');
+    }
+
+    match /stats/{doc} {
+      allow read: if isAdmin();
+      allow create: if doc == 'all' && request.resource.data.keys().size() <= 2 && optNum(request.resource.data, 'users');
+      allow update: if doc == 'all' && request.resource.data.diff(resource.data).affectedKeys().size() <= 2 && optNum(request.resource.data, 'users');
+    }
+
+    match /cfg/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /grants/{uid}/g/{id} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, delete: if isAdmin();
+    }
+
+    match /ban/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used'])
+        && request.resource.data.used == resource.data.used + 1
+        && (resource.data.max == 0 || request.resource.data.used <= resource.data.max)
+        && existsAfter(/databases/$(database)/documents/codes/$(code)/r/$(request.auth.uid))
+        && !exists(/databases/$(database)/documents/codes/$(code)/r/$(request.auth.uid)));
+      match /r/{uid} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow create: if isOwner(uid) && request.resource.data.keys().hasOnly(['t']);
+      }
+    }
+
+    match /tickets/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.type in ['complaint','report','question','idea']
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 5 && request.resource.data.text.size() <= 1500
+        && request.resource.data.reply == ''
+        && request.resource.data.rts == 0;
+      allow read, delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply','rts']);
+    }
+
+    match /refs/{uid} {
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['by','t'])
+        && request.resource.data.by != uid;
+      allow read: if signedIn() && resource.data.by == request.auth.uid;
+    }
+
+    match /pub/{uid} {
+      allow get: if signedIn();
+      allow write: if (isOwner(uid) || isAdmin())
+        && request.resource.data.keys().hasOnly(['name','u','xp','st','ls','wd','tr','fr','gd','wk','wx','t'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && optStr(request.resource.data, 'u', 20) && optStr(request.resource.data, 'fr', 10)
+        && optStr(request.resource.data, 'wk', 12) && optStr(request.resource.data, 'gd', 400)
+        && optNum(request.resource.data, 'xp') && optNum(request.resource.data, 'st')
+        && optNum(request.resource.data, 'ls') && optNum(request.resource.data, 'wd')
+        && optNum(request.resource.data, 'tr') && optNum(request.resource.data, 'wx')
+        && optNum(request.resource.data, 't');
+    }
+
+    match /gifts/{id} {
+      allow read, delete: if signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+      allow create: if signedIn() && notBanned()
+        && request.resource.data.keys().hasOnly(['from','fromName','to','gm','sh','w','t'])
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.to != request.auth.uid
+        && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 20
+        && request.resource.data.gm is int && request.resource.data.gm >= 0 && request.resource.data.gm <= 30
+        && request.resource.data.sh is int && request.resource.data.sh >= 0 && request.resource.data.sh <= 1;
+    }
+
+    match /fam/{o} {
+      allow get: if signedIn();
+      allow create: if isOwner(o) && notBanned()
+        && request.resource.data.keys().hasOnly(['owner','name','until','members','names','t'])
+        && request.resource.data.owner == o
+        && request.resource.data.members.size() == 0;
+      allow update: if (isOwner(o)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['until','name']))
+        || (signedIn() && notBanned() && request.auth.uid != o
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','names'])
+          && !(request.auth.uid in resource.data.members)
+          && request.auth.uid in request.resource.data.members
+          && request.resource.data.members.hasAll(resource.data.members)
+          && request.resource.data.members.size() == resource.data.members.size() + 1
+          && request.resource.data.members.size() <= 3
+          && request.resource.data.names.diff(resource.data.names).affectedKeys().hasOnly([request.auth.uid]));
+      allow delete: if isAdmin();
+    }
+
+    match /famInv/{id} {
+      allow read, delete: if signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+      allow create: if signedIn() && notBanned()
+        && id == request.auth.uid + '_' + request.resource.data.to
+        && request.resource.data.keys().hasOnly(['from','fromName','to','t'])
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.to != request.auth.uid;
+    }
+
+    match /unames/{name} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && name.matches('^[a-z0-9_]{3,20}$')
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    match /frq/{id} {
+      allow read: if isAdmin() || (signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid));
+      allow create: if signedIn() && notBanned()
+        && id == request.auth.uid + '_' + request.resource.data.to
+        && request.resource.data.keys().hasOnly(['from','fromName','to','st','t'])
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.to != request.auth.uid
+        && request.resource.data.st == 'pending';
+      allow update: if signedIn() && resource.data.to == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st'])
+        && request.resource.data.st in ['ok','no'];
+      allow delete: if isAdmin() || (signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid));
+    }
+
+    match /challenges/{id} {
+      allow read: if isAdmin() || (signedIn() && (resource.data.by == request.auth.uid || resource.data.to == request.auth.uid));
+      allow create: if signedIn() && notBanned()
+        && request.resource.data.keys().hasOnly(['by','name','to','toName','q','n','s1','s2','st','t'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.to != request.auth.uid
+        && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 50
+        && request.resource.data.q is list && request.resource.data.q.size() == request.resource.data.n
+        && request.resource.data.s1 == -1 && request.resource.data.s2 == -1
+        && request.resource.data.st == 'pending';
+      allow update: if signedIn() && (
+        (resource.data.to == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','s2'])
+          && request.resource.data.s2 is int && request.resource.data.s2 >= -1 && request.resource.data.s2 <= resource.data.n
+          && request.resource.data.st in ['pending','accepted'])
+        || (resource.data.by == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s1'])
+          && request.resource.data.s1 is int && request.resource.data.s1 >= -1 && request.resource.data.s1 <= resource.data.n));
+      allow delete: if isAdmin() || (signedIn() && (resource.data.by == request.auth.uid || resource.data.to == request.auth.uid));
     }
   }
 }

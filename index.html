@@ -1033,7 +1033,7 @@ async function frGarden(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)
   let g=null;try{g=p.gd?JSON.parse(p.gd):null}catch(e){}if(!g&&f.fake)g={t:'green',d:'house,swing,fount,bed,bfly',l:[3,2],st:p.tr||3,k:120};
   if(!g)return openSheet('🌳 حديقة '+f.name,'<p class="hintp">حديقة صديقك تظهر بعد ما يفتح آخر نسخة من التطبيق.</p>');
   const wd=(S.wat||{})[uid]===dayKey();GFRV=true;
-  openSheet('🌳 حديقة '+esc(f.name),`${gWith(g,treeScene)}<div class="gpop"><b>${TSN[Math.min(5,+g.st||0)]}</b><span>${wd?'سقيت شجرته اليوم 💧 تعال بكرة':'اسقِ شجرته مرة باليوم ويحصل على عملة'}</span>${wd?'':`<button class="btn sm primary" data-act="gwater" data-u="${uid}">💧 اسقِ</button>`}</div>`)}
+  openSheet('🌳 حديقة '+f.name,`${gWith(g,treeScene)}<div class="gpop"><b>${TSN[Math.min(5,+g.st||0)]}</b><span>${wd?'سقيت شجرته اليوم 💧 تعال بكرة':'اسقِ شجرته مرة باليوم ويحصل على عملة'}</span>${wd?'':`<button class="btn sm primary" data-act="gwater" data-u="${uid}">💧 اسقِ</button>`}</div>`)}
 async function gWater(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f||(S.wat||{})[uid]===dayKey())return;
   try{if(!f.fake){if(!ACC.user)return FX.good(null,{msg:'سجّل الدخول أولًا'});await ACC.giftSend(uid,1,0,1)}S.wat=Object.assign({},S.wat,{[uid]:dayKey()});save(true);
     gFx([0,1,2,3,4,5,6,7].map(i=>`<circle class="drop" style="--dx:${(i-3.5)*3}px;animation-delay:${i*.05}s" cx="${92+i*2}" cy="60" r="1.2" fill="#38bdf8"/>`).join(''),1000);
