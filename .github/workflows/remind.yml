@@ -1,7 +1,8 @@
 name: Daily reminder
 on:
-  schedule:
-    - cron: '3 * * * *'
+  # schedule is off until the Web Push key and FIREBASE_SA secret are added
+  # schedule:
+  #   - cron: '3 * * * *'
   workflow_dispatch:
 jobs:
   send:
