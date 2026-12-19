@@ -823,6 +823,44 @@ button:active:not(:disabled){transform:scale(.965)}
  :root:not([data-theme="light"]) .ji.solo{background:color-mix(in srgb,var(--c) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 10px -3px var(--c),inset 0 0 8px -3px var(--c)}}
 :root[data-theme="dark"] .ji svg{stroke:var(--c);filter:drop-shadow(0 0 2px var(--c)) drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent))}
 :root[data-theme="dark"] .ji.solo{background:color-mix(in srgb,var(--c) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 10px -3px var(--c),inset 0 0 8px -3px var(--c)}
+/* garden v2 */
+.gwrap{border-radius:22px;overflow:hidden;box-shadow:0 10px 28px #0b2a1426,inset 0 0 0 1px #ffffff40;background:#cfe9d8}
+.gwrap .tscene{border-radius:0}
+.tscene .tcl{transform-box:fill-box;transform-origin:50% 90%;animation:tcl 5.5s ease-in-out infinite}
+.tscene .lfl{transform-box:fill-box;transform-origin:0 50%;animation:lfl 2.6s ease-in-out infinite}
+.tscene .tfr{transform-box:fill-box;transform-origin:0 0;animation:tcl 4.6s ease-in-out infinite}
+.treehero .tcl{animation:tcl 5.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+.tscene .gring{transform-box:fill-box;transform-origin:center;animation:grg 2.6s ease-out infinite}
+.tscene .mote{animation:gmt 7s ease-in-out infinite}
+.tscene .ffly{animation:gff 4s ease-in-out infinite}
+.tscene .gnew{animation:gnw 1.1s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:50% 100%}
+.ggrow.grow .tcan{transform-box:fill-box;transform-origin:50% 100%;animation:ggr 1.6s cubic-bezier(.2,1.4,.4,1) both}
+.grays{position:absolute;left:50%;top:38%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#fff8 0 6deg,#fff0 6deg 22deg);-webkit-mask:radial-gradient(#000 20%,#0000 68%);mask:radial-gradient(#000 20%,#0000 68%);animation:gry 2.4s ease-out both}
+@keyframes tcl{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.3deg)}}
+@keyframes lfl{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
+@keyframes grg{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes gmt{0%,100%{transform:translate(0,0);opacity:0}30%,70%{opacity:.9}50%{transform:translate(4px,-10px)}}
+@keyframes gff{0%,100%{opacity:.15;transform:translate(0,0)}50%{opacity:1;transform:translate(3px,-4px)}}
+@keyframes gnw{0%{transform:scale(0);opacity:0}60%{opacity:1}100%{transform:scale(1)}}
+@keyframes ggr{0%{transform:scale(.72);opacity:.4}100%{transform:scale(1);opacity:1}}
+@keyframes gry{0%{opacity:0;transform:scale(.4) rotate(0)}40%{opacity:1}100%{opacity:0;transform:scale(1.2) rotate(40deg)}}
+.gpop .gic svg{width:34px;height:34px;display:block}
+.gpop .gic{flex:none}.gpop .gtx{flex:1 1 140px}.gpop .gtx small{display:block}
+.gpop .gtx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.gpop .gtx small{color:var(--mute);font-size:.82rem}
+.gpop div{flex:1 1 100%;flex-wrap:wrap;justify-content:flex-end}
+.glv{display:flex;gap:3px}.glv i{width:12px;height:4px;border-radius:3px;background:#16a34a2e}.glv i.on{background:#16a34a}
+.ghead{text-align:center;margin:12px 0 4px;display:flex;flex-direction:column;gap:4px}.ghead b{font-size:1.35rem}.ghead span{color:var(--mute);font-size:.9rem}.ghead .th-bar{background:#16a34a22;height:8px;margin:4px 20px 0}
+.tstages div.cur{outline:2px solid #16a34a;outline-offset:-2px}
+.gitems{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px}
+.gitems button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:11px;cursor:pointer}
+.gitems button>svg{width:30px;height:30px}.gitems small svg,.gitems small img{width:12px;height:12px;vertical-align:-2px}
+.gitems button.on{border-color:#16a34a;background:#16a34a14}.gitems button.on small{color:#16a34a;font-weight:700}
+.gitems button.off>svg{opacity:.45}
+.gitems button.lock>svg{filter:grayscale(1);opacity:.4}.gitems button.lock small{color:var(--mute)}
+.gitems button.sel{box-shadow:0 0 0 2px #16a34a}
+@media (max-width:360px){.gitems{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.tscene .tcl,.tscene .lfl,.tscene .tfr,.treehero .tcl,.tscene .gring,.tscene .mote,.tscene .ffly,.tscene .gnew,.ggrow.grow .tcan,.grays{animation:none}}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -904,37 +942,87 @@ const TREES={green:['🌳 الكلاسيكية','#16a34a','#22c55e','#ef4444'],p
 const dWord=n=>n===1?'درس':n===2?'درسان':n<=10?'دروس':'درسًا';const LDN=()=>LESSONS.filter(l=>S.done[l.id]).length;let GV=null;/* set while drawing a friend's garden */
 function treeStage(){if(GV)return GV.st;const n=LDN();return TSK.filter(x=>n>=x).length}
 function treeAway(){if(GV)return 0;if(!Object.values(S.log.days).some(active))return 0;const d=new Date();for(let i=0;i<30;i++){if(active(S.log.days[dayKey(d)]))return i;d.setDate(d.getDate()-1)}return 30}
+/* ---------- garden: tree drawing ----------
+   The tree lives in its own 120-unit space: the trunk base sits at (60,97).
+   Every stage is built from a fixed seed, so the same stage always looks the same. */
+function tRng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const tMix=(a,b,k)=>{const x=h=>h.length===4?'#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]:h;a=x(a);b=x(b);const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+const f1=n=>Math.round(n*10)/10;
+/* trunk height, trunk width, branch depth, main limbs, spread, limb length, leaf-cluster size */
+const TSP=[null,null,{h:20,w:1.5,d:1,n:3,sp:.5,len:12,cr:7.5},{h:24,w:2.8,d:2,n:3,sp:.62,len:15,cr:9},{h:27,w:4.1,d:2,n:4,sp:.7,len:19,cr:10.5},{h:29,w:5.2,d:3,n:4,sp:.74,len:19,cr:10.5}];
+const TCACHE={};
+function tBlob(x,y,r,R){/* a leafy cluster: a ring of soft bumps */const n=7+Math.floor(R()*3),P=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+R()*.4,rr=r*(.82+R()*.26);P.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr*.9])}
+  let d=`M${f1(P[0][0])} ${f1(P[0][1])}`;for(let i=1;i<=n;i++){const q=P[i%n],b=r*(.42+R()*.2);d+=`A${f1(b)} ${f1(b)} 0 0 1 ${f1(q[0])} ${f1(q[1])}`}return d+'Z'}
+function tLimb(x0,y0,x1,y1,w0,w1,bend){/* a tapered, slightly bent branch */const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,cx=(x0+x1)/2+nx*bend,cy=(y0+y1)/2+ny*bend;
+  return `M${f1(x0+nx*w0)} ${f1(y0+ny*w0)}Q${f1(cx+nx*(w0+w1)/2)} ${f1(cy+ny*(w0+w1)/2)} ${f1(x1+nx*w1)} ${f1(y1+ny*w1)}L${f1(x1-nx*w1)} ${f1(y1-ny*w1)}Q${f1(cx-nx*(w0+w1)/2)} ${f1(cy-ny*(w0+w1)/2)} ${f1(x0-nx*w0)} ${f1(y0-ny*w0)}Z`}
+function tBuild(st){/* geometry of a broad-leaf tree at stage st (2..5) */if(TCACHE['g'+st])return TCACHE['g'+st];
+  const p=TSP[st],R=tRng(31+st*7),limbs=[],tips=[],top=[60+(st>3?-1:.5),97-p.h];
+  const grow=(x,y,a,len,w,d)=>{const x1=x+Math.cos(a)*len,y1=y+Math.sin(a)*len,w1=Math.max(.35,w*.62);limbs.push([x,y,x1,y1,w,w1,(R()-.5)*len*.18,d]);
+    if(d<=1){tips.push([x1,y1,.85+R()*.35]);if(d===1&&R()<.6)tips.push([(x+x1)/2+(R()-.5)*3,(y+y1)/2-2,.65+R()*.2]);return}
+    const k=2+(R()<.35?1:0);for(let i=0;i<k;i++){const da=(i-(k-1)/2)*(.55+R()*.25)+(R()-.5)*.2;grow(x1,y1,a+da,len*(.66+R()*.12),w1,d-1)}};
+  for(let i=0;i<p.n;i++){const t=p.n===1?0:i/(p.n-1)-.5,a=-Math.PI/2+t*p.sp*2.2+(R()-.5)*.15,sy=top[1]+(Math.abs(t)>.3?p.h*.12:0);grow(top[0],sy,a,p.len*(Math.abs(t)>.3?.9:1),p.w*.78,p.d)}
+  let minX=99,maxX=0,minY=99,maxY=0;tips.forEach(([x,y,s])=>{const r=p.cr*s;minX=Math.min(minX,x-r);maxX=Math.max(maxX,x+r);minY=Math.min(minY,y-r);maxY=Math.max(maxY,y+r)});
+  const cx=(minX+maxX)/2,cy=(minY+maxY)/2,Rr=(maxX-minX)/2;
+  /* a few inner masses keep the crown full; outer clusters give it a ragged edge */
+  const core=[];const nc=st===2?1:st===3?3:5;for(let i=0;i<nc;i++){const a=i/nc*Math.PI*2+.4;core.push([cx+Math.cos(a)*Rr*.32,cy+Math.sin(a)*(maxY-minY)*.18+2,(st===2?1:1.15)+R()*.2])}
+  const L=limbs.filter(l=>l[7]===p.d).sort((a,b)=>a[2]-b[2]),lo=L[0],hi=L[L.length-1];
+  const g={st,p,limbs,tips,core,top,cx,cy,R:Rr,minY,maxY,minX,maxX,L:[f1(lo[0]+(lo[2]-lo[0])*.62),f1(lo[1]+(lo[3]-lo[1])*.62)],Rh:[f1(hi[0]+(hi[2]-hi[0])*.7),f1(hi[1]+(hi[3]-hi[1])*.7)],seed:R};
+  return TCACHE['g'+st]=g}
+const isPalm=()=>GV?GV.t==='palm':S.tree==='palm'&&isPro();
+function treeGeo(st){if(st<2)return {H:0,W:0,R:6,top:90,cy:88,cx:60,pm:false,L:[52,90],Rh:[68,90]};
+  if(isPalm()){const H=[0,0,26,36,44,50][st],top=97-H,s=[0,0,.7,.85,1,1.1][st];return {H,W:[0,0,1.6,2.4,3.2,3.8][st],R:30*s,top,cy:top,cx:64,pm:true,L:[f1(64-26*s),f1(top+12*s)],Rh:[f1(64+24*s),f1(top+12*s)]}}
+  const g=tBuild(st);return {H:g.p.h,W:g.p.w,R:g.R,top:g.minY,cy:g.cy,cx:g.cx,pm:false,L:g.L,Rh:g.Rh}}
 function treeSVG(scene){const tt=GV?GV.t:(S.tree&&isPro()?S.tree:'green');let st=treeStage(),T=TREES[TREES[tt]?tt:'green'],wilt=treeAway()>=3,palm=tt==='palm',kk=GV?GV.k:counts().k;
-  T=S.fruit&&FRU[S.fruit]?T.slice(0,3).concat(FRU[S.fruit]):T;const lf=wilt?'#b5b38a':T[2],lf2=wilt?'#8f8c64':T[1],dk=wilt?'#6f6c4c':'#00000030',tid='tg'+(scene?'s':'h');
-  const defs=`<defs><linearGradient id="${tid}b" x1="0" x2="1"><stop offset="0" stop-color="#a0522d"/><stop offset=".55" stop-color="#7c3f12"/><stop offset="1" stop-color="#5b2c0b"/></linearGradient>
-   <radialGradient id="${tid}c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${lf}"/><stop offset="1" stop-color="${lf2}"/></radialGradient>
-   <radialGradient id="${tid}f" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="${T[3]}"/><stop offset="1" stop-color="${T[3]}"/></radialGradient>
-   <linearGradient id="${tid}p" x1="0" x2="1"><stop offset="0" stop-color="#c2410c"/><stop offset=".5" stop-color="#ea580c"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs>`;
-  const pot=`<ellipse cx="60" cy="114" rx="34" ry="4" fill="#0000001c"/><path d="M38 100h44l-5 14h-34z" fill="url(#${tid}p)"/><rect x="35" y="96" width="50" height="6" rx="3" fill="#c2410c"/><rect x="35" y="96" width="50" height="2.2" rx="1.1" fill="#fff" opacity=".25"/><ellipse cx="60" cy="97" rx="22" ry="2.2" fill="#3f2a14"/>`;
-  const leaf=(x,y,a,sz,c)=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(${sz})" d="M0 0q5 -6 12 0q-7 6 -12 0z" fill="${c}"/><path transform="translate(${x} ${y}) rotate(${a}) scale(${sz})" d="M1 0h10" stroke="#ffffff55" stroke-width=".6"/>`;
+  T=S.fruit&&FRU[S.fruit]?T.slice(0,3).concat(FRU[S.fruit]):T;
+  const key=[scene?1:0,st,tt,wilt?1:0,Math.min(60,Math.floor(kk/6)),T[3]].join('|');if(TCACHE[key])return TCACHE[key];
+  const tid='tg'+(scene?'s':'h'),dk=wilt?'#77734f':T[1],lt=wilt?'#bdb78e':T[2],md=tMix(dk,lt,.45),deep=tMix(dk,'#04210f',.55),sunk=tMix(lt,'#fff8d6',.5);
+  const bark1=wilt?'#8a7a64':'#8b5a2b',bark2=wilt?'#5f5444':'#4a2a12';
+  const defs=`<defs><linearGradient id="${tid}b" x1="0" x2="1"><stop offset="0" stop-color="${tMix(bark1,'#fff',.18)}"/><stop offset=".45" stop-color="${bark1}"/><stop offset="1" stop-color="${bark2}"/></linearGradient>
+   <radialGradient id="${tid}c" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="${sunk}"/><stop offset=".45" stop-color="${lt}"/><stop offset="1" stop-color="${md}"/></radialGradient>
+   <radialGradient id="${tid}f" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="${T[3]}"/><stop offset="1" stop-color="${tMix(T[3],'#000',.3)}"/></radialGradient>
+   <linearGradient id="${tid}p" x1="0" x2="1"><stop offset="0" stop-color="#e07a4a"/><stop offset=".4" stop-color="#c8582b"/><stop offset="1" stop-color="#8f3415"/></linearGradient></defs>`;
+  const pot=`<ellipse cx="62" cy="115" rx="30" ry="3.6" fill="#00000024"/><path d="M39 100h42l-4.5 13.5q-.4 1.5 -2 1.5h-29q-1.6 0 -2 -1.5z" fill="url(#${tid}p)"/><path d="M43 103h34" stroke="#ffffff30" stroke-width="1"/><rect x="36" y="95.5" width="48" height="6" rx="3" fill="#d4693a"/><rect x="36" y="95.5" width="48" height="2" rx="1" fill="#fff" opacity=".3"/><ellipse cx="60" cy="97" rx="21" ry="2.2" fill="#4a2f1a"/><ellipse cx="57" cy="96.6" rx="8" ry=".8" fill="#6b4426"/>`;
+  const leafP=(x,y,a,s,c)=>`<path transform="translate(${f1(x)} ${f1(y)}) rotate(${Math.round(a)}) scale(${f1(s)})" d="M0 0q2.6 -2.4 6 0q-3.4 2.4 -6 0z" fill="${c}"/>`;
   let g='';
-  if(st===0)g+=`<ellipse cx="60" cy="94" rx="6" ry="4.2" fill="#92400e"/><ellipse cx="58.5" cy="92.8" rx="2" ry="1.2" fill="#fff" opacity=".3"/><path d="M60 91q1 -6 4 -8" stroke="${lf2}" stroke-width="2" fill="none" stroke-linecap="round"/>${leaf(63,83,-30,.55,lf)}`;
-  else if(st===1)g+=`<path d="M60 97q-1 -12 1 -22" stroke="${lf2}" stroke-width="2.6" fill="none" stroke-linecap="round"/>${leaf(61,78,-150,1.1,lf)}${leaf(60,80,-25,1.2,lf2)}${leaf(61,75,-90,.8,lf)}`;
-  else{const h=[0,0,30,40,48,52][st],w=[0,0,4,6,8,10][st]*(palm?.6:1),top=97-h,cy=top-2;
-    g+=`<path d="M${60-w} 97q${w*.3} ${-h*.5} ${w*.55} ${-h}h${w*.9}q${w*.25} ${h*.5} ${w*.55} ${h}z" fill="url(#${tid}b)"/>`;
-    g+=`<path d="M${60-w*.5} 92q2 -6 0 -12M${60+w*.3} 88q-1.5 -5 0 -10" stroke="#00000030" stroke-width=".8" fill="none"/>`;
-    if(st>=3&&!palm)g+=`<path d="M60 ${top+h*.45}q-10 -4 -16 -14M60 ${top+h*.35}q10 -5 15 -15" stroke="#6b3410" stroke-width="${w*.35}" fill="none" stroke-linecap="round"/>`;
-    if(palm)for(let q=1;q<Math.floor(h/6);q++)g+=`<path d="M${60-w*(1-q*6/h*.45)} ${97-q*6}h${w*2*(1-q*6/h*.45)}" stroke="#00000026" stroke-width=".7"/>`;
-    if(!palm&&st===2)g+=`<path d="M${60+w+3} 98V${top+6}" stroke="#a16207" stroke-width="1.4" stroke-linecap="round"/><path d="M${60+w*.3} ${top+12}h${w*.7+3}M${60+w*.3} ${top+20}h${w*.7+3}" stroke="#fde68a" stroke-width="1"/>`;
-    if(palm){for(let a=-150;a<=-30;a+=(st===2?40:st===3?30:24)){const r=(a*Math.PI)/180,x2=60+Math.cos(r)*34*(st>=4?1.3:1.1),y2=top+Math.sin(r)*16+14;g+=`<path d="M60 ${top}Q${(60+x2)/2} ${top-14} ${x2.toFixed(1)} ${y2.toFixed(1)}Q${(60+x2)/2} ${top-6} 60 ${top+2}z" fill="${a%48?lf:lf2}"/>`}
-      if(st>=4&&!wilt)[[-4,4],[3,5],[0,7]].forEach(([x,y])=>g+=`<circle cx="${60+x}" cy="${top+y}" r="3" fill="${T[3]}"/>`)}
-    else{const r=[0,0,15,21,26,29][st];
-      let C=[[0,-.55,.5],[-.45,-.42,.46],[.45,-.4,.46],[-.75,-.02,.44],[.75,0,.44],[-.28,-.05,.52],[.3,-.08,.52],[0,.25,.5],[-.55,.32,.42],[.55,.33,.42],[-.2,.45,.38],[.22,.46,.38]];
-      if(st===2)C=C.filter((_,i)=>[0,3,4,5,6,7].includes(i));if(st===3)C=C.map(([x,y,k])=>[x*1.25,y*.78+.12,k*.92]);
-      g+=`<ellipse cx="60" cy="${cy+r*.55}" rx="${r*1.05}" ry="${r*.35}" fill="#00000022"/>`;
-      C.forEach(([x,y,k])=>g+=`<circle cx="${(60+x*r).toFixed(1)}" cy="${(cy+y*r+2.5).toFixed(1)}" r="${(r*k).toFixed(1)}" fill="${lf2}" opacity=".9"/>`);
-      C.forEach(([x,y,k])=>{const X=60+x*r,Y=cy+y*r,K=r*k;g+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${K.toFixed(1)}" fill="url(#${tid}c)"/>`;if(y<.2)g+=`<circle cx="${(X-K*.3).toFixed(1)}" cy="${(Y-K*.35).toFixed(1)}" r="${(K*.42).toFixed(1)}" fill="#fff" opacity="${wilt?.05:.16}"/>`});
-      if(st===5&&!wilt)for(let q=0;q<14;q++){const a=q*2.1,d=r*(.3+(q%5)*.14);g+=`<circle cx="${(60+Math.cos(a)*d*1.05).toFixed(1)}" cy="${(cy+Math.sin(a)*d*.8).toFixed(1)}" r=".9" fill="#fff" opacity=".85"/>`}
-      g+=`<path d="M${60-r*.9} ${cy+r*.35}q${r*.9} ${r*.45} ${r*1.8} 0" stroke="${dk}" stroke-width="${r*.12}" fill="none" opacity=".5" stroke-linecap="round"/>`;
-      const nl=Math.min(16,Math.floor(kk/8));for(let q=0;q<nl;q++){const a=q*2.4,d=r*(.75+(q%3)*.12);g+=leaf((60+Math.cos(a)*d).toFixed(1),(cy+Math.sin(a)*d*.85).toFixed(1),(a*57)%360,.45+(q%3)*.1,q%2?lf:lf2)}
-      const nf=wilt||st<4?0:Math.min(10,(st===5?5:0)+Math.floor(kk/25));for(let q=0;q<nf;q++){const a=q*1.9+.5,d=r*(.25+(q%4)*.17),x=(60+Math.cos(a)*d).toFixed(1),y=(cy+Math.sin(a)*d*.75+3).toFixed(1);
-        g+=`<g transform="translate(${x} ${y})"><path d="M0 -2.6C-1.2 -3.8 -4.4 -3.6 -4.4 -.4C-4.4 2.6 -2 4.4 0 3.6C2 4.4 4.4 2.6 4.4 -.4C4.4 -3.6 1.2 -3.8 0 -2.6z" fill="url(#${tid}f)"/><path d="M2.8 -1.2q1 1.2 .6 2.8" stroke="#00000022" stroke-width=".8" fill="none"/><ellipse cx="-1.9" cy="-1.1" rx=".9" ry="1.4" fill="#fff" opacity=".55" transform="rotate(25 -1.9 -1.1)"/><path d="M0 -2.4q.2 -1.4 1 -2.4" stroke="#5b2c0b" stroke-width=".7" fill="none" stroke-linecap="round"/><path d="M.9 -4.4q2.2 -1 3 .4q-2 .9 -3 -.4z" fill="#22c55e"/></g>`}}}
-  if(scene)return defs+g;return `<svg viewBox="0 0 120 120" class="treesvg${wilt?' wilt':''}">${defs}${pot}<g class="tsway">${g}</g></svg>`}
+  if(st===0){g+=`<ellipse cx="60" cy="97" rx="11" ry="3.2" fill="#5c3a1e"/><ellipse cx="58" cy="96" rx="7" ry="1.6" fill="#7a4e2a"/><ellipse cx="62" cy="94.6" rx="3.2" ry="2.2" fill="#a0672f" transform="rotate(-18 62 94.6)"/><path d="M62 93q.4 -4 3 -5.6" stroke="${md}" stroke-width="1.3" fill="none" stroke-linecap="round"/>${leafP(64.6,87.6,-40,.75,lt)}<circle cx="55" cy="96.6" r=".7" fill="#8a5a33"/><circle cx="66.5" cy="97" r=".5" fill="#8a5a33"/>`}
+  else if(st===1){g+=`<ellipse cx="60" cy="97" rx="12" ry="3" fill="#5c3a1e"/><ellipse cx="58" cy="96.2" rx="7.5" ry="1.4" fill="#7a4e2a"/><path d="M60 97q-1.4 -9 .6 -19" stroke="${md}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M60.2 86q-.8 -1 -1 -2" stroke="${md}" stroke-width=".8" fill="none"/>`
+    +leafP(59.6,88,200,1.35,dk)+leafP(60.4,87,-20,1.45,lt)+leafP(60.6,78.4,-70,1.25,lt)+leafP(60.6,79,-120,.9,md)+`<path d="M61 78.6q2 -2 4.4 -4.2" stroke="#ffffff55" stroke-width=".35" fill="none"/>`}
+  else if(palm){const G=treeGeo(st),s=[0,0,.7,.85,1,1.1][st],tx=G.cx,ty=G.top;
+    g+=`<path d="M57 98q-3 1.4 -6 1M63 98q3 1.4 6 .8M60 98.4q0 1.6 -1 2.6" stroke="${bark2}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    g+=`<path d="M${60-G.W*1.3} 98Q${58-G.W*.4} ${97-G.H*.55} ${tx-G.W*.45} ${ty}L${tx+G.W*.45} ${ty}Q${62+G.W*.9} ${97-G.H*.5} ${60+G.W*1.3} 98z" fill="url(#${tid}b)"/>`;
+    for(let q=1;q<G.H/4.2;q++){const t=q*4.2/G.H,x=60+(tx-60)*t*t+ (1-t)*0,w=G.W*(1.25-t*.8);g+=`<path d="M${f1(x-w)} ${f1(98-q*4.2)}q${f1(w)} 1.4 ${f1(w*2)} 0" stroke="${bark2}" stroke-width=".55" fill="none" opacity=".7"/>`}
+    const nf=[0,0,5,7,9,10][st],fr=[];for(let i=0;i<nf;i++){const a=-Math.PI*(.06+.88*i/(nf-1)),L=(22+((i*7)%5)*2)*s,ex=tx+Math.cos(a)*L,ey=ty+Math.sin(a)*L*.55+L*.38,mx=tx+Math.cos(a)*L*.55,my=ty+Math.sin(a)*L*.5-3*s;fr.push([a,L,ex,ey,mx,my,i])}
+    fr.sort((a,b)=>Math.sin(b[0])-Math.sin(a[0]));
+    fr.forEach(([a,L,ex,ey,mx,my,i])=>{const c=i%2?dk:md;let lf='';for(let k=1;k<9;k++){const t=k/9,px=(1-t)*(1-t)*tx+2*(1-t)*t*mx+t*t*ex,py=(1-t)*(1-t)*ty+2*(1-t)*t*my+t*t*ey,ll=(5.5-t*3.6)*s;lf+=`M${f1(px)} ${f1(py)}l${f1(-ll*.5)} ${f1(ll)}M${f1(px)} ${f1(py)}l${f1(ll*.5)} ${f1(ll)}`}
+      g+=`<g class="tfr" style="animation-delay:-${i*.7}s"><path d="M${tx} ${ty}Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}" stroke="${c}" stroke-width="${f1(2.6*s)}" fill="none" stroke-linecap="round"/><path d="${lf}" stroke="${i%2?md:lt}" stroke-width="${f1(1.25*s)}" stroke-linecap="round"/><path d="M${tx} ${ty}Q${f1(mx)} ${f1(my-.6)} ${f1(ex)} ${f1(ey)}" stroke="${sunk}" stroke-width=".45" fill="none" opacity=".8"/></g>`});
+    if(st>=4&&!wilt){[[-2.4,3],[1.6,3.4],[-.2,5.2],[2.6,5.6],[-2.2,6]].slice(0,st===5?5:3).forEach(([x,y])=>g+=`<circle cx="${f1(tx+x)}" cy="${f1(ty+y)}" r="1.7" fill="url(#${tid}f)"/>`)}
+  }else{const G=tBuild(st),p=G.p,Rn=tRng(97+st);
+    /* roots and trunk */
+    const w=p.w;g+=`<path d="M${60-w*.8} 96.6q${-w*1.2} 1.2 ${-w*2.8} 2.4M${60+w*.7} 96.6q${w*1.3} 1.4 ${w*3} 2.2M${60-w*.2} 97.4q-.6 1.6 -1.4 2.8" stroke="${bark2}" stroke-width="${f1(Math.max(.8,w*.42))}" fill="none" stroke-linecap="round"/>`;
+    const tw=w*.78;g+=`<path d="M${f1(60-w*1.25)} 98Q${f1(60-w*.55)} ${f1(97-p.h*.25)} ${f1(G.top[0]-tw)} ${f1(G.top[1])}L${f1(G.top[0]+tw)} ${f1(G.top[1])}Q${f1(60+w*.6)} ${f1(97-p.h*.3)} ${f1(60+w*1.25)} 98z" fill="url(#${tid}b)"/>`;
+    const limbs=G.limbs.map(([x0,y0,x1,y1,w0,w1,b])=>tLimb(x0,y0,x1,y1,w0,w1,b)).join('');g+=`<path d="${limbs}" fill="url(#${tid}b)"/>`;
+    if(st>=3)g+=`<path d="M${f1(60-w*.35)} 95q.8 -${f1(p.h*.3)} -.2 -${f1(p.h*.6)}M${f1(60+w*.3)} 93q-.6 -${f1(p.h*.25)} .3 -${f1(p.h*.45)}" stroke="${bark2}" stroke-width=".45" fill="none" opacity=".55"/><path d="M${f1(60-w*.75)} 96q.4 -${f1(p.h*.3)} ${f1(w*.2)} -${f1(p.h*.55)}" stroke="#fff" stroke-width=".5" fill="none" opacity=".18"/>`;
+    if(st===2)g+=`<path d="M${60+w+4} 98.4V${f1(G.top[1]+4)}" stroke="#b08850" stroke-width="1.1" stroke-linecap="round"/><path d="M${60+w*.4} ${f1(97-p.h*.45)}h${f1(w*.6+4)}" stroke="#d9c28a" stroke-width=".7"/>`;
+    /* crown: dark back layer, lit body, highlights, then loose leaves */
+    const B=[...G.core.map(([x,y,s])=>[x,y,p.cr*s,1]),...G.tips.map(([x,y,s])=>[x,y,p.cr*s,0])].sort((a,b)=>a[1]-b[1]);
+    const grp=[[],[],[]],gi=x=>x<G.cx-G.R*.28?0:x>G.cx+G.R*.28?2:1;
+    B.forEach(([x,y,r],i)=>{const R1=tRng(1000+st*50+i),d=tBlob(x,y,r,R1);grp[gi(x)].push(`<path d="${d}" fill="${deep}" transform="translate(${f1(r*.16)} ${f1(r*.26)})"/>`)});
+    B.forEach(([x,y,r],i)=>{const R1=tRng(1000+st*50+i),d=tBlob(x,y,r,R1);grp[gi(x)].push(`<path d="${d}" fill="url(#${tid}c)"/>`)});
+    B.forEach(([x,y,r,c],i)=>{if(c&&st>2)return;const R1=tRng(2000+st*50+i);grp[gi(x)].push(`<path d="${tBlob(x-r*.26,y-r*.3,r*.5,R1)}" fill="${sunk}" opacity="${wilt?.12:.3}"/>`)});
+    /* a soft line of shade under the crown gives it volume */
+    g+=`<g class="tcan">`;grp.forEach((a,i)=>g+=`<g class="tcl" style="animation-delay:-${i*1.3}s;animation-duration:${5+i*.9}s">${a.join('')}</g>`);
+    const nl=(st===2?6:st===3?12:20)+Math.min(30,Math.floor(kk/6));let lv='';
+    for(let q=0;q<nl;q++){const b=B[Math.floor(Rn()*B.length)],a=Rn()*Math.PI*2,x=b[0]+Math.cos(a)*b[2]*.92,y=b[1]+Math.sin(a)*b[2]*.85,c=[dk,md,lt,sunk][Math.floor(Rn()*4)];
+      lv+=q%5===0&&!wilt?`<g class="lfl" style="animation-delay:-${f1(Rn()*3)}s">${leafP(x,y,a*57.3+Rn()*40-20,.5+Rn()*.45,c)}</g>`:leafP(x,y,a*57.3+Rn()*40-20,.5+Rn()*.45,c)}
+    g+=lv;
+    /* blossoms at stage 5, fruit from stage 4 */
+    if(st===5&&!wilt){for(let q=0;q<10;q++){const b=B[(q*5)%B.length],a=q*2.3,x=b[0]+Math.cos(a)*b[2]*.55,y=b[1]+Math.sin(a)*b[2]*.5;g+=`<g transform="translate(${f1(x)} ${f1(y)})"><circle r="1.15" fill="#fff" opacity=".95"/><circle r=".45" fill="#fcd34d"/></g>`}}
+    const nf=wilt||st<4?0:Math.min(10,(st===5?5:1)+Math.floor(kk/25));
+    for(let q=0;q<nf;q++){const b=B[(q*3+1)%B.length],a=.4+q*1.7,x=b[0]+Math.cos(a)*b[2]*.6,y=b[1]+Math.abs(Math.sin(a))*b[2]*.55+1;
+      g+=`<g transform="translate(${f1(x)} ${f1(y)})"><path d="M0 -1.6q.3 -1.2 1.2 -1.8" stroke="#5b3a1a" stroke-width=".4" fill="none"/><circle r="1.9" fill="url(#${tid}f)"/></g>`}
+    g+='</g>'}
+  const out=scene?defs+g:`<svg viewBox="0 0 120 120" class="treesvg${wilt?' wilt':''}">${defs}${pot}<g class="tsway">${g}</g></svg>`;return TCACHE[key]=out}
 const FRU={orange:'#f97316',lemon:'#facc15',cherry:'#be123c',plum:'#7c3aed'};
 const TSN=['بذرة','برعم','شتلة','شجيرة','شجرة','شجرة مثمرة'],TSK=[1,5,15,35,60];
 function treeHTML(){treeGrowCheck();const st=treeStage(),k=LDN(),nx=TSK[st],pv=st?TSK[st-1]:0,wilt=treeAway()>=3,sn=streak(),pc=nx?Math.min(100,(k-pv)/(nx-pv)*100):100;
@@ -943,88 +1031,145 @@ function treeHTML(){treeGrowCheck();const st=treeStage(),k=LDN(),nx=TSK[st],pv=s
   <div class="th-bar"><i style="width:${pc}%"></i></div>
   <div class="th-f"><span>${nx?`<bdi>${nx-k}</bdi> ${dWord(nx-k)} للمرحلة التالية: ${TSN[st+1]}`:`<bdi>${k}</bdi> درسًا أنهيتها`}</span><span>🔥 <bdi>${sn}</bdi></span></div>
   <div class="th-b"><button data-act="treeshare">📤 شارك</button><button data-act="treepick">🎨 النوع</button><button data-act="chhome">👥 أصدقائي${invB()}</button></div></section>`}
-/* garden scene: viewBox 200x150, ground line y≈120; the tree is drawn in its own 120-unit space and placed with GK */
-const GK=1.05,gM=(x,y)=>[100+(x-60)*GK,120+(y-97)*GK];
-const GINFO={tree:['شجرتك',''],fount:['النافورة','العصافير تشرب منها'],house:['بيت العصافير','عصفورك يدخله ويطلع منه'],bench:['المقعد الخشبي','مكان للزوار يرتاحون فيه'],post:['عمود الإنارة','ينوّر أكثر في الليل'],bed:['أحواض الزهور','الفراشات تحوم حولها'],bfly:['الفراشات','تزيد مع أحواض الزهور'],vis:['الزوار','كل مستوى يجيب زوار أكثر'],swing:['الأرجوحة',''],lamp:['الفانوس','']};
-function gSky(D,wilt){if(wilt)return ['#cbd5e1','#e7e5e4','#b9c2b0','#a8a29e'];
-  return D.sky==='night'?['#0b1026','#312e81','#1e3a2f','#14532d']:D.sky==='sunset'?['#fb923c','#fde68a','#84cc16','#4d7c0f']:['#7dd3fc','#e0f2fe','#86efac','#22c55e']}
-function fountSVG(lv){const sc=[0,.75,.85,.95,1.05,1.15][lv],st='#e2e8f0',dk='#94a3b8',w='#38bdf8',j='#e0f2fe';
-  let o=`<g data-act="gtap" data-k="fount" class="gi" transform="translate(170 128) scale(${sc})"><ellipse cx="0" cy="7" rx="15" ry="3" fill="#00000026"/>`;
-  const R=lv>=5?14:11;o+=`<path d="M-${R} 2h${R*2}l-1.6 5h-${R*2-3.2}z" fill="${dk}"/><ellipse cx="0" cy="2" rx="${R}" ry="${R*.24}" fill="${st}"/><ellipse cx="0" cy="2.3" rx="${R-1.8}" ry="${R*.17}" fill="${w}"/><path class="ripple" d="M-${R*.5} 2.4h${R}" stroke="#fff" stroke-width=".5" opacity=".7"/>`;
-  let ty=2;const tier=(y,r)=>{const t=`<rect x="-1.1" y="${y}" width="2.2" height="${ty-y}" fill="${dk}"/><ellipse cx="0" cy="${y}" rx="${r}" ry="${r*.27}" fill="${st}"/><ellipse cx="0" cy="${y+.15}" rx="${r*.8}" ry="${r*.18}" fill="#7dd3fc"/>`;ty=y;return t};
-  if(lv>=2)o+=tier(-7,5);if(lv>=4)o+=tier(-12.5,3.2);
-  const top=ty-5;o+=`<path class="water" d="M0 ${ty}V${top}M0 ${top}q-3 1 -4.5 ${ty-top+1}M0 ${top}q3 1 4.5 ${ty-top+1}${lv>=3?`M0 ${top}q-6 0 -8 ${ty-top+3}M0 ${top}q6 0 8 ${ty-top+3}`:''}${lv>=5?`M-${R} 1q2 -6 5 -6M${R} 1q-2 -6 -5 -6`:''}" stroke="${j}" stroke-width=".8" fill="none" stroke-linecap="round"/>`;
-  return o+'</g>'}
-function benchSVG(){return `<g data-act="gtap" data-k="bench" class="gi" transform="translate(30 127)"><ellipse cx="0" cy="8" rx="15" ry="2.2" fill="#00000022"/><path d="M-11 0v8M11 0v8M-11 -6v6M11 -6v6" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/><rect x="-13" y="-9" width="26" height="2.6" rx="1" fill="#b45309"/><rect x="-13" y="-5.6" width="26" height="2.6" rx="1" fill="#d97706"/><rect x="-14" y="-.6" width="28" height="3" rx="1.2" fill="#92400e"/><rect x="-14" y="-.6" width="28" height="1" rx=".5" fill="#fff" opacity=".2"/></g>`}
-function postSVG(night){return `<g data-act="gtap" data-k="post" class="gi" transform="translate(58 128)"><ellipse cx="0" cy="3" rx="5" ry="1.4" fill="#00000026"/><circle class="glow" cx="0" cy="-27" r="${night?14:9}" fill="url(#lmpg)"/><rect x="-.9" y="-25" width="1.8" height="27" fill="#14532d"/><path d="M-3 2.5h6" stroke="#14532d" stroke-width="2" stroke-linecap="round"/><path d="M-3.6 -31h7.2l-1 5h-5.2z" fill="#fde68a" stroke="#14532d" stroke-width=".9"/><path d="M-4.2 -31l4.2 -2.4 4.2 2.4z" fill="#14532d"/></g>`}
-function bedSVG(){const one=(x,y,cs)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="2" rx="13" ry="3" fill="#78350f"/><ellipse cx="0" cy="1.4" rx="11.5" ry="2" fill="#92400e"/>${cs.map((c,i)=>{const fx=-8+i*4;return `<g class="gb" style="animation-delay:-${i*.4}s"><path d="M${fx} 1v-${6+i%2*2}" stroke="#16a34a" stroke-width=".8"/><path d="M${fx} -2q-2 -1 -2.4 -2.4q1.8 0 2.4 2.4z" fill="#22c55e"/><circle cx="${fx}" cy="-${6+i%2*2}" r="1.8" fill="${c}"/><circle cx="${fx}" cy="-${6+i%2*2}" r=".6" fill="#fff8"/></g>`}).join('')}</g>`;
-  return `<g data-act="gtap" data-k="bed" class="gi">${one(22,143,['#f472b6','#facc15','#fb7185','#a78bfa','#f472b6'])}${one(188,141,['#a78bfa','#facc15','#f472b6','#fb7185','#facc15'])}</g>`}
+/* ---------- garden scene ----------
+   viewBox 200x150. A round plot of land (a small diorama) sits on a meadow; light comes from the upper left,
+   so shadows fall to the lower right. Items stand in fixed spots around the tree, back to front. */
+const GK=1.12,GB=[100,114],gM=(x,y)=>[GB[0]+(x-60)*GK,GB[1]+(y-97)*GK];
+const GPOS={house:[22,112],post:[178,110],bench:[40,122],fount:[150,128],bedL:[52,104],bedR:[62,137],pic:[114,101]};
+const GINFO={tree:['شجرتك',''],fount:['النافورة','العصافير تشرب منها، وكل مستوى يضيف لها طبقة وماء أكثر'],house:['بيت العصافير','عصفورك يدخله ويطلع منه'],bench:['المقعد الخشبي','مكان للزوار يرتاحون فيه'],post:['عمود الإنارة','ينوّر أكثر في الليل'],bed:['أحواض الزهور','الفراشات تحوم حولها'],bfly:['الفراشات','تزيد مع أحواض الزهور ومع سلسلتك'],vis:['الزوار','كل مستوى يجيب زوار أكثر'],swing:['الأرجوحة','معلّقة على أقوى غصن في شجرتك'],lamp:['الفانوس','معلّق على الغصن، ويضيء في الليل']};
+function gSky(D,wilt){/* sky top, sky bottom, far hills, near meadow, plot top, plot rim */
+  if(wilt)return ['#c9ced6','#e9e6df','#c3c6b4','#b3b59c','#bdb98f','#8f8a68'];
+  return D.sky==='night'?['#0a1030','#2d2a6e','#1f3d4a','#173a2c','#1f5a35','#123a22']:D.sky==='sunset'?['#f6855a','#fde3a7','#c7a96a','#8fae55','#7fbf4d','#4d7c2a']:['#8fd3f4','#eaf7fc','#b9dcc0','#9ed38a','#8fd96b','#4f9a3a']}
+const gSh=(x,y,rx,ry,o)=>`<ellipse cx="${x+rx*.18}" cy="${y}" rx="${rx}" ry="${ry}" fill="#0b2a14" opacity="${o||.22}"/>`;
+function gNew(k,h){const n=!GV&&(!(S.gseen||{})[k]||S.gnew===k);return n?`<g class="gnew">${h}</g>`:h}
+function fountSVG(lv){const [X,Y]=GPOS.fount,sc=[0,.82,.9,.98,1.06,1.14][lv],R=lv>=5?15:12.5;
+  let o=`<g data-act="gtap" data-k="fount" class="gi" transform="translate(${X} ${Y}) scale(${sc})">${gSh(0,4.6,R+2.5,3.6,.25)}
+  <path d="M-${R} 0v3.6q0 2.4 ${R} 2.4t${R} -2.4V0z" fill="url(#gstone)"/><path d="M-${R} 1.6q${R} 3 ${R*2} 0" stroke="#00000018" stroke-width=".6" fill="none"/>
+  <ellipse cx="0" cy="0" rx="${R}" ry="${R*.3}" fill="#e7e2d6"/><ellipse cx="0" cy=".3" rx="${R-1.6}" ry="${R*.3-1}" fill="url(#gwat)"/>
+  <ellipse class="gring" cx="0" cy=".4" rx="${R*.5}" ry="${R*.13}" fill="none" stroke="#fff" stroke-width=".45"/><ellipse class="gring" style="animation-delay:-1.3s" cx="0" cy=".4" rx="${R*.5}" ry="${R*.13}" fill="none" stroke="#fff" stroke-width=".45"/>`;
+  if(lv>=5)o+=`<g transform="translate(${-R*.55} .8)"><ellipse rx="2" ry=".7" fill="#16a34a"/><circle cx=".4" cy="-.5" r=".7" fill="#f9a8d4"/></g><g transform="translate(${R*.5} 1)"><ellipse rx="1.7" ry=".6" fill="#15803d"/></g>`;
+  let ty=0;const tier=(y,r)=>{const t=`<path d="M-1.4 ${ty}V${y}h2.8V${ty}z" fill="url(#gstone)"/><path d="M-${r} ${y}q0 ${r*.42} ${r} ${r*.42}t${r} -${r*.42}z" fill="#d6cfbf"/><ellipse cx="0" cy="${y}" rx="${r}" ry="${r*.27}" fill="#ece7dc"/><ellipse cx="0" cy="${y+.15}" rx="${r*.78}" ry="${r*.17}" fill="#7cc7ea"/>`;ty=y;return t};
+  o+=tier(-6.5,lv>=3?6:5);if(lv>=2)o+=tier(-12,lv>=4?4:3.4);if(lv>=4)o+=tier(-16.5,2.4);
+  const top=ty-4.5,sp=lv>=3?1.25:1;let j=`M0 ${ty}V${top}`;j+=`M0 ${top}q${-4*sp} .6 ${-5.5*sp} ${ty-top+5.6}M0 ${top}q${4*sp} .6 ${5.5*sp} ${ty-top+5.6}`;
+  if(lv>=3)j+=`M0 ${top}q${-8} 0 ${-9.5} ${-top+.2}M0 ${top}q8 0 9.5 ${-top+.2}`;if(lv>=5)j+=`M-${R-1} 0q2 -6.5 5.4 -7M${R-1} 0q-2 -6.5 -5.4 -7`;
+  o+=`<path d="${j}" stroke="#dbf2fd" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".55"/><path class="water" d="${j}" stroke="#fff" stroke-width=".55" fill="none" stroke-linecap="round"/>`;
+  return gNew('fount',o+'</g>')}
+function benchSVG(){const [X,Y]=GPOS.bench;return gNew('bench',`<g data-act="gtap" data-k="bench" class="gi" transform="translate(${X} ${Y})">${gSh(0,8.2,15,2.4)}
+  <path d="M-11 1v7M11 1v7M-9.5 1l-1.5 7M9.5 1l1.5 7" stroke="#2f3a44" stroke-width="1.3" stroke-linecap="round"/><path d="M-11 -8v8M11 -8v8" stroke="#2f3a44" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="-13" y="-9.4" width="26" height="2.6" rx="1.1" fill="url(#gwood)"/><rect x="-13" y="-5.8" width="26" height="2.6" rx="1.1" fill="url(#gwood)"/>
+  <path d="M-14.5 0h29l-1 2.6h-27z" fill="#7a4a1f"/><rect x="-14.5" y="-1.2" width="29" height="2" rx="1" fill="url(#gwood)"/><rect x="-14.5" y="-1.2" width="29" height=".6" rx=".3" fill="#fff" opacity=".28"/></g>`)}
+function postSVG(night){const [X,Y]=GPOS.post;return gNew('post',`<g data-act="gtap" data-k="post" class="gi" transform="translate(${X} ${Y}) scale(.92)">${gSh(0,1.6,4.6,1.3)}<circle class="glow" cx="0" cy="-30" r="${night?20:11}" fill="url(#lmpg)"/>
+  <path d="M-2.4 1.2h4.8l-1 -3h-2.8z" fill="#1d2d26"/><rect x="-.8" y="-27" width="1.6" height="26" fill="#21382d"/><rect x="-.8" y="-27" width=".5" height="26" fill="#fff" opacity=".15"/><path d="M0 -27q4 -1 4.6 -4" stroke="#21382d" stroke-width=".7" fill="none"/>
+  <path d="M-3.2 -34h6.4l-1 5.4h-4.4z" fill="${night?'#fff3b0':'#fde68a'}"/><path d="M-3.2 -34h6.4l-1 5.4h-4.4z" fill="none" stroke="#21382d" stroke-width=".7"/><path d="M-4 -34l4 -2.6 4 2.6z" fill="#21382d"/><circle cx="0" cy="-37" r=".7" fill="#21382d"/></g>`)}
+function bedSVG(back){const one=(x,y,cs,fl)=>`<g transform="translate(${x} ${y})">${gSh(0,2.4,12,2.4,.2)}<path d="M-12 0q0 3.4 12 3.4t12 -3.4v-1.4h-24z" fill="#8a8173"/><ellipse cx="0" cy="-1.4" rx="12" ry="3" fill="#a59c8c"/><ellipse cx="0" cy="-1.5" rx="10.6" ry="2.3" fill="#5a3a22"/>
+   ${cs.map((c,i)=>{const fx=-8+i*4,h=5+(i*3%4);return `<g class="gb" style="animation-delay:-${i*.45}s"><path d="M${fx} -1.6v-${h}" stroke="#2f7d32" stroke-width=".75"/><path d="M${fx} -${2.6+h*.3}q-2.2 -.6 -2.6 -2.4q2 0 2.6 2.4zM${fx} -${3.2+h*.4}q2 -.8 2.6 -2.6q-2.2 .2 -2.6 2.6z" fill="#3fa046"/>${[0,72,144,216,288].map(a=>`<ellipse cx="${f1(fx+Math.cos(a/57.3)*1.1)}" cy="${f1(-1.6-h+Math.sin(a/57.3)*1.1)}" rx="1.05" ry=".8" fill="${c}"/>`).join('')}<circle cx="${fx}" cy="-${1.6+h}" r=".55" fill="#fde68a"/></g>`}).join('')}</g>`;
+  if(back)return gNew('bed',`<g data-act="gtap" data-k="bed" class="gi">${one(...GPOS.bedL,['#f472b6','#facc15','#fb7185','#a78bfa','#f9a8d4'])}</g>`);
+  return gNew('bed',`<g data-act="gtap" data-k="bed" class="gi"><g transform="translate(${GPOS.bedR[0]} ${GPOS.bedR[1]}) scale(.85) translate(${-GPOS.bedR[0]} ${-GPOS.bedR[1]})">${one(...GPOS.bedR,['#a78bfa','#facc15','#f472b6','#fb7185','#fde68a'],1)}</g></g>`)}
+function houseSVG(){const [X,Y]=GPOS.house;return gNew('house',`<g data-act="gtap" data-k="house" class="gi" transform="translate(${X} ${Y})">${gSh(0,1,4.4,1.2)}
+  <rect x="-.7" y="-20" width="1.4" height="21" fill="url(#gwood)"/><path d="M-3 1h6" stroke="#5b3a1a" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="-5" y="-29" width="10" height="9.6" rx=".6" fill="#e1a35a"/><rect x="-5" y="-29" width="3" height="9.6" fill="#fff" opacity=".2"/><rect x="2.4" y="-29" width="2.6" height="9.6" fill="#000" opacity=".1"/>
+  <path d="M-6.8 -28.4L0 -34.6L6.8 -28.4z" fill="#b8432f"/><path d="M-6.8 -28.4L0 -34.6L0 -33.2L-5.4 -28.4z" fill="#fff" opacity=".18"/>
+  <circle cx="0" cy="-25" r="1.8" fill="#3b1f0d"/><rect x="-2" y="-21.8" width="4" height=".8" rx=".4" fill="#7a4a1f"/></g>`)}
 const BFY=(c1,c2)=>`<g><g class="bwing" style="transform-origin:0 0"><ellipse cx="-2" cy="-1.6" rx="2.2" ry="2.6" fill="${c1}"/><ellipse cx="2" cy="-1.6" rx="2.2" ry="2.6" fill="${c1}"/><ellipse cx="-1.5" cy="1.4" rx="1.5" ry="1.6" fill="${c2}"/><ellipse cx="1.5" cy="1.4" rx="1.5" ry="1.6" fill="${c2}"/></g><rect x="-.4" y="-3" width=".8" height="6" rx=".4" fill="#1e293b"/></g>`;
 function bflySVG(n,bed){const C=[['#f472b6','#a78bfa'],['#facc15','#fb923c'],['#60a5fa','#a78bfa'],['#fb7185','#facc15'],['#34d399','#60a5fa']],
-  P=bed?['M22 132c10 -14 26 -10 18 -24s-30 -4 -26 10s4 18 8 14','M188 130c-8 -16 -26 -12 -20 -26s28 -4 24 12s-2 18 -4 14','M70 70c20 -18 50 -16 60 4s-20 34 -40 22s-30 -16 -20 -26','M130 96c16 -10 26 6 14 16s-30 4 -24 -8s4 -10 10 -8','M40 110c14 -24 40 -20 36 -2s-26 20 -36 2']
-  :['M70 70c20 -18 50 -16 60 4s-20 34 -40 22s-30 -16 -20 -26','M120 96c16 -10 26 6 14 16s-30 4 -24 -8s4 -10 10 -8','M60 110c14 -24 40 -20 36 -2s-26 20 -36 2','M140 70c10 -10 26 -6 20 8s-24 10 -20 -8','M40 80c10 -12 24 -8 20 4s-20 8 -20 -4'];
-  let o='';for(let i=0;i<n;i++)o+=`<g><animateMotion dur="${14+i*3}s" begin="-${i*2.3}s" repeatCount="indefinite" path="${P[i%5]}" rotate="0"/>${BFY(...C[i%5])}</g>`;return o}
+  P=bed?['M52 100c8 -12 22 -10 16 -22s-26 -4 -22 8s2 16 6 14','M62 132c-8 -14 -24 -12 -18 -24s26 -2 22 10s-2 16 -4 14','M70 66c18 -16 46 -14 56 4s-18 30 -38 20s-28 -14 -18 -24','M128 92c14 -8 24 6 12 14s-26 4 -22 -6s4 -10 10 -8','M44 108c12 -20 36 -18 32 -2s-24 18 -32 2']
+  :['M70 66c18 -16 46 -14 56 4s-18 30 -38 20s-28 -14 -18 -24','M118 94c14 -8 24 6 12 14s-26 4 -22 -6s4 -10 10 -8','M62 108c12 -20 36 -18 32 -2s-24 18 -32 2','M140 68c10 -10 24 -6 18 8s-22 8 -18 -8','M44 82c10 -12 22 -8 18 4s-18 8 -18 -4'];
+  let o='';for(let i=0;i<n;i++)o+=`<g><animateMotion dur="${14+i*3}s" begin="-${i*2.3}s" repeatCount="indefinite" path="${P[i%5]}" rotate="0"/><g transform="scale(.85)">${BFY(...C[i%5])}</g></g>`;return o}
 /* a bird that drinks from the fountain and visits its house */
 function birdLife(D,st,BRD){if(st<2)return '';const G=treeGeo(st),fl=lvOf('fount'),hs=D.house;if(!fl&&!hs)return '';
-  const T=gM(60+G.R*.3,G.cy-G.R*.75),F=[170-10*[0,.75,.85,.95,1.05,1.15][fl||1],127],Hh=gM(...houseAt(G)),P=[T],K=[0];let t=0;
+  const T=gM(G.cx+G.R*.25,G.top+1.5),fs=[0,.82,.9,.98,1.06,1.14][fl||1],F=[GPOS.fount[0]-10*fs,GPOS.fount[1]-1],Hh=[GPOS.house[0]+.5,GPOS.house[1]-25],P=[T],K=[0];let t=0;
   const go=(pt,dt)=>{const fr=P[P.length-1];P.push([(fr[0]+pt[0])/2,Math.min(fr[1],pt[1])-14],pt);t+=dt;K.push(t-dt/2,t)},stay=(pt,dt)=>{P.push(pt);t+=dt;K.push(t)};
   if(fl){go(F,3);stay(F,.6);stay([F[0],F[1]+1.2],.4);stay(F,.5);stay([F[0],F[1]+1.2],.4);stay(F,1)}
   let hi=-1;if(hs){go([Hh[0]+3,Hh[1]],3);stay([Hh[0]+3,Hh[1]],.6);stay(Hh,.3);hi=P.length;stay(Hh,2.5);stay([Hh[0]+3,Hh[1]],.3)}
   go(T,3);stay(T,3);
-  const kt=K.map(k=>(k/t).toFixed(3)).join(';'),vals=P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(';'),op=P.map((_,i)=>i===hi||i===hi-1&&false?0:1);if(hi>0)op[hi]=0;
-  return `<g><animateMotion dur="${t}s" repeatCount="indefinite" calcMode="linear" values="${vals}" keyTimes="${kt}"/><animate attributeName="opacity" dur="${t}s" repeatCount="indefinite" calcMode="discrete" values="${op.join(';')}" keyTimes="${kt}"/><g transform="scale(-1 1)">${BRD('#92400e','#fde68a',.55)}</g></g>`}
-/* visitors: each level adds a group; feet sit on the ground band */
-function visitSVG(lv){if(!lv)return '';const P=(x,y,sh,hr,ex='',sk='#f1c27d',sc=1)=>`<g transform="translate(${x} ${y}) scale(${sc*1.45})"><ellipse cx="0" cy=".4" rx="2.6" ry=".7" fill="#00000026"/><path d="M-1.1 0v-4M1.1 0v-4" stroke="#334155" stroke-width="1.1" stroke-linecap="round"/><rect x="-2.4" y="-9.2" width="4.8" height="5.8" rx="2" fill="${sh}"/><circle cy="-11" r="2" fill="${sk}"/><path d="M-2.1 -11.3a2.1 2.1 0 0 1 4.2 0z" fill="${hr}"/>${ex}</g>`;
+  const kt=K.map(k=>(k/t).toFixed(3)).join(';'),vals=P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(';'),op=P.map(()=>1);if(hi>0)op[hi]=0;
+  return `<g><animateMotion dur="${t}s" repeatCount="indefinite" calcMode="linear" values="${vals}" keyTimes="${kt}"/><animate attributeName="opacity" dur="${t}s" repeatCount="indefinite" calcMode="discrete" values="${op.join(';')}" keyTimes="${kt}"/><g transform="scale(-1 1)">${BRD('#8a4b1c','#fde68a',.5)}</g></g>`}
+/* visitors: each level adds a group; feet stand on the plot */
+function visitSVG(lv,back){if(!lv||back&&lv<4)return '';const P=(x,y,sh,hr,ex='',sk='#f1c27d',sc=1)=>`<g transform="translate(${x} ${y}) scale(${sc*1.32})"><ellipse cx=".5" cy=".4" rx="2.6" ry=".7" fill="#0b2a14" opacity=".25"/><path d="M-1.1 0v-4M1.1 0v-4" stroke="#334155" stroke-width="1.1" stroke-linecap="round"/><rect x="-2.4" y="-9.2" width="4.8" height="5.8" rx="2" fill="${sh}"/><rect x="-2.4" y="-9.2" width="1.4" height="5.8" rx=".7" fill="#fff" opacity=".2"/><circle cy="-11" r="2" fill="${sk}"/><path d="M-2.1 -11.3a2.1 2.1 0 0 1 4.2 0z" fill="${hr}"/>${ex}</g>`;
   let o='';
-  o+=P(76,140,'#0ea5e9','#3f2a14','<path class="wave" d="M2 -8l3.2 -3.4" stroke="#f1c27d" stroke-width="1" stroke-linecap="round"/>');
-  if(lv>=2)o+=`<g transform="translate(112 147) scale(-1 1)">${P(0,0,'#f43f5e','#111827','<path d="M2 -8l2 -2.6" stroke="#c68642" stroke-width="1" stroke-linecap="round"/><rect x="3.4" y="-13" width="1.8" height="2.8" rx=".4" fill="#111827"/><circle class="flash" cx="4.3" cy="-12.4" r="1.6" fill="#fff"/>','#c68642')}</g>`;
-  if(lv>=3){const kid=(c,d,dl)=>`<g><animateMotion dur="${d}s" begin="-${dl}s" repeatCount="indefinite" values="18,147;92,147;18,147" keyTimes="0;.5;1"/><animateTransform attributeName="transform" type="scale" additive="sum" dur="${d}s" begin="-${dl}s" repeatCount="indefinite" calcMode="discrete" values="-1 1;1 1" keyTimes="0;.5"/>${P(0,0,c,'#5b2c0b','','#e0ac69',.75)}</g>`;o+=kid('#facc15',7,0)+kid('#22c55e',7,1.8)}
-  if(lv>=4){o+=`<g transform="translate(120 131)"><path d="M0 0h22l4 5h-22z" fill="#ef4444"/><path d="M5 0l4 5M10 0l4 5M15 0l4 5M2 2.5h22" stroke="#fff" stroke-width="1"/><rect x="19" y="-3" width="5" height="3.6" rx=".7" fill="#a16207"/><path d="M19.5 -3q2 -2.4 4 0" stroke="#78350f" stroke-width=".6" fill="none"/></g>`;
-    const sit=(x,c,h,sk)=>`<g transform="translate(${x} 134) scale(1.45)"><path d="M-2 0h4" stroke="#334155" stroke-width="1.4" stroke-linecap="round"/><rect x="-2.2" y="-6" width="4.4" height="5.6" rx="2" fill="${c}"/><circle cy="-7.8" r="1.9" fill="${sk}"/><path d="M-2 -8.1a2 2 0 0 1 4 0z" fill="${h}"/></g>`;
-    o+=sit(126,'#8b5cf6','#3f2a14','#f1c27d')+sit(135,'#14b8a6','#111827','#c68642')}
-  if(lv>=5){o+=`<path d="M12 128Q24 80 34 36" stroke="#fff" stroke-width=".4" fill="none" opacity=".8"/><g class="kite"><path d="M34 28l5 7-5 7-5-7z" fill="#f97316"/><path d="M34 28v14M29 35h10" stroke="#fff" stroke-width=".4"/><path d="M34 42q-2 3 1 6q-2 2 0 4" stroke="#f97316" stroke-width=".6" fill="none"/></g>`;
-    o+=P(11,144,'#a855f7','#3f2a14','<path d="M1.6 -8l2 -3.4" stroke="#f1c27d" stroke-width="1" stroke-linecap="round"/>','#f1c27d',.8);
-    o+=`<g><animateMotion dur="9s" repeatCount="indefinite" values="40,148;110,148;40,148" keyTimes="0;.5;1"/><animateTransform attributeName="transform" type="scale" additive="sum" dur="9s" repeatCount="indefinite" calcMode="discrete" values="-1 1;1 1" keyTimes="0;.5"/><g transform="scale(1.4)"><ellipse cx="0" cy="-2.6" rx="3" ry="1.5" fill="#a16207"/><circle cx="-3" cy="-3.6" r="1.3" fill="#a16207"/><path d="M-1.8 -1.4v1.4M1.8 -1.4v1.4M3 -3l1.5 -1.4" stroke="#78350f" stroke-width=".7" stroke-linecap="round"/></g></g>`}
-  return `<g data-act="gtap" data-k="vis" class="gi">${o}</g>`}
-function treeScene(){const st=treeStage(),wilt=treeAway()>=3,D=S.deco||{},K=gSky(D,wilt),night=D.sky==='night'&&!wilt;
-  const BRD=(c,b,sc)=>`<g transform="scale(${sc})"><path d="M7 1q2 3 6 2.5l3 -1.5l-2 3q-5 2 -9 -.5z" fill="${c}"/><ellipse cx="4" cy="1.6" rx="4.6" ry="2.4" fill="${c}"/><circle cx="0.4" cy="0" r="2" fill="${c}"/><g class="wing"><path d="M3 0.5q2 -6 7 -7q-1 4 -3 6.5z" fill="${c}" opacity=".85"/></g></g>`;
-  const sn=streak(),nb=wilt?0:Math.min(3,1+Math.floor(sn/5));
-  const sky=Array.from({length:nb},(_,q)=>`<g><animateMotion dur="${22+q*6}s" begin="-${q*7}s" repeatCount="indefinite" path="M215 ${18+q*9}q-60 -10 -120 4t-125 -2"/>${BRD(night?'#cbd5e1':'#334155','',.7)}</g>`).join('');
-  let gr='';for(let i=0;i<34;i++){const x=i*6+(i%3)*1.5,h=4+(i*7%6);gr+=`<path class="gb" style="animation-delay:-${(i%7)*.35}s" d="M${x} 150q${1+(i%3)} -${h/2} ${(i%2?2:-2)} -${h}" stroke="${wilt?'#a8a29e':i%2?'#15803d':'#16a34a'}" stroke-width="1.3" fill="none"/>`}
-  let tufts='';for(let i=0;i<14;i++){const x=8+i*14+(i%2)*5,y=121+(i%3)*2;tufts+=`<path d="M${x} ${y}l1 -3l1 3l1 -2.4l1 2.4" stroke="${wilt?'#a8a29e':'#16a34a'}" stroke-width=".7" fill="none"/>`}
-  const small=wilt?'':[[44,140,'#f472b6'],[150,146,'#facc15'],[96,147,'#a78bfa']].map(([x,y,c])=>`<g class="gb"><path d="M${x} ${y}v-4" stroke="#16a34a" stroke-width=".7"/><circle cx="${x}" cy="${y-4}" r="1.3" fill="${c}"/></g>`).join('');
-  const petals=st===5&&!wilt?[0,1,2,3].map(i=>`<ellipse class="petal" style="animation-delay:-${i*1.7}s" cx="${86+i*9}" cy="40" rx="1.2" ry=".7" fill="#fbcfe8"/>`).join(''):'';
-  const fall=wilt?[0,1,2].map(i=>`<ellipse class="petal" style="animation-delay:-${i*1.3}s" cx="${84+i*14}" cy="50" rx="1.8" ry="1" fill="#a16207"/>`).join(''):'';
-  const seedMound=st<2?`<ellipse cx="100" cy="121" rx="16" ry="4" fill="#78350f"/><ellipse cx="100" cy="120" rx="12" ry="2.6" fill="#92400e"/>`:'';
-  const fl=lvOf('fount'),bfN=wilt?0:Math.min(5,(st>=2?1:0)+Math.floor(sn/5)+(D.bfly?3:0));
-  return `<svg viewBox="0 0 200 150" class="tscene gdn${wilt?' wilt':''}" preserveAspectRatio="xMidYMid slice"><defs>
+  if(back){const [X,Y]=GPOS.pic;o+=`<g transform="translate(${X} ${Y})">${gSh(9,2.6,14,2.4,.18)}<path d="M0 0h20l4 4.4h-20z" fill="#e2504a"/><path d="M5 0l4 4.4M10 0l4 4.4M15 0l4 4.4M2 2.2h20" stroke="#fff" stroke-width=".8" opacity=".9"/><rect x="17" y="-2.6" width="4.6" height="3.2" rx=".6" fill="#a16207"/><path d="M17.4 -2.6q1.9 -2.2 3.8 0" stroke="#78350f" stroke-width=".55" fill="none"/></g>`;
+    const sit=(x,c,h,sk)=>`<g transform="translate(${x} ${Y+3}) scale(1.25)"><path d="M-2 0h4" stroke="#334155" stroke-width="1.4" stroke-linecap="round"/><rect x="-2.2" y="-6" width="4.4" height="5.6" rx="2" fill="${c}"/><circle cy="-7.8" r="1.9" fill="${sk}"/><path d="M-2 -8.1a2 2 0 0 1 4 0z" fill="${h}"/></g>`;
+    return `<g data-act="gtap" data-k="vis" class="gi">${o+sit(X+5,'#8b5cf6','#3f2a14','#f1c27d')+sit(X+12,'#14b8a6','#111827','#c68642')}</g>`}
+  o+=P(82,139,'#0ea5e9','#3f2a14','<path class="wave" d="M2 -8l3.2 -3.4" stroke="#f1c27d" stroke-width="1" stroke-linecap="round"/>');
+  if(lv>=2)o+=`<g transform="translate(124 139) scale(-1 1)">${P(0,0,'#f43f5e','#111827','<path d="M2 -8l2 -2.6" stroke="#c68642" stroke-width="1" stroke-linecap="round"/><rect x="3.4" y="-13" width="1.8" height="2.8" rx=".4" fill="#111827"/><circle class="flash" cx="4.3" cy="-12.4" r="1.6" fill="#fff"/>','#c68642')}</g>`;
+  if(lv>=3){const kid=(c,d,dl)=>`<g><animateMotion dur="${d}s" begin="-${dl}s" repeatCount="indefinite" values="64,133;136,133;64,133" keyTimes="0;.5;1"/><animateTransform attributeName="transform" type="scale" additive="sum" dur="${d}s" begin="-${dl}s" repeatCount="indefinite" calcMode="discrete" values="-1 1;1 1" keyTimes="0;.5"/>${P(0,0,c,'#5b2c0b','','#e0ac69',.72)}</g>`;o+=kid('#facc15',8,0)+kid('#22c55e',8,2.2)}
+  if(lv>=5){o+=`<path d="M15 106Q22 72 32 36" stroke="#fff" stroke-width=".35" fill="none" opacity=".8"/><g class="kite"><path d="M32 28l5 7-5 7-5-7z" fill="#f97316"/><path d="M32 28v14M27 35h10" stroke="#fff" stroke-width=".4"/><path d="M32 42q-2 3 1 6q-2 2 0 4" stroke="#f97316" stroke-width=".6" fill="none"/></g>`;
+    o+=P(12,121,'#a855f7','#3f2a14','<path d="M1.6 -8l2 -3.4" stroke="#f1c27d" stroke-width="1" stroke-linecap="round"/>','#f1c27d',.8);
+    o+=`<g><animateMotion dur="10s" repeatCount="indefinite" values="74,140;126,140;74,140" keyTimes="0;.5;1"/><animateTransform attributeName="transform" type="scale" additive="sum" dur="10s" repeatCount="indefinite" calcMode="discrete" values="-1 1;1 1" keyTimes="0;.5"/><g transform="scale(1.25)"><ellipse cx="0" cy="-2.6" rx="3" ry="1.5" fill="#a16207"/><circle cx="-3" cy="-3.6" r="1.3" fill="#a16207"/><path d="M-1.8 -1.4v1.4M1.8 -1.4v1.4M3 -3l1.5 -1.4" stroke="#78350f" stroke-width=".7" stroke-linecap="round"/></g></g>`}
+  return gNew('vis',`<g data-act="gtap" data-k="vis" class="gi">${o}</g>`)}
+/* decorations hung on the tree: drawn inside the swaying group, in tree coordinates */
+function decoHang(D,st){if(st<2)return '';const G=treeGeo(st);let o='';
+  if(D.swing){const [bx,by]=G.L,x1=bx-4.5,x2=bx+4.5;
+    o+=gNew('swing',`<g data-act="gtap" data-k="swing" class="gi"><g class="swing" style="transform-origin:${bx}px ${by}px"><path d="M${x1} ${by}L${x1} 93.4M${x2} ${by}L${x2} 93.4" stroke="#c9a16a" stroke-width=".55"/><rect x="${x1-1.4}" y="93" width="${x2-x1+2.8}" height="1.9" rx=".9" fill="#8a5426"/><rect x="${x1-1.4}" y="93" width="${x2-x1+2.8}" height=".6" rx=".3" fill="#fff" opacity=".3"/></g><circle cx="${x1}" cy="${by}" r=".6" fill="#5b3a1a"/><circle cx="${x2}" cy="${by}" r=".6" fill="#5b3a1a"/></g>`)}
+  if(D.lamp){const [lx,ly]=G.Rh;
+    o+=gNew('lamp',`<g data-act="gtap" data-k="lamp" class="gi"><g class="lamp" style="transform-origin:${lx}px ${ly}px"><path d="M${lx} ${ly}v4" stroke="#334155" stroke-width=".45"/><circle class="glow" cx="${lx}" cy="${ly+8.4}" r="7" fill="url(#lmpg)"/>
+    <path d="M${lx-2} ${ly+5}h4l-.9 -1.2h-2.2z" fill="#1e293b"/><rect x="${lx-2.3}" y="${ly+5}" width="4.6" height="5.8" rx="1.3" fill="#fde68a"/><rect x="${lx-1.2}" y="${ly+5.9}" width="2.4" height="4" rx=".7" fill="#fff7d6"/>
+    <rect x="${lx-2.3}" y="${ly+5}" width="4.6" height="5.8" rx="1.3" fill="none" stroke="#1e293b" stroke-width=".5"/><path d="M${lx-1.8} ${ly+10.8}h3.6l-.7 1h-2.2z" fill="#1e293b"/></g></g>`)}
+  return o}
+function treeScene(){const st=treeStage(),wilt=treeAway()>=3,D=S.deco||{},K=gSky(D,wilt),night=D.sky==='night'&&!wilt,dusk=D.sky==='sunset'&&!wilt;
+  const BRD=(c,b,sc)=>`<g transform="scale(${sc})"><path d="M7 1q2 3 6 2.5l3 -1.5l-2 3q-5 2 -9 -.5z" fill="${c}"/><ellipse cx="4" cy="1.6" rx="4.6" ry="2.4" fill="${c}"/><circle cx="0.4" cy="0" r="2" fill="${c}"/><circle cx="-.2" cy="-.4" r=".45" fill="#111"/><path d="M-1.6 .1l-1.3 .5 1.3 .3z" fill="#f59e0b"/><g class="wing"><path d="M3 0.5q2 -6 7 -7q-1 4 -3 6.5z" fill="${c}" opacity=".85"/></g></g>`;
+  const sn=streak(),nb=wilt?0:Math.min(3,1+Math.floor(sn/5)),G=treeGeo(st),R=tRng(7);
+  const sky=Array.from({length:nb},(_,q)=>`<g><animateMotion dur="${24+q*6}s" begin="-${q*7}s" repeatCount="indefinite" path="M215 ${16+q*8}q-60 -10 -120 4t-125 -2"/>${BRD(night?'#cbd5e1':'#3b4a5a','',.55)}</g>`).join('');
+  /* the plot: top surface, a rim of soil, tufts and pebbles */
+  const PX=100,PY=118,PR=92,PRY=24,inPlot=(x,y,m)=>((x-PX)/(PR-m))**2+((y-PY)/(PRY-m*.3))**2<1;
+  let tuft='',peb='',fl='';for(let i=0;i<60;i++){const x=PX+(R()*2-1)*PR,y=PY+(R()*2-1)*PRY;if(!inPlot(x,y,6)||Math.abs(x-100)<9&&y>118)continue;const h=1.6+R()*2.2,c=wilt?'#9c9877':[K[5],tMix(K[4],'#000',.15),tMix(K[4],'#fff',.2)][i%3];
+    tuft+=`<path${i%3===0?` class="gb" style="animation-delay:-${f1(R()*2.6)}s"`:''} d="M${f1(x-1)} ${f1(y)}l.5 -${f1(h)}l.5 ${f1(h*.8)}l.6 -${f1(h*.9)}l.5 ${f1(h*.9)}" stroke="${c}" stroke-width=".45" fill="none" stroke-linejoin="round"/>`}
+  for(let i=0;i<9;i++){const x=PX+(R()*2-1)*PR*.9,y=PY+(R()*2-1)*PRY*.85;if(!inPlot(x,y,8))continue;peb+=`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(.8+R()*.8)}" ry="${f1(.45+R()*.3)}" fill="${wilt?'#b7b19c':'#d9d3c3'}"/>`}
+  if(!wilt)[[64,104,'#fff'],[146,114,'#fde68a'],[90,134,'#f9a8d4'],[118,128,'#fff'],[58,132,'#c4b5fd'],[150,136,'#fde68a']].forEach(([x,y,c],i)=>fl+=`<g class="gb" style="animation-delay:-${i*.5}s"><path d="M${x} ${y}v-2.6" stroke="#2f7d32" stroke-width=".5"/><circle cx="${x}" cy="${y-2.8}" r=".9" fill="${c}"/><circle cx="${x}" cy="${y-2.8}" r=".35" fill="#f59e0b"/></g>`);
+  const stones=[[100,140,4.4,1.5],[99,134,3.8,1.25],[101,128.5,3.3,1.05],[99.6,123.6,2.8,.9]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y+.4}" rx="${a}" ry="${b}" fill="#00000022"/><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${wilt?'#cfc9b8':'#e9e3d3'}"/><ellipse cx="${x-a*.25}" cy="${y-b*.3}" rx="${a*.5}" ry="${b*.35}" fill="#fff" opacity=".35"/>`).join('');
+  const motes=st===5&&!wilt&&!night?[0,1,2,3,4].map(i=>`<circle class="mote" style="animation-delay:-${i*1.4}s" cx="${f1(gM(G.cx,0)[0]+(i-2)*12)}" cy="${f1(gM(0,G.cy)[1]+(i%2)*8)}" r=".7" fill="#fff6c8"/>`).join(''):'';
+  const fflies=night?[0,1,2,3,4,5].map(i=>`<circle class="ffly" style="animation-delay:-${i*.9}s" cx="${[30,62,140,170,86,118][i]}" cy="${[104,96,98,110,90,108][i]}" r=".8" fill="#fef08a"/>`).join(''):'';
+  const fall=wilt?[0,1,2].map(i=>`<ellipse class="petal" style="animation-delay:-${i*1.3}s" cx="${84+i*14}" cy="60" rx="1.6" ry=".9" fill="#a16207"/>`).join(''):'';
+  const crownW=st<2?10:G.R*GK,shadow=`<ellipse cx="${100+crownW*.28}" cy="${PY+1}" rx="${f1(crownW*.95)}" ry="${f1(Math.max(3,crownW*.17))}" fill="#0b2a14" opacity="${night?.3:.2}"/><ellipse cx="100.6" cy="${PY-.2}" rx="${f1(st<2?6:G.W*GK*1.8+2)}" ry="1.4" fill="#0b2a14" opacity=".3"/>`;
+  const fv=lvOf('fount'),bfN=wilt?0:Math.min(5,(st>=2?1:0)+Math.floor(sn/5)+(D.bfly?3:0)),bed=D.bed?bedSVG():'';
+  const sunEl=night?`<circle cx="34" cy="24" r="12" fill="url(#gsun)"/><circle cx="34" cy="24" r="7" fill="#f4f1e6"/><circle cx="37.4" cy="21.6" r="6.2" fill="${K[0]}"/>`+[[20,14],[56,30],[92,10],[128,22],[110,40],[150,12],[176,34],[190,16],[70,46]].map(([x,y],i)=>`<circle class="twk" style="animation-delay:-${i*.5}s" cx="${x}" cy="${y}" r="${i%3?.55:.85}" fill="#fff"/>`).join('')
+    :wilt?'':dusk?`<circle cx="40" cy="74" r="26" fill="url(#gsun)"/><circle class="sun" cx="40" cy="74" r="10" fill="#fdba74"/>`:`<circle cx="34" cy="26" r="22" fill="url(#gsun)"/><circle class="sun" cx="34" cy="26" r="8.5" fill="#fff4b8"/>`;
+  const cloud=(x,y,s,d,b)=>`<g opacity="${night?.25:.92}"><animateTransform attributeName="transform" type="translate" values="-60 0;240 0" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/><g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="12" ry="4.2" fill="#fff"/><ellipse cx="-4" cy="-2.6" rx="6" ry="4" fill="#fff"/><ellipse cx="4" cy="-3.2" rx="7" ry="4.8" fill="#fff"/><ellipse cx="0" cy="1.4" rx="11" ry="1.8" fill="#dbe7ef" opacity=".6"/></g></g>`;
+  const farTrees=[[18,92,4],[30,90,3],[176,88,4.4],[188,91,3.2],[158,90,3]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y-r}" rx="${r*.8}" ry="${r}" fill="${tMix(K[3],'#000',.18)}" opacity=".8"/>`).join('');
+  return `<svg viewBox="0 0 200 150" class="tscene gdn${wilt?' wilt':''}${night?' night':''}" preserveAspectRatio="xMidYMid slice"><defs>
   <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K[0]}"/><stop offset="1" stop-color="${K[1]}"/></linearGradient>
-  <linearGradient id="gground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K[2]}"/><stop offset="1" stop-color="${K[3]}"/></linearGradient>
-  <radialGradient id="lmpg"><stop offset="0" stop-color="#fde047" stop-opacity=".6"/><stop offset="1" stop-color="#fde047" stop-opacity="0"/></radialGradient></defs>
-  <rect width="200" height="150" fill="url(#gsky)"/>
-  ${wilt?'':night?'<circle cx="168" cy="22" r="9" fill="#f8fafc"/><circle cx="172" cy="19" r="8" fill="#0b1026"/>'+[[20,14],[48,30],[90,10],[130,26],[110,40],[30,46],[150,50],[190,40]].map(([x,y],i)=>`<circle class="twk" style="animation-delay:-${i*.5}s" cx="${x}" cy="${y}" r=".8" fill="#fff"/>`).join(''):`<circle class="sun" cx="168" cy="24" r="10" fill="${D.sky==='sunset'?'#fb923c':'#fde047'}"/>`}
-  <g opacity=".95"><g><animateTransform attributeName="transform" type="translate" values="-50 0;230 0" dur="80s" repeatCount="indefinite"/><ellipse cx="0" cy="22" rx="14" ry="5" fill="#fff"/><ellipse cx="8" cy="18" rx="9" ry="5" fill="#fff"/></g>
-  <g><animateTransform attributeName="transform" type="translate" values="-30 0;230 0" dur="110s" begin="-60s" repeatCount="indefinite"/><ellipse cx="0" cy="38" rx="10" ry="3.4" fill="#fffd"/></g></g>
-  ${sky}
-  <path d="M0 102Q40 84 80 98T160 92T200 100V150H0z" fill="${wilt?'#cbd5c0':night?'#1e3a2f':'#bbf7d0'}" opacity=".9"/>
-  <path d="M0 112Q50 100 100 112T200 110V150H0z" fill="url(#gground)"/>
-  ${tufts}<path d="M100 150Q96 140 100 132T98 124" stroke="${wilt?'#d6d3d1':'#fef3c7'}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
-  ${D.post?postSVG(night):''}${D.bench?benchSVG():''}
-  <ellipse cx="100" cy="122" rx="${st<2?0:[0,0,14,20,24,27][st]}" ry="3" fill="#00000024"/>${seedMound}
-  <g transform="translate(100 120) scale(${GK}) translate(-60 -97)" data-act="gtap" data-k="tree" class="ttap"><g class="tsway">${treeSVG(1)}${decoHang(D,st)}</g></g>
-  ${petals}${fall}${fl?fountSVG(fl):''}${D.bed?bedSVG():''}${birdLife(D,st,BRD)}${bflySVG(bfN,!!D.bed)}${small}${visitSVG(lvOf('vis'))}${gr}<g id="gfx"></g></svg>`}
-function houseAt(G){return G.pm||G.H<40?[60,G.top+G.H*.42]:[60-G.R*.42,G.top+G.H*.45-10]}
+  <radialGradient id="gsun"><stop offset="0" stop-color="${night?'#fff':dusk?'#fed7aa':'#fffbe6'}" stop-opacity="${night?.25:.85}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gtop" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${tMix(K[4],'#fff8c8',wilt?0:.22)}"/><stop offset=".7" stop-color="${K[4]}"/><stop offset="1" stop-color="${K[5]}"/></radialGradient>
+  <linearGradient id="gsoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b28"/><stop offset=".5" stop-color="#5e3a1f"/><stop offset="1" stop-color="#3f2716"/></linearGradient>
+  <linearGradient id="gstone" x1="0" x2="1"><stop offset="0" stop-color="#e2dccd"/><stop offset=".5" stop-color="#c9c1af"/><stop offset="1" stop-color="#a29a87"/></linearGradient>
+  <linearGradient id="gwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c47a35"/><stop offset="1" stop-color="#8a4f1f"/></linearGradient>
+  <radialGradient id="gwat" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#bfe9fb"/><stop offset="1" stop-color="#3ba6d8"/></radialGradient>
+  <radialGradient id="lmpg"><stop offset="0" stop-color="#fde047" stop-opacity="${night?.75:.5}"/><stop offset="1" stop-color="#fde047" stop-opacity="0"/></radialGradient></defs>
+  <rect width="200" height="150" fill="url(#gsky)"/>${sunEl}${cloud(40,30,1,90,20)}${cloud(120,18,.75,120,70)}${cloud(10,46,.55,140,10)}${sky}
+  <path d="M0 96Q30 80 64 90T130 84T200 92V150H0z" fill="${K[2]}"/>${farTrees}
+  <path d="M0 106Q46 94 96 104T200 102V150H0z" fill="${K[3]}"/>
+  <ellipse cx="${PX}" cy="${PY+8}" rx="${PR}" ry="${PRY}" fill="url(#gsoil)"/><path d="M${PX-PR*.7} ${PY+20}q2 5 0 8M${PX+PR*.4} ${PY+27}q-1 4 1 7M${PX-PR*.2} ${PY+29}q1 3 -1 5" stroke="#3f2716" stroke-width=".6" fill="none"/>
+  ${[[38,137,2.2],[150,140,2.6],[112,146,1.8],[70,144,2]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y+6}" rx="${r}" ry="${r*.6}" fill="#8b7a66"/>`).join('')}
+  <ellipse cx="${PX}" cy="${PY}" rx="${PR}" ry="${PRY}" fill="url(#gtop)"/><path d="M${PX-PR+3} ${PY-3}Q${PX} ${PY-PRY-4} ${PX+PR-3} ${PY-3}" stroke="#fff" stroke-width=".7" fill="none" opacity=".3"/>
+  ${peb}${tuft}${stones}${fl}
+  ${D.post?postSVG(night):''}${D.house?houseSVG():''}${D.bed?bedSVG(1):''}${visitSVG(lvOf('vis'),1)}
+  ${shadow}
+  <g transform="translate(${GB[0]} ${GB[1]}) scale(${GK}) translate(-60 -97)" data-act="gtap" data-k="tree" class="ttap"><g class="tsway">${treeSVG(1)}${decoHang(D,st)}</g></g>
+  ${motes}${fall}${fv?fountSVG(fv):''}${D.bench?benchSVG():''}${bed}${birdLife(D,st,BRD)}${bflySVG(bfN,!!D.bed)}${visitSVG(lvOf('vis'))}${fflies}<g id="gfx"></g></svg>`}
 function treePoke(){const sv=document.querySelector('.tscene');if(!sv||sv.classList.contains('poke'))return;sv.classList.add('poke');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
-  const G=treeGeo(treeStage()),c=['#22c55e','#16a34a','#86efac'];let h='';for(let i=0;i<7;i++){const [x,y]=gM(60+(i-3)*G.R*.28,G.cy+(i%3)*3);h+=`<ellipse class="pleaf" style="--dx:${(i%2?1:-1)*(4+i*2)}px;animation-delay:${i*.06}s" cx="${x}" cy="${y}" rx="1.8" ry="1" fill="${c[i%3]}"/>`}
+  const G=treeGeo(treeStage()),c=['#22c55e','#16a34a','#86efac'];let h='';for(let i=0;i<7;i++){const [x,y]=gM(G.cx+(i-3)*G.R*.28,G.cy+(i%3)*3);h+=`<ellipse class="pleaf" style="--dx:${(i%2?1:-1)*(4+i*2)}px;animation-delay:${i*.06}s" cx="${x}" cy="${y}" rx="1.8" ry="1" fill="${c[i%3]}"/>`}
   gFx(h,1600);setTimeout(()=>sv.classList.remove('poke'),800)}
 function gFx(h,ms){const g=document.getElementById('gfx');if(!g)return;const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.innerHTML=h;g.appendChild(e);setTimeout(()=>e.remove(),ms)}
-function gTap(k,el){const D=S.deco||{};if(k==='tree')treePoke();else{let w=el.querySelector(':scope>.gin');if(!w){w=document.createElementNS('http://www.w3.org/2000/svg','g');w.setAttribute('class','gin');while(el.firstChild)w.appendChild(el.firstChild);el.appendChild(w)}w.classList.remove('hit');void w.getBBox();w.classList.add('hit');setTimeout(()=>w.classList.remove('hit'),600)}
-  if(k==='fount')gFx([0,1,2,3,4,5].map(i=>`<circle class="drop" style="--dx:${(i-2.5)*4}px;animation-delay:${i*.04}s" cx="170" cy="118" r="1" fill="#7dd3fc"/>`).join(''),900);
-  if(k==='vis'||k==='bench')gFx(`<path class="heart" d="M100 128c-2 -3 -6 -1 -4 2l4 4l4 -4c2 -3 -2 -5 -4 -2z" fill="#f43f5e" transform="translate(${k==='bench'?-70:-24} 0)"/>`,1200);
-  const box=$('#gpop');if(!box||GFRV)return;const st=treeStage(),k2=k==='tree'?null:SHOP.find(i=>i.k===k);
-  if(k==='tree'){const nx=TSK[st];box.innerHTML=`<b>${TSN[st]}</b><span>${nx?'باقي <bdi>'+(nx-LDN())+'</bdi> '+dWord(nx-LDN())+' وتصير «'+TSN[st+1]+'»':'وصلت لأعلى مرحلة'}</span><button class="btn sm" data-act="shop">زيّن حديقتك</button>`;return}
-  const [n,d]=GINFO[k]||[k2?k2.n:'',''],lv=k2&&k2.cs?(+((S.own||{})['deco.'+k])||0):0;
-  box.innerHTML=`<b>${n}${lv?` · المستوى <bdi>${lv}</bdi> من ٥`:''}</b>${d?`<span>${d}</span>`:''}<div>${k2&&k2.cs&&lv<5?`<button class="btn sm primary" data-act="gup" data-k="${k}">طوّر 💎 <bdi>${k2.cs[lv]}</bdi></button>`:''}<button class="btn sm" data-act="ghide" data-k="${k}">إخفاء</button></div>`}
+const GDECO=()=>SHOP.filter(i=>i.g==='deco');
+function gInfo(k){const box=$('#gpop');if(!box||GFRV)return;const D=S.deco||{},O=S.own||{},i=SHOP.find(x=>x.k===k&&x.g==='deco');if(!i)return;
+  const own=!!O['deco.'+k],on=!!D[k],lv=i.cs?(+O['deco.'+k]||0):0,[n,d]=GINFO[k]||[i.n,''],g=S.gems||0,cost=i.cs?i.cs[lv]:i.c;
+  const dots=i.cs&&own?`<span class="glv">${[1,2,3,4,5].map(x=>`<i class="${x<=lv?'on':''}"></i>`).join('')}</span>`:'';
+  let btn='';if(!own)btn=`<button class="btn sm primary" data-act="gbuy" data-k="${k}" ${g>=cost?'':'disabled'}>اشترِ 💎 <bdi>${cost}</bdi></button>`;
+  else{if(i.cs&&lv<5)btn+=`<button class="btn sm primary" data-act="gup" data-k="${k}" ${g>=cost?'':'disabled'}>طوّر 💎 <bdi>${cost}</bdi></button>`;btn+=on?`<button class="btn sm" data-act="ghide" data-k="${k}">إخفاء</button>`:`<button class="btn sm primary" data-act="gshow" data-k="${k}">أظهره</button>`}
+  box.innerHTML=`<span class="gic">${shopIco(i)}</span><span class="gtx"><b>${n}</b>${dots}<small>${!own?'غير مملوك · معك <bdi>'+g+'</bdi> عملة':on?d:'مملوك ومخفي'}</small></span><div>${btn}</div>`;
+  document.querySelectorAll('.gitems button').forEach(b=>b.classList.toggle('sel',b.dataset.k===k))}
+function gTap(k,el){if(k==='tree')treePoke();else{let w=el.querySelector(':scope>.gin');if(!w){w=document.createElementNS('http://www.w3.org/2000/svg','g');w.setAttribute('class','gin');while(el.firstChild)w.appendChild(el.firstChild);el.appendChild(w)}w.classList.remove('hit');void w.getBBox();w.classList.add('hit');setTimeout(()=>w.classList.remove('hit'),600)}
+  if(k==='fount'){const [X,Y]=GPOS.fount;gFx([0,1,2,3,4,5].map(i=>`<circle class="drop" style="--dx:${(i-2.5)*4}px;animation-delay:${i*.04}s" cx="${X}" cy="${Y-12}" r="1" fill="#7dd3fc"/>`).join(''),900)}
+  if(k==='vis'||k==='bench')gFx(`<path class="heart" d="M0 0c-2 -3 -6 -1 -4 2l4 4l4 -4c2 -3 -2 -5 -4 -2z" fill="#f43f5e" transform="translate(${k==='bench'?GPOS.bench[0]:100} ${k==='bench'?GPOS.bench[1]-14:124})"/>`,1200);
+  const box=$('#gpop');if(!box||GFRV)return;const st=treeStage();
+  if(k==='tree'){const nx=TSK[st];box.innerHTML=`<span class="gtx"><b>${TSN[st]}</b><small>${nx?'باقي <bdi>'+(nx-LDN())+'</bdi> '+dWord(nx-LDN())+' وتصير «'+TSN[st+1]+'»':'وصلت لأعلى مرحلة'} · 🍃 <bdi>${counts().k}</bdi> كلمة تعرفها</small></span>`;document.querySelectorAll('.gitems button').forEach(b=>b.classList.remove('sel'));return}
+  gInfo(k)}
+function gItems(){const D=S.deco||{},O=S.own||{};return `<div class="gitems">${GDECO().map(i=>{const own=!!O['deco.'+i.k],on=own&&!!D[i.k];return `<button data-act="gitem" data-k="${i.k}" class="${on?'on':own?'off':'lock'}" aria-label="${i.n}">${shopIco(i)}<small>${on?'✓':own?'مخفي':'💎 <bdi>'+i.c+'</bdi>'}</small></button>`}).join('')}</div>`}
+function gItem(k){const D=S.deco||{},el=D[k]&&document.querySelector(`.tscene [data-k="${k}"]`);if(el)gTap(k,el);else gInfo(k)}
+function gBuy(k){const ix=SHOP.findIndex(i=>i.g==='deco'&&i.k===k);if(ix<0)return;const b=S.gems||0;shopBuy(ix);if((S.gems||0)!==b){S.gnew=k;S.deco=S.deco||{};S.deco[k]=1;save(true);treeOpen(k)}}
+function gShow(k){const D=S.deco=S.deco||{};D[k]=1;S.gnew=k;save(true);treeOpen(k)}
+/* items the learner has not seen yet pop in once, then are remembered as seen */
+function gSeen(){const D=S.deco||{},s=S.gseen=S.gseen||{};let ch=false;Object.keys(D).forEach(k=>{if(D[k]&&!s[k]){s[k]=1;ch=true}});if(S.gnew){delete S.gnew;ch=true}if(ch)save(true)}
 /* friend's garden: a compact public copy of the garden */
 let GFRV=false;
 function gPack(){const D=S.deco||{},O=S.own||{};return JSON.stringify({t:S.tree&&isPro()?S.tree:'green',d:Object.keys(D).filter(k=>D[k]&&k!=='sky').join(','),s:D.sky||'',f:S.fruit||'',l:[+O['deco.fount']||0,+O['deco.vis']||0],k:counts().k,st:treeStage()}).slice(0,400)}
@@ -1038,32 +1183,20 @@ async function gWater(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f||(
   try{if(!f.fake){if(!ACC.user)return FX.good(null,{msg:'سجّل الدخول أولًا'});await ACC.giftSend(uid,1,0,1)}S.wat=Object.assign({},S.wat,{[uid]:dayKey()});save(true);
     gFx([0,1,2,3,4,5,6,7].map(i=>`<circle class="drop" style="--dx:${(i-3.5)*3}px;animation-delay:${i*.05}s" cx="${92+i*2}" cy="60" r="1.2" fill="#38bdf8"/>`).join(''),1000);
     const b=document.querySelector('[data-act=gwater]');if(b)b.remove();FX.good(null,{msg:'💧 سقيت شجرة '+f.name})}catch(e){FX.good(null,{msg:'تعذّر، حاول لاحقًا'})}}
-function gUp(k){const ix=SHOP.findIndex(i=>i.k===k);if(ix<0)return;const before=(S.gems||0);shopBuy(ix);if((S.gems||0)!==before){closeSheet();treeOpen()}}
-function gHide(k){const D=S.deco=S.deco||{};D[k]=0;save(true);closeSheet();treeOpen()}
+function gUp(k){const ix=SHOP.findIndex(i=>i.k===k);if(ix<0)return;const before=(S.gems||0);shopBuy(ix);if((S.gems||0)!==before){S.gnew=k;save(true);treeOpen(k)}}
+function gHide(k){const D=S.deco=S.deco||{};D[k]=0;save(true);treeOpen(k)}
 /* celebrate when the tree reaches a new stage */
 function treeGrowCheck(){const st=treeStage();if(S.tst===undefined){S.tst=st;return}if(st>S.tst){S.tst=st;save(true);setTimeout(treeGrow,900)}else if(st<S.tst)S.tst=st}
-function treeGrow(){const st=treeStage();openSheet('🎉 شجرتك كبرت',`<div class="ggrow">${treeScene()}<div class="gconf">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%6)*.15}s;--c:${['#f472b6','#facc15','#22c55e','#60a5fa','#fb923c'][i%5]}"></i>`).join('')}</div></div><h2 style="text-align:center;margin:10px 0 2px">صارت ${TSN[st]}</h2><p class="hintp" style="text-align:center">كل درس تخلصه يكبّرها أكثر</p><button class="btn primary block" data-act="treeopen">شوف حديقتك</button>`);try{FX.good(null,{big:true,msg:'🌳 شجرتك صارت '+TSN[st]})}catch(e){}}
-const isPalm=()=>GV?GV.t==='palm':S.tree==='palm'&&isPro();
-function treeGeo(st){const H=[0,0,30,40,48,52][st],W=[0,0,4,6,8,10][st],R=[0,0,15,21,26,29][st],top=97-H,cy=top-2,pm=isPalm();
-  return pm?{H,W:W*.6,R,top,cy,pm,L:[st>=4?23:27,top+8],Rh:[st>=4?97:93,top+8]}:{H,W,R,top,cy,pm,L:[60-R*.95,cy+R*.62],Rh:[60+R*.8,cy+R*.6]}}
+function treeGrow(){const st=treeStage();openSheet('🎉 شجرتك كبرت',`<div class="ggrow grow">${treeScene()}<div class="grays"></div><div class="gconf">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%6)*.15}s;--c:${['#f472b6','#facc15','#22c55e','#60a5fa','#fb923c'][i%5]}"></i>`).join('')}</div></div><h2 style="text-align:center;margin:10px 0 2px">صارت ${TSN[st]}</h2><p class="hintp" style="text-align:center">${['','طلعت أول أوراقها','صار لها جذع وأغصان','تفرّعت أغصانها وكثرت أوراقها','صارت تاجًا كاملًا وبدأت تثمر','أزهرت وامتلأت بالثمار'][st]||''}</p><button class="btn primary block" data-act="treeopen">شوف حديقتك</button>`);try{FX.good(null,{big:true,msg:'🌳 شجرتك صارت '+TSN[st]})}catch(e){}}
 const lvOf=k=>(S.deco||{})[k]?Math.max(1,+((S.own||{})['deco.'+k])||1):0;
-/* decorations hung on the tree: drawn inside the swaying group, in tree coordinates */
-function decoHang(D,st){if(st<2)return '';const G=treeGeo(st);let o='';const wood='#6b3410';
-  if(D.swing){const [bx,by]=G.L,x1=bx-1,x2=bx+9;
-    if(!G.pm)o+=`<path d="M${60-G.W*.3} ${by+3}Q${(bx+60)/2} ${by-1} ${bx-3} ${by-1}" stroke="${wood}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
-    o+=`<g class="swing" style="transform-origin:${(x1+x2)/2}px ${by}px"><path d="M${x1} ${by}V100M${x2} ${by}V100" stroke="#a16207" stroke-width=".7"/><rect x="${x1-1.5}" y="99.5" width="${x2-x1+3}" height="2.2" rx="1" fill="#92400e"/><rect x="${x1-1.5}" y="99.5" width="${x2-x1+3}" height=".7" rx=".35" fill="#fff" opacity=".3"/></g>`}
-  if(D.house){const [hx,y]=houseAt(G);o+=(hx!==60?`<path d="M${hx} ${y+6}v4" stroke="#5b2c0b" stroke-width="1.2"/>`:'')+`<g transform="translate(${hx} ${y})"><rect x="-.5" y="5" width="1" height="5" fill="#5b2c0b"/><rect x="-4" y="-2" width="8" height="8" rx=".6" fill="#d97706"/><rect x="-4" y="-2" width="2" height="8" fill="#fff" opacity=".18"/><path d="M-5.5 -1.5L0 -6.5L5.5 -1.5z" fill="#b91c1c"/><circle cx="0" cy="1.8" r="1.5" fill="#3f1d0b"/><rect x="-1.6" y="4" width="3.2" height=".7" rx=".35" fill="#78350f"/></g>`}
-  if(D.lamp){const [lx,ly]=G.Rh;
-    if(!G.pm)o+=`<path d="M${lx-G.R*.3} ${ly-2}q${G.R*.2} 0 ${G.R*.3} 2" stroke="${wood}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-    o+=`<g class="lamp" style="transform-origin:${lx}px ${ly}px"><path d="M${lx} ${ly}v4" stroke="#334155" stroke-width=".5"/><circle class="glow" cx="${lx}" cy="${ly+9}" r="8" fill="url(#lmpg)"/>
-    <path d="M${lx-2.2} ${ly+5.4}h4.4l-1 -1.4h-2.4z" fill="#1e293b"/><rect x="${lx-2.6}" y="${ly+5.4}" width="5.2" height="6.4" rx="1.4" fill="#fde68a"/><rect x="${lx-1.4}" y="${ly+6.4}" width="2.8" height="4.4" rx=".8" fill="#fff7d6"/>
-    <path d="M${lx-2.6} ${ly+8.6}h5.2M${lx} ${ly+5.4}v6.4" stroke="#1e293b" stroke-width=".35" opacity=".6"/><rect x="${lx-2.6}" y="${ly+5.4}" width="5.2" height="6.4" rx="1.4" fill="none" stroke="#1e293b" stroke-width=".55"/><path d="M${lx-2} ${ly+11.8}h4l-.8 1.1h-2.4z" fill="#1e293b"/></g>`}
-  return o}
-function treeOpen(){GFRV=false;const st=treeStage(),k=LDN(),wilt=treeAway()>=3,nx=TSK[st];
-  openSheet('🌳 حديقتك',`${treeScene()}<div id="gpop" class="gpop"><span>اضغط على الشجرة أو أي شيء في حديقتك</span></div><h2 style="text-align:center;margin:10px 0 2px">${TSN[st]}${wilt?' ذابلة 🥀':''}</h2>
-  <p class="hintp" style="text-align:center">${wilt?'غبت '+treeAway()+' أيام. تعلّم اليوم لتعود الحياة لشجرتك وتعود العصافير.':nx?'<bdi>'+(nx-k)+'</bdi> '+dWord(nx-k)+' للوصول إلى «'+TSN[st+1]+'»':'شجرتك مثمرة بالكامل 🎉'}</p>
-  <p class="hintp" style="text-align:center">🍃 أوراق من <bdi>${counts().k}</bdi> كلمة تعرفها · 🐦 عصافير من سلسلة <bdi>${streak()}</bdi> أيام</p><div class="tstages">${TSN.map((n,i)=>`<div class="${i<=st?'on':''}"><b>${n}</b><small>${i?'<bdi>'+TSK[i-1]+'</bdi> درس':'البداية'}</small></div>`).join('')}</div>
-  <div class="th-b"><button data-act="treeshare">📤 شارك</button><button data-act="treepick">🎨 النوع</button><button data-act="shop">🛍️ زيّنها</button></div>`)}
+function treeOpen(sel){GFRV=false;const st=treeStage(),k=LDN(),wilt=treeAway()>=3,nx=TSK[st],pv=st?TSK[st-1]:0,pc=nx?Math.min(100,(k-pv)/(nx-pv)*100):100;
+  openSheet('🌳 حديقتك',`<div class="gwrap">${treeScene()}</div><div id="gpop" class="gpop"><span class="gtx"><small>اضغط على الشجرة أو أي شيء في حديقتك</small></span></div>
+  <div class="ghead"><b>${TSN[st]}${wilt?' ذابلة 🥀':''}</b><span>${wilt?'غبت '+treeAway()+' أيام. تعلّم اليوم لتعود الحياة لشجرتك':nx?'<bdi>'+(nx-k)+'</bdi> '+dWord(nx-k)+' للوصول إلى «'+TSN[st+1]+'»':'شجرتك مثمرة بالكامل 🎉'}</span><div class="th-bar"><i style="width:${pc}%"></i></div></div>
+  <div class="tstages">${TSN.map((n,i)=>`<div class="${i<=st?'on':''}${i===st?' cur':''}"><b>${n}</b><small>${i?'<bdi>'+TSK[i-1]+'</bdi> درس':'البداية'}</small></div>`).join('')}</div>
+  <p class="hintp" style="text-align:center">🍃 أوراق من <bdi>${counts().k}</bdi> كلمة تعرفها · 🐦 عصافير من سلسلة <bdi>${streak()}</bdi> أيام</p>
+  <div class="lab">زينة الحديقة <small>معك 💎 <bdi>${S.gems||0}</bdi></small></div>${gItems()}
+  <div class="th-b"><button data-act="treeshare">📤 شارك</button><button data-act="treepick">🎨 النوع</button><button data-act="shop">🛍️ المتجر</button></div>`);
+  if(sel)gInfo(sel);setTimeout(gSeen,1500)}
 function treePick(){openSheet('🎨 نوع الشجرة',`<div class="lseg lseg2">${Object.keys(TREES).map(k=>`<button data-act="treeset" data-v="${k}" aria-pressed="${(S.tree||'green')===k}">${TREES[k][0]}${k!=='green'&&!isPro()?' 🔒':''}</button>`).join('')}</div><p class="hintp">الأنواع الإضافية لمشتركي ⭐ Premium</p>`)}
 /* a still frame of the garden: animated groups are placed at their first position */
 function gStill(svg){return svg.replace(/<circle class="flash"[^>]*\/>/g,'').replace(/<g><animateMotion[^>]*?(?:values="([-\d.]+),([-\d.]+)[^"]*"|path="M([-\d.]+) ([-\d.]+)[^"]*")[^>]*\/>/g,(m,a,b,c,d)=>`<g transform="translate(${a||c} ${b||d})">`).replace(/<animate(Motion|Transform)?\b[^>]*\/>/g,'').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" ')}
@@ -1290,7 +1423,7 @@ function gAct(a,el){const FL={ordopen:'order',huntopen:'hunt',chhome:'fr',chpick
   case 'huntopen':GHL=[];GH=null;huntNew();return 1;case 'huntagain':GHL=[];GH=null;huntNew();return 1;
   case 'huntnext':huntNew();return 1;case 'hunttap':huntTap(+el.dataset.i);return 1;
   case 'mboxopen':mboxOpen();return 1;case 'wbopen':paywall('عرض العودة: خصم ٤٠٪');return 1;
-  case 'treeopen':treeOpen();return 1;case 'treepoke':treePoke();return 1;case 'fgarden':frGarden(el.dataset.u);return 1;case 'gwater':gWater(el.dataset.u);return 1;case 'gtap':gTap(el.dataset.k,el);return 1;case 'gup':gUp(el.dataset.k);return 1;case 'ghide':gHide(el.dataset.k);return 1;case 'treeshare':treeShare();return 1;case 'treepick':treePick();return 1;
+  case 'treeopen':treeOpen();return 1;case 'treepoke':treePoke();return 1;case 'fgarden':frGarden(el.dataset.u);return 1;case 'gwater':gWater(el.dataset.u);return 1;case 'gtap':gTap(el.dataset.k,el);return 1;case 'gitem':gItem(el.dataset.k);return 1;case 'gbuy':gBuy(el.dataset.k);return 1;case 'gshow':gShow(el.dataset.k);return 1;case 'gup':gUp(el.dataset.k);return 1;case 'ghide':gHide(el.dataset.k);return 1;case 'treeshare':treeShare();return 1;case 'treepick':treePick();return 1;
   case 'treeset':if(el.dataset.v!=='green'&&!isPro()){closeSheet();paywall('أنواع الأشجار الإضافية');return 1}S.tree=el.dataset.v;save(true);closeSheet();render();return 1;
   case 'chhome':chHome();return 1;case 'chans':chAns(+el.dataset.k);return 1;case 'chpick':chPick(el.dataset.u);return 1;case 'chinvite':chInvite();return 1;
   case 'chplay':chPlay(el.dataset.id);return 1;case 'chacc':{const id=el.dataset.id;if(!CHL[id]){const c=((S.inv||{}).c||[]).find(x=>x.id===id);if(c)CHL[id]=Object.assign({},c,{mine:0})}ACC.chAccept(id).then(()=>{invDrop(id);CHL[id].st='accepted';chPlay(id)}).catch(()=>FX.good(null,{msg:'تعذّر القبول'}));return 1}
