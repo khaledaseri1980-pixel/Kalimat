@@ -5629,15 +5629,15 @@ const ACC=(()=>{
   }
   /* outside Claude (GitHub Pages / the Android app): Google sign-in and Firestore */
   const FBC={apiKey:"AIzaSyCo9WR4PTE50JKPyi1aVRp3qigsIWnrM4Q",authDomain:"lafzo-a0ebd.firebaseapp.com",projectId:"lafzo-a0ebd",storageBucket:"lafzo-a0ebd.firebasestorage.app",messagingSenderId:"1037455447223",appId:"1:1037455447223:web:2306457dcc80d231942932"};
-  /* App Check: reCAPTCHA v3 site key (public). Empty = off */
-const APPCHECK='6LfLj0suAAAAADaZMPGj0W4jv2G4tnz8swsgVTIf';
+  /* App Check: reCAPTCHA Enterprise (Fraud Defense) site key (public). Empty = off */
+const APPCHECK='';
 const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
   let fb=null,user=null,lsn=false,lastPull=0;
   async function fbInit(){
     if(!/^https?:$/.test(location.protocol))return;
     state='wait';refresh();
     try{for(const m of ['app','auth','firestore'].concat(APPCHECK?['app-check']:[]))await js(`vendor/firebase-${m}-compat.js?v=${FBV}`);
-      fb=firebase.initializeApp(FBC);if(APPCHECK&&/github\.io$/.test(location.hostname)){try{firebase.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(APPCHECK),true)}catch(e){}}try{fb.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}}
+      fb=firebase.initializeApp(FBC);if(APPCHECK&&/github\.io$/.test(location.hostname)){try{firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK),true)}catch(e){}}try{fb.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}}
     catch(e){state='local';refresh();return}
     fb.auth().getRedirectResult().catch(()=>{});
     try{const td=dayKey();if(localStorage.getItem('lf.visd')!==td){const inc=firebase.firestore.FieldValue.increment,neu=!localStorage.getItem('lf.vis'),o={['d_'+td]:inc(1)};if(neu)o.users=inc(1);
