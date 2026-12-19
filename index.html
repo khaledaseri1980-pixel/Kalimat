@@ -338,7 +338,7 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .fc-b{transform:rotateY(180deg);background:linear-gradient(160deg,var(--accent-soft),var(--surface))}.fc-b b{font-size:1.6rem}.fc-ex{font:500 1rem/1.5 var(--en);margin:8px 0 0}.fc-exa{color:var(--mute);margin:0;font-size:.9rem}
 .fcbar{display:flex;justify-content:center;margin:12px 0}
 .fcbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fcno{border-color:var(--warn);color:var(--warn)}.fcok{background:var(--accent);color:#fff;border-color:var(--accent)}
-.tabs.t4{grid-template-columns:repeat(4,1fr)}.setbar{width:100%;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;padding:10px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}.setbar small{color:var(--muted);font-size:.78rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.setbar i{font-style:normal;color:var(--muted);font-size:1.3rem}.lvxrow{border-style:dashed;border-width:2px}.lvxrow.lock{opacity:.7}.lvxrow.ok{border-style:solid}.tabs.t5{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}.tabs.t5::-webkit-scrollbar{display:none}.tabs.t5 button{flex:1 0 auto;font-size:.8rem;padding-inline:10px;white-space:nowrap}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}.setbar{width:100%;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;padding:10px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}.setbar small{color:var(--muted);font-size:.78rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.setbar i{font-style:normal;color:var(--muted);font-size:1.3rem}.lvxrow{border-style:dashed;border-width:2px}.lvxrow.lock{opacity:.7}.lvxrow.ok{border-style:solid}.ulist{display:grid;gap:8px;margin-top:12px}.urow{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:6px}.urow small{display:block;color:var(--mute);font-size:.78rem;word-break:break-all;text-align:start}.unums{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--mute)}.tabs.t5{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}.tabs.t5::-webkit-scrollbar{display:none}.tabs.t5 button{flex:1 0 auto;font-size:.8rem;padding-inline:10px;white-space:nowrap}.tabs.t4 button{font-size:.82rem;padding-inline:4px}
 .cef{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:7px;font:700 .72rem/1 var(--en);color:#fff;background:#64748b}
 .cef.c1{background:#16a34a}.cef.c2{background:#0891b2}.cef.c3{background:#2563eb}.cef.c4{background:#7c3aed}.cef.c5{background:#db2777}
 .dhero{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
@@ -4838,10 +4838,10 @@ function aboutHTML(){
 }
 let DEVT=0,DEVTT=0;
 const PRIVACY=`<div class="why">
-<p><b>آخر تحديث:</b> ١٥ ديسمبر ٢٠٢٦</p>
+<p><b>آخر تحديث:</b> ١٩ ديسمبر ٢٠٢٦</p>
 <p><b>ما الذي نحفظه؟</b> تقدّمك في التعلّم فقط: الدروس التي أنهيتها، الكلمات التي فرزتها، إحصائياتك وإعداداتك.</p>
 <p><b>أين يُحفظ؟</b> على جهازك. وإذا سجّلت الدخول بحساب Google يُحفظ أيضًا في قاعدة بيانات Firebase (Google) ليظهر على أجهزتك الأخرى. لا يستطيع أي مستخدم آخر قراءة بياناتك.</p>
-<p><b>تسجيل الدخول:</b> نستخدم اسمك وبريدك من Google لربط تقدّمك بحسابك فقط، ولا نرسل لك رسائل ولا نشاركها مع أحد.</p>
+<p><b>تسجيل الدخول:</b> نستخدم اسمك وبريدك من Google لربط تقدّمك بحسابك. ويرى مطوّر التطبيق وحده ملخّصًا عن استخدامك (اسمك، بريدك، دقائق الاستخدام، وعدد الدروس والكلمات) لتحسين التطبيق، ولا نرسل لك رسائل ولا نشاركها مع أحد.</p>
 <p><b>لوحة المتصدرين:</b> اختيارية. إذا انضممت يظهر اسمك الأول ونقاط الأسبوع للمستخدمين المسجّلين، ويمكنك الخروج منها في أي وقت.</p>
 <p><b>لا إعلانات ولا تتبّع:</b> لا نستخدم أدوات إعلانات أو تتبّع، ولا نبيع أي بيانات.</p>
 <p><b>حذف بياناتك:</b> من «الحساب ← بياناتك ← مسح تقدّمي» يُحذف تقدّمك من جهازك ومن حسابك.</p>
@@ -5036,7 +5036,7 @@ function act(a,el){
     if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else if(V==='settings')render();
     if(V==='lesson'){applyHelp();if(k==='dict'&&S.set.dict&&!T.done)say(T.target);if(!sheetOpen)focusInp()}break}
   case 'theme':S.set.theme=el.dataset.v;save();applyTheme();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();break;
-  case 'reset':if(!rstArmed){rstArmed=true;el.textContent='اضغط مرة أخرى لتأكيد المسح';}else{S=JSON.parse(JSON.stringify(DEF));save();applyTheme();rstArmed=false;go('home')}break;
+  case 'reset':if(!rstArmed){rstArmed=true;el.textContent='اضغط مرة أخرى لتأكيد المسح';}else{S=JSON.parse(JSON.stringify(DEF));save();ACC.usDel();applyTheme();rstArmed=false;go('home')}break;
   case 'play':say(T.target);focusInp();break;
   case 'nextSent':skipSent();break;
   case 'prevSent':prevSent();break;
@@ -5107,11 +5107,18 @@ function act(a,el){
   case 'onbgo':OB=+el.dataset.v;render();break;
   case 'devtap':{const n=Date.now();DEVT=n-DEVTT<1500?DEVT+1:1;DEVTT=n;if(DEVT>=5&&!S.dev){S.dev=1;save(true);render();FX.good(null,{msg:'فُعّلت أدوات المطوّر'})}}break;
   case 'lvlock':lockMsg(+el.dataset.v);break;
+  case 'devusers':{const b=$('#sbody');if(b)b.innerHTML='<p class="hintp">جارٍ التحميل…</p>';
+    ACC.usList().then(L=>{const tm=L.reduce((a,u)=>a+(u.min||0),0),fd=t=>new Date(t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'});
+      const h=`<div class="tiles"><div class="tile"><b><bdi>${L.length}</bdi></b><span>مستخدم مسجّل</span></div><div class="tile"><b><bdi>${Math.round(tm/60)}</bdi></b><span>ساعة استخدام</span></div><div class="tile"><b><bdi>${L.reduce((a,u)=>a+(u.lessons||0),0)}</bdi></b><span>درس منجز</span></div></div>
+      <div class="ulist">${L.map(u=>`<div class="urow"><div><b>${esc(u.name||'—')}</b><small dir="ltr">${esc(u.email||'')}</small></div><div class="unums"><span>⏱️ <bdi>${u.min||0}</bdi> د</span><span>📚 <bdi>${u.lessons||0}</bdi> درس</span><span>🗂️ <bdi>${u.words||0}</bdi> كلمة</span>${u.lv?`<span dir="ltr">${esc(u.lv)}</span>`:''}<span>🕒 ${fd(u.last)}</span></div></div>`).join('')||'<p class="hintp">لا يوجد مستخدمون بعد.</p>'}</div>
+      <p class="hintp" style="margin-top:8px">الدقائق تُحسب من وقت فتح التطبيق، والبيانات تتحدّث عند كل مزامنة.</p>`;const b2=$('#sbody');if(b2)b2.innerHTML=h})
+    .catch(e=>{const b2=$('#sbody');if(b2)b2.innerHTML='<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>تأكد أنك أضفت قاعدة <bdi dir="ltr">ustats</bdi> في Firestore.</p>'});break}
   case 'devall':S.devAll=S.devAll?0:1;save(true);render();break;
   case 'devstats':openSheet('📊 إحصائية المستخدمين','<p class="hintp">جارٍ التحميل…</p>');
     ACC.stats().then(r=>{const a=r.all,T=r.d.reduce((x,[,v])=>x+(v.users||0),0);
       const h=`<div class="tiles"><div class="tile"><b><bdi>${a.users||0}</bdi></b><span>مستخدم (جهاز) منذ البداية</span></div><div class="tile"><b><bdi>${(r.d[0][1].users)||0}</bdi></b><span>مستخدمون اليوم</span></div><div class="tile"><b><bdi>${T}</bdi></b><span>مجموع آخر ٧ أيام</span></div></div>
-      <table class="dst"><tbody>${r.d.map(([k,v])=>`<tr><th>${k}</th><td><bdi>${v.users||0}</bdi> مستخدم</td></tr>`).join('')}</tbody></table>`;{const b=$('#sbody');if(b)b.innerHTML=h}})
+      <table class="dst"><tbody>${r.d.map(([k,v])=>`<tr><th>${k}</th><td><bdi>${v.users||0}</bdi> مستخدم</td></tr>`).join('')}</tbody></table>
+      <button class="btn primary" data-act="devusers" style="width:100%;margin-top:12px">👥 المستخدمون المسجّلون</button>`;{const b=$('#sbody');if(b)b.innerHTML=h}})
     .catch(e=>{const b=$('#sbody');if(b)b.innerHTML=('<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>الحساب الحالي: <bdi dir="ltr">'+esc((ACC.user&&ACC.user.email)||'غير مسجّل')+'</bdi><br>يجب أن يطابق هذا الإيميل حرفيًا الإيميل المكتوب في قواعد Firestore.</p>')});break;
   case 'devoff':S.dev=0;save(true);render();break;
   case 'devonb':DEVONB=1;OB=0;go('home');break;
@@ -5202,6 +5209,7 @@ const INST=(()=>{
   async function go(){if(!ev){steps();return}ev.prompt();try{await ev.userChoice}catch(e){}ev=null;const b=$('#instsec');if(b)b.outerHTML=html()}
   return{html,go};
 })();
+setInterval(()=>{if(document.visibilityState==='visible'){S.appSec=(S.appSec||0)+15;if(S.appSec%600===0)save(true)}},15000);
 const ACC=(()=>{
   let db=null,doc=null,state='local',pushT=0,busy=false,lastSync=0,first=true,bootHad=false;
   const refresh=()=>{const s=$('#accsec');if(s)s.innerHTML=html()};
@@ -5215,7 +5223,7 @@ const ACC=(()=>{
   async function push(){
     if(!doc)return;if(busy){queue();return}
     busy=true;clearTimeout(pushT);pushT=0;
-    try{await withTimeout(doc.set({data:JSON.stringify(S),ts:S.ts||Date.now()}),10000);lastSync=Date.now();state='ok'}catch(e){state='err'}
+    try{await withTimeout(doc.set({data:JSON.stringify(S),ts:S.ts||Date.now()}),10000);lastSync=Date.now();state='ok';usPush()}catch(e){state='err'}
     busy=false;refresh();
   }
   function queue(){if(doc&&!first){clearTimeout(pushT);pushT=setTimeout(push,30000)}}
@@ -5255,6 +5263,13 @@ const ACC=(()=>{
       if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e5)pull()});addEventListener('online',()=>{if(state==='err')push()})}
     });
   }
+  /* a small per-user summary the owner can list (name, email, minutes, lessons): written only when it changes meaningfully */
+  function usPush(){if(!fb||!user)return;const c=counts(),o={name:user.displayName||'',email:user.email||'',min:Math.round((S.appSec||0)/60),lessons:Object.keys(S.done||{}).length,words:c.k+c.l,lv:(S.placed&&S.placed.lv)||'',last:Date.now()};
+    let p={};try{p=JSON.parse(localStorage.getItem('lf.us')||'{}')}catch(e){}
+    if(p.uid===user.uid&&p.lessons===o.lessons&&p.words===o.words&&o.min-(p.min||0)<10&&Date.now()-(p.t||0)<864e5)return;
+    fb.firestore().doc('ustats/'+user.uid).set(o).then(()=>localStorage.setItem('lf.us',JSON.stringify({uid:user.uid,lessons:o.lessons,words:o.words,min:o.min,t:Date.now()}))).catch(()=>{})}
+  async function usList(){const q=await fb.firestore().collection('ustats').orderBy('last','desc').limit(300).get();return q.docs.map(d=>d.data())}
+  async function usDel(){try{if(fb&&user){await fb.firestore().doc('ustats/'+user.uid).delete();localStorage.removeItem('lf.us')}}catch(e){}}
   async function signIn(){
     if(!fb){FX.bad(null,'تعذّر الاتصال، تأكد من الإنترنت');return}
     const pr=new firebase.auth.GoogleAuthProvider();
@@ -5295,7 +5310,7 @@ const ACC=(()=>{
   async function stats(){const a=await fb.firestore().doc('stats/all').get(),A=a.exists?a.data():{},d=[];
     for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);d.push([k,{users:A['d_'+k]||0}])}
     return{all:A,d}}
-  return{stats,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
+  return{stats,usList,usDel,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
 /* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */

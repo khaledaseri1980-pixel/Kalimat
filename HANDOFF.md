@@ -81,6 +81,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
     match /leaderboard/{week}/users/{uid} { allow read: if request.auth != null; allow write: if request.auth != null && request.auth.uid == uid; }
+    match /ustats/{uid} { allow write: if request.auth != null && request.auth.uid == uid; allow read: if request.auth != null && request.auth.token.email == 'OWNER_EMAIL'; }
     match /stats/{d} {
       allow read: if request.auth != null && request.auth.token.email == 'OWNER_EMAIL';
       allow create: if request.resource.data.keys().size() <= 2;
@@ -89,4 +90,5 @@ service cloud.firestore {
   }
 }
 ```
+- **ustats:** ملخص لكل مستخدم مسجّل (الاسم، الإيميل، الدقائق، الدروس، الكلمات) يظهر للمالك في أدوات المطوّر ← إحصائية المستخدمين ← المستخدمون المسجّلون. يُكتب فقط إذا تغيّرت الدروس أو الكلمات أو زادت الدقائق ١٠، أو مرة يوميًا.
 - **تقليل الاستهلاك:** المستخدم طلب تقليل القراءات والكتابات على Firebase قدر الإمكان، فحافظ على ذلك في أي ميزة جديدة.
