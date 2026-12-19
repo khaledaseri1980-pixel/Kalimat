@@ -1267,16 +1267,15 @@ const BOTL={e:['سهل',[.5,.65],[5,8],1],m:['متوسط',[.7,.8],[9,13],2],h:['
 function botPick(){const L=chWords(50).length,mx=CHT==='or'?10:CHT==='bz'?0:Math.max(1,Math.min(CHMAX(),L||10));if(mx)CHN=Math.max(1,Math.min(CHN,mx));
   openSheet('🎯 تحدّي المنافس',`<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="bottype" data-v="${k}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>
   <div class="lab">مستوى الصعوبة</div><div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(BOTL).map(k=>`<button data-act="botlv" data-v="${k}" aria-pressed="${BOTK===k}">${BOTL[k][0]}</button>`).join('')}</div>
-  <p class="hintp" style="text-align:center">${CHT==='bz'?'المنافس يكتب '+BOTL[BOTK][2][0]+'–'+BOTL[BOTK][2][1]+' كلمة في الدقيقة':'المنافس يصيب '+Math.round(BOTL[BOTK][1][0]*100)+'–'+Math.round(BOTL[BOTK][1][1]*100)+'٪ من الأسئلة'} · الفوز يعطيك 💎 <bdi>${BOTL[BOTK][3]}</bdi></p>
+  <p class="hintp" style="text-align:center">${CHT==='bz'?'المنافس يكتب '+BOTL[BOTK][2][0]+'–'+BOTL[BOTK][2][1]+' كلمة في الدقيقة':'المنافس يصيب '+Math.round(BOTL[BOTK][1][0]*100)+'–'+Math.round(BOTL[BOTK][1][1]*100)+'٪ من الأسئلة'}</p>
   ${mx?`<p class="hintp">${CHT==='or'?'عدد الجمل':'عدد الكلمات'}</p><div style="text-align:center;font-size:36px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">`:''}
   <button class="btn primary block" data-act="botgo" style="margin-top:12px">ابدأ</button>`)}
 function botGo(){const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}CHL.bot={id:'bot',q,mine:1,toName:'المنافس',name:'المنافس'};chPlay('bot');CH.bot=BOTK}
 function botEnd(c){const L=BOTL[c.bot],r=(a,b)=>a+Math.random()*(b-a);let o;
   if(c.t==='bz')o=Math.round(r(L[2][0],L[2][1]));else{const p=r(L[1][0],L[1][1]);o=c.q.reduce(n=>n+(Math.random()<p?1:0),0)}
-  const win=c.s>o,tie=c.s===o,d=dayKey(),bd=S.botd&&S.botd.d===d?S.botd:{d,n:0};let gain=0;if(win&&bd.n<5){gain=L[3];S.gems=(S.gems||0)+gain;bd.n++;S.botd=bd;save(true)}
+  const win=c.s>o,tie=c.s===o;
   $('#sbody').innerHTML=`<section class="res" style="text-align:center"><h2>${win?'🏆 فزت':tie?'🤝 تعادل':'💪 خسرت'}</h2>
   <div class="bhead" style="justify-content:space-around"><span>أنت<br><b style="font-size:28px"><bdi>${c.s}</bdi></b></span><span>المنافس (${L[0]})<br><b style="font-size:28px"><bdi>${o}</bdi></b></span></div>
-  ${gain?`<div class="note">💎 +<bdi>${gain}</bdi></div>`:win?'<p class="hintp">وصلت لحد جوائز اليوم (٥ مرات)</p>':''}
   <div class="stack"><button class="btn primary" data-act="botgo">مرة أخرى</button><button class="btn" data-act="botpick">غيّر التحدي</button></div></section>`}
 function chSp(){const c=CH,q=c.q[c.i],i=$('#chin');if(!i)return;const v=i.value.trim().toLowerCase();if(!v)return;
   if(v===q.w){c.s++;FX.good(null,{msg:'صح'})}else{FX.bad&&FX.bad();FX.good(null,{msg:'الصحيح: '+q.w})}c.i++;setTimeout(chDraw,v===q.w?250:900)}
