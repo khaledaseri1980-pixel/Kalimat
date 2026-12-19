@@ -823,6 +823,7 @@ button:active:not(:disabled){transform:scale(.965)}
  :root:not([data-theme="light"]) .ji.solo{background:color-mix(in srgb,var(--c) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 10px -3px var(--c),inset 0 0 8px -3px var(--c)}}
 :root[data-theme="dark"] .ji svg{stroke:var(--c);filter:drop-shadow(0 0 2px var(--c)) drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent))}
 :root[data-theme="dark"] .ji.solo{background:color-mix(in srgb,var(--c) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 10px -3px var(--c),inset 0 0 8px -3px var(--c)}
+.bhint .bx{color:#dc2626;text-decoration:underline wavy #dc2626;font-weight:700}.bhint .bok{opacity:.85}.bhint small{font-size:12px;color:#dc2626}
 /* garden v2 */
 .gwrap{border-radius:22px;overflow:hidden;box-shadow:0 10px 28px #0b2a1426,inset 0 0 0 1px #ffffff40;background:#cfe9d8}
 .gwrap .tscene{border-radius:0}
@@ -6291,7 +6292,7 @@ function blitzPool(){
   if(ws.length<15)ws=[...new Set(ws.concat(LESSONS.filter(l=>!l.ai&&lvIdx(l)<=Math.max(1,LVO.indexOf(suggestLv()))).flatMap(l=>l.focus)))].filter(w=>DICT[w]&&DICT[w][2]!=='اسم علم'&&/^[a-z]+$/.test(w));
   return shuffle(ws);
 }
-function startBlitz(){B={pool:blitzPool(),k:0,n:0,miss:[],end:Date.now()+60000,over:false,prev:''};go('blitz');B.tm=setInterval(blitzTick,250)}
+function startBlitz(){B={pool:blitzPool(),k:0,n:0,sk:0,miss:[],end:Date.now()+60000,over:false,prev:''};go('blitz');B.tm=setInterval(blitzTick,250)}
 function blitzTick(){
   if(!B||V!=='blitz'){if(B)clearInterval(B.tm);return}
   const left=Math.max(0,B.end-Date.now()),e=$('#btime');
@@ -6301,6 +6302,8 @@ function blitzTick(){
     if(B.rec)setTimeout(()=>FX.good($('.res'),{big:true,msg:'رقم قياسي جديد! 🏆'}),150)}
 }
 const bw=()=>B.pool[B.k%B.pool.length];
+const bFree=()=>isPro()?3:1,bSkipLbl=()=>B.sk<bFree()?`تخطَّ · مجاني <bdi>${bFree()-B.sk}</bdi>`:'تخطَّ · 💎 <bdi>3</bdi>';
+function blitzSkip(){if(!B||B.over)return;if(B.sk>=bFree()){if((S.gems||0)<3){FX.good(null,{msg:'تحتاج ٣ عملات للتخطي'});return}S.gems-=3;save(true)}B.sk++;blitzNext(true);const b=$('#bskip');if(b)b.innerHTML=bSkipLbl()}
 function blitzNext(skip){
   if(skip){B.miss.push(bw());B.prev=bw()}else B.prev='';
   B.k++;const w=bw(),d=DICT[w];
@@ -6326,13 +6329,14 @@ function rBlitz(m){
    <div style="text-align:center"><span class="tag" id="bpos">${esc(d[2]||'')}</span></div>
    <div class="bhint" id="bhint" dir="ltr">${w[0]} ${'_ '.repeat(w.length-1).trim()}</div>
    <input id="bin" class="qin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة">
-   <button class="btn" data-act="blitzskip" style="margin-top:10px;width:100%">تخطَّ <kbd>Enter</kbd></button>
+   <button class="btn" id="bskip" data-act="blitzskip" style="margin-top:10px;width:100%">${bSkipLbl()}</button>
    <p class="hintp" id="bprev" style="text-align:center"></p>`;
   const i=$('#bin');setTimeout(()=>{try{i.focus()}catch(e){}},50);
   i.addEventListener('input',()=>{const v=i.value.trim().toLowerCase(),cur=bw();
     if(v===cur||(DICT[v]&&DICT[v][0]===DICT[cur][0])){B.n++;$('#bn').textContent=B.n;FX.sound('ok');blitzNext(false)}
-    else i.classList.toggle('bad',!!v&&!cur.startsWith(v))});
-  i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!B.over)blitzNext(true)}});
+    else{const full=v.length>=cur.length;i.classList.toggle('bad',!!v&&(full||!cur.startsWith(v)));
+      $('#bhint').innerHTML=full?[...v].map((c,k)=>`<span class="${c===cur[k]?'bok':'bx'}">${esc(c)}</span>`).join(' ')+(v.length>cur.length?' <small>أطول من الكلمة</small>':''):esc(cur[0]+' '+'_ '.repeat(cur.length-1).trim())}});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();blitzSkip()}});
 }
 
 
@@ -7308,7 +7312,7 @@ function act(a,el){
   case 'lsfrom':closeSheet();LS.i=+el.dataset.i;LS.ended=false;LS.msg='';lsMark(false);lsPlay();break;
   case 'fam':famLoad(el.dataset.w);break;
   case 'blitz':startBlitz();break;
-  case 'blitzskip':if(B&&!B.over){blitzNext(true);const i=$('#bin');if(i)i.focus()}break;
+  case 'blitzskip':blitzSkip();{const i=$('#bin');if(i)i.focus()}break;
   case 'blitzclose':if(B)clearInterval(B.tm);B=null;learnTab='test';go('learn');break;
   }
 }
