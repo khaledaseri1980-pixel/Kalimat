@@ -1,8 +1,8 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION = '2026-12-19.14';
+const VERSION = '2026-12-19.15';
 const CACHE = 'lafzo-' + VERSION;
 const FILES = [
-  './', 'index.html', 'manifest.json', 'whyd.json', 'audio/words.json',
+  './', 'index.html', 'manifest.json', 'whyd.json','img/mascot-s.webp','img/mascot.webp', 'audio/words.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
   'vendor/firebase-app-compat.js', 'vendor/firebase-auth-compat.js', 'vendor/firebase-firestore-compat.js'
 ];
@@ -49,19 +49,28 @@ self.addEventListener('fetch', e => {
 
 /* daily reminder: the page keeps its state in cache 'lafzo-state'; Chrome wakes us with periodic sync */
 const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function pickMsg(st, now) {
+  const n = st.name ? st.name + '، ' : '', L = [];
+  if (st.streak > 1) L.push(`${n}سلسلتك ${st.streak} يوم 🔥 لا تكسرها اليوم!`, `🔥 ${st.streak} يوم متتالي! جملة واحدة تكفي لتحافظ عليها.`);
+  if (st.due > 0) L.push(`🔁 عندك ${st.due} كلمة تنتظر المراجعة، دقيقتين وتخلص.`);
+  if (st.next) L.push(`📘 درسك التالي «${st.next}» جاهز لك.`);
+  L.push(`${n}درس قصير اليوم يقرّبك من هدفك ✍️`, 'الإنجليزية تتحسّن بالاستمرار، خمس دقائق فقط؟ ⏱️', 'شخصية Lafzo تنتظرك 👋 تعال نكمل.');
+  return L[(now.getDate() + now.getMonth()) % L.length];
+}
 async function remindCheck() {
   const c = await caches.open('lafzo-state');
   const r = await c.match('reminder.json'); if (!r) return;
   const st = await r.json(); if (!st.on) return;
   const now = new Date(), today = dayKey(now);
-  const [h, m] = (st.time || '20:00').split(':').map(Number);
+  let [h, m] = (st.time || '20:00').split(':').map(Number);
+  if (st.auto && st.usual != null) { h = Math.min(23, st.usual + 1); m = 0; }
   if (now.getHours() * 60 + now.getMinutes() < h * 60 + m) return;
   if (st.studied === today) return;
   const last = await c.match('reminded.txt');
   if (last && (await last.text()) === today) return;
   await c.put('reminded.txt', new Response(today));
   await self.registration.showNotification('Lafzo', {
-    body: 'لم تتعلّم اليوم بعد ✍️ درس قصير يحافظ على سلسلتك.',
+    body: pickMsg(st, now),
     icon: 'icons/icon-192.png', badge: 'icons/maskable-192.png', tag: 'lafzo-daily', lang: 'ar', dir: 'rtl'
   });
 }

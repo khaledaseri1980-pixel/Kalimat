@@ -756,6 +756,18 @@ button:active:not(:disabled){transform:scale(.965)}
 .promo.pt{background:linear-gradient(110deg,#7c3aed,#2563eb);box-shadow:0 8px 20px -10px #2563eb}.promo small{font-weight:500;opacity:.95}
 .shbuy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}.shbuy span{display:grid}.shbuy small{color:var(--mute);font-size:.78rem}
 .prost{font-size:.8em}
+.masc{display:block;pointer-events:none;user-select:none}
+.mres{width:130px;height:auto;margin:-6px auto 4px;animation:mascIn .6s cubic-bezier(.3,1.4,.5,1) both}
+.msh{width:120px;height:auto;margin:-8px auto 6px}
+.mws{width:140px;height:auto;margin:0 auto 4px}
+.invite{position:relative;overflow:hidden}.minv{position:absolute;inset-inline-end:4px;top:8px;width:72px;height:auto;opacity:.95}.invite .btn{position:relative;z-index:1}.invite>h2,.invite>p{padding-inline-end:80px}
+@keyframes mascIn{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+.wsum h3{text-align:center;margin:4px 0 10px}.wsumbtn{width:100%;margin-top:12px}
+.lgrow{display:flex;justify-content:center;gap:10px;margin-bottom:6px}.lgb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;background:rgba(255,255,255,.14);border:2px solid transparent}
+.lgb.on{border-color:var(--lc);background:#fff;transform:scale(1.18);box-shadow:0 6px 16px -6px var(--lc)}.lgb.lk{filter:grayscale(1);opacity:.5}
+.lgname{display:block;text-align:center;font-size:1.1rem}.lghint{display:block;text-align:center;opacity:.8;font-size:.78rem;margin-bottom:8px}
+.lgmsg{margin:6px auto;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);width:fit-content;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.mres{animation:none}}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -2919,7 +2931,7 @@ function srsNext(w){const r=S.srs&&S.srs[w];if(!r)return '';const t=new Date(),n
 function rHome(m){
   if(DEVONB){rOnb(m);return}
   if(!S.onb){const fresh=!Object.keys(S.done).length&&!Object.keys(S.boxes).length&&!S.placed;if(fresh){rOnb(m);return}S.onb=1}
-  shieldTick();offerCheck();joyShow();
+  shieldTick();offerCheck();joyShow();wsumAuto();
   const rp=resumePoint(),ni=rp.li,nl=LESSONS[ni],doneN=LESSONS.filter(l=>S.done[l.id]).length,allDone=doneN===LESSONS.length;
   const t=today(),st=streak(),c=counts();
   m.innerHTML=`
@@ -3400,16 +3412,17 @@ function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<di
 
 /* ===================== free plan, Premium and gems ===================== */
 const FREE={lessons:3,groups:2,gemCost:10};
+const masc=(c='')=>`<img class="masc ${c}" src="img/mascot-s.webp" alt="" width="256" height="273" loading="lazy" decoding="async">`;
 const TRIALD=7,DAYMS=864e5;
 const trialLeft=()=>S.trial?Math.max(0,Math.ceil((S.trial+TRIALD*DAYMS-Date.now())/DAYMS)):0;
-const isPro=()=>!!S.pro||trialLeft()>0;
+const isPro=()=>!!S.pro||trialLeft()>0||(S.proUntil||0)>Date.now();
 const offerOn=()=>!S.pro&&S.offer&&Date.now()<S.offer;
 function offerCheck(){if(S.pro||S.offer)return;if(Object.keys(S.done||{}).length>=3||Object.keys(S.badges||{}).length>=1){S.offer=Date.now()+48*36e5;save(true)}}
 const offerLeft=()=>{const ms=Math.max(0,(S.offer||0)-Date.now()),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return `${h}:${String(m).padStart(2,'0')}`};
 /* soft upsell at happy moments: queued, shown on the next home visit, at most once every 3 days */
 function joyQ(why){if(isPro()||Date.now()-(S.upAt||0)<3*DAYMS)return;S.upQ=why;save(true)}
 function joyShow(){if(!S.upQ||isPro()){S.upQ=0;return}const w=S.upQ;S.upQ=0;S.upAt=Date.now();save(true);
-  setTimeout(()=>openSheet('🎉 '+w,`<p class="hintp">أنت تتقدّم بسرعة! مع Premium تكمّل بنفس الحماس بلا حدود يومية، والقاموس كاملًا، ودروع لسلسلتك.</p>
+  setTimeout(()=>openSheet('🎉 '+w,`${masc('msh')}<p class="hintp">أنت تتقدّم بسرعة! مع Premium تكمّل بنفس الحماس بلا حدود يومية، والقاموس كاملًا، ودروع لسلسلتك.</p>
    <div class="stack" style="margin-top:12px">${!S.trial?'<button class="btn primary" data-act="trial">🎁 جرّب Premium مجانًا ٧ أيام</button>':'<button class="btn primary" data-act="paywall">⭐ اعرض الخطط</button>'}<button class="btn" data-act="sheetx">ليس الآن</button></div>`),700)}
 /* streak shields: Premium gets 2 a month, anyone can buy one for gems; used automatically on a missed day */
 const SHCOST=15;
@@ -3435,7 +3448,7 @@ function lday(){const d=dayKey();if(!S.lday||S.lday.d!==d)S.lday={d,ids:[],extra
 function lessonGate(id){if(isPro())return true;const L=lday();if(L.ids.includes(id))return true;
   if(L.ids.length<FREE.lessons+L.extra){L.ids.push(id);save(true);return true}return false}
 function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost,dn=dueWords().length;
-  openSheet('🔥 أنت متحمس اليوم!',`<p class="hintp">أنهيت <bdi>${L.ids.length}</bdi> دروس اليوم، رائع! كمّل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 كمّل الآن: جرّب Premium مجانًا ٧ أيام</button>':''}
+  openSheet('🔥 أنت متحمس اليوم!',`${masc('msh')}<p class="hintp">أنهيت <bdi>${L.ids.length}</bdi> دروس اليوم، رائع! كمّل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 كمّل الآن: جرّب Premium مجانًا ٧ أيام</button>':''}
    <div class="stack" style="margin-top:12px">
     <button class="btn${S.trial?' primary':''}" data-act="gemopen" data-i="${i}" ${ok?'':'disabled'}>💎 افتح هذا الدرس بـ <bdi>${FREE.gemCost}</bdi> جواهر (معك <bdi>${g}</bdi>)</button>
     <button class="btn" data-act="limrev">🔁 راجع كلماتك مجانًا${dn?` (<bdi>${dn}</bdi> مستحقة)`:''}</button>
@@ -3509,6 +3522,7 @@ function rStats(m){
    <div class="legend"><span><i style="background:var(--accent)"></i>أعرفها <bdi>${c.k}</bdi></span><span><i style="background:var(--warn)"></i>أتعلمها <bdi>${c.l}</bdi></span></div>
    <p class="hintp" style="margin-top:12px">عرفت <bdi>${tk}</bdi> من <bdi>${targets.length}</bdi> كلمة مستهدفة في الدروس.</p></section>
   ${certsHTML()}
+  <button class="btn wsumbtn" data-act="wsum">🗓️ ملخّص أسبوعك</button>
   ${xpHTML()}
   ${heatHTML()}
   ${weekHTML()}
@@ -3558,6 +3572,7 @@ function rSettings(m){
   <section class="set-sec"><h2><i>🎯</i>مستواك</h2>
    <div class="setrow"><span class="lvbadge" dir="ltr">${S.placed?S.placed.lv:'—'}</span><span class="st"><b>${S.placed?'مستواك الحالي '+S.placed.lv:'لم تحدد مستواك بعد'}</b><small>${S.placed?'آخر اختبار: '+new Date(S.placed.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'اختبار من ٢٠ سؤالًا في القواعد والمفردات'}</small></span></div>
    <button class="btn primary" data-act="place" style="width:100%;margin-top:10px">${S.placed?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى'}</button></section>
+  <section class="set-sec invite">${masc('minv')}<h2><i>🎁</i>ادعُ صديقًا</h2><p class="hintp">كل صديق يسجّل من رابطك تحصلان أنتما الاثنين على <b>٣ أيام Premium</b> مجانًا.${S.refN?` دعوت <bdi>${S.refN}</bdi> حتى الآن 🎉`:''}${(S.proUntil||0)>Date.now()?`<br>⭐ Premium من الدعوات: باقي <bdi>${Math.ceil((S.proUntil-Date.now())/864e5)}</bdi> أيام`:''}</p><button class="btn primary" data-act="invite" style="width:100%;margin-top:8px">${ACC.user?'📤 شارك رابط الدعوة':'سجّل الدخول لتحصل على رابطك'}</button></section>
   <section class="set-sec"><h2><i>🛟</i>الدعم والتواصل</h2><p class="hintp">أرسل شكوى أو بلاغًا أو استفسارًا أو اقتراحًا، وسيصلك الرد هنا داخل التطبيق.</p><button class="btn primary" data-act="sup" style="width:100%;margin-top:8px">💬 تواصل معنا ${S.tkNew?'<span class="tkdot">جديد</span>':''}</button></section>
   ${aboutHTML()}
   <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button>${ACC.user?'<button class="btn danger" data-act="delacc" id="dela" style="width:100%">🗑️ حذف حسابي نهائيًا</button>':''}</section>`;return}
@@ -3810,7 +3825,7 @@ function rResults(m){
   <header class="lhead"><button class="icon" data-act="home" aria-label="إغلاق">${I.x}</button>
    <div class="ltitle"><span>نهاية الدرس ${LBL[les.id]}</span></div><span style="width:44px"></span></header>
   ${band(1)}
-  <section class="res"><h2>أحسنت، أنجزت «${les.ar}».</h2>
+  <section class="res">${masc('mres')}<h2>أحسنت، أنجزت «${les.ar}».</h2>
    <div class="tiles">
     <div class="tile"><b><bdi>${a}%</bdi></b><span>دقة الكتابة</span></div>
     <div class="tile"><b>${les.s.length}</b><span>جمل مكتوبة</span></div>
@@ -4951,8 +4966,10 @@ function certView(lv){
 }
 
 /* ----- #5 daily reminder (best effort: installed app + periodic background sync) ----- */
+function usualHour(){const t=today();S.hrs=S.hrs||{};if((t.sents||0)>0&&S.hrsD!==dayKey()){S.hrsD=dayKey();const h=new Date().getHours();S.hrs[h]=(S.hrs[h]||0)+1}
+  const e=Object.entries(S.hrs);if(e.reduce((a,[,n])=>a+n,0)<3)return null;return +e.sort((a,b)=>b[1]-a[1])[0][0]}
 async function remState(){
-  try{const c=await caches.open('lafzo-state');await c.put('reminder.json',new Response(JSON.stringify({on:!!S.set.remind,time:S.set.remTime||'20:00',studied:(today().sents||0)>0?dayKey():'',goal:S.set.goal||10,done:today().sents||0})))}catch(e){}
+  try{const c=await caches.open('lafzo-state');await c.put('reminder.json',new Response(JSON.stringify({on:!!S.set.remind,time:S.set.remTime||'20:00',studied:(today().sents||0)>0?dayKey():'',goal:S.set.goal||10,done:today().sents||0,auto:S.set.remAuto!==false,usual:usualHour(),streak:streak(),due:dueWords().length,next:(()=>{try{return LESSONS[resumePoint().li].ar}catch(e){return ''}})(),name:(ACC.user&&ACC.user.displayName||'').split(' ')[0]})))}catch(e){}
 }
 async function remEnable(on){
   if(on){
@@ -4967,7 +4984,7 @@ function remHTML(){
   const on=!!S.set.remind;
   return `<section class="set-sec"><h2><i>🔔</i>التذكير اليومي</h2>
    <button class="sw" role="switch" aria-checked="${on}" data-act="remind"><span>ذكّرني إذا لم أتعلّم اليوم</span><i></i></button>
-   ${on?`<div class="setrow" style="justify-content:space-between"><span>وقت التذكير</span><input type="time" id="remtime" class="gin" value="${S.set.remTime||'20:00'}" style="width:auto;min-height:40px"></div>`:''}
+   ${on?`<button class="sw" role="switch" aria-checked="${S.set.remAuto!==false}" data-act="toggleOn" data-k="remAuto"><span class="stx"><b>وقت ذكي</b><small>نذكّرك بعد ساعة من وقتك المعتاد للتعلّم${usualHour()!=null?' (عادةً الساعة '+usualHour()+')':''}</small></span><i></i></button><div class="setrow" style="justify-content:space-between"><span>${S.set.remAuto!==false?'الوقت الاحتياطي':'وقت التذكير'}</span><input type="time" id="remtime" class="gin" value="${S.set.remTime||'20:00'}" style="width:auto;min-height:40px"></div>`:''}
    <p class="hintp">يعمل بعد تثبيت التطبيق على الجوال. يصلك تنبيه بعد الوقت المختار إذا لم تكتب أي جملة في ذلك اليوم.</p></section>`;
 }
 document.addEventListener('change',e=>{if(e.target.id==='remtime'){S.set.remTime=e.target.value;save(true);remState()}});
@@ -5006,9 +5023,10 @@ const APPV='1.0';
 function aboutHTML(){
   return `<section class="set-sec"><h2><i>ℹ️</i>عن التطبيق</h2>
    <div class="setrow"><img src="icons/icon-192.png" alt="" width="52" height="52" style="border-radius:14px" onerror="this.remove()"><span class="st"><b dir="ltr" style="text-align:right">Lafzo</b><small data-act="devtap">الإصدار <bdi>${APPV}</bdi> · تعلّم الإنجليزية بالكتابة</small></span></div>
-   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>${S.dev?`<section class="set-sec devsec"><h2><i>🛠️</i>أدوات المطوّر</h2><p class="hintp">تظهر لك فقط، ولا يراها المستخدمون.</p><div class="dvlist"><button class="dvrow" data-act="devstats"><span class="dvi">📊</span><span class="dvt"><b>إحصائية المستخدمين</b><small>عدد المستخدمين ومرات الفتح</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devonb"><span class="dvi">👋</span><span class="dvt"><b>واجهة الترحيب</b><small>معاينة شاشات البداية</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devplan" data-v="free"><span class="dvi">🆓</span><span class="dvt"><b>كأني مستخدم مجاني${!S.pro&&!S.devAll?' ✓':''}</b><small>يطبّق حدود الخطة المجانية (يلغي Premium وفتح المستويات)</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devplan" data-v="pro"><span class="dvi">⭐</span><span class="dvt"><b>كأني مستخدم Premium${S.pro?' ✓':''}</b><small>بلا حدود للدروس والقاموس والمجموعات</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devgems"><span class="dvi">💎</span><span class="dvt"><b>أضف ١٠ جواهر</b><small>معك ${S.gems||0} جوهرة</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devall"><span class="dvi">${S.devAll?'🔒':'🔓'}</span><span class="dvt"><b>${S.devAll?'أعد قفل المستويات':'افتح كل المستويات'}</b><small>${S.devAll?'المستويات مفتوحة الآن للتجربة':'تجربة أي مستوى دون اجتياز ما قبله'}</small></span><span class="dvc">‹</span></button><button class="dvrow dvoff" data-act="devoff"><span class="dvi">🙈</span><span class="dvt"><b>إخفاء أدوات المطوّر</b><small>تظهر مجددًا بالضغط ٥ مرات على الإصدار</small></span><span class="dvc">‹</span></button></div></section>`:''}`;
+   <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="terms">📜 شروط الاستخدام</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>${S.dev?`<section class="set-sec devsec"><h2><i>🛠️</i>أدوات المطوّر</h2><p class="hintp">تظهر لك فقط، ولا يراها المستخدمون.</p><div class="dvlist"><button class="dvrow" data-act="devstats"><span class="dvi">📊</span><span class="dvt"><b>إحصائية المستخدمين</b><small>عدد المستخدمين ومرات الفتح</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devonb"><span class="dvi">👋</span><span class="dvt"><b>واجهة الترحيب</b><small>معاينة شاشات البداية</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devplan" data-v="free"><span class="dvi">🆓</span><span class="dvt"><b>كأني مستخدم مجاني${!S.pro&&!S.devAll?' ✓':''}</b><small>يطبّق حدود الخطة المجانية (يلغي Premium وفتح المستويات)</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devplan" data-v="pro"><span class="dvi">⭐</span><span class="dvt"><b>كأني مستخدم Premium${S.pro?' ✓':''}</b><small>بلا حدود للدروس والقاموس والمجموعات</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devgems"><span class="dvi">💎</span><span class="dvt"><b>أضف ١٠ جواهر</b><small>معك ${S.gems||0} جوهرة</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devall"><span class="dvi">${S.devAll?'🔒':'🔓'}</span><span class="dvt"><b>${S.devAll?'أعد قفل المستويات':'افتح كل المستويات'}</b><small>${S.devAll?'المستويات مفتوحة الآن للتجربة':'تجربة أي مستوى دون اجتياز ما قبله'}</small></span><span class="dvc">‹</span></button><button class="dvrow dvoff" data-act="devoff"><span class="dvi">🙈</span><span class="dvt"><b>إخفاء أدوات المطوّر</b><small>تظهر مجددًا بالضغط ٥ مرات على الإصدار</small></span><span class="dvc">‹</span></button></div></section>`:''}`;
 }
 let DEVT=0,DEVTT=0;
+const TERMS=`<div class="why"><p>آخر تحديث: 19 ديسمبر 2026</p><p>مرحبًا بك في Lafzo. باستخدامك التطبيق فإنك توافق على هذه الشروط، فاقرأها بعناية.</p><h3 style="margin:14px 0 6px;font-size:1rem">1. الخدمة</h3><p>Lafzo تطبيق تعليمي لتعلّم اللغة الإنجليزية للناطقين بالعربية، يقدّم دروسًا وقاموسًا وتمارين واختبارات. المحتوى للتعلّم الشخصي، ولا يُعد شهادة رسمية معتمدة.</p><h3 style="margin:14px 0 6px;font-size:1rem">2. الحساب</h3><p>أنت مسؤول عن حسابك وعمّا يحدث من خلاله. يجب أن تكون المعلومات التي تقدّمها صحيحة، ويمكنك حذف حسابك في أي وقت من صفحة الحساب.</p><h3 style="margin:14px 0 6px;font-size:1rem">3. الاستخدام المقبول</h3><p>يُمنع استخدام التطبيق لأي غرض غير مشروع، أو محاولة اختراقه أو تعطيله، أو التلاعب بالنقاط والتحديات، أو كتابة محتوى مسيء في الرسائل أو الأسماء. يحق لنا إيقاف أي حساب يخالف ذلك.</p><h3 style="margin:14px 0 6px;font-size:1rem">4. الخطة المجانية وPremium</h3><p>تتوفر خطة مجانية بحدود يومية، واشتراك Premium مدفوع (فردي أو عائلي حتى ٤ أشخاص) شهريًا أو لثلاثة أشهر أو سنويًا. تُعرض الأسعار داخل التطبيق قبل الدفع.</p><h3 style="margin:14px 0 6px;font-size:1rem">5. الدفع والتجديد والإلغاء</h3><p>يتم الدفع عبر مزوّد الدفع المعتمد مثل Google Play. يتجدد الاشتراك تلقائيًا في نهاية كل مدة ما لم تلغه قبل موعد التجديد، ويمكنك الإلغاء في أي وقت من إعدادات المتجر. تخضع المبالغ المستردة لسياسات مزوّد الدفع.</p><h3 style="margin:14px 0 6px;font-size:1rem">6. التجربة المجانية والعروض</h3><p>تُمنح التجربة المجانية مرة واحدة لكل مستخدم، وقد نقدّم عروضًا وخصومات مؤقتة أو أيامًا مجانية عبر دعوة الأصدقاء، ويحق لنا تعديلها أو إيقافها.</p><h3 style="margin:14px 0 6px;font-size:1rem">7. الجواهر والمكافآت</h3><p>الجواهر والدروع والنقاط عناصر افتراضية داخل التطبيق بلا قيمة نقدية، ولا يمكن تحويلها أو استبدالها بمال، وقد نعدّل طريقة كسبها أو استخدامها.</p><h3 style="margin:14px 0 6px;font-size:1rem">8. الملكية الفكرية</h3><p>جميع الدروس والقصص والتصاميم والأصوات والشعار والشخصية مملوكة لـ Lafzo، ولا يجوز نسخها أو إعادة نشرها دون إذن.</p><h3 style="margin:14px 0 6px;font-size:1rem">9. إخلاء المسؤولية</h3><p>نبذل جهدنا لتقديم محتوى دقيق وخدمة مستقرة، لكن التطبيق يُقدَّم «كما هو» دون ضمان بخلوّه من الأخطاء أو انقطاع الخدمة.</p><h3 style="margin:14px 0 6px;font-size:1rem">10. التعديلات</h3><p>قد نحدّث هذه الشروط من وقت لآخر، وننشر النسخة المحدّثة هنا مع تاريخها. استمرارك في الاستخدام بعد التحديث يعني موافقتك عليها.</p><h3 style="margin:14px 0 6px;font-size:1rem">11. التواصل</h3><p>لأي استفسار: من «تواصل معنا» في صفحة الحساب، أو عبر البريد <a dir="ltr" href="mailto:khaled.aseri1980@gmail.com">khaled.aseri1980@gmail.com</a></p></div>`;
 const PRIVACY=`<div class="why">
 <p>تاريخ آخر تحديث: 19 ديسمبر 2026</p>
 <p>نرحب بك في تطبيق Lafzo لتعلم اللغة الإنجليزية. نحن نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية، ونسعى إلى توضيح كيفية جمع المعلومات واستخدامها وتخزينها ومشاركتها.</p>
@@ -5158,14 +5176,43 @@ function rLb(m){
      ${rest?`<div class="lbbody"><h4 class="lbh4">بقية المتسابقين</h4><ol class="lb">${rest}</ol></div>`:''}
      <div class="lbmine"><span class="rk"><bdi>${myI>=0?myI+1:'—'}</bdi></span><div><b>ترتيبك هذا الأسبوع</b><small>${msg}</small></div><b class="pts"><bdi>${wx}</bdi><small>نقطة</small></b></div>`;
   }
-  m.innerHTML=`${head}<section class="lbhero"><p>ينتهي الأسبوع بعد</p><div class="lbcd">${lbCount()}</div></section>${body}
+  m.innerHTML=`${head}<section class="lbhero">${lgHTML()}<p>ينتهي الأسبوع بعد</p><div class="lbcd">${lbCount()}</div></section>${body}
    <details class="tv lbhow"><summary>كيف أجمع النقاط؟</summary>${xpHow()}</details>
    <div style="text-align:center;margin:8px 0 24px"><button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div>`;
 }
 /* weekly prize: once per week, read last week's top 3 (3 docs) */
+function lgHTML(){const lg=S.league||0,L=LGS[lg],msg=S.lgMsg==='up'?'🎉 صعدت إلى الدوري '+L[1]+'!':S.lgMsg==='down'?'نزلت إلى الدوري '+L[1]+'، تقدر ترجع هذا الأسبوع 💪':'';S.lgMsg=0;
+  return `<div class="lgrow">${LGS.map((x,i)=>`<span class="lgb${i===lg?' on':''}${i>lg?' lk':''}" style="--lc:${x[2]}">${x[0]}</span>`).join('')}</div><b class="lgname">الدوري ${L[1]}</b>${msg?`<div class="lgmsg">${msg}</div>`:''}<small class="lghint">${lg<LGS.length-1?'أول ٣ يصعدون للدوري التالي':'أعلى دوري! أول ٣ يكسبون الجواهر'}${lg>0?' · آخر ٣ ينزلون':''}</small>`}
+function wsumData(){const w=weekData(),t0=+weekStart();let best=null,bn=0;
+  for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];const n=(v&&v.sents)||0;if(n>bn){bn=n;best=d}}
+  return{w,best,bn,xp:weekXP(),st:streak()}}
+function wsumHTML(){const {w,best,bn,xp,st}=wsumData();
+  return `<div class="wsum">${masc('mws')}<h3>ملخّص أسبوعك 🗓️</h3><div class="tiles">
+   <div class="tile"><b><bdi>${w.sents}</bdi></b><span>جملة كتبتها</span></div><div class="tile"><b><bdi>${w.lessons}</bdi></b><span>دروس أنهيتها</span></div>
+   <div class="tile"><b><bdi>${w.known}</bdi></b><span>كلمة تعلّمتها</span></div><div class="tile"><b><bdi>${w.days}</bdi>/7</b><span>أيام نشاط</span></div></div>
+   <p class="hintp" style="text-align:center">${best?`⭐ أفضل يوم: <b>${WL[best.getDay()]}</b> (<bdi>${bn}</bdi> جملة) · `:''}🔥 سلسلتك <bdi>${st}</bdi> · <bdi>${xp}</bdi> نقطة</p>
+   <button class="btn primary" data-act="wshare" style="width:100%;margin-top:10px">📤 شارك ملخّصك كصورة</button></div>`}
+function wsumOpen(){S.wsumW=weekKey();save(true);openSheet('🗓️ ملخّص الأسبوع',wsumHTML())}
+function wsumAuto(){const d=new Date().getDay();if(d>=5&&S.wsumW!==weekKey()&&weekData().days>0&&!S.upQ)setTimeout(wsumOpen,900)}
+async function wsumShare(){const {w,best,bn,xp,st}=wsumData(),c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#0d8f4f');g.addColorStop(1,'#0a5c35');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  try{const im=new Image();im.src='img/mascot.webp';await im.decode();x.drawImage(im,620,60,420,448)}catch(e){}
+  x.direction='rtl';x.textAlign='right';x.fillStyle='#fff';x.font='bold 64px system-ui,sans-serif';x.fillText('ملخّص أسبوعي',1000,620);
+  x.font='500 36px system-ui,sans-serif';x.globalAlpha=.85;x.fillText('أتعلّم الإنجليزية مع Lafzo',1000,680);x.globalAlpha=1;
+  const T=[[w.sents,'جملة كتبتها'],[w.lessons,'دروس أنهيتها'],[w.known,'كلمة تعلّمتها'],[st,'يوم متتالٍ 🔥']];
+  T.forEach(([n,t],i)=>{const cx=i%2?300:780,cy=800+Math.floor(i/2)*230;x.fillStyle='rgba(255,255,255,.14)';x.beginPath();x.roundRect(cx-220,cy-110,440,200,36);x.fill();
+    x.fillStyle='#fff';x.textAlign='center';x.font='bold 96px system-ui,sans-serif';x.fillText(String(n),cx,cy+10);x.font='500 34px system-ui,sans-serif';x.fillText(t,cx,cy+65)});
+  x.textAlign='center';x.font='600 34px system-ui,sans-serif';x.fillText((best?'أفضل يوم: '+WL[best.getDay()]+' · ':'')+xp+' نقطة',540,1290);
+  x.textAlign='left';x.font='bold 44px system-ui,sans-serif';x.fillStyle='#fde047';x.fillText('Lafzo',60,120);
+  c.toBlob(async b=>{const f=new File([b],'lafzo-week.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Lafzo',text:'ملخّص أسبوعي في Lafzo 📚'})}catch(e){}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lafzo-week.png';a.click()}},'image/png')}
 function lbPrize(){const p=new Date(weekStart());p.setDate(p.getDate()-7);const pk=dayKey(p);S.gemGot=S.gemGot||{};
-  if(!ACC.user||S.lbChk===pk||!(S.lbSent&&S.lbSent.w))return;S.lbChk=pk;save(true);
-  ACC.lbTopW(pk,3).then(ids=>{const r=ids.indexOf(ACC.user.uid);if(r>=0)gemAdd('win'+(r+1),'w_'+pk)}).catch(()=>{S.lbChk=0})}
+  if(!ACC.user||S.lbChk===pk||!(S.lbSent&&S.lbSent.w===pk))return;S.lbChk=pk;save(true);
+  const lg=S.league||0;
+  ACC.lbTopW(lbK(pk),20).then(ids=>{const r=ids.indexOf(ACC.user.uid);if(r>=0&&r<3)gemAdd('win'+(r+1),'w_'+pk);
+    let nl=lg;if(r>=0&&r<3&&lg<LGS.length-1)nl=lg+1;else if(lg>0&&ids.length>=8&&(r<0||r>=ids.length-3))nl=lg-1;
+    if(nl!==lg){S.league=nl;S.lgMsg=nl>lg?'up':'down';save(true);LB=null;if(V==='lb')render()}}).catch(()=>{S.lbChk=0})}
 async function lbRefresh(){
   if(!ACC.user||!S.lbOn)return;lbPrize();
   const wk=weekKey(),xp=weekXP(),c=lbRefresh.c;
@@ -5206,6 +5253,8 @@ function xpRanks(x){return `<ul class="xpranks">${XPT.map((t,i)=>{const cur=x.n-
 /* ----- #32 weekly challenges ----- */
 function weekStart(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-x.getDay());return x}/* the week starts on Sunday */
 const weekKey=()=>dayKey(weekStart());
+const LGS=[['🥉','البرونزي','#b45309'],['🥈','الفضي','#64748b'],['🥇','الذهبي','#ca8a04'],['💎','الماسي','#0891b2']];
+const lbK=(w=weekKey())=>w+(S.league?'_'+S.league:'');
 function weekData(){
   const t0=+weekStart(),t1=t0+7*864e5,r={sents:0,quiz:0,ex:0,pron:0,blitz:0,conf:0,sorted:0,lsec:0,listen:0,days:0};
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];if(!v)continue;for(const k in r)if(k!=='days')r[k]+=v[k]||0;if(active(v))r.days++}
@@ -5276,6 +5325,10 @@ function act(a,el){
   case 'limrev':closeSheet();if(dueWords().length)startQuiz({src:'due',n:10,due:true,type:'mix'});else{learnTab='boxes';boxTab='learn';go('learn')}break;
   case 'limfc':closeSheet();learnTab='test';go('learn');break;
   case 'devpro':S.pro=S.pro?0:1;save(true);render();FX.good(null,{msg:S.pro?'⭐ فُعّل Premium (تجربة)':'أُلغي Premium'});break;
+  case 'invite':{if(!ACC.user){ACC.signIn();break}const u=location.origin+location.pathname+'?ref='+ACC.user.uid,t='أتعلّم الإنجليزية مع Lafzo 📚 سجّل من رابطي ونحصل أنا وأنت على ٣ أيام Premium مجانًا:';
+    if(navigator.share)navigator.share({title:'Lafzo',text:t,url:u}).catch(()=>{});else navigator.clipboard.writeText(t+' '+u).then(()=>FX.good(null,{msg:'نُسخ رابط الدعوة'})).catch(()=>{});break}
+  case 'wsum':wsumOpen();break;
+  case 'wshare':wsumShare();break;
   case 'sheetx':closeSheet();break;
   case 'plfam':PLFAM=el.dataset.v;payRe();break;
   case 'trial':if(!S.trial){S.trial=Date.now();save(true);closeSheet();render();FX.good(null,{big:true,msg:'🎁 بدأت تجربتك المجانية: ٧ أيام من Premium'})}break;
@@ -5417,6 +5470,7 @@ function act(a,el){
   case 'onbplace':onbDone();newPlace();go('place');break;
   case 'onbstart':onbDone();openLesson(0,0);break;
   case 'privacy':openSheet('سياسة الخصوصية',PRIVACY);break;
+  case 'terms':openSheet('شروط الاستخدام',TERMS);break;
   case 'about':openSheet('عن Lafzo',ABOUT);break;
   case 'lbjoin':S.lbOn=1;save(true);LB=null;render();lbRefresh();break;
   case 'lbretry':LB=null;lbRefresh.force=1;render();lbRefresh();break;
@@ -5546,11 +5600,13 @@ const ACC=(()=>{
     fb.auth().getRedirectResult().catch(()=>{});
     try{const td=dayKey();if(localStorage.getItem('lf.visd')!==td){const inc=firebase.firestore.FieldValue.increment,neu=!localStorage.getItem('lf.vis'),o={['d_'+td]:inc(1)};if(neu)o.users=inc(1);
       fb.firestore().doc('stats/all').set(o,{merge:true}).then(()=>{localStorage.setItem('lf.vis','1');localStorage.setItem('lf.visd',td)}).catch(()=>{})}}catch(e){}
+    try{const rf=new URLSearchParams(location.search).get('ref');if(rf&&/^[\w-]{10,40}$/.test(rf)){localStorage.setItem('lf.ref',rf);history.replaceState(null,'',location.pathname)}}catch(e){}
     fb.auth().onAuthStateChanged(async u=>{
       user=u;if(!u){doc=null;state='out';first=true;refresh();return}
       const ref=fb.firestore().doc('users/'+u.uid);
       doc={get:async()=>{const x=await ref.get();return{exists:x.exists,data:()=>x.data(),metadata:x.metadata}},set:o=>ref.set(o)};
       bootHad=hasData(S);await pull();
+      refTick(u);
       try{const lt=+localStorage.getItem('lf.tkc')||0;if(S.tkAny&&Date.now()-lt>432e5){localStorage.setItem('lf.tkc',Date.now());tkMine().then(L=>{const r=L.reduce((a,t)=>Math.max(a,t.rts||0),0);if(r>(S.tkSeen||0)){S.tkNew=1;save(true);if(V==='settings')render();FX.good(null,{msg:'💬 وصلك رد على رسالتك في صفحة الحساب'})}}).catch(()=>{})}}catch(e){}
       if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e5)pull()});addEventListener('online',()=>{if(state==='err')push()})}
     });
@@ -5560,6 +5616,12 @@ const ACC=(()=>{
     let p={};try{p=JSON.parse(localStorage.getItem('lf.us')||'{}')}catch(e){}
     if(p.uid===user.uid&&p.lessons===o.lessons&&p.words===o.words&&o.min-(p.min||0)<10&&Date.now()-(p.t||0)<864e5)return;
     fb.firestore().doc('ustats/'+user.uid).set(o).then(()=>localStorage.setItem('lf.us',JSON.stringify({uid:user.uid,lessons:o.lessons,words:o.words,min:o.min,t:Date.now()}))).catch(()=>{})}
+  async function refTick(u){const f=FS(),me=u.uid;
+    try{const rf=localStorage.getItem('lf.ref');if(rf&&rf!==me&&!S.refDone){S.refDone=1;localStorage.removeItem('lf.ref');
+      await f.doc('refs/'+me).set({by:rf,t:Date.now()});S.proUntil=Math.max(S.proUntil||0,Date.now())+3*864e5;save(true);setTimeout(()=>FX.good(null,{big:true,msg:'🎁 حصلت على ٣ أيام Premium من دعوة صديقك'}),1500);render()}}catch(e){}
+    try{const lt=+localStorage.getItem('lf.rfc')||0;if(Date.now()-lt<864e5)return;localStorage.setItem('lf.rfc',Date.now());
+      const q=await f.collection('refs').where('by','==',me).get(),n=q.size,old=S.refN||0;
+      if(n>old){S.refN=n;S.proUntil=Math.max(S.proUntil||0,Date.now())+(n-old)*3*864e5;save(true);FX.good(null,{big:true,msg:'🎉 انضم '+(n-old)+' من أصدقائك! أُضيفت '+((n-old)*3)+' أيام Premium'});render()}}catch(e){}}
   async function usList(){const q=await fb.firestore().collection('ustats').orderBy('last','desc').limit(300).get();return q.docs.map(d=>d.data())}
   async function usDel(){try{if(fb&&user){await fb.firestore().doc('ustats/'+user.uid).delete();localStorage.removeItem('lf.us')}}catch(e){}}
   async function signIn(){
@@ -5596,10 +5658,10 @@ const ACC=(()=>{
   window.ACCQ=queue;
   setInterval(()=>{if(doc&&!busy&&document.visibilityState==='visible'&&V!=='lesson'&&V!=='quiz')pull()},60000);
   addEventListener('pagehide',()=>{if(doc&&pushT){clearTimeout(pushT);push()}});
-  async function lbSubmit(xp){if(!fb||!user)return;const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20);await fb.firestore().doc('leaderboard/'+weekKey()+'/users/'+user.uid).set({name:n,xp,t:Date.now(),pro:S.pro?1:0})}
+  async function lbSubmit(xp){if(!fb||!user)return;const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20);await fb.firestore().doc('leaderboard/'+lbK()+'/users/'+user.uid).set({name:n,xp,t:Date.now(),pro:S.pro?1:0})}
   async function lbTopW(wk,n){const q=await fb.firestore().collection('leaderboard/'+wk+'/users').orderBy('xp','desc').limit(n).get();return q.docs.map(d=>d.id)}
-  async function lbTop(){const q=await fb.firestore().collection('leaderboard/'+weekKey()+'/users').orderBy('xp','desc').limit(15).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
-  async function lbLeave(){try{if(fb&&user)await fb.firestore().doc('leaderboard/'+weekKey()+'/users/'+user.uid).delete()}catch(e){}}
+  async function lbTop(){const q=await fb.firestore().collection('leaderboard/'+lbK()+'/users').orderBy('xp','desc').limit(15).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
+  async function lbLeave(){try{if(fb&&user)await fb.firestore().doc('leaderboard/'+lbK()+'/users/'+user.uid).delete()}catch(e){}}
   async function stats(){const a=await fb.firestore().doc('stats/all').get(),A=a.exists?a.data():{},d=[];
     for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);d.push([k,{users:A['d_'+k]||0}])}
     return{all:A,d}}
@@ -5613,7 +5675,7 @@ const ACC=(()=>{
   }
   async function delData(){if(!fb||!user)return;const id=user.uid,f=FS();clearTimeout(pushT);pushT=0;doc=null;
     const ts=await f.collection('tickets').where('uid','==',id).get().catch(()=>null);
-    await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('leaderboard/'+weekKey()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us')}
+    await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('leaderboard/'+lbK()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us')}
   return{lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
