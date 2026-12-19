@@ -1213,7 +1213,10 @@ function treeShare(){const c=document.createElement('canvas');c.width=1080;c.hei
     c.toBlob(async b=>{const f=new File([b],'lafzo-garden.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Lafzo'})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lafzo-garden.png';a.click()}},'image/png')};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 const CHMAX=()=>isPro()?50:10;let CH=null,CHN=5,CHF=null;
-function chWords(n,fb){const L=gShuf(Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w]));return (L.length||!fb?L:gShuf(blitzPool())).slice(0,n)}
+let CHG='';const chSrcW=()=>{const g=CHG&&grpGet(CHG);if(CHG&&!g)CHG='';return g?g.w.filter(w=>DICT[w]):Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w])};
+const chSrcN=()=>CHG?'«'+esc(grpGet(CHG).n)+'»':'«أتعلمها»';
+function chSrc(re){const G=S.groups||[];if(!G.length||CHT==='or')return'';return `<div class="lab">الكلمات من</div><select class="qin" style="margin-bottom:8px" onchange="CHG=this.value;${re}"><option value="">أتعلمها</option>${G.map(g=>`<option value="${esc(g.id)}"${CHG===g.id?' selected':''}>${esc(g.n)} (${g.w.length})</option>`).join('')}</select>`}
+function chWords(n,fb){const L=gShuf(chSrcW());return (L.length||!fb?L:gShuf(blitzPool())).slice(0,n)}
 function chBuild(n,fb){const A=Object.keys(DICT);return chWords(n,fb).map(w=>{const r=DICT[w][0],o=new Set([r]);while(o.size<4){const z=DICT[gPick(A)][0];if(z)o.add(z)}const c=gShuf([...o]);return{w,c,a:c.indexOf(r)}})}
 
 function chNeedLogin(){if(ACC.user)return false;openSheet('🤝 الأصدقاء','<p class="hintp">سجّل الدخول من صفحة «الحساب» لتضيف أصدقاءك وتتحداهم.</p><button class="btn primary block" data-act="botpick">🎯 تحدَّ منافسًا بدون حساب</button>');return true}
@@ -1239,13 +1242,13 @@ function chMake(t,n){if(t==='mc')return chBuild(n,1);
   if(t==='sp')return chWords(n,1).map(w=>({k:'sp',w,m:DICT[w][0]}));
   if(t==='bz'){const L=chWords(40),A=gShuf(blitzPool().filter(w=>!L.includes(w)));return L.concat(A).slice(0,40).map(w=>({k:'bz',w,m:DICT[w][0]}))}
   return gShuf(gSents().filter(x=>{const k=x.en.split(' ').length;return k>=3&&k<=10})).slice(0,n).map(x=>({k:'or',e:x.en,a:x.ar}))}
-function chPick(uid){CHF=(S.friends||[]).find(f=>f.uid===uid);const L=Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w]).length;
+function chPick(uid){CHF=(S.friends||[]).find(f=>f.uid===uid);const L=chSrcW().length,src=chSrc("chPick('"+uid+"')");
   const mx=CHT==='or'?10:CHT==='bz'?0:Math.min(CHMAX(),L);
-  if((CHT==='mc'||CHT==='sp')&&mx<1){openSheet('⚔️ تحدَّ '+CHF.name,`${chTabs()}<p class="hintp">لا توجد كلمات في «أتعلمها» بعد. جرّب تحدي الدقيقة أو ترتيب الجمل.</p>`);return}
+  if((CHT==='mc'||CHT==='sp')&&mx<1){openSheet('⚔️ تحدَّ '+CHF.name,`${chTabs()}${src}<p class="hintp">لا توجد كلمات في ${chSrcN()} بعد. جرّب تحدي الدقيقة أو ترتيب الجمل.</p>`);return}
   if(mx)CHN=Math.max(1,Math.min(CHN,mx));
   const desc={mc:'كلمة إنجليزية وتختار معناها من ٤ خيارات',sp:'يظهر المعنى بالعربي وتكتب الكلمة بالإنجليزي',bz:'دقيقة واحدة: أكثر عدد كلمات صحيحة يفوز',or:'نفس الجمل لكما، رتّب كلماتها بدون أخطاء'}[CHT];
-  openSheet('⚔️ تحدَّ '+CHF.name,`${chTabs()}<p class="hintp" style="text-align:center">${desc}</p>
-  ${mx?`<p class="hintp">${CHT==='or'?'عدد الجمل (حتى ١٠)':'عدد الكلمات من «أتعلمها» (حتى <bdi>'+mx+'</bdi>'+(isPro()?'':' · Premium حتى ٥٠')+')'}</p>
+  openSheet('⚔️ تحدَّ '+CHF.name,`${chTabs()}${src}<p class="hintp" style="text-align:center">${desc}</p>
+  ${mx?`<p class="hintp">${CHT==='or'?'عدد الجمل (حتى ١٠)':'عدد الكلمات من '+chSrcN()+' (حتى <bdi>'+mx+'</bdi>'+(isPro()?'':' · Premium حتى ٥٠')+')'}</p>
   <div style="text-align:center;font-size:42px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">`:''}
   <button class="btn primary block" data-act="chinvite" style="margin-top:12px">📩 أرسل الدعوة</button>`)}
 function chTabs(){return `<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="chtype" data-v="${k}" data-u="${CHF.uid}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>`}
@@ -1271,9 +1274,9 @@ function chDraw(){const c=CH;if(!c||c.done)return;if(c.i>=c.q.length)return chEn
   <div class="gpool" dir="ltr">${o.sh.map((x,k)=>o.got.includes(x.i)?'':`<button class="gw" data-act="chord" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>
   ${fin&&c.bot?'':fin?`<div class="note">${o.err?'رتّبتها بأخطاء ('+o.err+')':'✅ بدون أخطاء'}</div><button class="btn primary block" data-act="chnext">${c.i+1>=c.q.length?'النتيجة':'التالي ←'}</button>`:''}`}
 const BOTL={e:['سهل',[.65,.75],[10,14],1],m:['متوسط',[.8,.88],[15,20],2],h:['صعب',[.9,.96],[21,27],3],x:['بطل',[.97,1],[28,35],5]};let BOTK='m';
-function botPick(){const L=chWords(50).length,mx=CHT==='or'?10:CHT==='bz'?0:Math.max(1,Math.min(CHMAX(),L||10));if(mx)CHN=Math.max(1,Math.min(CHN,mx));
+function botPick(){const L=chWords(50,!CHG).length,mx=CHT==='or'?10:CHT==='bz'?0:Math.max(1,Math.min(CHMAX(),L||10));if(mx)CHN=Math.max(1,Math.min(CHN,mx));
   openSheet('🎯 تحدّي المنافس',`<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="bottype" data-v="${k}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>
-  <div class="lab">مستوى الصعوبة</div><div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(BOTL).map(k=>`<button data-act="botlv" data-v="${k}" aria-pressed="${BOTK===k}">${BOTL[k][0]}</button>`).join('')}</div>
+  ${chSrc('botPick()')}<div class="lab">مستوى الصعوبة</div><div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(BOTL).map(k=>`<button data-act="botlv" data-v="${k}" aria-pressed="${BOTK===k}">${BOTL[k][0]}</button>`).join('')}</div>
   <p class="hintp" style="text-align:center">${CHT==='bz'?'المنافس يكتب '+BOTL[BOTK][2][0]+'–'+BOTL[BOTK][2][1]+' كلمة في الدقيقة':'المنافس يصيب '+Math.round(BOTL[BOTK][1][0]*100)+'–'+Math.round(BOTL[BOTK][1][1]*100)+'٪ من الأسئلة'}</p>
   ${mx?`<p class="hintp">${CHT==='or'?'عدد الجمل':'عدد الكلمات'}</p><div style="text-align:center;font-size:36px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">`:''}
   <button class="btn primary block" data-act="botgo" style="margin-top:12px">ابدأ</button>`)}
