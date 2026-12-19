@@ -1208,12 +1208,12 @@ function treeShare(){const c=document.createElement('canvas');c.width=1080;c.hei
     c.toBlob(async b=>{const f=new File([b],'lafzo-garden.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Lafzo'})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lafzo-garden.png';a.click()}},'image/png')};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 const CHMAX=()=>isPro()?50:10;let CH=null,CHN=5,CHF=null;
-function chWords(n){return gShuf(Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w])).slice(0,n)}
-function chBuild(n){const A=Object.keys(DICT);return chWords(n).map(w=>{const r=DICT[w][0],o=new Set([r]);while(o.size<4){const z=DICT[gPick(A)][0];if(z)o.add(z)}const c=gShuf([...o]);return{w,c,a:c.indexOf(r)}})}
+function chWords(n,fb){const L=gShuf(Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w]));return (L.length||!fb?L:gShuf(blitzPool())).slice(0,n)}
+function chBuild(n,fb){const A=Object.keys(DICT);return chWords(n,fb).map(w=>{const r=DICT[w][0],o=new Set([r]);while(o.size<4){const z=DICT[gPick(A)][0];if(z)o.add(z)}const c=gShuf([...o]);return{w,c,a:c.indexOf(r)}})}
 
-function chNeedLogin(){if(ACC.user)return false;openSheet('🤝 الأصدقاء','<p class="hintp">سجّل الدخول من صفحة «الحساب» لتضيف أصدقاءك وتتحداهم.</p>');return true}
+function chNeedLogin(){if(ACC.user)return false;openSheet('🤝 الأصدقاء','<p class="hintp">سجّل الدخول من صفحة «الحساب» لتضيف أصدقاءك وتتحداهم.</p><button class="btn primary block" data-act="botpick">🎯 تحدَّ منافسًا بدون حساب</button>');return true}
 async function chHome(){if(chNeedLogin())return;const F=S.friends||[];
-  openSheet('👥 أصدقائي',`<div class="frbox"><div class="lab">أضف صديقًا باسم المستخدم</div>
+  openSheet('👥 أصدقائي',`<button class="btn block" data-act="botpick" style="margin-bottom:10px">🎯 تحدَّ منافسًا · اختر الصعوبة</button><div class="frbox"><div class="lab">أضف صديقًا باسم المستخدم</div>
   <div style="display:flex;gap:6px"><input id="frin" dir="ltr" placeholder="@username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px"><button class="btn primary" data-act="fradd">إضافة</button></div>
   <div class="lab">اسم المستخدم الخاص بك</div>${S.uname?`<div class="dashrow"><b dir="ltr">@${esc(S.uname)}</b><span><button class="btn" data-act="frcode">نسخ</button> <button class="btn" data-act="frshare">📤 رابط</button></span></div>`:`<p class="hintp">اختر اسم مستخدم ليضيفك أصدقاؤك (حروف إنجليزية صغيرة وأرقام و _ من ٣ إلى ٢٠)</p><div style="display:flex;gap:6px"><input id="unin" dir="ltr" placeholder="username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px"><button class="btn primary" data-act="unset">حفظ</button></div>`}</div>
   <div id="frreq"></div>
@@ -1230,8 +1230,8 @@ async function chHome(){if(chNeedLogin())return;const F=S.friends||[];
 let CHL={};
 const CHTN={mc:['المعاني','كلمات'],sp:['الإملاء','كلمات'],bz:['الدقيقة','دقيقة'],or:['ترتيب الجمل','جمل']};let CHT='mc';
 const chType=q=>(q&&q[0]&&q[0].k)||'mc';
-function chMake(t,n){if(t==='mc')return chBuild(n);
-  if(t==='sp')return chWords(n).map(w=>({k:'sp',w,m:DICT[w][0]}));
+function chMake(t,n){if(t==='mc')return chBuild(n,1);
+  if(t==='sp')return chWords(n,1).map(w=>({k:'sp',w,m:DICT[w][0]}));
   if(t==='bz'){const L=chWords(40),A=gShuf(blitzPool().filter(w=>!L.includes(w)));return L.concat(A).slice(0,40).map(w=>({k:'bz',w,m:DICT[w][0]}))}
   return gShuf(gSents().filter(x=>{const k=x.en.split(' ').length;return k>=3&&k<=10})).slice(0,n).map(x=>({k:'or',e:x.en,a:x.ar}))}
 function chPick(uid){CHF=(S.friends||[]).find(f=>f.uid===uid);const L=Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w]).length;
@@ -1263,6 +1263,21 @@ function chDraw(){const c=CH;if(!c||c.done)return;if(c.i>=c.q.length)return chEn
   B.innerHTML=`${top}<p class="hintp">${esc(q.a||'')}</p><div class="gline" dir="ltr">${o.got.map(i=>`<span class="gw ok">${esc(o.T[i])}</span>`).join(' ')||'<span class="gph">اضغط الكلمات بالترتيب…</span>'}</div>
   <div class="gpool" dir="ltr">${o.sh.map((x,k)=>o.got.includes(x.i)?'':`<button class="gw" data-act="chord" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>
   ${fin?`<div class="note">${o.err?'رتّبتها بأخطاء ('+o.err+')':'✅ بدون أخطاء'}</div><button class="btn primary block" data-act="chnext">${c.i+1>=c.q.length?'النتيجة':'التالي ←'}</button>`:''}`}
+const BOTL={e:['سهل',[.5,.65],[5,8],1],m:['متوسط',[.7,.8],[9,13],2],h:['صعب',[.85,.95],[14,19],3],x:['بطل',[.95,1],[20,24],5]};let BOTK='m';
+function botPick(){const L=chWords(50).length,mx=CHT==='or'?10:CHT==='bz'?0:Math.max(1,Math.min(CHMAX(),L||10));if(mx)CHN=Math.max(1,Math.min(CHN,mx));
+  openSheet('🎯 تحدّي المنافس',`<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="bottype" data-v="${k}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>
+  <div class="lab">مستوى الصعوبة</div><div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(BOTL).map(k=>`<button data-act="botlv" data-v="${k}" aria-pressed="${BOTK===k}">${BOTL[k][0]}</button>`).join('')}</div>
+  <p class="hintp" style="text-align:center">${CHT==='bz'?'المنافس يكتب '+BOTL[BOTK][2][0]+'–'+BOTL[BOTK][2][1]+' كلمة في الدقيقة':'المنافس يصيب '+Math.round(BOTL[BOTK][1][0]*100)+'–'+Math.round(BOTL[BOTK][1][1]*100)+'٪ من الأسئلة'} · الفوز يعطيك 💎 <bdi>${BOTL[BOTK][3]}</bdi></p>
+  ${mx?`<p class="hintp">${CHT==='or'?'عدد الجمل':'عدد الكلمات'}</p><div style="text-align:center;font-size:36px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">`:''}
+  <button class="btn primary block" data-act="botgo" style="margin-top:12px">ابدأ</button>`)}
+function botGo(){const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}CHL.bot={id:'bot',q,mine:1,toName:'المنافس',name:'المنافس'};chPlay('bot');CH.bot=BOTK}
+function botEnd(c){const L=BOTL[c.bot],r=(a,b)=>a+Math.random()*(b-a);let o;
+  if(c.t==='bz')o=Math.round(r(L[2][0],L[2][1]));else{const p=r(L[1][0],L[1][1]);o=c.q.reduce(n=>n+(Math.random()<p?1:0),0)}
+  const win=c.s>o,tie=c.s===o,d=dayKey(),bd=S.botd&&S.botd.d===d?S.botd:{d,n:0};let gain=0;if(win&&bd.n<5){gain=L[3];S.gems=(S.gems||0)+gain;bd.n++;S.botd=bd;save(true)}
+  $('#sbody').innerHTML=`<section class="res" style="text-align:center"><h2>${win?'🏆 فزت':tie?'🤝 تعادل':'💪 خسرت'}</h2>
+  <div class="bhead" style="justify-content:space-around"><span>أنت<br><b style="font-size:28px"><bdi>${c.s}</bdi></b></span><span>المنافس (${L[0]})<br><b style="font-size:28px"><bdi>${o}</bdi></b></span></div>
+  ${gain?`<div class="note">💎 +<bdi>${gain}</bdi></div>`:win?'<p class="hintp">وصلت لحد جوائز اليوم (٥ مرات)</p>':''}
+  <div class="stack"><button class="btn primary" data-act="botgo">مرة أخرى</button><button class="btn" data-act="botpick">غيّر التحدي</button></div></section>`}
 function chSp(){const c=CH,q=c.q[c.i],i=$('#chin');if(!i)return;const v=i.value.trim().toLowerCase();if(!v)return;
   if(v===q.w){c.s++;FX.good(null,{msg:'صح'})}else{FX.bad&&FX.bad();FX.good(null,{msg:'الصحيح: '+q.w})}c.i++;setTimeout(chDraw,v===q.w?250:900)}
 function chSkip(){const c=CH;if(!c||c.t!=='bz')return;c.i++;chDraw()}
@@ -1270,7 +1285,7 @@ function chOrd(k){const o=CH&&CH.o;if(!o)return;const x=o.sh[k],need=o.got.lengt
   if(o.T[x.i]===o.T[need]){o.got.push(need);if(o.got.length===o.T.length&&!o.err)CH.s++}else{o.err++;FX.bad&&FX.bad()}chDraw()}
 function chNextOrd(){CH.i++;CH.o=null;chDraw()}
 function chAns(k){const c=CH,q=c.q[c.i];if(k===q.a){c.s++;FX.good(null,{msg:'صح'})}else FX.bad&&FX.bad();c.i++;setTimeout(chDraw,250)}
-async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
+async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);if(c.bot)return botEnd(c);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
   $('#sbody').innerHTML=`<div class="note">نتيجتك: <b><bdi>${c.s}</bdi>${c.t==='bz'?' كلمة في دقيقة':'/<bdi>'+c.q.length+'</bdi>'}</b><br>ستظهر المقارنة عندما ينهي ${esc(c.by)} التحدي.</div><button class="btn primary block" data-act="chhome">رجوع للتحديات</button>`}catch(e){$('#sbody').innerHTML='<p class="hintp">تعذّر الحفظ.</p>'}}
 const UNRE=/^[a-z0-9_]{3,20}$/;
 async function unSet(){const u=($('#unin').value||'').trim().toLowerCase().replace(/^@/,'');if(!UNRE.test(u)){FX.good(null,{msg:'اسم غير صالح'});return}
@@ -1457,7 +1472,7 @@ function gAct(a,el){const FL={ordopen:'order',huntopen:'hunt',chhome:'fr',chpick
   case 'mboxopen':mboxOpen();return 1;case 'wbopen':paywall('عرض العودة: خصم ٤٠٪');return 1;
   case 'treeopen':treeOpen();return 1;case 'treepoke':treePoke();return 1;case 'fgarden':frGarden(el.dataset.u);return 1;case 'gwater':gWater(el.dataset.u);return 1;case 'gtap':gTap(el.dataset.k,el);return 1;case 'gitem':gItem(el.dataset.k);return 1;case 'gbuy':gBuy(el.dataset.k);return 1;case 'gshow':gShow(el.dataset.k);return 1;case 'gup':gUp(el.dataset.k);return 1;case 'ghide':gHide(el.dataset.k);return 1;case 'treeshare':treeShare();return 1;case 'treepick':treePick();return 1;
   case 'treeset':if(el.dataset.v!=='green'&&!isPro()){closeSheet();paywall('أنواع الأشجار الإضافية');return 1}S.tree=el.dataset.v;save(true);closeSheet();render();return 1;
-  case 'chhome':chHome();return 1;case 'chans':chAns(+el.dataset.k);return 1;case 'chpick':chPick(el.dataset.u);return 1;case 'chinvite':chInvite();return 1;case 'chtype':CHT=el.dataset.v;chPick(el.dataset.u);return 1;case 'chsp':chSp();return 1;case 'chskip':chSkip();return 1;case 'chord':chOrd(+el.dataset.k);return 1;case 'chnext':chNextOrd();return 1;
+  case 'chhome':chHome();return 1;case 'chans':chAns(+el.dataset.k);return 1;case 'chpick':chPick(el.dataset.u);return 1;case 'chinvite':chInvite();return 1;case 'botpick':botPick();return 1;case 'bottype':CHT=el.dataset.v;botPick();return 1;case 'botlv':BOTK=el.dataset.v;botPick();return 1;case 'botgo':botGo();return 1;case 'chtype':CHT=el.dataset.v;chPick(el.dataset.u);return 1;case 'chsp':chSp();return 1;case 'chskip':chSkip();return 1;case 'chord':chOrd(+el.dataset.k);return 1;case 'chnext':chNextOrd();return 1;
   case 'chplay':chPlay(el.dataset.id);return 1;case 'chacc':{const id=el.dataset.id;if(!CHL[id]){const c=((S.inv||{}).c||[]).find(x=>x.id===id);if(c)CHL[id]=Object.assign({},c,{mine:0})}ACC.chAccept(id).then(()=>{invDrop(id);CHL[id].st='accepted';chPlay(id)}).catch(()=>FX.good(null,{msg:'تعذّر القبول'}));return 1}
   case 'chrej':invDrop(el.dataset.id);ACC.chDel(el.dataset.id).then(()=>V==='home'?render():chHome()).catch(()=>{});return 1;case 'fradd':frAdd($('#frin').value);return 1;
   case 'fropen':frOpen(el.dataset.u);return 1;case 'fracc':frAccept(el);return 1;case 'frrej':invDrop(el.dataset.id);ACC.frAnswer(el.dataset.id,'no').then(()=>V==='home'?render():chHome()).catch(()=>{});return 1;
@@ -4704,6 +4719,7 @@ function lTest(m){
    ${mode('conf','🔀','الكلمات المتشابهة','make و do، say و tell، وغيرها','#7c3aed',cn?`<bdi>${cn}</bdi>/<bdi>${CONF.length}</bdi>`:'')}
    ${mode('ordopen','🧩','رتّب الجملة','رتّب كلمات جمل دروسك','#0891b2',isPro()?'':'<bdi>'+gLeft('o')+'</bdi> اليوم')}
    ${mode('huntopen','🔎','صيد الأخطاء','اكتشف الكلمة الخاطئة في الجملة','#dc2626',isPro()?'':'<bdi>'+gLeft('h')+'</bdi> اليوم')}
+   ${mode('botpick','🎯','تحدّي المنافس','اختر نوع التحدي والصعوبة وتنافس فورًا','#ea580c','')}
    ${mode('chhome','🤝','تحدّي صديق','تحدَّ أصدقاءك بكلمات «أتعلمها»','#db2777','')}
   </div>
   ${last.length?`<section class="sec"><h2>آخر الاختبارات</h2><div class="lessons">${last.map(q=>`<div class="lrow qlog"><span class="num"><bdi>${Math.round(q.ok/q.n*100)}%</bdi></span><span class="t"><b><bdi>${q.ok}</bdi> من <bdi>${q.n}</bdi></b><span>${fmtDate(q.t)} · ${srcName[q.src]||''}</span></span></div>`).join('')}</div></section>`:''}`;
