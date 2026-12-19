@@ -780,6 +780,11 @@ button:active:not(:disabled){transform:scale(.965)}
 .drow small{color:var(--mute);font-size:.75rem;display:block;text-align:right}.dmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.75rem;color:var(--mute)}
 .paynote{text-align:center;margin-top:8px;font-size:.75rem;line-height:1.6}.paynote .linkb{font-size:.75rem}
 .lbrep{margin-inline-start:4px;padding:0 4px;font-size:.8rem;color:var(--mute);opacity:.6;border-radius:6px}.lbrep:hover{opacity:1}
+.mis h3{display:flex;justify-content:space-between;align-items:center}.mis h3 small{font-size:.85rem;color:var(--mute)}
+.misr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.misr:last-of-type{border-bottom:none}
+.misr .mi{font-size:1.2rem;width:28px;text-align:center}.misr div{flex:1;display:grid;gap:5px}.misr b{font-weight:600;font-size:.92rem}.misr small{color:var(--mute);font-size:.75rem;white-space:nowrap}
+.misr.ok b{color:var(--mute);text-decoration:line-through}
+.mistrow{display:grid!important;gap:2px;text-align:start;padding:10px 12px;margin-top:6px;border:1px solid var(--line);border-radius:12px;width:100%}.mistrow small{color:var(--mute)}
 </style>
 
 <div id="root" dir="rtl" lang="ar">
@@ -2790,7 +2795,7 @@ const KEY='icanstart.v1';
 const DEF={boxes:{},srs:{},groups:[],added:{},rev:{},boxSort:{by:'story',dir:1},streak:{},done:{},threshold:2,log:{days:{},quizzes:[]},set:{ignoreCase:true,trans:true,bubble:true,speak:false,theme:'system',cardsMax:8,auto:true,sound:true,fx:true,goal:10,dict:false,slow:false}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S=Object.assign(S,p);S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{})}}catch(e){}
-function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();checkXP()}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ();if(S.set&&S.set.remind)remState()}
+function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();checkXP();misCheck()}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ();if(S.set&&S.set.remind)remState()}
 function applyTheme(){const r=document.documentElement;if(S.set.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme)}
 applyTheme();
 
@@ -2936,14 +2941,18 @@ function resumePoint(){
 /* ----- main section ----- */
 /* spaced repetition: each correct answer pushes the next review further (1,3,7,14,30,60,120 days); a wrong one brings it back to tomorrow */
 const SRSI=[1,3,7,14,30,60,120];
-function srsGrade(w,ok){S.srs=S.srs||{};const r=S.srs[w]||{l:0};r.l=ok?Math.min(r.l+1,SRSI.length):0;const d=new Date();d.setDate(d.getDate()+(ok?SRSI[r.l-1]:1));r.d=dayKey(d);S.srs[w]=r}
+function mistAdd(w){if(!w||!DICT[w])return;S.mist=S.mist||{};const m=S.mist[w]||{n:0,ok:0};m.n++;m.ok=0;m.t=Date.now();S.mist[w]=m}
+function mistOk(w){const m=S.mist&&S.mist[w];if(!m)return;if(++m.ok>=2)delete S.mist[w]}
+const mistWords=()=>Object.entries(S.mist||{}).sort((a,b)=>b[1].t-a[1].t).map(x=>x[0]);
+function mistSent(id,si,on){S.mistS=(S.mistS||[]).filter(x=>!(x.id===id&&x.si===si));if(on){S.mistS.unshift({id,si,t:Date.now()});S.mistS=S.mistS.slice(0,60)}}
+function srsGrade(w,ok){if((S.mist&&S.mist[w])||(S.srs&&S.srs[w]&&S.srs[w].d<=dayKey()))bump('rev');if(ok)mistOk(w);else mistAdd(w);S.srs=S.srs||{};const r=S.srs[w]||{l:0};r.l=ok?Math.min(r.l+1,SRSI.length):0;const d=new Date();d.setDate(d.getDate()+(ok?SRSI[r.l-1]:1));r.d=dayKey(d);S.srs[w]=r}
 const srsDue=w=>{const r=S.srs&&S.srs[w];return r?r.d<=dayKey():S.boxes[w]==='learn'};
 const dueWords=()=>Object.keys(S.boxes).filter(w=>DICT[w]&&srsDue(w));
 function srsNext(w){const r=S.srs&&S.srs[w];if(!r)return '';const t=new Date(),n=Math.round((new Date(r.d+'T00:00')-new Date(dayKey(t)+'T00:00'))/864e5);return n<=0?'اليوم':n===1?'غدًا':'بعد <bdi>'+n+'</bdi> يومًا'}
 function rHome(m){
   if(DEVONB){rOnb(m);return}
   if(!S.onb){const fresh=!Object.keys(S.done).length&&!Object.keys(S.boxes).length&&!S.placed;if(fresh){rOnb(m);return}S.onb=1}
-  shieldTick();offerCheck();joyShow();wsumAuto();
+  shieldTick();offerCheck();joyShow();wsumAuto();try{misCheck()}catch(e){}
   const rp=resumePoint(),ni=rp.li,nl=LESSONS[ni],doneN=LESSONS.filter(l=>S.done[l.id]).length,allDone=doneN===LESSONS.length;
   const t=today(),st=streak(),c=counts();
   m.innerHTML=`
@@ -2967,6 +2976,7 @@ function rHome(m){
    <div class="stackbar" role="progressbar" aria-valuemin="0" aria-valuemax="${S.set.goal||10}" aria-valuenow="${Math.min(t.sents,S.set.goal||10)}"><i class="k" style="width:${Math.min(1,t.sents/(S.set.goal||10))*100}%"></i></div></section>
   ${lvExamCard()}
   ${weeklyHTML()}
+  ${misHTML()}${mistHTML()}
   ${(c.l||c.k)?(()=>{const dn=dueWords().length;return `<section class="card2 sec"><h3>🔁 المراجعة المتباعدة</h3>${dn?`<p class="hintp"><bdi>${dn}</bdi> ${dn===1?'كلمة':'كلمات'} حان موعد مراجعتها. كل إجابة صحيحة تؤجّل الكلمة مدة أطول، والخطأ يعيدها غدًا.</p><button class="btn primary" data-act="quizdue" style="margin-top:8px">${I.spark} راجعها الآن</button>`:'<p class="hintp">لا مراجعات مستحقة اليوم ✓</p>'}${weekKnown().length?`<button class="btn" data-act="quizweek" style="margin-top:8px">📅 راجع ما تعلّمته هذا الأسبوع (<bdi>${weekKnown().length}</bdi>)</button>`:''}</section>`})():''}
   <ol class="steps">
    <li><span class="n">1</span><div><b>اكتب</b><span>تكتب جمل الدرس حرفًا بحرف، وتضغط على أي كلمة لترى معناها وتسمع نطقها.</span></div></li>
@@ -2994,7 +3004,7 @@ function rLearn(m){
   <div id="lbody"></div>`;
   ({test:lTest,boxes:lBoxes})[learnTab]($('#lbody'));
 }
-const openLv={};const srcName={learn:'أتعلمها',know:'أعرفها',all:'الكل',due:'المراجعة',grp:'مجموعة',week:'تعلّمتها هذا الأسبوع'};
+const openLv={};const srcName={mist:'أخطائي',learn:'أتعلمها',know:'أعرفها',all:'الكل',due:'المراجعة',grp:'مجموعة',week:'تعلّمتها هذا الأسبوع'};
 function lTest(m){
   if(testSrc.startsWith('g:')&&!grpGet(testSrc.slice(2)))testSrc='learn';
   const c=counts(),all=c.k+c.l,PL=testPool(),pool=PL.length,TW=testWords(),dn=dueWords().length;
@@ -3428,6 +3438,20 @@ function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<di
 const FREE={lessons:3,groups:2,gemCost:10};
 const ADMIN='khaled.aseri1980@gmail.com';
 const isAdm=()=>!!(ACC.user&&ACC.user.email===ADMIN&&ACC.user.emailVerified);
+/* daily missions: 3 a day picked by date; 1 gem each, +2 for all three */
+const MIS=[['sents',a=>a.sents,[10,20,30],'اكتب {n} جملة','✍️'],['lesson',a=>a.les,[1,2],'أنهِ {n} درس','📘'],['quiz',a=>a.quiz||0,[10,20],'أجب على {n} سؤال اختبار','✅'],
+ ['sorted',a=>a.sorted||0,[5,10],'افرز {n} كلمات','🗂️'],['ex',a=>a.ex||0,[5,10],'حلّ {n} أسئلة تمرين','🧩'],['rev',a=>a.rev||0,[5,10],'راجع {n} كلمات مستحقة أو من أخطائك','🔁'],['blitz',a=>a.blitz||0,[1],'العب تحدّي الدقيقة {n} مرة','⏱️']];
+function misToday(){const k=dayKey();let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;const pool=MIS.slice(),out=[];
+  while(out.length<3){const i=h%pool.length;h=Math.floor(h/7)+13;const m=pool.splice(i,1)[0];out.push({id:m[0],f:m[1],n:m[2][h%m[2].length],t:m[3],ic:m[4]})}return out}
+function misState(){const t=today(),les=LESSONS.filter(l=>S.done[l.id]&&dayKey(new Date(S.done[l.id].at||0))===dayKey()).length,a=Object.assign({},t,{les});
+  return misToday().map(m=>({...m,v:Math.min(m.n,m.f(a)),ok:m.f(a)>=m.n}))}
+function misCheck(){const k=dayKey(),L=misState();L.forEach(m=>{if(m.ok)gemAdd('mission','m_'+k+'_'+m.id)});if(L.every(m=>m.ok))gemAdd('mission3','m3_'+k)}
+function misHTML(){const L=misState(),dn=L.filter(m=>m.ok).length;
+  return `<section class="card2 sec mis"><h3>🎯 مهام اليوم <small dir="ltr">${dn}/3</small></h3>${L.map(m=>`<div class="misr${m.ok?' ok':''}"><span class="mi">${m.ok?'✅':m.ic}</span><div><b>${m.t.replace('{n}','<bdi>'+m.n+'</bdi>')}</b><i class="xpb"><i style="width:${m.v/m.n*100}%"></i></i></div><small><span dir="ltr">${m.v}/${m.n}</span> · 💎1</small></div>`).join('')}
+   <p class="hintp" style="margin:6px 0 0">${dn===3?'🎉 أنجزت كل مهام اليوم!':'أنجز الثلاث واكسب 💎 ٢ إضافية · تتجدد كل يوم'}</p></section>`}
+function mistHTML(){const W=mistWords(),SS=(S.mistS||[]).filter(x=>LESSONS.some(l=>l.id===x.id));if(!W.length&&!SS.length)return '';
+  return `<section class="card2 sec"><h3>❌ أخطائي</h3><p class="hintp"><bdi>${W.length}</bdi> كلمة و<bdi>${SS.length}</bdi> جملة أخطأت فيها. تختفي الكلمة بعد إجابتين صحيحتين متتاليتين.</p>
+   <div class="stack" style="margin-top:8px"><button class="btn primary" data-act="mistquiz" ${W.length?'':'disabled'}>🎯 تدرّب على كلمات أخطائك</button><button class="btn" data-act="mistlist">📋 عرض الأخطاء${isPro()?'':' · الجمل ⭐'}</button></div></section>`}
 const TRIALD=7,DAYMS=864e5;
 const trialLeft=()=>S.trial?Math.max(0,Math.ceil((S.trial+TRIALD*DAYMS-Date.now())/DAYMS)):0;
 const isPro=()=>(!!S.pro&&(isAdm()||S.proReal))||trialLeft()>0||(S.proUntil||0)>Date.now();
@@ -3448,7 +3472,7 @@ function shieldTick(){const mk=dayKey().slice(0,7);if(isPro()&&S.shMon!==mk){S.s
   if(!active(S.log.days[dayKey(y2)])&&!S.fzx.includes(dayKey(y2)))return;
   S.fzx.push(yk);S.shields--;save(true);setTimeout(()=>FX.good(null,{msg:'🛡️ درعك حمى سلسلتك أمس'}),1500)}
 
-const GEMR={lesson:[2,'درس تنهيه بدقة ٩٥٪ أو أكثر (أول مرة)'],goal:[1,'تحقيق هدفك اليومي'],streak:[5,'كل ٧ أيام متتالية'],quiz:[1,'اختبار كامل الدرجة من ١٠ أسئلة أو أكثر (مرة يوميًا)'],exam:[10,'اجتياز الاختبار النهائي لمستوى'],badge:[3,'فتح وسام جديد'],win1:[15,'المركز الأول في التحدي الأسبوعي'],win2:[10,'المركز الثاني في التحدي الأسبوعي'],win3:[5,'المركز الثالث في التحدي الأسبوعي']};
+const GEMR={lesson:[2,'درس تنهيه بدقة ٩٥٪ أو أكثر (أول مرة)'],goal:[1,'تحقيق هدفك اليومي'],streak:[5,'كل ٧ أيام متتالية'],quiz:[1,'اختبار كامل الدرجة من ١٠ أسئلة أو أكثر (مرة يوميًا)'],exam:[10,'اجتياز الاختبار النهائي لمستوى'],badge:[3,'فتح وسام جديد'],mission:[1,'كل مهمة يومية تنجزها'],mission3:[2,'إنجاز مهام اليوم الثلاث'],win1:[15,'المركز الأول في التحدي الأسبوعي'],win2:[10,'المركز الثاني في التحدي الأسبوعي'],win3:[5,'المركز الثالث في التحدي الأسبوعي']};
 function gemAdd(k,key){const r=GEMR[k];if(!r)return;S.gemGot=S.gemGot||{};if(key){if(S.gemGot[key])return;S.gemGot[key]=1}
   S.gems=(S.gems||0)+r[0];save(true);setTimeout(()=>FX.good(null,{msg:'💎 +'+r[0]+' '+(r[0]===1?'جوهرة':r[0]===2?'جوهرتان':'جواهر')+': '+r[1]}),1800);const g=$('#gemc');if(g)g.innerHTML=gemChipIn()}
 const gemChipIn=()=>`💎 <bdi>${S.gems||0}</bdi>`;
@@ -3653,7 +3677,7 @@ function rLesson(m){
 function loadSentence(){
   const les=LESSONS[L.li],s=les.s[L.si];
   S.last={li:L.li,si:L.si,id:les.id};save();
-  T.target=s[0].replace(/[“”«»]/g,'"').replace(/[‘’ʼ`´]/g,"'").replace(/\s*[—–]\s*/g,' - ').replace(/…/g,'...').replace(/\s+/g,' ').trim();T.typed='';T.pin=null;T.done=false;T.k0=L.keys;T.w0=L.wrong;T.t0=Date.now();
+  T.target=s[0].replace(/[“”«»]/g,'"').replace(/[‘’ʼ`´]/g,"'").replace(/\s*[—–]\s*/g,' - ').replace(/…/g,'...').replace(/\s+/g,' ').trim();T.typed='';T.pin=null;T.done=false;T.err=0;T.k0=L.keys;T.w0=L.wrong;T.t0=Date.now();
   const inp=$('#inp');inp.value='';
   $('#nextrow').innerHTML=nextBtn(false,L.si>=les.s.length-1);
   $('#fin').innerHTML='';
@@ -3711,6 +3735,7 @@ function onInput(){if(V!=='lesson'||!L){const i=$('#inp');if(i){i.value='';i.blu
   if(v!==inp.value)inp.value=v;
   let bad=-1;
   for(let i=T.typed.length;i<v.length;i++){L.keys++;if(!same(v[i],T.target[i])){L.wrong++;if(bad<0)bad=i}}
+  if(bad>=0&&!T.err){T.err=1;const a=T.target.lastIndexOf(' ',bad)+1,b=T.target.indexOf(' ',bad),wd=T.target.slice(a,b<0?undefined:b).replace(/[^A-Za-z'-]/g,'');mistAdd(lemma(wd))}
   T.typed=v;paint();stats();
   if(bad>=0)FX.bad($('#sentence'),wrongMsg(bad),{pulse:$('#acc')});
   if(v.length===T.target.length&&[...v].every((c,i)=>same(c,T.target[i])))sentenceDone();
@@ -3718,6 +3743,7 @@ function onInput(){if(V!=='lesson'||!L){const i=$('#inp');if(i){i.value='';i.blu
 }
 function sentenceDone(){
   if(T.done)return;T.done=true;
+  {const l0=LESSONS[L.li];if(l0&&!l0.mine)mistSent(l0.id,L.si,!!T.err);T.err=0}
   const les=LESSONS[L.li];L.si++;setBand(L.si/les.s.length);stats();
   bump('sents');bump('keys',L.keys-T.k0);bump('wrong',L.wrong-T.w0);bump('ms',Math.min(Date.now()-T.t0,90000));save();stats();
   if(S.set.speak)say(T.target);
@@ -5446,6 +5472,14 @@ function act(a,el){
   case 'cards':S.set.cardsMax=+el.dataset.v;save();render();break;
   case 'quiz':startQuiz();break;
   case 'quizweek':startQuiz({ws:weekKnown(),n:20,type:'mix',src:'week'});break;
+  case 'mistquiz':{const W=mistWords();if(!W.length)break;
+    if(!isPro()){if(S.mistQ===dayKey()){paywall('تدرّبت على أخطائك اليوم. مع Premium تتدرّب عليها بلا حد، وتعيد كتابة الجمل التي أخطأت فيها.');break}S.mistQ=dayKey();save(true)}
+    startQuiz({src:'mist',ws:W.slice(0,isPro()?20:10),n:Math.min(W.length,isPro()?20:10),type:'mix'});break}
+  case 'mistlist':{const W=mistWords(),SS=(S.mistS||[]).filter(x=>LESSONS.some(l=>l.id===x.id));
+    const wl=W.length?`<div class="sortchips">${W.slice(0,60).map(w=>`<button data-act="chip" data-w="${esc(w)}" dir="ltr">${esc(w)} <small>×${S.mist[w].n}</small></button>`).join('')}</div>`:'<p class="hintp">لا توجد كلمات.</p>';
+    const sl=!SS.length?'<p class="hintp">لا توجد جمل.</p>':isPro()?SS.slice(0,30).map(x=>{const i=LESSONS.findIndex(l=>l.id===x.id),l=LESSONS[i],t=l&&l.s[x.si];return t?`<button class="wrow mistrow" data-act="mistsent" data-i="${i}" data-s="${x.si}"><span dir="ltr">${esc(t[0])}</span><small>${esc(l.ar)} · اكتبها من جديد ‹</small></button>`:''}).join(''):'<div class="empty emp2 prolock"><span>⭐</span><b>إعادة كتابة الجمل في Premium</b><p>تعود للجملة التي أخطأت فيها وتكتبها من جديد.</p><button class="btn primary" data-act="paywall">اعرض الخطط</button></div>';
+    openSheet('❌ أخطائي',`<div class="lab">الكلمات (<bdi>${W.length}</bdi>)</div>${wl}<div class="lab">الجمل (<bdi>${SS.length}</bdi>)</div>${sl}`);break}
+  case 'mistsent':closeSheet();openLesson(+el.dataset.i,+el.dataset.s);break;
   case 'quizdue':startQuiz({src:'due',n:10,due:true,type:'mix'});break;
   case 'ttype':testType=el.dataset.v;render();break;
   case 'goal':S.set.goal=+el.dataset.v;save();render();break;
