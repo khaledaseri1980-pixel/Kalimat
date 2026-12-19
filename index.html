@@ -3858,7 +3858,7 @@ function rFc(m){
    ${FC.flip?`<div class="fcbtns"><button class="btn fcno" data-act="fcans" data-v="0">✗ لم أعرفها</button><button class="btn fcok" data-act="fcans" data-v="1">✓ عرفتها</button></div>`:`<div class="fcbtns"><button class="btn primary" data-act="fcflip" style="grid-column:1/-1">اقلب البطاقة</button></div>`}`;
   if(!FC.flip&&!FC.said){FC.said=1;setTimeout(()=>{if(V==='fc')say(w)},200)}
 }
-function fcAns(ok){
+function fcAns(ok){if(!FC||FC.i>=FC.q.length)return;
   const w=FC.q[FC.i],was=S.boxes[w];S.rev[w]=dayKey();if(!FC.seen[w])srsGrade(w,ok);
   if(ok){if(!FC.seen[w]){FC.ok++;if(was==='learn'){S.streak[w]=(S.streak[w]||0)+1;if(S.streak[w]>=3){S.boxes[w]='know';S.added[w]=Date.now();delete S.streak[w];FC.promoted.push(w)}}}}
   else{if(!FC.seen[w]){FC.no++;S.streak[w]=0;if(was==='know'){S.boxes[w]='learn';S.added[w]=Date.now();FC.demoted.push(w)}}FC.q.push(w)}
