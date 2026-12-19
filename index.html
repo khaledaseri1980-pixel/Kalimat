@@ -29,6 +29,11 @@
 .tkb{font-size:.78rem;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
 .tkr{margin-top:8px;padding:10px;border-radius:12px;background:var(--surface2);border-inline-start:3px solid var(--accent)}.tkr small{color:var(--mute)}
 .tkw{color:var(--warn)}.tkdot{margin-inline-start:6px;font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--bad);color:#fff}
+.xpranks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.xpranks li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.xpranks .ri{font-size:1.3rem;width:30px;text-align:center}.xpranks .rt{flex:1;display:grid}.xpranks small{color:var(--mute);font-size:.78rem}
+.xpranks em{font-style:normal;font-size:.78rem;color:var(--mute)}.xpranks li:not(.cur):not(.done){opacity:.6}
+.xpranks li.cur{border-color:var(--accent);background:var(--accent-soft)}.xpranks li.cur em{color:var(--accent);font-weight:700}.xpranks li.done em{color:var(--accent)}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
 <meta name="claude:search" content="موقع لتعلّم الإنجليزية للمتحدثين بالعربية. تكتب درسًا قصيرًا جملة بجملة وتضغط على أي كلمة لترى معناها ونطقها، ثم تفرز بطاقات الكلمات الجديدة في صندوقين: أعرفها وأتعلمها، وتراجع كلمات صندوق التعلّم باختبار قصير. فيه أقسام للدروس والاختبار والإحصائيات والإعدادات. تصميم داكن بشريط زخرفة تراثي يمتلئ مع التقدم. يشبه تطبيقات تعلّم اللغة وتمارين الكتابة السريعة.">
@@ -5100,6 +5105,7 @@ async function lbRefresh(){
 }
 
 /* ----- #33 experience points and levels ----- */
+const XPI=['🌱','📗','💪','🔥','🚀','🎯','🧠','🏆','👑','🌟'];
 const XPT=['مبتدئ','متعلّم','مثابر','مجتهد','متقدّم','ماهر','متمكّن','خبير','أستاذ','أسطورة'];
 function xpTotal(){
   const v=Object.values(S.log.days),sum=f=>v.reduce((a,d)=>a+(d[f]||0),0);
@@ -5119,7 +5125,10 @@ function xpHow(){const it=[['✍️','جملة تكتبها',2],['📘','درس 
 function xpHTML(){const x=xpLevel(xpTotal());
   return `<section class="card2 sec"><h3>⭐ مستوى الخبرة</h3>
    <div class="xprow"><span class="xpn"><bdi>${x.n}</bdi></span><div style="flex:1"><b>${x.title}</b><div class="xpb big"><i style="width:${x.p*100}%"></i></div><p class="hintp"><bdi>${x.xp-x.lo}</bdi> من <bdi>${x.hi-x.lo}</bdi> نقطة للمستوى التالي · المجموع <bdi>${x.xp}</bdi></p></div></div>
+   <details class="tv" open><summary>مستويات الخبرة</summary>${xpRanks(x)}</details>
    <details class="tv"><summary>كيف أجمع النقاط؟</summary>${xpHow()}</details></section>`}
+function xpRanks(x){return `<ul class="xpranks">${XPT.map((t,i)=>{const cur=x.n-1===i||(i===XPT.length-1&&x.n>XPT.length),done=x.n-1>i&&!cur;
+  return `<li class="${cur?'cur':done?'done':''}"><span class="ri">${XPI[i]}</span><span class="rt"><b>${t}</b><small>المستوى <bdi>${i+1}</bdi>${i===XPT.length-1?' فما فوق':''} · من <bdi>${xpNeed(i)}</bdi> نقطة</small></span><em>${cur?'أنت هنا':done?'✓':'🔒'}</em></li>`}).join('')}</ul>`}
 
 /* ----- #32 weekly challenges ----- */
 function weekStart(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-x.getDay());return x}/* the week starts on Sunday */
