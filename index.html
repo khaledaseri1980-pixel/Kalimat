@@ -91,13 +91,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 h1,h2,h3,p{margin:0}
 bdi{unicode-bidi:isolate}
 
-/* heritage band */
 .band{height:14px;position:relative;margin-block:10px 14px;
   background:var(--line);
   -webkit-mask:var(--tile) right top/auto 100% repeat-x;mask:var(--tile) right top/auto 100% repeat-x}
 .band-fill{position:absolute;inset:0 auto 0 auto;right:0;height:100%;width:0;background:var(--accent);transition:width .5s ease}
 
-/* top bars */
 .top,.lhead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
 .brand b{font-size:1.2rem;font-weight:700}
@@ -109,7 +107,6 @@ bdi{unicode-bidi:isolate}
 .ltitle .en{font-family:var(--en);direction:ltr}
 .ltitle span:last-child{color:var(--mute);font-size:.95rem}
 
-/* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:600;border:1px solid var(--line);background:var(--surface)}
 .btn:hover{border-color:var(--mute)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
@@ -119,7 +116,6 @@ bdi{unicode-bidi:isolate}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid currentColor;opacity:.6}
 
-/* home */
 .hero2{position:relative;overflow:hidden;display:grid;gap:12px;margin-top:14px;padding:22px 20px 20px;border-radius:24px;color:#fff;background:linear-gradient(140deg,#0f9d58 0%,#0b6b3c 100%);box-shadow:0 10px 30px -12px rgba(11,107,60,.6)}
 .hero2::after{content:'';position:absolute;inset-inline-end:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
 .hero2>*{position:relative;z-index:1}
@@ -173,7 +169,6 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .boxtile.learn{background:var(--warn-soft);color:var(--warn)}
 .foot{margin-top:28px;color:var(--mute);font-size:.88rem}
 
-/* lesson */
 .toolbar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
 .chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:500}
 .toolbar .icon{border:1px solid var(--line);background:var(--surface)}
@@ -249,7 +244,6 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .pill .a.good{color:var(--accent)} .pill .a.mid{color:var(--warn)} .pill .a.low{color:var(--bad)}
 #inp{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 
-/* cards */
 .cap{text-align:center;color:var(--mute);margin-top:6px}
 .deck{margin-top:18px;display:grid;place-items:center;min-height:23rem;position:relative}
 .card{width:100%;max-width:460px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px 22px 20px;box-shadow:var(--shadow);
@@ -278,7 +272,6 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .bump{animation:bump .3s ease}
 @keyframes bump{50%{transform:scale(1.07)}}
 
-/* results */
 .res{display:grid;gap:16px;margin-top:10px}
 .res h2{font-size:1.7rem;font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
@@ -288,7 +281,6 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .note{padding:14px 16px;border-radius:14px;background:var(--surface2);color:var(--mute)}
 .stack{display:flex;gap:10px;flex-wrap:wrap}
 
-/* quiz */
 .qtag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.85rem;font-weight:600}
 .qword{font:600 clamp(2.6rem,12vw,3.8rem)/1.1 var(--en);direction:ltr;text-align:left;letter-spacing:-.02em}
 .qhead{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
@@ -302,7 +294,6 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .opt.wrong{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
 .opt[disabled]{cursor:default}
 
-/* boxes view */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:14px;background:var(--surface2);margin-top:6px}
 .tabs button{min-height:44px;border-radius:10px;font-weight:600;color:var(--mute)}
 .tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
@@ -311,7 +302,6 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .wc:hover{border-color:var(--mute)}
 .empty{margin-top:22px;padding:28px 18px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--mute)}
 
-/* sheet */
 .sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(5,8,6,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:560px;max-height:86dvh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:8px 18px max(22px,env(safe-area-inset-bottom,0px));box-shadow:var(--shadow)}
 @media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:24px}}
@@ -385,7 +375,7 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .fc-b{transform:rotateY(180deg);background:linear-gradient(160deg,var(--accent-soft),var(--surface))}.fc-b b{font-size:1.6rem}.fc-ex{font:500 1rem/1.5 var(--en);margin:8px 0 0}.fc-exa{color:var(--mute);margin:0;font-size:.9rem}
 .fcbar{display:flex;justify-content:center;margin:12px 0}
 .fcbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fcno{border-color:var(--warn);color:var(--warn)}.fcok{background:var(--accent);color:#fff;border-color:var(--accent)}
-.tabs.t4{grid-template-columns:repeat(4,1fr)}.setbar{width:100%;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;padding:10px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}.setbar small{color:var(--muted);font-size:.78rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.setbar i{font-style:normal;color:var(--muted);font-size:1.3rem}.lvxrow{border-style:dashed;border-width:2px}.lvxrow.lock{opacity:.7}.lvxrow.ok{border-style:solid}.ulist{display:grid;gap:8px;margin-top:12px}.urow{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:6px}.urow small{display:block;color:var(--mute);font-size:.78rem;word-break:break-all;text-align:start}.unums{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--mute)}.hchips{display:flex;align-items:center;gap:6px}.gemchip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 10px;font:inherit;font-weight:700;color:#b37a00;cursor:pointer;white-space:nowrap}.prochip{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-radius:99px;padding:6px 10px;font-weight:700;font-size:.8rem;white-space:nowrap}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}.setbar{width:100%;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;padding:10px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}.setbar small{color:var(--muted);font-size:.78rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.setbar i{font-style:normal;color:var(--muted);font-size:1.3rem}.lvxrow{border-style:dashed;border-width:2px}.lvxrow.lock{opacity:.7}.lvxrow.ok{border-style:solid}.ulist{display:grid;gap:8px;margin-top:12px}.urow{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:6px}.urow small{display:block;color:var(--mute);font-size:.78rem;word-break:break-all;text-align:start}.unums{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--mute)}.hchips{display:flex;align-items:center;gap:6px}.gemchip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 10px;font:inherit;font-weight:700;color:#b37a00;cursor:pointer;white-space:nowrap}.prochip{background:#d97706;color:#fff;border-radius:99px;padding:6px 10px;font-weight:700;font-size:.8rem;white-space:nowrap}
 .gemhero{display:grid;justify-items:center;padding:6px 0 10px}.gemhero b{font:800 2.6rem var(--en);color:#b37a00}.gemhero b::before{content:'';display:inline-block;width:.8em;height:.8em;margin-inline-end:.15em;vertical-align:-.05em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23f2b705' stroke='%238a5a00' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='%238a5a00' stroke-width='3'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='46' font-weight='900' fill='%237a4c00' font-family='Georgia'%3EL%3C/text%3E%3C/svg%3E") center/contain no-repeat}.gemhero span{color:var(--mute)}
 .gemhow{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.gemhow li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface2,var(--surface));border:1px solid var(--line);font-size:.9rem}.gemhow b{white-space:nowrap;color:#0e7490}.prolist b{color:var(--accent)}
 .pricebox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.pricebox>button{font:inherit;color:inherit;cursor:pointer;position:relative;display:grid;justify-items:center;gap:2px;padding:14px 8px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.pricebox b{font-size:1.25rem}.pricebox span{color:var(--mute);font-size:.85rem}.pricebox .best{border:2px solid var(--accent);background:var(--accent-soft)}.pricebox i{position:absolute;top:-10px;background:var(--accent);color:#fff;font-style:normal;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px}
@@ -576,7 +566,6 @@ body:has(.onb) .nav{display:none}
 .opt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* extras */
 .lsearch{margin-top:14px}.lsearch .gin{margin-top:0}
 .sdiv{flex:none;width:1px;background:var(--line);margin:6px 2px}
 .snip{display:block;font-family:var(--en);direction:ltr;text-align:left;font-size:.85rem;color:var(--mute);margin-top:4px}
@@ -734,7 +723,6 @@ body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
 .lsqq{margin-top:14px}.lsqq b{display:block;font-weight:600;margin-bottom:8px}.lsqq .opt{min-height:46px;font-size:1rem}
 .lsbar{display:block;height:4px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:4px}.lsbar i{display:block;height:100%;background:var(--accent)}
 
-/* ===== modern interaction layer ===== */
 button,.btn,a.btn{transition:transform .14s cubic-bezier(.3,.7,.4,1.4),box-shadow .14s,background .15s,color .15s,border-color .15s}
 button:active:not(:disabled){transform:scale(.965)}
 .btn.primary{box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 70%,#000),0 8px 18px -8px color-mix(in srgb,var(--accent) 60%,transparent)}
@@ -763,8 +751,8 @@ button:active:not(:disabled){transform:scale(.965)}
 .famseg{display:grid!important;grid-template-columns:1fr 1fr!important;margin-top:12px}
 .pricebox s{color:var(--mute);font-size:.8rem}
 .offerbar{margin-top:6px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#f59e0b22,#ef444422);border:1px solid #f59e0b66;font-size:.88rem;text-align:center}
-.promo{display:flex;justify-content:space-between;align-items:center;width:100%;margin:10px 0 0;padding:12px 16px;border-radius:16px;color:#fff;font-weight:700;background:linear-gradient(110deg,#f59e0b,#ef4444);box-shadow:0 8px 20px -10px #ef4444}
-.promo.pt{background:linear-gradient(110deg,#7c3aed,#2563eb);box-shadow:0 8px 20px -10px #2563eb}.promo small{font-weight:500;opacity:.95}
+.promo{display:flex;justify-content:space-between;align-items:center;width:100%;margin:10px 0 0;padding:12px 16px;border-radius:16px;color:#fff;font-weight:700;background:#d97706;box-shadow:none}
+.promo.pt{background:#4f46e5;box-shadow:none}.promo small{font-weight:500;opacity:.95}
 .shbuy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}.shbuy span{display:grid}.shbuy small{color:var(--mute);font-size:.78rem}
 .prost{font-size:.8em}
 .masc{display:block;pointer-events:none;user-select:none}
@@ -797,7 +785,6 @@ button:active:not(:disabled){transform:scale(.965)}
 .trsteps div{position:relative;padding:6px 0;display:grid}.trsteps div::before{content:"";position:absolute;inset-inline-start:-21px;top:12px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
 .trsteps b{font-size:.92rem}.trsteps span{font-size:.82rem;color:var(--mute)}
 
-/* ===== Lafzo icons: clay (light) / neon (dark) ===== */
 .btn.primary .ji svg,.promo .ji svg,.hero .ji svg{stroke:currentColor!important;filter:none!important}.btn.primary .ji.solo,.promo .ji.solo{background:none!important;border:0!important;box-shadow:none!important}
 .ji{display:inline-grid;place-items:center;width:1.2em;height:1.2em;vertical-align:-.22em;line-height:0}
 .ji svg{width:100%;height:100%;stroke:color-mix(in srgb,var(--c) 88%,#000)}
@@ -821,7 +808,6 @@ button:active:not(:disabled){transform:scale(.965)}
 <textarea id="inp" aria-label="اكتب الجملة هنا" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" tabindex="-1"></textarea>
 
 <script>
-/* ===== Games: tree, order, hunt, records, challenge ===== */
 const GM=()=>{const d=dayKey();if(!S.gm||S.gm.d!==d)S.gm={d,o:0,h:0};return S.gm};
 const GLIM={o:10,h:5};
 function gSents(lid){const L=LESSONS.filter(l=>lid?l.id==lid:S.done[l.id]);const P=(L.length?L:LESSONS.slice(0,2)).flatMap(l=>l.s.map((s,i)=>({en:s[0],ar:s[1],id:l.id,si:i})));return P}
@@ -830,7 +816,6 @@ const gShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Mat
 const gNorm=w=>w.toLowerCase().replace(/[^a-z']/g,'');
 function gLimit(k){if(isPro())return false;if(GM()[k]>=GLIM[k]){closeSheet();paywall(k==='o'?'رتّب الجملة: '+GLIM.o+' جمل يوميًا مجانًا':'صيد الأخطاء: '+GLIM.h+' جمل يوميًا مجانًا');return true}return false}
 function gLeft(k){return isPro()?'∞':Math.max(0,GLIM[k]-GM()[k])}
-/* --- رتّب الجملة --- */
 let GO=null,GOL='';
 function ordNew(){if(gLimit('o'))return;let P=gSents(GOL).filter(x=>x.en.split(' ').length>=3);const q=gPick(P),T=q.en.split(' ');let sh=gShuf(T.map((t,i)=>({t,i})));if(sh.every((x,i)=>x.i===i))sh=sh.reverse();GO={q,T,sh,got:[],t0:Date.now(),err:0,done:0};ordDraw()}
 function ordDraw(){const o=GO,fin=o.done;
@@ -845,7 +830,6 @@ function ordTap(el){const o=GO,k=+el.dataset.k,x=o.sh[k],need=o.got.length;
   if(gNorm(x.t)===gNorm(o.T[need])&&x.t===o.T[need]||x.i===need){o.got.push(x.i===need?x.i:need);
     if(o.got.length===o.T.length){o.done=1;GM().o++;say(o.q.en);recSet('fast',(Date.now()-o.t0)/1000,-1);bump('order');save(true);FX.good(null,{msg:'جملة صحيحة'})}ordDraw()}
   else{o.err++;el.classList.add('bad');FX.bad&&FX.bad();setTimeout(()=>el.classList.remove('bad'),500)}}
-/* --- صيد الأخطاء --- */
 const HPAST={went:'go',came:'come',saw:'see',took:'take',made:'make',got:'get',ate:'eat',wrote:'write',bought:'buy',left:'leave',found:'find',told:'tell'};
 function huntMake(en){const T=en.split(' '),R=[];
   T.forEach((t,i)=>{const w=gNorm(t),p=i?gNorm(T[i-1]):'',pun=t.replace(/[a-z']/gi,''),cap=/^[A-Z]/.test(t),mk=x=>(cap?x[0].toUpperCase()+x.slice(1):x)+pun;
@@ -872,7 +856,6 @@ function huntDraw(){const g=GH,h=g.h,a=g.ans;
   ${a!==null?`<div class="note">${a===h.i?'🎯 صحيح!':'❌ الخطأ كان في <b dir="ltr">'+esc(h.W[h.i])+'</b>'}<br>الصواب: <b dir="ltr">${esc(h.fix)}</b> — ${esc(h.why)}<br><span dir="ltr">${esc(g.q.en)}</span></div><button class="btn primary block" data-act="huntnext">التالي ←</button>`:''}
   <p class="hintp" style="text-align:center;margin-top:10px">المتبقي اليوم: <bdi>${gLeft('h')}</bdi>${isPro()?'':' · ⭐ Premium بلا حدود'}</p>`}
 function huntTap(i){if(GH.ans!==null)return;GH.ans=i;GM().h++;S.huntOk=(S.huntOk||0)+(i===GH.h.i?1:0);save(true);if(i===GH.h.i){FX.good(null,{msg:'أحسنت'});say(GH.q.en)}else FX.bad&&FX.bad();huntDraw()}
-/* --- الأرقام القياسية --- */
 const RECN={fast:['⚡','أسرع جملة رتّبتها','ث'],acc:['🎯','أعلى دقة في درس','٪'],streak:['🔥','أطول سلسلة','يوم'],day:['✍️','أكثر جمل في يوم','جملة'],blitz:['⏱️','أفضل تحدّي دقيقة','كلمة']};
 function recSet(k,v,dir,quiet){if(!(v>0))return;S.rec=S.rec||{};const o=S.rec[k];v=Math.round(v*10)/10;
   if(o===undefined||(dir<0?v<o:v>o)){S.rec[k]=v;if(o!==undefined&&!quiet)setTimeout(()=>FX.good(null,{big:true,msg:'🏆 رقم قياسي جديد: '+RECN[k][1]+' ('+v+' '+RECN[k][2]+')'}),400);save(true)}}
@@ -882,7 +865,6 @@ function recScan(){const first=!S.rec;const q=first;
   best=Math.max(best,streak());recSet('day',mx,1,q);recSet('streak',best,1,q);recSet('blitz',(S.best&&S.best.blitz)||0,1,q);
   recSet('acc',Math.max(0,...Object.values(S.done).map(d=>d.acc||0)),1,q)}
 function recHTML(){try{recScan()}catch(e){}const R=S.rec||{};return `<section class="card2 sec"><h3>🏆 أرقامك القياسية</h3><div class="recs">${Object.keys(RECN).map(k=>`<div><span>${RECN[k][0]}</span><b><bdi>${R[k]!==undefined?R[k]:'—'}</bdi> <small>${R[k]!==undefined?RECN[k][2]:''}</small></b><small>${RECN[k][1]}</small></div>`).join('')}</div></section>`}
-/* --- الشجرة --- */
 const TREES={green:['🌳 الكلاسيكية','#16a34a','#22c55e','#ef4444'],palm:['🌴 النخلة','#15803d','#65a30d','#b45309'],cherry:['🌸 الكرز','#db2777','#f9a8d4','#be123c'],autumn:['🍂 الخريف','#c2410c','#f59e0b','#7c2d12']};
 const dWord=n=>n===1?'درس':n===2?'درسان':n<=10?'دروس':'درسًا';const LDN=()=>LESSONS.filter(l=>S.done[l.id]).length;function treeStage(){const n=LDN();return TSK.filter(x=>n>=x).length}
 function treeAway(){if(!Object.values(S.log.days).some(active))return 0;const d=new Date();for(let i=0;i<30;i++){if(active(S.log.days[dayKey(d)]))return i;d.setDate(d.getDate()-1)}return 30}
@@ -953,11 +935,10 @@ function treeShare(){const c=document.createElement('canvas');c.width=c.height=1
     x.font='500 40px system-ui,sans-serif';x.fillText(counts().k+' كلمة أعرفها · Lafzo',540,990);
     c.toBlob(async b=>{const f=new File([b],'lafzo-tree.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Lafzo'})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lafzo-tree.png';a.click()}},'image/png')};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
-/* --- الأصدقاء والتحدي --- */
 const CHMAX=()=>isPro()?50:10;let CH=null,CHN=5,CHF=null;
 function chWords(n){return gShuf(Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w])).slice(0,n)}
 function chBuild(n){const A=Object.keys(DICT);return chWords(n).map(w=>{const r=DICT[w][0],o=new Set([r]);while(o.size<4){const z=DICT[gPick(A)][0];if(z)o.add(z)}const c=gShuf([...o]);return{w,c,a:c.indexOf(r)}})}
-const myName=()=>((ACC.user&&ACC.user.displayName)||'متعلّم').split(' ')[0].slice(0,20);
+
 function chNeedLogin(){if(ACC.user)return false;openSheet('🤝 الأصدقاء','<p class="hintp">سجّل الدخول من صفحة «الحساب» لتضيف أصدقاءك وتتحداهم.</p>');return true}
 async function chHome(){if(chNeedLogin())return;const F=S.friends||[];
   openSheet('👥 أصدقائي',`<div class="frbox"><div class="lab">أضف صديقًا باسم المستخدم</div>
@@ -1029,7 +1010,6 @@ async function chTick(force){if(!ACC.user)return;const lt=+localStorage.getItem(
   try{const O=await ACC.frOut();for(const r of O){if(r.st==='ok'&&!(S.friends||[]).some(f=>f.uid===r.to)){const n=await ACC.pubName(r.to).catch(()=>null)||'صديق';S.friends=(S.friends||[]).concat({uid:r.to,name:n});setTimeout(()=>FX.good(null,{big:true,msg:'🎉 قبل '+n+' طلب صداقتك'}),4500)}if(r.st!=='pending')ACC.frDel(r.id).catch(()=>{})}save(true)}catch(e){}
   const a=localStorage.getItem('lf.add');if(a){localStorage.removeItem('lf.add');frAdd(a)}}
 try{const c=new URLSearchParams(location.search).get('add');if(c&&/^[\w-]{10,40}$/.test(c)){localStorage.setItem('lf.add',c);localStorage.removeItem('lf.chk');history.replaceState(null,'',location.pathname)}}catch(e){}
-/* ===== Admin & remote config ===== */
 let CFG=(()=>{try{return JSON.parse(localStorage.getItem('lf.cfg')||'{}').d||{}}catch(e){return{}}})();
 const off=k=>!isAdm()&&CFG.off&&CFG.off[k];
 async function cfgLoad(force){try{const c=JSON.parse(localStorage.getItem('lf.cfg')||'{}');if(!force&&c.t&&Date.now()-c.t<3*36e5){cfgApply();return}const f=ACC.fs;if(!f)return;
@@ -1053,7 +1033,6 @@ function msgHome(){const n=msgN();return n?`<button class="bcard msgc" data-act=
 function msgOpen(){const L=(S.msgs||[]).slice().reverse();
   openSheet('📬 صندوق الرسائل',L.length?L.map(m=>`<div class="msgi${m.r?'':' new'}"><small>${new Date(m.t).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'})}</small>${m.pd?`<div>🎁 <b><bdi>${m.pd}</bdi> يوم Premium</b></div>`:''}${m.gm?`<div>💎 <b><bdi>${m.gm}</bdi> عملة</b></div>`:''}${m.sh?`<div>🛡️ <b><bdi>${m.sh}</bdi> درع</b></div>`:''}${m.msg?`<p>${esc(m.msg)}</p>`:''}</div>`).join(''):'<p class="hintp" style="text-align:center">لا توجد رسائل بعد.</p>');
   (S.msgs||[]).forEach(m=>m.r=1);save(true);if(V==='home'||V==='settings')setTimeout(render,50)}
-/* ---- كود الهدية ---- */
 function codeOpen(){if(!ACC.user){FX.good(null,{msg:'سجّل الدخول أولًا'});return}openSheet('🎟️ استخدام كود',`<input id="cdin" dir="ltr" placeholder="CODE" autocapitalize="characters" style="width:100%;padding:12px;border-radius:12px;font-size:18px;text-align:center;letter-spacing:2px"><button class="btn primary block" data-act="cdgo" style="margin-top:10px">تفعيل</button>`)}
 async function codeGo(cc){const c=(cc||$('#cdin').value||'').trim().toUpperCase();if(!/^[A-Z0-9_-]{3,20}$/.test(c)){FX.good(null,{msg:'كود غير صحيح'});return}
   try{const f=ACC.fs,r=f.doc('codes/'+c),d=await r.get();if(!d.exists){FX.good(null,{msg:'الكود غير موجود'});return}const k=d.data(),now=Date.now();
@@ -1063,7 +1042,6 @@ async function codeGo(cc){const c=(cc||$('#cdin').value||'').trim().toUpperCase(
     let m='';if(k.type==='days'){S.proUntil=Math.max(S.proUntil||0,now)+k.v*D1;m='🎁 حصلت على '+k.v+' يوم Premium'}else if(k.type==='gems'){S.gems=(S.gems||0)+k.v;m='💎 حصلت على '+k.v+' عملة'}else if(k.type==='shield'){S.shields=(S.shields||0)+k.v;m='🛡️ حصلت على '+k.v+' درع'}
     else if(k.type==='disc'){S.disc={c,pct:k.v,plan:k.plan||'all',offer:k.offer||'',until:k.until||0};m='💸 خصم '+k.v+'٪ سيُطبَّق عند الاشتراك'}
     if(cc)S.dropDone=cc;save(true);closeSheet();FX.good(null,{big:true,msg:m});render()}catch(e){if(cc){S.dropDone=cc;save(true);render()}FX.good(null,{msg:cc?'حصلت عليه من قبل أو انتهى العرض':'استخدمت هذا الكود من قبل أو تعذّر التفعيل'})}}
-/* ---- لوحة الإدارة ---- */
 let ADM={tab:'users',q:'',U:null,sel:null};
 const PLN={all:'كل الخطط',m:'الشهري',q:'٣ أشهر',y:'السنوي',fam:'العائلي'};
 async function admOpen(){if(!isAdm())return;openSheet('🛡️ الإدارة','<p class="hintp">جارٍ التحميل…</p>');
@@ -1150,7 +1128,6 @@ async function admAct(a,el){const f=ACC.fs,uid=ADM.sel;switch(a){
   case 'bcx':S.bcSeen=CFG.msgT;save(true);render();return 1;case 'codeopen':codeOpen();return 1;case 'cdgo':codeGo();return 1}
   return 0}
 
-/* --- صندوق المفاجأة اليومي --- */
 function mboxReady(){const t=today();return t.sents>=(S.set.goal||10)&&S.boxD!==dayKey()}
 function mboxHTML(){return mboxReady()?`<button class="bcard mbox" data-act="mboxopen"><span class="mb-ic">🎁</span><span><b>حققت هدف اليوم! افتح صندوق المفاجأة</b><small>عملات، درع، أو يوم Premium نادر ✨</small></span></button>`:''}
 function mboxOpen(){if(!mboxReady())return;S.boxD=dayKey();const r=Math.random();let ic,t;
@@ -1158,12 +1135,10 @@ function mboxOpen(){if(!mboxReady())return;S.boxD=dayKey();const r=Math.random()
   else if(r<.21){S.shields=(S.shields||0)+1;ic='🛡️';t='درع حماية للسلسلة'}
   else{const n=2+Math.floor(Math.random()*5);S.gems=(S.gems||0)+n;ic='💎';t=n+' عملات'}
   save(true);render();openSheet('🎁 صندوق المفاجأة',`<div class="mbx"><div class="mbx-b">🎁</div><div class="mbx-r"><div style="font-size:64px">${ic}</div><h2>${t}</h2><p class="hintp">عد غدًا بعد تحقيق هدفك لصندوق جديد</p></div></div><button class="btn primary block" data-act="closeSheet">رائع!</button>`);setTimeout(()=>{const b=document.querySelector('.mbx');if(b)b.classList.add('open');FX.good(null,{big:true,msg:'🎉 '+t})},900)}
-/* --- عرض العودة --- */
 function wbTick(){const now=Date.now();if(isPro()){S.proSeen=now;return}
   if(S.proSeen&&now-S.proSeen>7*864e5&&!S.wb){S.wb=now+72*36e5;save(true)}}
 const wbOn=()=>!isPro()&&S.wb&&Date.now()<S.wb;
 function wbHTML(){if(!wbOn())return '';const ms=S.wb-Date.now(),h=Math.floor(ms/36e5);return `<button class="bcard wbc" data-act="wbopen"><b>💚 اشتقنا لك! عرض خاص للعودة إلى Premium</b><small>خصم ٤٠٪ · ينتهي خلال <bdi>${h}</bdi> ساعة</small></button>`}
-/* --- ترتيب الأصدقاء الأسبوعي --- */
 function frRankHTML(){const F=(S.friends||[]).filter(f=>f.p),wk=weekKey();if(!F.length)return '';
   const me={name:'أنت',wx:weekXP(),me:1},L=F.map(f=>({name:f.name,wx:f.p.wk===wk?(f.p.wx||0):0,uid:f.uid})).concat(me).sort((a,b)=>b.wx-a.wx);
   return `<div class="lab">🏆 ترتيب الأسبوع بين أصدقائك</div><div class="frrank">${L.map((x,i)=>`<div class="frr${x.me?' me':''}"><span class="frn r${i+1}"><bdi>${i+1}</bdi></span><b>${esc(x.name)}</b><span><bdi>${x.wx}</bdi> نقطة</span></div>`).join('')}</div><p class="hintp" style="font-size:12px">يتجدد كل أسبوع · نقاط الأصدقاء تتحدث مرة يوميًا</p>`}
@@ -1271,7 +1246,6 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.no
 
 document.documentElement.lang='ar';document.documentElement.dir='rtl';
 
-/* ---------- content ---------- */
 const LESSONS=[
  {id:1,ar:'أستطيع أن أبدأ',en:'I Can Start',lv:'A1',focus:['learn','word','long','sentence','still','scare','start','every'],s:[
   ["I really want to learn English now.","أريد حقًا أن أتعلم الإنجليزية الآن."],
@@ -3263,7 +3237,6 @@ const lemma=w=>{const n=norm(w);if(FORMS[n])return FORMS[n];if(typeof DICT==='un
  for(const [r,t] of c){if(r.test(n)){const b=n.replace(r,t);if(b!==n&&DICT[b])return b}}return n};
 const MISSING=[...new Set(LESSONS.flatMap(l=>l.s.flatMap(s=>s[0].split(' ').map(lemma))))].filter(w=>!DICT[w]);
 
-/* ---------- state ---------- */
 const KEY='icanstart.v1';
 const DEF={boxes:{},srs:{},groups:[],added:{},rev:{},boxSort:{by:'story',dir:1},streak:{},done:{},threshold:2,log:{days:{},quizzes:[]},set:{ignoreCase:true,trans:true,bubble:true,speak:false,theme:'system',cardsMax:8,auto:true,sound:true,fx:true,goal:10,dict:false,slow:false}};
 let S=JSON.parse(JSON.stringify(DEF));
@@ -3272,7 +3245,6 @@ function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();
 function applyTheme(){const r=document.documentElement;if(S.set.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme)}
 applyTheme();
 
-/* ---------- helpers ---------- */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const svg=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -3283,7 +3255,6 @@ const I={x:svg('<path d="M6 6l12 12M18 6L6 18"/>'),list:svg('<path d="M9 6h11M9 
  dot:svg('<circle cx="12" cy="12" r="4" fill="currentColor"/>'),ring:svg('<circle cx="12" cy="12" r="4"/>'),
  spark:svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>')};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-/* ---------- feedback: sound, confetti, shake, toast ---------- */
 const ltr=s=>'\u2066'+s+'\u2069';
 const FX=(()=>{
   let ctx=null,cv=null,g2=null,parts=[],raf=0,tT=0,lastBeep=0,lastT=0;
@@ -3365,12 +3336,10 @@ window.addEventListener('error',e=>{
 document.addEventListener('mousedown',e=>{
   if(V==='lesson'&&!sheetOpen&&e.target.closest('.helprow button,.toolbar button'))e.preventDefault();
 });
-/* ---------- navigation ---------- */
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
 function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb})[V](m);drawNav();uiEnter(m);const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
-/* ---------- home ---------- */
 Object.assign(I,{
  home:svg('<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>'),
  learn:svg('<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10.5V15c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/>'),
@@ -3411,7 +3380,6 @@ function resumePoint(){
   return{li:nextLessonIdx(),si:0,mid:false};
 }
 
-/* ----- main section ----- */
 /* spaced repetition: each correct answer pushes the next review further (1,3,7,14,30,60,120 days); a wrong one brings it back to tomorrow */
 const SRSI=[1,3,7,14,30,60,120];
 function mistAdd(w){if(!w||!DICT[w])return;S.mist=S.mist||{};const m=S.mist[w]||{n:0,ok:0};m.n++;m.ok=0;m.t=Date.now();S.mist[w]=m}
@@ -3429,7 +3397,7 @@ function rHome(m){
   const rp=resumePoint(),ni=rp.li,nl=LESSONS[ni],doneN=LESSONS.filter(l=>S.done[l.id]).length,allDone=doneN===LESSONS.length;
   const t=today(),st=streak(),c=counts();
   m.innerHTML=`
-  <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div><div class="hchips">${isPro()?'<span class="prochip">⭐ Premium</span>':gemChip()}${xpChip()}</div></header>${offerOn()&&!isPro()?`<button class="promo" data-act="paywall">🎁 خصم ٣٠٪ على أول اشتراك<small>ينتهي خلال <b dir="ltr">${offerLeft()}</b> ‹</small></button>`:trialLeft()&&!S.pro?`<button class="promo pt" data-act="paywall">⭐ تجربة Premium<small>باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'} ‹</small></button>`:''}
+  <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div><div class="hchips">${isPro()?'<span class="prochip" aria-label="Premium">⭐</span>':''}${gemChip()}${xpChip()}</div></header>${offerOn()&&!isPro()?`<button class="promo" data-act="paywall">🎁 خصم ٣٠٪ على أول اشتراك<small>ينتهي خلال <b dir="ltr">${offerLeft()}</b> ‹</small></button>`:trialLeft()&&!S.pro?`<button class="promo pt" data-act="paywall">⭐ تجربة Premium<small>باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'} ‹</small></button>`:''}
   ${band(doneN/LESSONS.length)}
   ${msgHome()}${mboxHTML()}${wbHTML()}${bcHTML()}${invHTML()}${treeHTML()}
   <section class="hero2">
@@ -3454,7 +3422,6 @@ function rHome(m){
   </ol>`}`;
 }
 
-/* ----- learning and testing section ----- */
 let learnTab='lessons',testSrc='learn',testN=6,testType='mean';let TPICK=new Set();
 const weekKnown=()=>Object.keys(S.boxes).filter(w=>DICT[w]&&S.boxes[w]==='know'&&(S.added[w]||0)>Date.now()-7*864e5);
 function testPool(){if(testSrc==='due')return dueWords();if(testSrc==='week')return weekKnown();if(testSrc.startsWith('g:')){const g=grpGet(testSrc.slice(2));return g?g.w.filter(w=>DICT[w]):[]}return Object.keys(S.boxes).filter(w=>DICT[w]&&(testSrc==='all'||S.boxes[w]===testSrc))}
@@ -3502,7 +3469,6 @@ function lTest(m){
   </section>
   ${last.length?`<section class="sec"><h2>آخر الاختبارات</h2><div class="lessons">${last.map(q=>`<div class="lrow qlog"><span class="num"><bdi>${Math.round(q.ok/q.n*100)}%</bdi></span><span class="t"><b><bdi>${q.ok}</bdi> من <bdi>${q.n}</bdi></b><span>${fmtDate(q.t)} · ${srcName[q.src]||''}</span></span></div>`).join('')}</div></section>`:''}`;
 }
-/* ----- flashcards ----- */
 let FC=null;
 function fcStart(list){
   const ws=list?list.filter(w=>DICT[w]):Object.keys(S.boxes).filter(w=>DICT[w]&&(testSrc==='all'||S.boxes[w]===testSrc));
@@ -3541,7 +3507,6 @@ const WSRC=(()=>{const m={},foc={};
     l.s.forEach(s=>s[0].split(' ').forEach(w=>{const k=lemma(w);if(seen[k]!==undefined)return;seen[k]=o++;if(!m[k])m[k]={li,o:seen[k]}}));
     (l.focus||[]).forEach(k=>{if(seen[k]!==undefined&&!foc[k])foc[k]={li,o:seen[k]}})});
   for(const k in foc)m[k]=foc[k];return m})();
-/* ---------- Claude voice (tts) with browser speech fallback ---------- */
 let TTS=null;
 const LANG=()=>S.set.accent==='gb'?'en-GB':'en-US';
 function VOICE(){try{const l=LANG().toLowerCase(),vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-').toLowerCase()===l)||null}catch(e){return null}}
@@ -3553,10 +3518,8 @@ function say(t,rate){
     try{const u=new SpeechSynthesisUtterance(t);u.lang=LANG();const v=VOICE();if(v)u.voice=v;u.rate=r*.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}return}
   p.then(ok=>{if(!ok)FX.warn('تعذّر تشغيل الصوت، تحقّق من الاتصال.')});
 }
-/* ---------- ask Claude (sample) ---------- */
 let SAMPLE=null;
 const lvName={A1:'A1 (beginner)',A2:'A2 (elementary)',B1:'B1 (intermediate)',B2:'B2 (upper intermediate)',C1:'C1 (advanced)'};
-/* ----- #5 grammar explanation for the current sentence ----- */
 let WHY={};try{WHY=JSON.parse(localStorage.getItem('icanstart.why')||'{}')}catch(e){}
 function whyText(el,txt){el.innerHTML='';String(txt).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(line=>{const p=document.createElement('p');p.textContent=line;el.appendChild(p)})}
 /* a ready grammar note for every lesson sentence, written in advance (no generation needed) */
@@ -3566,7 +3529,6 @@ function explain(){
   openSheet('قاعدة الجملة',`<p class="en" dir="ltr" style="font-weight:600">${esc(s[0])}</p><p class="hintp">${esc(s[1])}</p><div class="why" id="why"><p class="hintp">جارٍ التحميل…</p></div>`);
   whydLoad().then(W=>{const box=$('#why');if(!box)return;const t=W[s[0]];if(t){box.innerHTML='';whyText(box,t)}else box.innerHTML='<p class="hintp">لا يوجد شرح لهذه الجملة بعد.</p>'}).catch(()=>{const box=$('#why');if(box)box.innerHTML='<p class="hintp">تعذّر تحميل الشرح. تحقق من الاتصال.</p>'});
 }
-/* ----- #2 new stories written by Claude ----- */
 function addLesson(l){
   if(LESSONS.some(x=>x.id===l.id))return;
   Object.assign(DICT,l.dict||{});
@@ -3635,7 +3597,6 @@ Return JSON only: {"word":["meaning","pronunciation","part of speech",difficulty
     if(e&&e.code==='not_granted'){SAMPLE=null;render()}
   }
 }
-/* ----- #8 achievements ----- */
 const BADGES=[
  ['s1','✍️','أول جملة','اكتب أول جملة',x=>x.sents>=1],
  ['s100','📝','١٠٠ جملة','اكتب ١٠٠ جملة',x=>x.sents>=100],
@@ -3676,7 +3637,6 @@ if(window.claude&&window.claude.use){
   window.claude.use('tts').then(t=>{TTS=t||null}).catch(()=>{});
   window.claude.use('sample').then(s=>{SAMPLE=s||null;if(SAMPLE&&(V==='learn'||V==='lessons'))render()}).catch(()=>{});
 }
-/* ----- my own words: added from the words tab, meaning shown while typing ----- */
 const wkey=w=>{const n=String(w).toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim();if(!n)return '';if(DICT[n])return n;const l=lemma(n);return DICT[l]?l:n};
 let ADD={w:'',info:null,busy:false,t:0,edited:false,cache:{}};
 try{ADD.cache=JSON.parse(localStorage.getItem('icanstart.wcache')||'{}')}catch(e){}
@@ -3690,10 +3650,7 @@ function addHTML(){
    <button class="btn primary" data-act="addword" style="margin-top:12px;width:100%">أضف إلى «أتعلمها»</button></section>`;
 }
 /* closest words: dictionary words that start with what was typed, then Claude's suggestions */
-function localSug(k){
-  if(k.length<2)return [];
-  return Object.keys(DICT).filter(w=>w!==k&&w.startsWith(k)&&/^[a-z' -]+$/.test(w)&&DICT[w][2]!=='اسم علم').sort((a,b)=>a.length-b.length||a.localeCompare(b)).slice(0,6);
-}
+
 const chip=(w,cls)=>{const b=document.createElement('button');b.type='button';b.dir='ltr';b.className=cls||'sg';b.dataset.act='addpick';b.dataset.w=w;b.textContent=w;return b};
 function addPaint(){
   const box=$('#addinfo'),mi=$('#addm'),sg=$('#addsug');if(!box)return;
@@ -3720,19 +3677,9 @@ function addPaint(){
     box.appendChild(r);
   }else if(ADD.busy&&i&&!i.bad){const n=document.createElement('div');n.className='hintp synrow';n.textContent='Claude يبحث عن المرادف والضد…';box.appendChild(n)}
 }
-/* ----- Arabic typed in the add box: show matching English words ----- */
 const isAr=t=>/[؀-ۿ]/.test(t);
 const arNorm=t=>String(t).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
-function localAr(q){
-  q=arNorm(q);if(q.length<2)return [];
-  const out=[];
-  for(const w in DICT){const d=DICT[w];if(!/^[a-z' -]+$/.test(w)||d[2]==='اسم علم')continue;
-    const parts=arNorm(d[0]).split(/[\/،,()]+/).map(x=>x.replace(/^(ال|ي|ت)/,'').trim()).filter(Boolean),full=arNorm(d[0]);
-    const qq=q.replace(/^ال/,'');
-    let sc=parts.some(x=>x===qq)?0:parts.some(x=>x.startsWith(qq))?1:full.includes(q)?2:-1;
-    if(sc>=0)out.push([sc,w.length,w])}
-  return out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2]);
-}
+
 function arPaint(){
   const q=ADD.w.trim(),c=ADD.cache['ar:'+arNorm(q)],sg=$('#addsug'),box=$('#addinfo'),mi=$('#addm');
   const list=[...new Set([...localAr(q),...((c&&c.words)||[]).map(x=>x.en)])].slice(0,6);
@@ -3819,7 +3766,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='addw
 integrateCustom();checkBadges(true);
 
 
-/* ----- dictionary tab: Oxford 3000 search, add to «أتعلمها» ----- */
 const CEF={1:'A1',2:'A2',3:'B1',4:'B2',5:'C1'};
 let DQ='',DLV='all',DN=40,DSRC='ox';
 function dictRows(){
@@ -3874,7 +3820,6 @@ function lBoxes(m){
 }
 
 
-/* ----- word groups (e.g. "السفر": travel, fly, passport) ----- */
 let GRP=null;
 const GPRE=[['✈️ السفر',['travel','trip','fly','flight','passport','airport','ticket','hotel','luggage','suitcase','visa','tourist','journey','map','reservation']],
  ['🍽️ الطعام',['food','breakfast','lunch','dinner','bread','rice','chicken','fish','fruit','vegetable','juice','menu','restaurant','delicious','hungry']],
@@ -3903,7 +3848,6 @@ function grpTab(){
 function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<div><div class="lab">المجموعات</div><div class="sortchips">${G.map(g=>`<button data-act="gtog" data-v="${g.id}" data-w="${esc(w)}" aria-pressed="${g.w.includes(w)}">${g.w.includes(w)?'✓ ':''}${esc(g.n)}</button>`).join('')}</div></div>`}
 
 
-/* ===================== free plan, Premium and gems ===================== */
 const FREE={lessons:3,groups:2,gemCost:10};
 const ADMIN='khaled.aseri1980@gmail.com';
 const isAdm=()=>!!(ACC.user&&ACC.user.email===ADMIN&&ACC.user.emailVerified);
@@ -3988,7 +3932,6 @@ function gemsSheet(){openSheet('💎 العملات',`<div class="gemhero"><b><b
   <div class="shbuy"><span>🛡️ دروع السلسلة: <b><bdi>${S.shields||0}</bdi></b><small>تحمي سلسلتك تلقائيًا إذا فاتك يوم${isPro()?' · Premium يعطيك ٢ كل شهر':''}</small></span><button class="btn sm" data-act="buyshield" ${(S.gems||0)>=SHCOST?'':'disabled'}>اشترِ بـ 💎 <bdi>${SHCOST}</bdi></button></div>
   <button class="btn primary block" data-act="shop" style="margin:10px 0">🛍️ افتح المتجر</button><div class="lab">كيف تجمعها؟</div><ul class="gemhow">${Object.values(GEMR).map(([n,t])=>`<li><span>${t}</span><b>💎 <bdi>${n}</bdi></b></li>`).join('')}</ul>
   ${isPro()?'<p class="hintp">⭐ أنت مشترك في Premium: دروسك بلا حد.</p>':'<button class="btn" data-act="paywall" style="width:100%;margin-top:10px">⭐ أو اشترك في Premium بلا حدود</button>'}`)}
-/* lessons per day */
 function lday(){const d=dayKey();if(!S.lday||S.lday.d!==d)S.lday={d,ids:[],extra:0};return S.lday}
 function lessonGate(id){if(isPro())return true;const L=lday();if(L.ids.includes(id))return true;
   if(L.ids.length<FREE.lessons+L.extra){L.ids.push(id);save(true);return true}return false}
@@ -4000,7 +3943,6 @@ function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost,dn=dueWords
     <button class="btn" data-act="limfc">🃏 البطاقات والاختبارات</button>
     <button class="btn" data-act="paywall">⭐ Lafzo Premium: دروس بلا حد</button></div>
    ${ok?'':`<p class="hintp" style="margin-top:10px">تحتاج <bdi>${FREE.gemCost-g}</bdi> عملات أخرى. <button class="linkb" data-act="gems">كيف أجمعها؟</button></p>`}`)}
-/* groups per day */
 function gday(){const d=dayKey();if(!S.gday||S.gday.d!==d)S.gday={d,n:0};return S.gday}
 /* paywall: payment is not connected yet */
 const PLANS={one:[['m',21,'شهريًا',''],['q',59,'٣ أشهر','وفّر ٦٪'],['y',229,'سنويًا','وفّر ٩٪']],fam:[['m',49,'شهريًا',''],['q',129,'٣ أشهر','وفّر ١٢٪'],['y',349,'سنويًا','وفّر ٤١٪']]};let PLSEL='y',PLFAM='one';
@@ -4026,7 +3968,6 @@ function trialSheet(){const P=PLANS[PLFAM],p=P.find(x=>x[0]===PLSEL)||P[0],end=n
 function paywall(why){openSheet('⭐ Lafzo Premium',(wbOn()?'<div class="note">💚 عرض العودة: خصم ٤٠٪ على أي خطة — يُطبَّق في صفحة الدفع</div>':'')+(S.disc&&(!S.disc.until||S.disc.until>Date.now())?`<div class="note">💸 لديك كود خصم <b dir="ltr">${esc(S.disc.c)}</b>: <bdi>${S.disc.pct}</bdi>٪ على ${({all:'كل الخطط',m:'الشهري',q:'٣ أشهر',y:'السنوي',fam:'العائلي'})[S.disc.plan]||''} — يُطبَّق في صفحة الدفع</div>`:'')+payBody(why))}
 function payRe(){const b=$('#sbody');if(b)b.innerHTML=payBody()}
 
-/* ----- statistics section ----- */
 function chartSVG(days){
   const W=336,H=146,base=108,top=22,slot=W/7,bw=28,r=4,max=Math.max(4,...days.map(d=>d.n));
   const grid=[0,.5,1].map(f=>{const y=base-f*(base-top);return `<line x1="0" x2="${W}" y1="${y}" y2="${y}"/>`}).join('');
@@ -4040,14 +3981,7 @@ function chartSVG(days){
   return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="عدد الجمل المكتوبة في آخر ٧ أيام">${grid}${bars}</svg>`;
 }
 const lmin=off=>{const d=new Date();d.setDate(d.getDate()-off);const v=S.log.days[dayKey(d)];return Math.round(((v&&v.lsec)||0)/60)};
-function listenStatsHTML(){
-  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({m:lmin(i),l:WS[d.getDay()],full:WL[d.getDay()],today:i===0})}
-  const wk=days.reduce((a,d)=>a+d.m,0),mx=Math.max(10,...days.map(d=>d.m)),tot=Math.round(Object.values(S.log.days).reduce((a,x)=>a+(x.lsec||0),0)/60);
-  const P=S.listen||{},heard=LSN.filter(t=>P[t.id]&&P[t.id].done).length;
-  return `<section class="card2 sec"><h3>🎧 الاستماع</h3><p class="hintp">اليوم <bdi>${days[6].m}</bdi> د · هذا الأسبوع <bdi>${wk}</bdi> د · المجموع <bdi>${tot}</bdi> د · سمعت <bdi>${heard}</bdi> من <bdi>${LSN.length}</bdi> نصوص</p>
-   <div class="lbars" role="img" aria-label="دقائق الاستماع في آخر ٧ أيام">${days.map(d=>`<div class="${d.today?'td':''}"><bdi>${d.m||''}</bdi><i style="height:${Math.max(3,d.m/mx*80)}px"></i><span>${d.l}</span></div>`).join('')}</div>
-   <details class="tv"><summary>عرض الأرقام</summary><table><tbody>${days.slice().reverse().map(d=>`<tr><th scope="row">${d.full}</th><td><bdi>${d.m}</bdi> د</td></tr>`).join('')}</tbody></table></details></section>`;
-}
+
 function rStats(m){
   if(S.lbOn&&ACC.user&&!LB)setTimeout(lbRefresh,0);
   const days=[];
@@ -4081,7 +4015,6 @@ function rStats(m){
   ${badgesHTML()}`;
 }
 
-/* ----- settings section ----- */
 /* preset buttons plus a field for any number */
 function numSeg(act,presets,cur,min,max){
   const custom=!presets.includes(cur);
@@ -4150,7 +4083,6 @@ function rSettings(m){
   ${remHTML()}</div>`;
 }
 
-/* ---------- lesson (typing) ---------- */
 let T={target:'',typed:'',pin:null};
 function lvOpen(k){if(k<=0||(S.devAll&&isAdm()))return true;if(S.placed&&LVO.indexOf(S.placed.lv)>=k)return true;return !!(S.certs||{})[LVO[k-1]]}
 function lockMsg(k){const p=LVO[k-1];openSheet('🔒 المستوى '+LVO[k]+' مقفل',`<p class="hintp">لتفتح هذا المستوى أنهِ كل دروس المستوى <b><bdi>${p}</bdi></b> ثم اجتز اختبار نهايته، أو أعد اختبار تحديد المستوى إن كنت تظن أن مستواك أعلى.</p><div class="stack" style="margin-top:12px"><button class="btn primary" data-act="place">اختبار تحديد المستوى</button></div>`)}
@@ -4298,12 +4230,7 @@ function onEnter(){
   if(V!=='lesson'||sheetOpen)return;
   skipSent();
 }
-function checkSentence(){
-  if(!T.typed.length){FX.warn('ابدأ بكتابة الجملة أولًا');return}
-  const f=firstBad();
-  if(f>=0){FX.bad($('#sentence'),'الجملة فيها خطأ عند الحرف '+(f+1)+'، المطلوب «'+chName(T.target[f])+'»',{pulse:$('#acc')});return}
-  FX.bad($('#sentence'),'الجملة غير مكتملة، باقي '+(T.target.length-T.typed.length)+' من الأحرف');
-}
+
 function nextSent(){
   if(!T.done||V!=='lesson')return;
   if(L.si>=LESSONS[L.li].s.length)finishLesson();else loadSentence();
@@ -4320,7 +4247,6 @@ function finishLesson(){
   go(L.cards.length?'cards':'results');
 }
 
-/* ---------- cards ---------- */
 function ctxFor(lem){
   const les=LESSONS[L.li];
   const s=les.s.find(s=>s[0].split(' ').some(w=>lemma(w)===lem))||les.s[0];
@@ -4378,7 +4304,6 @@ function bindSwipe(card){
   card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
 }
 
-/* ---------- results ---------- */
 function rResults(m){
   const les=LESSONS[L.li],c=counts(),a=S.done[les.id]?S.done[les.id].acc:acc();
   const hasNext=L.li<LESSONS.length-1,n=L.cards.length;
@@ -4405,7 +4330,6 @@ function rResults(m){
     <button class="btn ghost nxhome" data-act="home">العودة إلى الرئيسية</button></div></section>`;
 }
 
-/* ---------- quiz ---------- */
 function makeQ(w,type){
   const d=DICT[w];
   if(type==='mix')type=['mean','rev','type'][Math.floor(Math.random()*3)];
@@ -4510,7 +4434,6 @@ function answer(i){
   $('#qnext').innerHTML=`<button class="btn primary" data-act="qnext">${Q.i+1>=Q.list.length?'النتيجة':'التالي'} <kbd>Enter</kbd></button>`;
 }
 
-/* ---------- word detail ---------- */
 function wordSheet(w){
   const d=DICT[w],k=S.boxes[w];
   openSheet(w,`<div style="display:grid;gap:12px;padding-bottom:6px">
@@ -4537,7 +4460,6 @@ function pickSheet(w,raw){
    <button class="btn know" data-act="setbox" data-w="${esc(w)}" data-k="know" ${k==='know'?'style="outline:2px solid var(--accent)"':''}>أعرفها${k==='know'?' ✓':''}</button></div>${k?`<button class="btn" data-act="unbox" data-w="${esc(w)}">🗑️ احذفها من «${k==='know'?'أعرفها':'أتعلمها'}»</button>`:''}</div>`);
 }
 
-/* ---------- sheets ---------- */
 function openSheet(title,body){
   $('#host').innerHTML=`<div class="sheet-bg" data-act="bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
    <div class="sheet-h"><b style="${/^[a-z' ]+$/i.test(title)?'font-family:var(--en)':''}">${esc(title)}</b><button class="icon" data-act="closeSheet" aria-label="إغلاق">${I.x}</button></div>
@@ -4561,18 +4483,15 @@ function fullHTML(){
    <p class="lab">الترجمة</p><p>${les.s.map(s=>s[1]).join(' ')}</p>${lessonPhrasesHTML(les)}`;
 }
 
-/* ===================== extras ===================== */
 I.mic=svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>');
 const LVO=['A1','A2','B1','B2','C1'];
 const lvIdx=l=>LVO.indexOf(l.lv.replace('+',''));
 const clean=s=>String(s).replace(/[.,!?;:]/g,'');
 
-/* ----- #17 topic tracks ----- */
 const TOPICS=[['body','جسم الإنسان','🫀'],['med','الطب','🩺'],['sci','العلوم','🔬'],['tech','الاختراعات والتقنية','💻'],['hist','التاريخ','🏛️'],['biz','الأعمال والاقتصاد','📈'],['lit','الأدب','📖'],['life','الحياة اليومية','🏠'],['other','دروس أخرى','✨']];
 const TOPIC_OF={18:'body',21:'body',22:'body',26:'body',30:'body',31:'body',43:'body',24:'med',37:'med',40:'med',16:'sci',17:'sci',19:'sci',33:'sci',44:'sci',20:'tech',23:'tech',28:'tech',36:'tech',42:'tech',45:'tech',27:'hist',29:'hist',32:'hist',34:'hist',38:'hist',39:'biz',46:'biz',25:'lit',35:'lit',41:'lit',47:'lit'};
 const topicOf=l=>TOPICS.some(t=>t[0]===l.topic)?l.topic:(TOPIC_OF[l.id]||(l.ai?'other':'life'));
 
-/* ----- #6 search and filter (lessons tab) ----- */
 let LQ='',LF='all';const openTp={};
 const lesMin=l=>Math.max(1,Math.round(l.s.reduce((a,x)=>a+x[0].length,0)/90));
 function lesNew(l){const u=new Set();l.s.forEach(x=>x[0].split(/\s+/).forEach(w=>{const k=lemma(w);const d=DICT[k];if(d&&d[3]>=2&&!S.boxes[k])u.add(k)}));return u.size}
@@ -4622,7 +4541,6 @@ function lLessons(m){
 }
 document.addEventListener('input',e=>{if(e.target.id==='lq'){LQ=e.target.value;const b=$('#llist');if(b)b.innerHTML=lessonsListHTML()}});
 
-/* ----- #5 placement test ----- */
 let P=null;
 function placeCardHTML(){
   if(S.placed)return `<p class="hintp" style="margin-top:12px">مستواك حسب اختبار تحديد المستوى: <b><bdi>${S.placed.lv}</bdi></b> · <button class="linkb" data-act="place">أعد الاختبار</button></p>`;
@@ -4642,8 +4560,7 @@ B2:[['g','By the time we arrived, the film ___.','had already started',['already
 C1:[['g','Not only ___ late, but he also forgot the documents.','did he arrive',['he arrived','did he arrive','he did arrive','arrived he']],['g','___ I known about the problem, I would have helped.','Had',['If','Had','Should','Were']],['g','The proposal was rejected, ___ surprised no one.','which',['that','what','which','it']],
  ['w','ubiquitous','موجود في كل مكان',['موجود في كل مكان','نادر جدًا','غامض','قديم الطراز']],['w','to undermine','يُضعف / يقوّض',['يُضعف / يقوّض','يدعم','يكشف','يؤجّل']],['s','Little did they know what awaited them.','لم يكونوا يعلمون أبدًا ما ينتظرهم.',['لم يكونوا يعلمون أبدًا ما ينتظرهم.','عرفوا القليل عما ينتظرهم.','انتظروا قليلًا ليعرفوا.','كانوا يعلمون ما سيحدث.']]]
 };
-const PN=4;/* questions per level */
-/* adaptive test, in the spirit of EF SET / Cambridge: difficulty follows your answers.
+const PN=4;/* adaptive test, in the spirit of EF SET / Cambridge: difficulty follows your answers.
    vocabulary and listening are drawn from the Oxford 5000 by CEFR level; grammar has its own bank */
 const GBANK={
 A1:[['She ___ to school every day.','goes',['go','goes','going','is go']],['There ___ two books on the table.','are',['is','are','be','am']],['I ___ a doctor. I am a teacher.',"am not",["am not","not am","don't","isn't"]],['___ is your birthday? In May.','When',['What','Where','When','Who']],['They ___ football now.','are playing',['play','are playing','plays','playing']],['This is ___ bag. It is mine.','my',['me','my','I','mine']],['___ you like coffee?','Do',['Do','Does','Are','Is']],['He has ___ apple.','an',['a','an','the','some']]],
@@ -4720,7 +4637,6 @@ function placeAnswer(i){
   P.cur=null;setTimeout(()=>{if(V==='place')render()},280);
 }
 
-/* ----- #3 exercises after a lesson ----- */
 let EX=null;
 function buildEx(li){
   const les=LESSONS[li],foc=new Set(les.focus||[]);
@@ -4794,7 +4710,6 @@ function exTile(k,back){
   render();
 }
 
-/* ----- #1 pronunciation practice (dictation) ----- */
 let MIC=null;const PR={words:[],fin:'',part:'',on:false,sheet:false};
 function prCompare(final){
   const tw=PR.words.map(w=>norm(w)),hw=(PR.fin+' '+PR.part).toLowerCase().split(/\s+/).map(norm).filter(Boolean);
@@ -4840,7 +4755,6 @@ function prMic(){
     else if(st)st.textContent='تعذّر تشغيل الميكروفون، حاول مرة أخرى.'});
 }
 
-/* ----- listening: hear the whole lesson, sentence by sentence ----- */
 /* one sentence, spoken to the end; Claude's voice first, then the browser's own voice */
 const LRATES=[.75,1,1.25],lrate=()=>LRATES.includes(S.set.lrate)?S.set.lrate:1;
 function speakOnce(t){
@@ -4873,7 +4787,7 @@ function openTrack(id){const t=LSN.find(x=>x.id===id);if(!t)return;const p=(S.li
   LS=lsNew({key:id,lbl:t.lv,en:t.en,ar:t.ar,s:t.s,q:t.q,img:t.img,audio:t.audio,at:t.at},p&&p.i>0?Math.min(p.i,n-1):0);go('lplay')}
 function lsMark(done){const k=LS&&LS.src.key;if(!k)return;S.listen=S.listen||{};const o=S.listen[k]||{};
   S.listen[k]=Object.assign({},o,{i:done?0:LS.i,done:!!(done||o.done),t:Date.now()});save(true)}
-const lsMin=t=>Math.max(1,Math.round(t.s.reduce((a,s)=>a+s[0].split(' ').length,0)/110));
+
 function lsRow(t){const p=(S.listen||{})[t.id],n=t.s.length,ty=LTYPES.find(x=>x[0]===t.tp)||LTYPES[0];
   const st=p&&p.i>0?'توقفت عند <bdi>'+(p.i+1)+'</bdi> من <bdi>'+n+'</bdi>':p&&p.done?'سمعته ✓'+(p.q!=null&&t.q?' · الفهم <bdi>'+p.q+'/'+t.q.length+'</bdi>':''):'لم تسمعه';
   return `<button class="lscard" data-act="lstrack" data-id="${t.id}">
@@ -5048,16 +4962,11 @@ function lsJump(i){const n=LS.src.s.length;i=Math.max(0,Math.min(n-1,i));
   if(LS.src.audio){LS.i=i;LS.ended=false;LS.msg='';LS.repDone=false;lsMark(false);const a=auEl();if(a.src&&a.src.endsWith(LS.src.audio))auSeek(LS.src.at[i]);if(LS.playing)lsPaint();else auPlay();return}
   const was=LS.playing;stopRead();LS.i=i;LS.ended=false;LS.msg='';lsMark(false);lsPaint();if(was)lsPlay();else speakOnce(LS.src.s[i][0]).catch(()=>{})}
 
-/* ----- #13 word family ----- */
 let FAM={};try{FAM=JSON.parse(localStorage.getItem('icanstart.fam')||'{}')}catch(e){}
 function famList(w){const f=FAM[w];if(!f)return '';
   if(!f.length)return '<p class="hintp">لا توجد مشتقات شائعة لهذه الكلمة.</p>';
   return `<div class="famrow">${f.map(x=>`<button class="famc" data-act="speak" data-w="${esc(x.word)}"><b dir="ltr">${esc(x.word)}</b><span>${esc(x.pos)} · ${esc(x.meaning)}</span></button>`).join('')}</div>`}
-function famHTML(w){
-  if(FAM[w])return `<div class="fam" id="fam"><div class="lab" style="margin:0 0 6px">عائلة الكلمة</div>${famList(w)}</div>`;
-  if(!SAMPLE)return '';
-  return `<div class="fam" id="fam"><button class="btn sm" data-act="fam" data-w="${esc(w)}">🌳 عائلة الكلمة</button></div>`;
-}
+
 async function famLoad(w){
   const box=$('#fam');if(!SAMPLE||!box)return;
   if(FAM[w]){box.innerHTML='<div class="lab" style="margin:0 0 6px">عائلة الكلمة</div>'+famList(w);return}
@@ -5071,7 +4980,6 @@ Return JSON only: {"family":[{"word":"decide","pos":"فعل","meaning":"يقرّ
   }catch(e){const b=$('#fam');if(b)b.innerHTML=`<p class="hintp">تعذّر جلب عائلة الكلمة.</p>`}
 }
 
-/* ----- #14 one-minute challenge ----- */
 let B=null;
 function blitzPool(){
   let ws=Object.keys(S.boxes).filter(w=>DICT[w]&&DICT[w][2]!=='اسم علم'&&/^[a-z]+$/.test(w));
@@ -5121,13 +5029,8 @@ function rBlitz(m){
     else i.classList.toggle('bad',!!v&&!cur.startsWith(v))});
   i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!B.over)blitzNext(true)}});
 }
-function blitzCardHTML(){
-  const best=(S.best&&S.best.blitz)||0;
-  return `<section class="card2 sec" style="margin-top:18px"><h3>⏱️ تحدّي الدقيقة</h3><p class="hintp">يظهر لك معنى عربي، فاكتب الكلمة الإنجليزية بأسرع ما تستطيع خلال ٦٠ ثانية.${best?' أفضل نتيجة لك: <b><bdi>'+best+'</bdi></b>':''}</p>
-   <button class="btn primary" data-act="blitz" style="margin-top:8px">ابدأ التحدي</button></section>`;
-}
 
-/* ----- #7 weekly report ----- */
+
 function weekSum(off){
   const r={sents:0,sorted:0,quiz:0,keys:0,wrong:0,ms:0,ex:0,pron:0,lsec:0,days:0};
   const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-6-off*7);const t0=+start,t1=t0+7*864e5;
@@ -5151,7 +5054,6 @@ function weekHTML(){
    ${rows.map(([k,t,u])=>`<tr><th scope="row">${t}</th><td><bdi>${fmt(a[k],u)}</bdi></td><td><bdi>${fmt(b[k],u)}</bdi></td><td>${delta(a[k],b[k])}</td></tr>`).join('')}</tbody></table></section>`;
 }
 
-/* ----- #15 streak shield: one missed day a week does not break the streak ----- */
 function streakInfo(){
   let n=0,i=0,lastF=null;const fz=[],d=new Date();
   if(!active(S.log.days[dayKey(d)])){d.setDate(d.getDate()-1);i=1}
@@ -5172,7 +5074,6 @@ function shieldHTML(){
   return `<small class="shield" title="إذا فاتك يوم واحد لا تنقطع سلسلتك، مرة كل أسبوع">🛡️ الحماية جاهزة</small>`;
 }
 
-/* ----- keys for the new views ----- */
 document.addEventListener('keydown',e=>{
   if(sheetOpen||e.ctrlKey||e.metaKey||e.altKey)return;
   if(V==='lplay'&&LS&&e.key===' '&&!e.target.closest('button')){e.preventDefault();lsPlay();return}
@@ -5189,10 +5090,7 @@ if(window.claude&&window.claude.use){
     try{MIC.onPartial(({text})=>prText(text,false));MIC.onFinal(({text})=>prText(text,true));MIC.onState(({state})=>prState(state))}catch(e){}
     $$('[data-act="pron"]').forEach(b=>b.hidden=false)}).catch(()=>{});
 }
-/* ===================== /extras ===================== */
 
-/* ===================== extras 2 ===================== */
-/* ----- #19 a lesson from your own text ----- */
 let genMode='claude',pasteLv='auto',pasteTxt='';
 function pasteHTML(){
   return `<section class="card2 gen"><h3>📄 درس من نص عندك</h3>
@@ -5258,7 +5156,6 @@ Return JSON only: {"title_en":"...","title_ar":"...","topic":"one of: body, med,
   }
 }
 
-/* ----- #22 confusing word pairs ----- */
 const CONF=[
  {id:'makedo',t:'make / do',r:'<b>make</b> = تصنع أو تُنتج شيئًا: make a cake, a decision, a mistake, noise.<br><b>do</b> = تؤدي عملًا أو نشاطًا: do homework, exercise, your best, the dishes.',
   q:[['I always ___ my homework after dinner.','do',['make','do']],['Please don\'t ___ so much noise.','make',['make','do']],['She needs to ___ a decision today.','make',['make','do']],['He tries to ___ exercise every morning.','do',['make','do']],['Everyone can ___ a mistake.','make',['make','do']]]},
@@ -5286,9 +5183,7 @@ const CONF=[
   q:[['Please ___ me to call my mother.','remind',['remember','remind']],['I can\'t ___ his name.','remember',['remember','remind']],['This song ___ me of my childhood.','reminds',['remembers','reminds']],['Did you ___ to lock the door?','remember',['remember','remind']]]}
 ];
 let CF=null;
-function confCardHTML(){const n=Object.keys(S.conf||{}).length;
-  return `<section class="card2 sec" style="margin-top:18px"><h3>🔀 الكلمات المتشابهة</h3><p class="hintp">كلمات يخلط بينها كثير من المتعلمين العرب، مثل make و do، و say و tell. لكل زوج شرح قصير وتمرين.${n?' أنجزت <bdi>'+n+'</bdi> من <bdi>'+CONF.length+'</bdi>.':''}</p>
-   <button class="btn primary" data-act="conf" style="margin-top:8px">افتح التمارين</button></section>`}
+
 function startConf(id){
   const all=id==='mix';const src=all?shuffle(CONF.flatMap(c=>c.q.map(q=>[c,q]))).slice(0,10):CONF.find(c=>c.id===id).q.map(q=>[CONF.find(c=>c.id===id),q]);
   CF={id,list:src.map(([c,q])=>({c,s:q[0],ans:q[1],opts:shuffle(q[2]),picked:null})),i:all?0:-1,ok:0,logged:false};render();
@@ -5331,13 +5226,11 @@ function confOpt(i){
   $('#qnext').innerHTML=`<button class="btn primary" data-act="confnext">${CF.i+1>=CF.list.length?'النتيجة':'التالي'} <kbd>Enter</kbd></button>`;
 }
 
-/* ----- #25 your notes on a word ----- */
 function noteHTML(w){return `<div><div class="lab" style="margin:0 0 6px">ملاحظتك</div><textarea class="gin wnote" id="wnote" data-w="${esc(w)}" maxlength="300" placeholder="اكتب مثالًا من عندك أو طريقة تتذكر بها الكلمة">${esc((S.notes||{})[w]||'')}</textarea></div>`}
 let noteT=0;
 document.addEventListener('input',e=>{if(e.target.id!=='wnote')return;const w=e.target.dataset.w,v=e.target.value.trim();
   clearTimeout(noteT);noteT=setTimeout(()=>{S.notes=S.notes||{};if(v)S.notes[w]=v;else delete S.notes[w];save(true);if(window.ACCQ)window.ACCQ()},500)});
 
-/* ----- #29 verb forms ----- */
 const IRR={be:['was/were','been'],become:['became','become'],begin:['began','begun'],bite:['bit','bitten'],blow:['blew','blown'],break:['broke','broken'],bring:['brought','brought'],build:['built','built'],burn:['burnt/burned','burnt/burned'],buy:['bought','bought'],catch:['caught','caught'],choose:['chose','chosen'],come:['came','come'],cost:['cost','cost'],cut:['cut','cut'],deal:['dealt','dealt'],dig:['dug','dug'],do:['did','done'],draw:['drew','drawn'],dream:['dreamt/dreamed','dreamt/dreamed'],drink:['drank','drunk'],drive:['drove','driven'],eat:['ate','eaten'],fall:['fell','fallen'],feed:['fed','fed'],feel:['felt','felt'],fight:['fought','fought'],find:['found','found'],fly:['flew','flown'],forget:['forgot','forgotten'],forgive:['forgave','forgiven'],freeze:['froze','frozen'],get:['got','got/gotten'],give:['gave','given'],go:['went','gone'],grow:['grew','grown'],hang:['hung','hung'],have:['had','had'],hear:['heard','heard'],hide:['hid','hidden'],hit:['hit','hit'],hold:['held','held'],hurt:['hurt','hurt'],keep:['kept','kept'],know:['knew','known'],lay:['laid','laid'],lead:['led','led'],learn:['learnt/learned','learnt/learned'],leave:['left','left'],lend:['lent','lent'],let:['let','let'],lie:['lay','lain'],light:['lit','lit'],lose:['lost','lost'],make:['made','made'],mean:['meant','meant'],meet:['met','met'],pay:['paid','paid'],put:['put','put'],quit:['quit','quit'],read:['read','read'],ride:['rode','ridden'],ring:['rang','rung'],rise:['rose','risen'],run:['ran','run'],say:['said','said'],see:['saw','seen'],seek:['sought','sought'],sell:['sold','sold'],send:['sent','sent'],set:['set','set'],shake:['shook','shaken'],shine:['shone','shone'],shoot:['shot','shot'],show:['showed','shown'],shrink:['shrank','shrunk'],shut:['shut','shut'],sing:['sang','sung'],sink:['sank','sunk'],sit:['sat','sat'],sleep:['slept','slept'],slide:['slid','slid'],speak:['spoke','spoken'],spend:['spent','spent'],spin:['spun','spun'],spread:['spread','spread'],stand:['stood','stood'],steal:['stole','stolen'],stick:['stuck','stuck'],sting:['stung','stung'],strike:['struck','struck'],swear:['swore','sworn'],swim:['swam','swum'],swing:['swung','swung'],take:['took','taken'],teach:['taught','taught'],tear:['tore','torn'],tell:['told','told'],think:['thought','thought'],throw:['threw','thrown'],understand:['understood','understood'],wake:['woke','woken'],wear:['wore','worn'],weep:['wept','wept'],win:['won','won'],write:['wrote','written'],withdraw:['withdrew','withdrawn'],overcome:['overcame','overcome'],undergo:['underwent','undergone'],arise:['arose','arisen'],bear:['bore','borne'],bend:['bent','bent'],bet:['bet','bet'],bind:['bound','bound'],bleed:['bled','bled'],breed:['bred','bred'],broadcast:['broadcast','broadcast'],cast:['cast','cast'],cling:['clung','clung'],creep:['crept','crept'],flee:['fled','fled'],forbid:['forbade','forbidden'],foresee:['foresaw','foreseen'],grind:['ground','ground'],kneel:['knelt','knelt'],leap:['leapt/leaped','leapt/leaped'],mislead:['misled','misled'],mistake:['mistook','mistaken'],sew:['sewed','sewn'],split:['split','split'],spit:['spat','spat'],sweep:['swept','swept'],upset:['upset','upset'],wind:['wound','wound'],ban:['banned','banned']};
 const isVerb=w=>{const d=DICT[w];return !!d&&/فعل/.test(d[2]||'')&&/^[a-z]+$/.test(w)};
 function verbForms(w){
@@ -5359,7 +5252,6 @@ function verbHTML(w){
    ${ex?`<p class="vex" dir="ltr">${ex.ws.map((x,i)=>i===ex.k?'<mark>'+esc(x)+'</mark>':esc(x)).join(' ')}</p>`:''}</div>`;
 }
 
-/* ----- #30 common expressions ----- */
 const PH=[
  ['come up with','ابتكر / توصّل إلى فكرة','(?:come|comes|came|coming) up with'],['take over','سيطر على / تولّى','(?:take|takes|took|taken|taking) over'],['fall off','يسقط / ينفصل عن','(?:fall|falls|fell|fallen|falling) off'],
  ['get on','يركب (حافلة أو قطار)','(?:get|gets|got|getting) on'],['get off','ينزل من (حافلة أو قطار)','(?:get|gets|got|getting) off'],['figure out','يفهم / يجد الحل','(?:figure|figures|figured|figuring) out'],
@@ -5401,10 +5293,7 @@ document.addEventListener('keydown',e=>{
   if(q.picked===null&&/^[1-3]$/.test(e.key)&&+e.key<=q.opts.length)confOpt(+e.key-1);
   else if(q.picked!==null&&e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();CF.i++;render()}
 });
-/* ===================== /extras 2 ===================== */
 
-/* ===================== extras 3 ===================== */
-/* ----- #28 sentence analysis ----- */
 const ROLES={subject:['الفاعل','r-sub'],verb:['الفعل','r-verb'],object:['المفعول به','r-obj'],complement:['المكمّل','r-comp'],adverbial:['الظرف / الحال','r-adv'],connector:['أداة ربط','r-con'],other:['أخرى','r-oth']};
 let ANA={};try{ANA=JSON.parse(localStorage.getItem('icanstart.ana')||'{}')}catch(e){}
 function anaPaint(box,parts){
@@ -5428,8 +5317,6 @@ Return JSON only: {"parts":[{"text":"exact words from the sentence","role":"subj
 }
 
 
-/* ===================== extras 4 ===================== */
-/* ----- #8 long press on a word: hear it slowly ----- */
 (function(){
   let tm=0,fired=false,x0=0,y0=0;
   const wordOf=el=>{const t=(el.dataset.w||el.textContent||'').replace(/[^A-Za-z'\- ]/g,'').trim();return /[A-Za-z]/.test(t)&&t.split(' ').length<=3?t:''};
@@ -5445,7 +5332,6 @@ Return JSON only: {"parts":[{"text":"exact words from the sentence","role":"subj
   document.addEventListener('contextmenu',e=>{if(e.target.closest('.w,.lw,.qword,[data-w]'))e.preventDefault()});
 })();
 
-/* ----- #4 end-of-level exam and certificate ----- */
 let LX=null;
 const lvLessons=lv=>LESSONS.filter(l=>!l.ai&&l.lv.replace('+','')===lv);
 const lvComplete=lv=>{const ls=lvLessons(lv);return ls.length>0&&ls.every(l=>S.done[l.id])};
@@ -5526,7 +5412,6 @@ function certView(lv){
   openSheet('شهادة المستوى '+lv,`<img src="${url}" alt="شهادة المستوى ${lv}" style="width:100%;border-radius:12px;border:1px solid var(--line)"><a class="btn primary" href="${url}" download="Lafzo-${lv}-certificate.png" style="width:100%;margin-top:10px;display:grid;place-items:center;text-decoration:none">⬇️ احفظ الشهادة صورة</a>`);
 }
 
-/* ----- #5 daily reminder (best effort: installed app + periodic background sync) ----- */
 function usualHour(){const t=today();S.hrs=S.hrs||{};if((t.sents||0)>0&&S.hrsD!==dayKey()){S.hrsD=dayKey();const h=new Date().getHours();S.hrs[h]=(S.hrs[h]||0)+1}
   const e=Object.entries(S.hrs);if(e.reduce((a,[,n])=>a+n,0)<3)return null;return +e.sort((a,b)=>b[1]-a[1])[0][0]}
 async function remState(){
@@ -5550,7 +5435,6 @@ function remHTML(){
 }
 document.addEventListener('change',e=>{if(e.target.id==='remtime'){S.set.remTime=e.target.value;save(true);remState()}});
 
-/* ----- #11 welcome screens for new users ----- */
 let OB=0;
 function rOnb(m){
   const pages=[
@@ -5579,7 +5463,6 @@ function rOnb(m){
 let DEVONB=0;
 function onbDone(){DEVONB=0;S.onb=1;save(true)}
 
-/* ----- #12 about and privacy ----- */
 const APPV='1.0';
 function aboutHTML(){
   return `<section class="set-sec"><h2><i>ℹ️</i>عن التطبيق</h2>
@@ -5686,7 +5569,6 @@ const PRIVACY=`<div class="why">
 </div>`;
 const ABOUT=`<div class="why"><p>Lafzo تطبيق لتعلّم الإنجليزية للمتحدثين بالعربية.</p><p>• دروس قصيرة تكتبها جملة بجملة، من A1 إلى C1.</p><p>• فرز الكلمات بين «أعرفها» و«أتعلمها» ومراجعتها باختبارات.</p><p>• شرح قاعدة كل جملة، وتمارين، واختبار تحديد المستوى، وشهادات نهاية كل مستوى.</p><p>• يعمل بدون إنترنت بعد تثبيته.</p></div>`;
 
-/* ----- #6 weekly leaderboard ----- */
 function weekXP(){
   const t0=+weekStart();let x=0;
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];if(!v)continue;x+=(v.sents||0)*2+(v.sorted||0)+(v.quiz||0)+(v.ex||0)*2+(v.pron||0)*2+(v.blitz||0)*5+(v.conf||0)*5+(v.bx||0)}
@@ -5716,7 +5598,6 @@ function lbHTML(){
    <div class="lbme"><div><span>ترتيبك</span><b>${myI>=0?'#<bdi>'+(myI+1)+'</bdi>':'—'}</b></div><div><span>نقاطك</span><b><bdi>${wx}</bdi></b></div><div><span>${myI===0?'أنت المتصدر':'للتقدّم'}</span><b>${myI===0?'🥇':gap?'+<bdi>'+gap+'</bdi>':'—'}</b></div></div>
    <div class="lbbody">${body}<button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div></section>`;
 }
-/* full leaderboard page */
 function lbCount(){const e=weekStart();e.setDate(e.getDate()+7);const ms=Math.max(0,e-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4);
   return [[d,'يوم'],[h,'ساعة'],[mi,'دقيقة']].map(([n,t])=>`<div><b><bdi>${String(n).padStart(2,'0')}</bdi></b><span>${t}</span></div>`).join('')}
 function rLb(m){
@@ -5812,7 +5693,6 @@ async function lbRefresh(){
   if(V==='lb'){render();return}const b=$('#lbsec');if(b&&V==='stats')b.outerHTML=lbHTML();
 }
 
-/* ----- #33 experience points and levels ----- */
 const XPI=['🌱','📗','💪','🔥','🚀','🎯','🧠','🏆','👑','🌟'];
 const XPT=['مبتدئ','متعلّم','مثابر','مجتهد','متقدّم','ماهر','متمكّن','خبير','أستاذ','أسطورة'];
 function xpTotal(){
@@ -5838,7 +5718,6 @@ function xpHTML(){const x=xpLevel(xpTotal());
 function xpRanks(x){return `<ul class="xpranks">${XPT.map((t,i)=>{const cur=x.n-1===i||(i===XPT.length-1&&x.n>XPT.length),done=x.n-1>i&&!cur;
   return `<li class="${cur?'cur':done?'done':''}"><span class="ri">${XPI[i]}</span><span class="rt"><b>${t}</b><small>المستوى <bdi>${i+1}</bdi>${i===XPT.length-1?' فما فوق':''} · من <bdi>${xpNeed(i)}</bdi> نقطة</small></span><em>${cur?'أنت هنا':done?'✓':'🔒'}</em></li>`}).join('')}</ul>`}
 
-/* ----- #32 weekly challenges ----- */
 function weekStart(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-x.getDay());return x}/* the week starts on Sunday */
 const weekKey=()=>dayKey(weekStart());
 const LGS=[['🥉','البرونزي','#b45309'],['🥈','الفضي','#64748b'],['🥇','الذهبي','#ca8a04'],['💎','الماسي','#0891b2']];
@@ -5877,7 +5756,6 @@ function weeklyHTML(){
    <div class="wch">${ch.map(c=>`<div class="wc ${c.v>=c.n?'ok':''}"><span class="wi">${c.v>=c.n?'✓':c.ic}</span><div><b>${c.t}</b><div class="xpb"><i style="width:${c.v/c.n*100}%"></i></div></div><bdi class="wv">${c.v}/${c.n}</bdi></div>`).join('')}</div></section>`;
 }
 
-/* ----- #34 activity map (one square per day, last 12 months) ----- */
 function heatHTML(){
   const goal=S.set.goal||10,end=new Date();end.setHours(0,0,0,0);const start=new Date(end);start.setDate(start.getDate()-364-start.getDay());
   const fz=new Set(streakInfo().fz),cs=12,g=3,MN=['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'];
@@ -5896,9 +5774,7 @@ function heatHTML(){
    <div class="hleg"><span>أقل</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>أكثر</span><i class="hz"></i><span>حماية</span></div></section>`;
 }
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.heat rect');if(r){const t=$('#heatrd');if(t)t.textContent=r.dataset.t}});
-/* ===================== /extras 3 ===================== */
 
-/* ---------- actions ---------- */
 let rstArmed=false;
 function act(a,el){
   if(typeof gAct==='function'&&gAct(a,el))return;
