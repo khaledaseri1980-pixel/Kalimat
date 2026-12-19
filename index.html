@@ -3794,7 +3794,7 @@ function lTest(m){
   m.innerHTML=`<div class="tstats"><div><b><bdi>${c.l}</bdi></b><small>أتعلمها</small></div><div><b><bdi>${c.k}</bdi></b><small>أعرفها</small></div><div><b><bdi>${qs.length}</bdi></b><small>اختبار</small></div><div><b><bdi>${avg}%</bdi></b><small>متوسط الدقة</small></div></div>
   <h2 class="tsec">اختر تمرينًا</h2>
   <div class="tmodes">
-   ${mode('fcopen','🃏','البطاقات','اقلب البطاقة وقيّم نفسك: عرفتها أم لا','#f59e0b',pool?`<bdi>${pool}</bdi> بطاقة`:'')}
+   ${mode('fcopen','🗂️','البطاقات','اقلب البطاقة وقيّم نفسك: عرفتها أم لا','#f59e0b',pool?`<bdi>${pool}</bdi> بطاقة`:'')}
    ${mode('tquiz','🎯','اختبار الكلمات','أسئلة اختيار من متعدد أو إملاء','#16a34a','')}
    ${mode('blitz','⏱️','تحدّي الدقيقة','اكتب أكبر عدد من الكلمات في ٦٠ ثانية','#2563eb',best?`أفضل: <bdi>${best}</bdi>`:'')}
    ${mode('conf','🔀','الكلمات المتشابهة','make و do، say و tell، وغيرها','#7c3aed',cn?`<bdi>${cn}</bdi>/<bdi>${CONF.length}</bdi>`:'')}
@@ -3817,10 +3817,20 @@ function lTest(m){
   ${last.length?`<section class="sec"><h2>آخر الاختبارات</h2><div class="lessons">${last.map(q=>`<div class="lrow qlog"><span class="num"><bdi>${Math.round(q.ok/q.n*100)}%</bdi></span><span class="t"><b><bdi>${q.ok}</bdi> من <bdi>${q.n}</bdi></b><span>${fmtDate(q.t)} · ${srcName[q.src]||''}</span></span></div>`).join('')}</div></section>`:''}`;
 }
 let FC=null;
+let FCS='learn',FCN=20;
+function fcPool(){const L=FCS==='due'?dueWords():FCS.startsWith('g:')?((grpGet(FCS.slice(2))||{w:[]}).w):Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn');return L.filter(w=>DICT[w])}
+function fcSheet(){
+  if(FCS.startsWith('g:')&&!grpGet(FCS.slice(2)))FCS='learn';
+  const n=fcPool().length,ch=(v,t,k)=>`<button data-act="fcsrc" data-v="${v}" aria-pressed="${FCS===v}">${t} <bdi>${k}</bdi></button>`;
+  const body=`<div class="lab">من أين؟</div><div class="sortchips" style="flex-wrap:wrap;overflow:visible">${ch('learn','أتعلمها',Object.keys(S.boxes).filter(w=>S.boxes[w]==='learn'&&DICT[w]).length)}${ch('due','المراجعة المتباعدة',dueWords().length)}${(S.groups||[]).map(g=>ch('g:'+g.id,esc(g.n),g.w.length)).join('')}</div>
+  <div class="lab" style="margin-top:12px">كم بطاقة؟</div><div class="lseg" style="grid-template-columns:repeat(4,1fr)">${[10,20,30].map(k=>`<button data-act="fcn" data-v="${k}" aria-pressed="${FCN===k}">${k}</button>`).join('')}<button data-act="fcn" data-v="0" aria-pressed="${FCN===0}">الكل <bdi>${n}</bdi></button></div>
+  <button class="btn primary" style="width:100%;margin-top:14px" data-act="fcgo" ${n?'':'disabled'}>${n?'ابدأ <bdi>'+(FCN?Math.min(FCN,n):n)+'</bdi> بطاقة':'لا كلمات هنا'}</button>`;
+  if($('#fcsh'))$('#fcsh').innerHTML=body;else openSheet('البطاقات',`<div id="fcsh">${body}</div>`);
+}
 function fcStart(list){
   const ws=list?list.filter(w=>DICT[w]):Object.keys(S.boxes).filter(w=>DICT[w]&&(testSrc==='all'||S.boxes[w]===testSrc));
   if(!ws.length){FX.warn('لا توجد كلمات في هذا الاختيار');return}
-  FC={q:shuffle(ws).slice(0,20),i:0,flip:false,ok:0,no:0,seen:{},promoted:[],demoted:[],total:0};FC.total=FC.q.length;go('fc');
+  FC={q:shuffle(ws).slice(0,FCN||ws.length),i:0,flip:false,ok:0,no:0,seen:{},promoted:[],demoted:[],total:0};FC.total=FC.q.length;go('fc');
 }
 function fcEx(w){const s=WSRC[w];if(!s)return null;const l=LESSONS[s.li];const x=l&&l.s.find(t=>t[0].toLowerCase().split(/\W+/).some(y=>y===w||lemma(y)===w));return x||null}
 function rFc(m){
@@ -6291,7 +6301,10 @@ function act(a,el){
   case 'ltab':learnTab=el.dataset.t;render();break;
   case 'tsrc':testSrc=el.dataset.v;TPICK.clear();render();break;
   case 'tn':testN=+el.dataset.v;render();break;
-  case 'fcopen':fcStart(V==='learn'&&learnTab==='test'?testWords():null);break;
+  case 'fcopen':fcSheet();break;
+  case 'fcsrc':FCS=el.dataset.v;fcSheet();break;
+  case 'fcn':FCN=+el.dataset.v;fcSheet();break;
+  case 'fcgo':{const ws=fcPool();closeSheet();fcStart(ws)}break;
   case 'fcflip':if(FC){FC.flip=!FC.flip;render()}break;
   case 'fcans':fcAns(el.dataset.v==='1');break;
   case 'tquiz':{const t=$('#tset');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1200)}}break;
