@@ -3891,12 +3891,12 @@ function gemAdd(k,key){const r=GEMR[k];if(!r)return;S.gemGot=S.gemGot||{};if(key
 const gemChipIn=()=>`💎 <bdi>${S.gems||0}</bdi>`;
 const gemChip=()=>`<button class="gemchip" id="gemc" data-act="shop" aria-label="عملاتك">${gemChipIn()}</button>`;
 const SHOP=[
- {k:'xb',ic:'⚡',n:'نقاط مضاعفة',d:'كل نقطة تكسبها تنحسب مرتين لربع ساعة. مرتين في اليوم',c:20},
- {k:'sh',ic:'🛡️',n:'درع السلسلة',d:'لو فاتك يوم ما تنقطع سلسلتك. تقدر تحتفظ بثلاثة',c:15},
- {g:'fruit',k:'orange',ic:'🍊',n:'ثمار برتقال',d:'تتغير ثمار شجرتك',c:25},{g:'fruit',k:'lemon',ic:'🍋',n:'ثمار ليمون',d:'تتغير ثمار شجرتك',c:25},{g:'fruit',k:'cherry',ic:'🍒',n:'ثمار كرز',d:'تتغير ثمار شجرتك',c:25},{g:'fruit',k:'plum',ic:'🫐',n:'ثمار برقوق',d:'تتغير ثمار شجرتك',c:25},
- {g:'deco',k:'house',ic:'🏠',n:'بيت عصافير',d:'يتعلق على الجذع',c:30},{g:'deco',k:'swing',ic:'🪢',n:'أرجوحة',d:'معلقة في أحد الأغصان',c:35},{g:'deco',k:'lamp',ic:'🏮',n:'فانوس',d:'جنب الشجرة',c:30},{g:'deco',k:'fount',ic:'⛲',n:'نافورة صغيرة',d:'تحت الشجرة',c:40},
- {g:'sky',k:'sunset',ic:'🌅',n:'خلفية الغروب',d:'وقت المغرب',c:35},{g:'sky',k:'night',ic:'🌙',n:'خلفية الليل',d:'هلال ونجوم',c:35},
- {g:'frame',k:'gold',ic:'🟡',n:'إطار ذهبي',d:'يشوفه أصدقاؤك حول صورتك',c:30},{g:'frame',k:'blue',ic:'🔵',n:'إطار أزرق',d:'يشوفه أصدقاؤك حول صورتك',c:30},{g:'frame',k:'purp',ic:'🟣',n:'إطار بنفسجي',d:'يشوفه أصدقاؤك حول صورتك',c:30},{g:'frame',k:'fire',ic:'🔥',n:'إطار ناري',d:'برتقالي يلمع',c:45},{g:'frame',k:'rain',ic:'🌈',n:'إطار قوس قزح',d:'كل الألوان',c:60}];
+ {k:'xb',ic:'⚡',n:'نقاط مضاعفة',d:'١٥ دقيقة، مرتين باليوم',c:20},
+ {k:'sh',ic:'🛡️',n:'درع السلسلة',d:'يحفظ سلسلتك لو غبت يوم',c:15},
+ {g:'fruit',k:'orange',ic:'🍊',n:'برتقال',d:'',c:25},{g:'fruit',k:'lemon',ic:'🍋',n:'ليمون',d:'',c:25},{g:'fruit',k:'cherry',ic:'🍒',n:'كرز',d:'',c:25},{g:'fruit',k:'plum',ic:'🫐',n:'برقوق',d:'',c:25},
+ {g:'deco',k:'house',ic:'🏠',n:'بيت عصافير',d:'',c:30},{g:'deco',k:'swing',ic:'🎠',n:'أرجوحة',d:'',c:35},{g:'deco',k:'lamp',ic:'🏮',n:'فانوس',d:'',c:30},{g:'deco',k:'fount',ic:'⛲',n:'نافورة',d:'',c:40},
+ {g:'sky',k:'sunset',ic:'🌅',n:'غروب',d:'',c:35},{g:'sky',k:'night',ic:'🌙',n:'ليل',d:'',c:35},
+ {g:'frame',k:'gold',ic:'🟡',n:'ذهبي',d:'',c:30},{g:'frame',k:'blue',ic:'🔵',n:'أزرق',d:'',c:30},{g:'frame',k:'purp',ic:'🟣',n:'بنفسجي',d:'',c:30},{g:'frame',k:'fire',ic:'🔥',n:'ناري',d:'',c:45},{g:'frame',k:'rain',ic:'🌈',n:'قوس قزح',d:'',c:60}];
 const xbLeft=()=>Math.max(0,(S.xb||0)-Date.now()),xbToday=()=>S.xbd&&S.xbd.d===dayKey()?S.xbd.n:0;
 function shopOn(i){const D=S.deco||{};return i.g==='fruit'?S.fruit===i.k:i.g==='frame'?S.frame===i.k:i.g==='sky'?D.sky===i.k:!!D[i.k]}
 function shopSheet(){const O=S.own||{},g=S.gems||0;
@@ -3904,10 +3904,10 @@ function shopSheet(){const O=S.own||{},g=S.gems||0;
     else if(i.k==='sh')b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c&&(S.shields||0)<3?'':'disabled'}>💎 <bdi>${i.c}</bdi></button>`;
     else if(O[i.g+'.'+i.k])b=`<button class="btn sm ${shopOn(i)?'primary':''}" data-act="shopuse" data-i="${ix}">${shopOn(i)?'مستخدم':'استخدمه'}</button>`;
     else b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c?'':'disabled'}>💎 <bdi>${i.c}</bdi></button>`;
-    return `<div class="shopi"><span class="sic">${i.ic}</span><span><b>${i.n}</b><small>${i.d}${i.k==='sh'?' · معك <bdi>'+(S.shields||0)+'</bdi>':''}</small></span>${b}</div>`};
+    return `<div class="shopi"><span class="sic">${i.ic}</span><span><b>${i.n}</b>${i.d||i.k==='sh'?`<small>${i.d}${i.k==='sh'?' · عندك <bdi>'+(S.shields||0)+'</bdi>':''}</small>`:''}</span>${b}</div>`};
   const sec=(t,f)=>`<div class="lab">${t}</div>`+SHOP.map((i,ix)=>f(i)?row(i,ix):'').join('');
   openSheet('🛍️ المتجر',`<div class="gemhero"><b><bdi>${g}</bdi></b><span>عملة معك</span></div>
-  ${sec('للتعلّم',i=>!i.g)}${sec('لشجرتك',i=>i.g==='fruit'||i.g==='deco'||i.g==='sky')}${sec('لصورتك',i=>i.g==='frame')}
+  ${sec('للتعلّم',i=>!i.g)}${sec('ثمار الشجرة',i=>i.g==='fruit')}${sec('حول الشجرة',i=>i.g==='deco')}${sec('السماء',i=>i.g==='sky')}${sec('إطار صورتك',i=>i.g==='frame')}<p class="hintp">أصدقاؤك يشوفون الإطار حول صورتك.</p>
   <button class="btn block" data-act="gems" style="margin-top:10px">من وين أجمع العملات؟</button>`)}
 function shopBuy(ix){const i=SHOP[ix];if(!i||(S.gems||0)<i.c)return;
   if(i.k==='xb'){if(xbLeft()||xbToday()>=2)return;S.xb=Date.now()+15*6e4;S.xbd={d:dayKey(),n:xbToday()+1}}
