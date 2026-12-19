@@ -283,6 +283,18 @@ service cloud.firestore {
           && request.resource.data.s1 is int && request.resource.data.s1 >= -1 && request.resource.data.s1 <= resource.data.n));
       allow delete: if isAdmin() || (signedIn() && (resource.data.by == request.auth.uid || resource.data.to == request.auth.uid));
     }
+
+    match /push/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['t','h','o','d','s','u','n','nm'])
+        && request.resource.data.t is string && request.resource.data.t.size() <= 400
+        && request.resource.data.h is int && request.resource.data.h >= 0 && request.resource.data.h <= 23
+        && request.resource.data.o is int && request.resource.data.o >= -900 && request.resource.data.o <= 900
+        && optStr(request.resource.data, 'd', 10) && optStr(request.resource.data, 'n', 60)
+        && optStr(request.resource.data, 'nm', 30)
+        && optNum(request.resource.data, 's') && optNum(request.resource.data, 'u');
+    }
   }
 }
 ```

@@ -7576,13 +7576,14 @@ function usualHour(){const t=today();S.hrs=S.hrs||{};if((t.sents||0)>0&&S.hrsD!=
   const e=Object.entries(S.hrs);if(e.reduce((a,[,n])=>a+n,0)<3)return null;return +e.sort((a,b)=>b[1]-a[1])[0][0]}
 async function remState(){
   try{const c=await caches.open('lafzo-state');await c.put('reminder.json',new Response(JSON.stringify({on:!!S.set.remind,time:S.set.remTime||'20:00',studied:(today().sents||0)>0?dayKey():'',goal:S.set.goal||10,done:today().sents||0,auto:S.set.remAuto!==false,usual:usualHour(),streak:streak(),due:dueWords().length,next:(()=>{try{return LESSONS[resumePoint().li].ar}catch(e){return ''}})(),name:(ACC.user&&ACC.user.displayName||'').split(' ')[0]})))}catch(e){}
+  try{if(S.set.remind&&ACC.pushSync)ACC.pushSync()}catch(e){}
 }
 async function remEnable(on){
   if(on){
     if(!('Notification' in window)){FX.bad(null,'متصفحك لا يدعم التنبيهات');return false}
     const p=await Notification.requestPermission();if(p!=='granted'){FX.bad(null,'لم يُسمح بالتنبيهات');return false}
     try{const r=await navigator.serviceWorker.ready;if(r.periodicSync)await r.periodicSync.register('lafzo-reminder',{minInterval:60*60*1000})}catch(e){}
-  }else{try{const r=await navigator.serviceWorker.ready;if(r.periodicSync)await r.periodicSync.unregister('lafzo-reminder')}catch(e){}}
+  }else{try{const r=await navigator.serviceWorker.ready;if(r.periodicSync)await r.periodicSync.unregister('lafzo-reminder')}catch(e){}try{ACC.pushOff&&ACC.pushOff()}catch(e){}}
   S.set.remind=on;save(true);remState();return true;
 }
 function remHTML(){
@@ -8260,6 +8261,8 @@ const ACC=(()=>{
   const FBC={apiKey:"AIzaSyCo9WR4PTE50JKPyi1aVRp3qigsIWnrM4Q",authDomain:"lafzo-a0ebd.firebaseapp.com",projectId:"lafzo-a0ebd",storageBucket:"lafzo-a0ebd.firebasestorage.app",messagingSenderId:"1037455447223",appId:"1:1037455447223:web:2306457dcc80d231942932"};
   /* App Check: reCAPTCHA Enterprise (Fraud Defense) site key (public). Empty = off */
 const APPCHECK='6LdLZ0suAAAAAAitIGJ1_XiYAaSXVNmM9yWAbwFL';
+/* Web Push certificate key (public) from Firebase console, Cloud Messaging. Empty = push off */
+const VAPID='';
 const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
   let fb=null,user=null,lsn=false,lastPull=0;
   async function fbInit(){
@@ -8296,6 +8299,26 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
       const q=await f.collection('refs').where('by','==',me).get(),n=q.size,old=S.refN||0;
       if(n>old){S.refN=n;S.proUntil=Math.max(S.proUntil||0,Date.now())+(n-old)*3*864e5;save(true);FX.good(null,{big:true,msg:'🎉 انضم '+(n-old)+' من أصدقائك! أُضيفت '+((n-old)*3)+' أيام Premium'});render()}}catch(e){}}
   async function usList(){const q=await fb.firestore().collection('ustats').orderBy('last','desc').limit(300).get();return q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['first','last','lessons','words','known','min','streak','xp','pro','trial','pu','lg','refN','gems','days','sents','acc'])))}
+  /* daily reminder by push: one small doc push/{uid}; written only when token, hour, timezone or study day changes */
+  let pushBusy=0,pushTm=0;
+  function pushSync(){clearTimeout(pushTm);pushTm=setTimeout(pushRun,1500)}
+  async function pushRun(){
+    if(pushBusy||!fb||!user||!VAPID||!('PushManager' in window)||Notification.permission!=='granted')return;pushBusy=1;
+    try{
+      let tk=JSON.parse(localStorage.getItem('lf.pt')||'null');
+      if(!tk||tk.u!==user.uid||Date.now()-tk.at>7*864e5){
+        if(!firebase.messaging)await js(`vendor/firebase-messaging-compat.js?v=${FBV}`);
+        const reg=await navigator.serviceWorker.ready,t=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
+        if(!t)return;tk={t,u:user.uid,at:Date.now()};localStorage.setItem('lf.pt',JSON.stringify(tk))}
+      const us=usualHour(),auto=S.set.remAuto!==false&&us!=null,[hh,mm]=auto?[Math.min(23,us+1),0]:(S.set.remTime||'20:00').split(':').map(Number),
+        o=new Date().getTimezoneOffset(),hu=((Math.floor((hh*60+(mm||0)+o)/60)%24)+24)%24,d=(today().sents||0)>0?dayKey():'';
+      const key=[tk.t,hu,o,d].join('|');if(localStorage.getItem('lf.pk')===key)return;
+      let nx='';try{nx=LESSONS[resumePoint().li].ar}catch(e){}
+      await fb.firestore().doc('push/'+user.uid).set({t:tk.t,h:hu,o,d,s:streak()|0,u:dueWords().length|0,n:String(nx).slice(0,60),nm:String((user.displayName||'').split(' ')[0]).slice(0,30)});
+      localStorage.setItem('lf.pk',key);
+    }catch(e){}finally{pushBusy=0}
+  }
+  async function pushOff(){localStorage.removeItem('lf.pk');try{if(fb&&user)await fb.firestore().doc('push/'+user.uid).delete()}catch(e){}}
   async function usDel(){try{if(fb&&user){await fb.firestore().doc('ustats/'+user.uid).delete();localStorage.removeItem('lf.us')}}catch(e){}}
   async function signIn(){
     if(!fb){FX.bad(null,'تعذّر الاتصال، تأكد من الإنترنت');return}
@@ -8352,7 +8375,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   }
   async function delData(){if(!fb||!user)return;const id=user.uid,f=FS();clearTimeout(pushT);pushT=0;doc=null;
     const ts=await f.collection('tickets').where('uid','==',id).get().catch(()=>null);
-    await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('leaderboard/'+lbGK()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us')}
+    await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('push/'+id).delete(),f.doc('leaderboard/'+lbGK()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us');localStorage.removeItem('lf.pk')}
   async function pubSet(){try{const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20),k=user.uid+n+dayKey();if(localStorage.getItem('lf.pub')===k)return;
     await FS().doc('pub/'+user.uid).set({name:n,u:S.uname||'',xp:Math.min(1e7,xpTotal()),st:streak(),ls:LDN(),wd:counts().k,tr:treeStage(),fr:S.frame||'',gd:gPack(),wk:weekKey(),wx:weekXP(),t:Date.now()});localStorage.setItem('lf.pub',k)}catch(e){}}
   async function pubGet(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?numz(d.data(),['xp','st','ls','wd','tr','wx','t']):null}
@@ -8379,7 +8402,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   const chAccept=id=>FS().doc('challenges/'+id).update({st:'accepted'});
   const chScore=(id,mine,s)=>FS().doc('challenges/'+id).update(mine?{s1:s}:{s2:s});
   const chDel=id=>FS().doc('challenges/'+id).delete();
-  return{get fs(){return fb&&fb.firestore()},lbK:()=>lbGK(),pubGet,frSend,frInbox,frOut,frAnswer,frDel,famGet,famOpen,famJoin,famInvite,famInbox,famInvDel,giftSend,giftInbox,giftDel,unameSet,unameFind,pubSet,pubName,chCreate,chInbox,chMine,chAccept,chScore,chDel,tkNewCount,lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
+  return{get fs(){return fb&&fb.firestore()},lbK:()=>lbGK(),pubGet,frSend,frInbox,frOut,frAnswer,frDel,famGet,famOpen,famJoin,famInvite,famInbox,famInvDel,giftSend,giftInbox,giftDel,unameSet,unameFind,pubSet,pubName,chCreate,chInbox,chMine,chAccept,chScore,chDel,tkNewCount,lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,pushSync,pushOff,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
 /* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */

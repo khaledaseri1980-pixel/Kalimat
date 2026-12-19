@@ -1,10 +1,10 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-20.38';
+const VERSION='2026-12-20.39';
 const CACHE = 'lafzo-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.json', 'whyd.json', 'audio/words.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
-  'vendor/firebase-app-compat.js', 'vendor/firebase-auth-compat.js', 'vendor/firebase-firestore-compat.js', 'vendor/firebase-app-check-compat.js'
+  'vendor/firebase-app-compat.js', 'vendor/firebase-auth-compat.js', 'vendor/firebase-firestore-compat.js', 'vendor/firebase-app-check-compat.js', 'vendor/firebase-messaging-compat.js'
 ];
 
 self.addEventListener('install', e => {
@@ -84,6 +84,15 @@ async function remindCheck() {
   });
 }
 self.addEventListener('periodicsync', e => { if (e.tag === 'lafzo-reminder') e.waitUntil(remindCheck()); });
+/* daily reminder sent from the server (Firebase Cloud Messaging, data message) */
+self.addEventListener('push', e => {
+  let d = {};
+  try { const j = e.data.json(); d = j.data || j; } catch (er) {}
+  e.waitUntil(self.registration.showNotification(d.title || 'Lafzo', {
+    body: d.body || 'درس قصير اليوم يقرّبك من هدفك ✍️',
+    icon: 'icons/icon-192.png', badge: 'icons/maskable-192.png', tag: 'lafzo-daily', lang: 'ar', dir: 'rtl'
+  }));
+});
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({type: 'window'}).then(ws => ws.length ? ws[0].focus() : self.clients.openWindow('./')));

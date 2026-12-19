@@ -1,0 +1,18 @@
+name: Daily reminder
+on:
+  schedule:
+    - cron: '3 * * * *'
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/push_remind.py
+          sparse-checkout-cone-mode: false
+      - run: pip install --quiet google-auth requests
+      - run: python tools/push_remind.py
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
