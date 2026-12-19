@@ -1,5 +1,5 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-19.70';
+const VERSION='2026-12-19.71';
 const CACHE = 'lafzo-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.json', 'whyd.json', 'audio/words.json',
@@ -32,6 +32,15 @@ self.addEventListener('fetch', e => {
       if (res.ok) { const copy = res.clone(); caches.open(/\/audio\//.test(url.pathname) ? AUD : CACHE).then(c => c.put(req, copy)); }
       return res;
     })));
+    return;
+  }
+  /* the app page opens from the cache at once and refreshes it in the background; the next open shows the update */
+  if (req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname)) {
+    e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => {
+      const upd = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; });
+      if (hit) { e.waitUntil(upd.catch(() => {})); return hit; }
+      return upd.catch(() => caches.match('index.html'));
+    }));
     return;
   }
   const net = fetch(req).then(res => {

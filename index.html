@@ -391,6 +391,8 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 .pfeat{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}.pfeat li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;font-size:.9rem}.pfeat li+li{border-top:1px solid var(--line)}.pfeat b{color:#16a34a;font-weight:700}
 :root[data-theme=dark] .pcard{background:linear-gradient(160deg,#2a1a0b,#3b2410);border-color:#7c2d12;color:#fed7aa}:root[data-theme=dark] .pc-dates div{background:#00000033}:root[data-theme=dark] .pc-bar{background:#7c2d12}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcard{background:linear-gradient(160deg,#2a1a0b,#3b2410);border-color:#7c2d12;color:#fed7aa}:root:not([data-theme=light]) .pc-dates div{background:#00000033}:root:not([data-theme=light]) .pc-bar{background:#7c2d12}}
+.offchip{align-self:center;font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:99px;background:#fef3c7;color:#92400e;white-space:nowrap}
+.acctabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px;padding-bottom:2px;scrollbar-width:none}.acctabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;font-size:.88rem;color:var(--mute);cursor:pointer;position:relative}.acctabs button[aria-selected=true]{background:#16a34a;border-color:#16a34a;color:#fff}
 .prochip{border:0;cursor:pointer;font-family:var(--en);font-size:1rem!important;font-weight:900;min-width:38px;background:#d97706;color:#fff;border-radius:99px;padding:6px 10px;font-weight:700;font-size:.8rem;white-space:nowrap}
 .gemhero{display:grid;justify-items:center;padding:6px 0 10px}.gemhero b{font:800 2.6rem var(--en);color:#b37a00}.gemhero b::before{content:'';display:inline-block;width:.8em;height:.8em;margin-inline-end:.15em;vertical-align:-.05em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23f2b705' stroke='%238a5a00' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='%238a5a00' stroke-width='3'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='46' font-weight='900' fill='%237a4c00' font-family='Georgia'%3EL%3C/text%3E%3C/svg%3E") center/contain no-repeat}.gemhero span{color:var(--mute)}
 .gemhow{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.gemhow li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface2,var(--surface));border:1px solid var(--line);font-size:.9rem}.gemhow b{white-space:nowrap;color:#0e7490}.prolist b{color:var(--accent)}
@@ -882,9 +884,10 @@ function recScan(){const first=!S.rec;const q=first;
   recSet('acc',Math.max(0,...Object.values(S.done).map(d=>d.acc||0)),1,q)}
 function recHTML(){try{recScan()}catch(e){}const R=S.rec||{};return `<section class="card2 sec"><h3>🏆 أرقامك القياسية</h3><div class="recs">${Object.keys(RECN).map(k=>`<div><span>${RECN[k][0]}</span><b><bdi>${R[k]!==undefined?R[k]:'—'}</bdi> <small>${R[k]!==undefined?RECN[k][2]:''}</small></b><small>${RECN[k][1]}</small></div>`).join('')}</div></section>`}
 const TREES={green:['🌳 الكلاسيكية','#16a34a','#22c55e','#ef4444'],palm:['🌴 النخلة','#15803d','#65a30d','#b45309'],cherry:['🌸 الكرز','#db2777','#f9a8d4','#be123c'],autumn:['🍂 الخريف','#c2410c','#f59e0b','#7c2d12']};
-const dWord=n=>n===1?'درس':n===2?'درسان':n<=10?'دروس':'درسًا';const LDN=()=>LESSONS.filter(l=>S.done[l.id]).length;function treeStage(){const n=LDN();return TSK.filter(x=>n>=x).length}
-function treeAway(){if(!Object.values(S.log.days).some(active))return 0;const d=new Date();for(let i=0;i<30;i++){if(active(S.log.days[dayKey(d)]))return i;d.setDate(d.getDate()-1)}return 30}
-function treeSVG(scene){let st=treeStage(),T=TREES[S.tree&&isPro()?S.tree:'green'],wilt=treeAway()>=3,palm=(S.tree==='palm'&&isPro()),kk=counts().k;
+const dWord=n=>n===1?'درس':n===2?'درسان':n<=10?'دروس':'درسًا';const LDN=()=>LESSONS.filter(l=>S.done[l.id]).length;let GV=null;/* set while drawing a friend's garden */
+function treeStage(){if(GV)return GV.st;const n=LDN();return TSK.filter(x=>n>=x).length}
+function treeAway(){if(GV)return 0;if(!Object.values(S.log.days).some(active))return 0;const d=new Date();for(let i=0;i<30;i++){if(active(S.log.days[dayKey(d)]))return i;d.setDate(d.getDate()-1)}return 30}
+function treeSVG(scene){const tt=GV?GV.t:(S.tree&&isPro()?S.tree:'green');let st=treeStage(),T=TREES[TREES[tt]?tt:'green'],wilt=treeAway()>=3,palm=tt==='palm',kk=GV?GV.k:counts().k;
   T=S.fruit&&FRU[S.fruit]?T.slice(0,3).concat(FRU[S.fruit]):T;const lf=wilt?'#b5b38a':T[2],lf2=wilt?'#8f8c64':T[1],dk=wilt?'#6f6c4c':'#00000030',tid='tg'+(scene?'s':'h');
   const defs=`<defs><linearGradient id="${tid}b" x1="0" x2="1"><stop offset="0" stop-color="#a0522d"/><stop offset=".55" stop-color="#7c3f12"/><stop offset="1" stop-color="#5b2c0b"/></linearGradient>
    <radialGradient id="${tid}c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${lf}"/><stop offset="1" stop-color="${lf2}"/></radialGradient>
@@ -1001,16 +1004,29 @@ function gFx(h,ms){const g=document.getElementById('gfx');if(!g)return;const e=d
 function gTap(k,el){const D=S.deco||{};if(k==='tree')treePoke();else{let w=el.querySelector(':scope>.gin');if(!w){w=document.createElementNS('http://www.w3.org/2000/svg','g');w.setAttribute('class','gin');while(el.firstChild)w.appendChild(el.firstChild);el.appendChild(w)}w.classList.remove('hit');void w.getBBox();w.classList.add('hit');setTimeout(()=>w.classList.remove('hit'),600)}
   if(k==='fount')gFx([0,1,2,3,4,5].map(i=>`<circle class="drop" style="--dx:${(i-2.5)*4}px;animation-delay:${i*.04}s" cx="170" cy="118" r="1" fill="#7dd3fc"/>`).join(''),900);
   if(k==='vis'||k==='bench')gFx(`<path class="heart" d="M100 128c-2 -3 -6 -1 -4 2l4 4l4 -4c2 -3 -2 -5 -4 -2z" fill="#f43f5e" transform="translate(${k==='bench'?-70:-24} 0)"/>`,1200);
-  const box=$('#gpop');if(!box)return;const st=treeStage(),k2=k==='tree'?null:SHOP.find(i=>i.k===k);
+  const box=$('#gpop');if(!box||GFRV)return;const st=treeStage(),k2=k==='tree'?null:SHOP.find(i=>i.k===k);
   if(k==='tree'){const nx=TSK[st];box.innerHTML=`<b>${TSN[st]}</b><span>${nx?'باقي <bdi>'+(nx-LDN())+'</bdi> '+dWord(nx-LDN())+' وتصير «'+TSN[st+1]+'»':'وصلت لأعلى مرحلة'}</span><button class="btn sm" data-act="shop">زيّن حديقتك</button>`;return}
   const [n,d]=GINFO[k]||[k2?k2.n:'',''],lv=k2&&k2.cs?(+((S.own||{})['deco.'+k])||0):0;
   box.innerHTML=`<b>${n}${lv?` · المستوى <bdi>${lv}</bdi> من ٥`:''}</b>${d?`<span>${d}</span>`:''}<div>${k2&&k2.cs&&lv<5?`<button class="btn sm primary" data-act="gup" data-k="${k}">طوّر 💎 <bdi>${k2.cs[lv]}</bdi></button>`:''}<button class="btn sm" data-act="ghide" data-k="${k}">إخفاء</button></div>`}
+/* friend's garden: a compact public copy of the garden */
+let GFRV=false;
+function gPack(){const D=S.deco||{},O=S.own||{};return JSON.stringify({t:S.tree&&isPro()?S.tree:'green',d:Object.keys(D).filter(k=>D[k]&&k!=='sky').join(','),s:D.sky||'',f:S.fruit||'',l:[+O['deco.fount']||0,+O['deco.vis']||0],k:counts().k,st:treeStage()}).slice(0,400)}
+function gWith(g,fn){const sv=[S.deco,S.own,S.fruit];try{const D={};(g.d||'').split(',').filter(Boolean).forEach(k=>D[k]=1);if(g.s)D.sky=g.s;S.deco=D;S.own={'deco.fount':(g.l||[])[0]||1,'deco.vis':(g.l||[])[1]||1};S.fruit=g.f||'';GV={t:g.t||'green',st:+g.st||0,k:+g.k||0};return fn()}finally{GV=null;[S.deco,S.own,S.fruit]=sv}}
+async function frGarden(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)return;let p=f.p||{};try{if(!f.fake)p=await ACC.pubGet(uid)||p}catch(e){}
+  let g=null;try{g=p.gd?JSON.parse(p.gd):null}catch(e){}if(!g&&f.fake)g={t:'green',d:'house,swing,fount,bed,bfly',l:[3,2],st:p.tr||3,k:120};
+  if(!g)return openSheet('🌳 حديقة '+f.name,'<p class="hintp">حديقة صديقك تظهر بعد ما يفتح آخر نسخة من التطبيق.</p>');
+  const wd=(S.wat||{})[uid]===dayKey();GFRV=true;
+  openSheet('🌳 حديقة '+esc(f.name),`${gWith(g,treeScene)}<div class="gpop"><b>${TSN[Math.min(5,+g.st||0)]}</b><span>${wd?'سقيت شجرته اليوم 💧 تعال بكرة':'اسقِ شجرته مرة باليوم ويحصل على عملة'}</span>${wd?'':`<button class="btn sm primary" data-act="gwater" data-u="${uid}">💧 اسقِ</button>`}</div>`)}
+async function gWater(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f||(S.wat||{})[uid]===dayKey())return;
+  try{if(!f.fake){if(!ACC.user)return FX.good(null,{msg:'سجّل الدخول أولًا'});await ACC.giftSend(uid,1,0,1)}S.wat=Object.assign({},S.wat,{[uid]:dayKey()});save(true);
+    gFx([0,1,2,3,4,5,6,7].map(i=>`<circle class="drop" style="--dx:${(i-3.5)*3}px;animation-delay:${i*.05}s" cx="${92+i*2}" cy="60" r="1.2" fill="#38bdf8"/>`).join(''),1000);
+    const b=document.querySelector('[data-act=gwater]');if(b)b.remove();FX.good(null,{msg:'💧 سقيت شجرة '+f.name})}catch(e){FX.good(null,{msg:'تعذّر، حاول لاحقًا'})}}
 function gUp(k){const ix=SHOP.findIndex(i=>i.k===k);if(ix<0)return;const before=(S.gems||0);shopBuy(ix);if((S.gems||0)!==before){closeSheet();treeOpen()}}
 function gHide(k){const D=S.deco=S.deco||{};D[k]=0;save(true);closeSheet();treeOpen()}
 /* celebrate when the tree reaches a new stage */
 function treeGrowCheck(){const st=treeStage();if(S.tst===undefined){S.tst=st;return}if(st>S.tst){S.tst=st;save(true);setTimeout(treeGrow,900)}else if(st<S.tst)S.tst=st}
 function treeGrow(){const st=treeStage();openSheet('🎉 شجرتك كبرت',`<div class="ggrow">${treeScene()}<div class="gconf">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%6)*.15}s;--c:${['#f472b6','#facc15','#22c55e','#60a5fa','#fb923c'][i%5]}"></i>`).join('')}</div></div><h2 style="text-align:center;margin:10px 0 2px">صارت ${TSN[st]}</h2><p class="hintp" style="text-align:center">كل درس تخلصه يكبّرها أكثر</p><button class="btn primary block" data-act="treeopen">شوف حديقتك</button>`);try{FX.good(null,{big:true,msg:'🌳 شجرتك صارت '+TSN[st]})}catch(e){}}
-const isPalm=()=>S.tree==='palm'&&isPro();
+const isPalm=()=>GV?GV.t==='palm':S.tree==='palm'&&isPro();
 function treeGeo(st){const H=[0,0,30,40,48,52][st],W=[0,0,4,6,8,10][st],R=[0,0,15,21,26,29][st],top=97-H,cy=top-2,pm=isPalm();
   return pm?{H,W:W*.6,R,top,cy,pm,L:[st>=4?23:27,top+8],Rh:[st>=4?97:93,top+8]}:{H,W,R,top,cy,pm,L:[60-R*.95,cy+R*.62],Rh:[60+R*.8,cy+R*.6]}}
 const lvOf=k=>(S.deco||{})[k]?Math.max(1,+((S.own||{})['deco.'+k])||1):0;
@@ -1026,7 +1042,7 @@ function decoHang(D,st){if(st<2)return '';const G=treeGeo(st);let o='';const woo
     <path d="M${lx-2.2} ${ly+5.4}h4.4l-1 -1.4h-2.4z" fill="#1e293b"/><rect x="${lx-2.6}" y="${ly+5.4}" width="5.2" height="6.4" rx="1.4" fill="#fde68a"/><rect x="${lx-1.4}" y="${ly+6.4}" width="2.8" height="4.4" rx=".8" fill="#fff7d6"/>
     <path d="M${lx-2.6} ${ly+8.6}h5.2M${lx} ${ly+5.4}v6.4" stroke="#1e293b" stroke-width=".35" opacity=".6"/><rect x="${lx-2.6}" y="${ly+5.4}" width="5.2" height="6.4" rx="1.4" fill="none" stroke="#1e293b" stroke-width=".55"/><path d="M${lx-2} ${ly+11.8}h4l-.8 1.1h-2.4z" fill="#1e293b"/></g>`}
   return o}
-function treeOpen(){const st=treeStage(),k=LDN(),wilt=treeAway()>=3,nx=TSK[st];
+function treeOpen(){GFRV=false;const st=treeStage(),k=LDN(),wilt=treeAway()>=3,nx=TSK[st];
   openSheet('🌳 حديقتك',`${treeScene()}<div id="gpop" class="gpop"><span>اضغط على الشجرة أو أي شيء في حديقتك</span></div><h2 style="text-align:center;margin:10px 0 2px">${TSN[st]}${wilt?' ذابلة 🥀':''}</h2>
   <p class="hintp" style="text-align:center">${wilt?'غبت '+treeAway()+' أيام. تعلّم اليوم لتعود الحياة لشجرتك وتعود العصافير.':nx?'<bdi>'+(nx-k)+'</bdi> '+dWord(nx-k)+' للوصول إلى «'+TSN[st+1]+'»':'شجرتك مثمرة بالكامل 🎉'}</p>
   <p class="hintp" style="text-align:center">🍃 أوراق من <bdi>${counts().k}</bdi> كلمة تعرفها · 🐦 عصافير من سلسلة <bdi>${streak()}</bdi> أيام</p><div class="tstages">${TSN.map((n,i)=>`<div class="${i<=st?'on':''}"><b>${n}</b><small>${i?'<bdi>'+TSK[i-1]+'</bdi> درس':'البداية'}</small></div>`).join('')}</div>
@@ -1099,7 +1115,7 @@ async function frOpen(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)re
    <div class="frcmp hd"><span></span><b>${esc(f.name)}</b><b>أنت</b></div>
    ${row('⭐','النقاط',p.xp||0,me.xp)}${row('🔥','السلسلة',p.st||0,me.st)}${row('📚','الدروس',p.ls||0,me.ls)}${row('🧠','كلمات يعرفها',p.wd||0,me.wd)}
    <button class="btn primary block" data-act="chpick" data-u="${uid}" style="margin-top:12px">⚔️ تحدَّه</button>
-   <button class="btn block" data-act="gift" data-u="${uid}" style="margin-top:8px">🎁 أرسل له هدية</button><button class="btn block" data-act="frdel" data-u="${uid}" style="margin-top:8px">إزالة من الأصدقاء</button>`}
+   <button class="btn block" data-act="fgarden" data-u="${uid}" style="margin-top:8px">🌳 زُر حديقته</button><button class="btn block" data-act="gift" data-u="${uid}" style="margin-top:8px">🎁 أرسل له هدية</button><button class="btn block" data-act="frdel" data-u="${uid}" style="margin-top:8px">إزالة من الأصدقاء</button>`}
 const invN=()=>{const v=S.inv||{};return (v.f||[]).length+(v.c||[]).length};
 const invB=()=>{const n=invN();return n?`<span class="invb">${n}</span>`:''};
 function invSet(F,C){const old=S.inv||{f:[],c:[]},oid=new Set(old.f.map(x=>x.id).concat(old.c.map(x=>x.id)));
@@ -1111,7 +1127,7 @@ function invHTML(){const v=S.inv||{};const L=[...(v.c||[]).map(c=>`<div class="i
   return L.length?`<section class="card2 sec invcard"><h3>📩 دعوات بانتظارك <span class="invb">${L.length}</span></h3>${L.join('')}</section>`:''}
 async function chTick(force){if(!ACC.user)return;const lt=+localStorage.getItem('lf.chk')||0;if(!force&&Date.now()-lt<36e5)return;localStorage.setItem('lf.chk',Date.now());
   try{const [I,R]=await Promise.all([ACC.chInbox(),ACC.frInbox()]);const nw=invSet(R,I);if(nw){setTimeout(()=>FX.good(null,{big:true,msg:'📩 لديك '+nw+' دعوة جديدة'}),1500);if(V==='home'||V==='settings')render()}}catch(e){}
-  try{const G=await ACC.giftInbox();for(const g of G){await ACC.giftDel(g.id);const gm=Math.min(30,Math.max(0,g.gm|0)),sh=Math.min(1,Math.max(0,g.sh|0));S.gems=(S.gems||0)+gm;S.shields=(S.shields||0)+sh;S.msgs=(S.msgs||[]).concat({t:Date.now(),msg:'🎁 أهداك '+(g.fromName||'صديق')+(gm?' '+gm+' عملة':'')+(sh?' ودرعًا':''),r:0});setTimeout(()=>FX.good(null,{big:true,msg:'🎁 هدية من '+(g.fromName||'صديق')}),3000)}if(G.length){save(true);if(V==='home')render()}}catch(e){}
+  try{const G=await ACC.giftInbox();for(const g of G){await ACC.giftDel(g.id);const gm=Math.min(30,Math.max(0,g.gm|0)),sh=Math.min(1,Math.max(0,g.sh|0));S.gems=(S.gems||0)+gm;S.shields=(S.shields||0)+sh;S.msgs=(S.msgs||[]).concat({t:Date.now(),msg:g.w?'💧 سقى '+(g.fromName||'صديق')+' شجرتك، وصلتك عملة':'🎁 أهداك '+(g.fromName||'صديق')+(gm?' '+gm+' عملة':'')+(sh?' ودرعًا':''),r:0});setTimeout(()=>FX.good(null,{big:!g.w,msg:g.w?'💧 '+(g.fromName||'صديق')+' سقى شجرتك':'🎁 هدية من '+(g.fromName||'صديق')}),3000)}if(G.length){save(true);if(V==='home')render()}}catch(e){}
   try{const O=await ACC.frOut();for(const r of O){if(r.st==='ok'&&!(S.friends||[]).some(f=>f.uid===r.to)){const n=await ACC.pubName(r.to).catch(()=>null)||'صديق';S.friends=(S.friends||[]).concat({uid:r.to,name:n});setTimeout(()=>FX.good(null,{big:true,msg:'🎉 قبل '+n+' طلب صداقتك'}),4500)}if(r.st!=='pending')ACC.frDel(r.id).catch(()=>{})}save(true)}catch(e){}
   const a=localStorage.getItem('lf.add');if(a){localStorage.removeItem('lf.add');frAdd(a)}}
 try{const c=new URLSearchParams(location.search).get('add');if(c&&/^[\w-]{10,40}$/.test(c)){localStorage.setItem('lf.add',c);localStorage.removeItem('lf.chk');history.replaceState(null,'',location.pathname)}}catch(e){}
@@ -1257,7 +1273,7 @@ function gAct(a,el){const FL={ordopen:'order',huntopen:'hunt',chhome:'fr',chpick
   case 'huntopen':openSheet('🔎 صيد الأخطاء','');huntNew();return 1;
   case 'huntnext':huntNew();return 1;case 'hunttap':huntTap(+el.dataset.i);return 1;
   case 'mboxopen':mboxOpen();return 1;case 'wbopen':paywall('عرض العودة: خصم ٤٠٪');return 1;
-  case 'treeopen':treeOpen();return 1;case 'treepoke':treePoke();return 1;case 'gtap':gTap(el.dataset.k,el);return 1;case 'gup':gUp(el.dataset.k);return 1;case 'ghide':gHide(el.dataset.k);return 1;case 'treeshare':treeShare();return 1;case 'treepick':treePick();return 1;
+  case 'treeopen':treeOpen();return 1;case 'treepoke':treePoke();return 1;case 'fgarden':frGarden(el.dataset.u);return 1;case 'gwater':gWater(el.dataset.u);return 1;case 'gtap':gTap(el.dataset.k,el);return 1;case 'gup':gUp(el.dataset.k);return 1;case 'ghide':gHide(el.dataset.k);return 1;case 'treeshare':treeShare();return 1;case 'treepick':treePick();return 1;
   case 'treeset':if(el.dataset.v!=='green'&&!isPro()){closeSheet();paywall('أنواع الأشجار الإضافية');return 1}S.tree=el.dataset.v;save(true);closeSheet();render();return 1;
   case 'chhome':chHome();return 1;case 'chans':chAns(+el.dataset.k);return 1;case 'chpick':chPick(el.dataset.u);return 1;case 'chinvite':chInvite();return 1;
   case 'chplay':chPlay(el.dataset.id);return 1;case 'chacc':{const id=el.dataset.id;if(!CHL[id]){const c=((S.inv||{}).c||[]).find(x=>x.id===id);if(c)CHL[id]=Object.assign({},c,{mine:0})}ACC.chAccept(id).then(()=>{invDrop(id);CHL[id].st='accepted';chPlay(id)}).catch(()=>FX.good(null,{msg:'تعذّر القبول'}));return 1}
@@ -3502,7 +3518,7 @@ function rHome(m){
   const rp=resumePoint(),ni=rp.li,nl=LESSONS[ni],doneN=LESSONS.filter(l=>S.done[l.id]).length,allDone=doneN===LESSONS.length;
   const t=today(),st=streak(),c=counts();
   m.innerHTML=`
-  <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div><div class="hchips">${isPro()?'<button class="prochip" data-act="proinfo" aria-label="Premium">P</button>':''}${gemChip()}${xpChip()}</div></header>${offerOn()&&!isPro()?`<button class="promo" data-act="paywall">🎁 خصم ٣٠٪ على أول اشتراك<small>ينتهي خلال <b dir="ltr">${offerLeft()}</b> ‹</small></button>`:trialLeft()&&!S.pro?`<button class="promo pt" data-act="paywall">⭐ تجربة Premium<small>باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'} ‹</small></button>`:''}
+  <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div><div class="hchips">${netBadge()}${isPro()?'<button class="prochip" data-act="proinfo" aria-label="Premium">P</button>':''}${gemChip()}${xpChip()}</div></header>${offerOn()&&!isPro()?`<button class="promo" data-act="paywall">🎁 خصم ٣٠٪ على أول اشتراك<small>ينتهي خلال <b dir="ltr">${offerLeft()}</b> ‹</small></button>`:trialLeft()&&!S.pro?`<button class="promo pt" data-act="paywall">⭐ تجربة Premium<small>باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'} ‹</small></button>`:''}
   ${band(doneN/LESSONS.length)}
   ${msgHome()}${mboxHTML()}${wbHTML()}${bcHTML()}${invHTML()}${treeHTML()}
   <section class="hero2">
@@ -4219,6 +4235,7 @@ function adminTk(){S.tkAdmSeen=Date.now();S.tkAdmN=0;save(true);openSheet('📨 
 function rSettings(m){
   rstArmed=false;
   if(SETP==='acc'){const c=counts(),G=(S.groups||[]).length,dn=dueWords().length,qs=S.log.quizzes||[],avg=qs.length?Math.round(qs.reduce((a,q)=>a+q.ok/q.n,0)/qs.length*100):0,done=Object.keys(S.done||{}).length;
+  queueMicrotask(()=>accTabs(m));
   m.innerHTML=`<header class="top"><h1 class="pg">الحساب</h1></header>
   <button class="setbar" data-act="setp" data-v="set"><span>⚙️</span><b>الإعدادات</b><small>الكتابة، النطق، البطاقات، الهدف، المظهر</small><i aria-hidden="true">‹</i></button>
   <section class="set-sec" id="accsec">${ACC.html()}</section>
@@ -4247,8 +4264,25 @@ function rSettings(m){
   <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الجمل في اليوم</div>
    ${numSeg('goal',[10,20,30,40],S.set.goal||10,1,300)}</section>
   <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
-  ${remHTML()}</div>`;
+  ${remHTML()}
+  <section class="set-sec"><h2><i>📴</i>بدون إنترنت</h2><p class="hintp">الدروس والقاموس والمراجعة تشتغل بدون نت. نزّل أصوات جمل الدروس عشان تسمعها بعد بدون نت (حوالي ١٥ ميجا).${S.offAud?' <b>نزّلتها بلهجة '+(S.offAud==='gb'?'بريطانية':'أمريكية')+'.</b>':''}</p><button class="btn block" data-act="offaud">${S.offAud?'حدّث الأصوات':'نزّل أصوات الدروس'}</button><p class="hintp">الأصدقاء والدوري والمشاركة تحتاج اتصال.</p></section></div>`;
 }
+/* account page tabs: sections are grouped by their heading */
+let ACCTAB='me';const ACCT=[['me','حسابي'],['fr','الأصدقاء'],['msg','الرسائل'],['help','المساعدة'],['dev','المطوّر']];
+async function offAud(){if(!navigator.onLine)return FX.good(null,{msg:'تحتاج اتصال للتنزيل'});const ac=S.set.accent==='gb'?'gb':'us',L=[...new Set(LESSONS.flatMap(l=>l.s.map(x=>x[0])))];let n=0,bad=0,stop=false;
+  openSheet('تنزيل الأصوات',`<p class="hintp" id="offp">جارٍ التنزيل… <bdi>0</bdi> من <bdi>${L.length}</bdi></p><div class="pc-bar"><i id="offb" style="width:0"></i></div><button class="btn block" data-act="closeSheet" style="margin-top:12px">إيقاف</button>`);
+  const one=async t=>{if(stop)return;try{const r=await fetch('audio/'+ac+'/'+audH(t)+'.mp3');if(!r.ok)bad++}catch(e){bad++}n++;const p=$('#offp'),b=$('#offb');if(!p){stop=true;return}p.innerHTML=`جارٍ التنزيل… <bdi>${n}</bdi> من <bdi>${L.length}</bdi>`;b.style.width=(n/L.length*100)+'%'};
+  for(let i=0;i<L.length&&!stop;i+=6)await Promise.all(L.slice(i,i+6).map(one));
+  if(stop)return;S.offAud=ac;save(true);const p=$('#offp');if(p)p.textContent=bad>20?'نزل جزء من الأصوات، حاول مرة ثانية.':'تم ✓ الأصوات جاهزة بدون نت.'}
+function netBadge(){return navigator.onLine?'':'<span class="offchip">بدون إنترنت</span>'}
+addEventListener('offline',()=>{FX.good(null,{msg:'📴 أنت بدون إنترنت: الدروس شغالة'});if(V==='home')render()});addEventListener('online',()=>{if(V==='home')render()});
+function accTabs(m){const map=[['fr',/أصدقائي|ادعُ صديقًا/],['msg',/صندوق الرسائل|كود هدية/],['help',/الدعم والتواصل|عن التطبيق/],['dev',/أدوات المطوّر/]];
+  const secs=[...m.querySelectorAll(':scope>section.set-sec')];if(!secs.length)return;const has={me:1};
+  secs.forEach(sc=>{const h=(sc.querySelector('h2')||{}).textContent||'';const t=(map.find(([,r])=>r.test(h))||['me'])[0];sc.dataset.tab=t;has[t]=1});
+  if(!has[ACCTAB])ACCTAB='me';const bar=document.createElement('div');bar.className='acctabs';bar.setAttribute('role','tablist');
+  bar.innerHTML=ACCT.filter(([k])=>has[k]).map(([k,n])=>`<button role="tab" data-act="acctab" data-v="${k}" aria-selected="${ACCTAB===k}">${n}${k==='msg'?msgB():k==='fr'?invB():''}</button>`).join('');
+  const sb=m.querySelector('.setbar');(sb||m.querySelector('header')).after(bar);secs.forEach(sc=>sc.hidden=sc.dataset.tab!==ACCTAB)}
+
 
 let T={target:'',typed:'',pin:null};
 function lvOpen(k){if(k<=0||(S.devAll&&isAdm()))return true;if(S.placed&&LVO.indexOf(S.placed.lv)>=k)return true;return !!(S.certs||{})[LVO[k-1]]}
@@ -5972,7 +6006,7 @@ function act(a,el){
   case 'trplan':PLSEL=el.dataset.v;trialSheet();break;
   case 'trfam':PLFAM=el.dataset.v;trialSheet();break;
   case 'trialgo':FX.bad(null,'الاشتراك عبر Google Play يتوفر قريبًا');break;
-  case 'shop':shopSheet();break;case 'proinfo':proSheet();break;case 'fam':famSheet();break;case 'famjoin':famJoinGo(el.dataset.u);break;case 'faminv':famInv(el.dataset.u,el);break;
+  case 'shop':shopSheet();break;case 'proinfo':proSheet();break;case 'offaud':offAud();break;case 'acctab':ACCTAB=el.dataset.v;render();scrollTo(0,0);break;case 'fam':famSheet();break;case 'famjoin':famJoinGo(el.dataset.u);break;case 'faminv':famInv(el.dataset.u,el);break;
   case 'famlink':{const l=el.dataset.l;(navigator.share?navigator.share({title:'Lafzo',text:'انضم لاشتراكي العائلي في Lafzo',url:l}):navigator.clipboard.writeText(l)).then(()=>FX.good(null,{msg:'جاهز للإرسال'})).catch(()=>{});break}
   case 'famuser':{const u=(($('#famu')||{}).value||'').trim().toLowerCase().replace(/^@/,'');if(!UNRE.test(u)){FX.good(null,{msg:'اكتب اسم مستخدم صحيح'});break}ACC.unameFind(u).then(id=>{if(!id||id===ACC.user.uid)return FX.good(null,{msg:'ما لقينا هذا المستخدم'});famInv(id)}).catch(()=>{});break}case 'shopbuy':shopBuy(+el.dataset.i);break;case 'shopuse':shopUse(+el.dataset.i);break;case 'gift':giftSheet(el.dataset.u);break;case 'giftgo':giftGo(el.dataset.u,+el.dataset.g||0,+el.dataset.s||0);break;
   case 'buyshield':if((S.gems||0)>=SHCOST){S.gems-=SHCOST;S.shields=(S.shields||0)+1;save(true);FX.good(null,{msg:'🛡️ اشتريت درعًا للسلسلة'});gemsSheet()}else FX.bad(null,'عملاتك لا تكفي');break;
@@ -6339,12 +6373,12 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     const ts=await f.collection('tickets').where('uid','==',id).get().catch(()=>null);
     await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('leaderboard/'+lbK()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us')}
   async function pubSet(){try{const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20),k=user.uid+n+dayKey();if(localStorage.getItem('lf.pub')===k)return;
-    await FS().doc('pub/'+user.uid).set({name:n,u:S.uname||'',xp:Math.min(1e7,xpTotal()),st:streak(),ls:LDN(),wd:counts().k,tr:treeStage(),fr:S.frame||'',wk:weekKey(),wx:weekXP(),t:Date.now()});localStorage.setItem('lf.pub',k)}catch(e){}}
+    await FS().doc('pub/'+user.uid).set({name:n,u:S.uname||'',xp:Math.min(1e7,xpTotal()),st:streak(),ls:LDN(),wd:counts().k,tr:treeStage(),fr:S.frame||'',gd:gPack(),wk:weekKey(),wx:weekXP(),t:Date.now()});localStorage.setItem('lf.pub',k)}catch(e){}}
   async function pubGet(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?d.data():null}
   async function frSend(to){await FS().doc('frq/'+user.uid+'_'+to).set({from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,st:'pending',t:Date.now()})}
   async function frInbox(){const q=await FS().collection('frq').where('to','==',user.uid).where('st','==','pending').limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   async function frOut(){const q=await FS().collection('frq').where('from','==',user.uid).limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
-  async function giftSend(to,gm,sh){await FS().collection('gifts').add({from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,gm,sh,t:Date.now()})}
+  async function giftSend(to,gm,sh,w){const o={from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,gm,sh,t:Date.now()};if(w)o.w=1;await FS().collection('gifts').add(o)}
   async function giftInbox(){const q=await FS().collection('gifts').where('to','==',user.uid).limit(20).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   const giftDel=id=>FS().doc('gifts/'+id).delete();
   const frAnswer=(id,st)=>FS().doc('frq/'+id).update({st});const frDel=id=>FS().doc('frq/'+id).delete();
