@@ -760,7 +760,7 @@ button:active:not(:disabled){transform:scale(.965)}
 .mres{width:130px;height:auto;margin:-6px auto 4px;animation:mascIn .6s cubic-bezier(.3,1.4,.5,1) both}
 .msh{width:120px;height:auto;margin:-8px auto 6px}
 .mws{width:140px;height:auto;margin:0 auto 4px}
-.invite{position:relative;overflow:hidden}.minv{position:absolute;inset-inline-end:4px;top:8px;width:72px;height:auto;opacity:.95}.invite .btn{position:relative;z-index:1}.invite>h2,.invite>p{padding-inline-end:80px}
+.invite{position:relative;overflow:hidden}.minv{position:absolute;inset-inline-end:4px;top:8px;width:72px;height:auto;opacity:.95}.invite .btn{position:relative;z-index:1}
 @keyframes mascIn{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
 .wsum h3{text-align:center;margin:4px 0 10px}.wsumbtn{width:100%;margin-top:12px}
 .lgrow{display:flex;justify-content:center;gap:10px;margin-bottom:6px}.lgb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;background:rgba(255,255,255,.14);border:2px solid transparent}
@@ -3412,7 +3412,6 @@ function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<di
 
 /* ===================== free plan, Premium and gems ===================== */
 const FREE={lessons:3,groups:2,gemCost:10};
-const masc=(c='')=>`<img class="masc ${c}" src="img/mascot-s.webp" alt="" width="256" height="273" loading="lazy" decoding="async">`;
 const TRIALD=7,DAYMS=864e5;
 const trialLeft=()=>S.trial?Math.max(0,Math.ceil((S.trial+TRIALD*DAYMS-Date.now())/DAYMS)):0;
 const isPro=()=>!!S.pro||trialLeft()>0||(S.proUntil||0)>Date.now();
@@ -3422,7 +3421,7 @@ const offerLeft=()=>{const ms=Math.max(0,(S.offer||0)-Date.now()),h=Math.floor(m
 /* soft upsell at happy moments: queued, shown on the next home visit, at most once every 3 days */
 function joyQ(why){if(isPro()||Date.now()-(S.upAt||0)<3*DAYMS)return;S.upQ=why;save(true)}
 function joyShow(){if(!S.upQ||isPro()){S.upQ=0;return}const w=S.upQ;S.upQ=0;S.upAt=Date.now();save(true);
-  setTimeout(()=>openSheet('🎉 '+w,`${masc('msh')}<p class="hintp">أنت تتقدّم بسرعة! مع Premium تكمّل بنفس الحماس بلا حدود يومية، والقاموس كاملًا، ودروع لسلسلتك.</p>
+  setTimeout(()=>openSheet('🎉 '+w,`<p class="hintp">أنت تتقدّم بسرعة! مع Premium تكمّل بنفس الحماس بلا حدود يومية، والقاموس كاملًا، ودروع لسلسلتك.</p>
    <div class="stack" style="margin-top:12px">${!S.trial?'<button class="btn primary" data-act="trial">🎁 جرّب Premium مجانًا ٧ أيام</button>':'<button class="btn primary" data-act="paywall">⭐ اعرض الخطط</button>'}<button class="btn" data-act="sheetx">ليس الآن</button></div>`),700)}
 /* streak shields: Premium gets 2 a month, anyone can buy one for gems; used automatically on a missed day */
 const SHCOST=15;
@@ -3448,7 +3447,7 @@ function lday(){const d=dayKey();if(!S.lday||S.lday.d!==d)S.lday={d,ids:[],extra
 function lessonGate(id){if(isPro())return true;const L=lday();if(L.ids.includes(id))return true;
   if(L.ids.length<FREE.lessons+L.extra){L.ids.push(id);save(true);return true}return false}
 function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost,dn=dueWords().length;
-  openSheet('🔥 أنت متحمس اليوم!',`${masc('msh')}<p class="hintp">أنهيت <bdi>${L.ids.length}</bdi> دروس اليوم، رائع! كمّل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 كمّل الآن: جرّب Premium مجانًا ٧ أيام</button>':''}
+  openSheet('🔥 أنت متحمس اليوم!',`<p class="hintp">أنهيت <bdi>${L.ids.length}</bdi> دروس اليوم، رائع! كمّل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 كمّل الآن: جرّب Premium مجانًا ٧ أيام</button>':''}
    <div class="stack" style="margin-top:12px">
     <button class="btn${S.trial?' primary':''}" data-act="gemopen" data-i="${i}" ${ok?'':'disabled'}>💎 افتح هذا الدرس بـ <bdi>${FREE.gemCost}</bdi> جواهر (معك <bdi>${g}</bdi>)</button>
     <button class="btn" data-act="limrev">🔁 راجع كلماتك مجانًا${dn?` (<bdi>${dn}</bdi> مستحقة)`:''}</button>
@@ -3572,7 +3571,7 @@ function rSettings(m){
   <section class="set-sec"><h2><i>🎯</i>مستواك</h2>
    <div class="setrow"><span class="lvbadge" dir="ltr">${S.placed?S.placed.lv:'—'}</span><span class="st"><b>${S.placed?'مستواك الحالي '+S.placed.lv:'لم تحدد مستواك بعد'}</b><small>${S.placed?'آخر اختبار: '+new Date(S.placed.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'اختبار من ٢٠ سؤالًا في القواعد والمفردات'}</small></span></div>
    <button class="btn primary" data-act="place" style="width:100%;margin-top:10px">${S.placed?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى'}</button></section>
-  <section class="set-sec invite">${masc('minv')}<h2><i>🎁</i>ادعُ صديقًا</h2><p class="hintp">كل صديق يسجّل من رابطك تحصلان أنتما الاثنين على <b>٣ أيام Premium</b> مجانًا.${S.refN?` دعوت <bdi>${S.refN}</bdi> حتى الآن 🎉`:''}${(S.proUntil||0)>Date.now()?`<br>⭐ Premium من الدعوات: باقي <bdi>${Math.ceil((S.proUntil-Date.now())/864e5)}</bdi> أيام`:''}</p><button class="btn primary" data-act="invite" style="width:100%;margin-top:8px">${ACC.user?'📤 شارك رابط الدعوة':'سجّل الدخول لتحصل على رابطك'}</button></section>
+  <section class="set-sec invite"><h2><i>🎁</i>ادعُ صديقًا</h2><p class="hintp">كل صديق يسجّل من رابطك تحصلان أنتما الاثنين على <b>٣ أيام Premium</b> مجانًا.${S.refN?` دعوت <bdi>${S.refN}</bdi> حتى الآن 🎉`:''}${(S.proUntil||0)>Date.now()?`<br>⭐ Premium من الدعوات: باقي <bdi>${Math.ceil((S.proUntil-Date.now())/864e5)}</bdi> أيام`:''}</p><button class="btn primary" data-act="invite" style="width:100%;margin-top:8px">${ACC.user?'📤 شارك رابط الدعوة':'سجّل الدخول لتحصل على رابطك'}</button></section>
   <section class="set-sec"><h2><i>🛟</i>الدعم والتواصل</h2><p class="hintp">أرسل شكوى أو بلاغًا أو استفسارًا أو اقتراحًا، وسيصلك الرد هنا داخل التطبيق.</p><button class="btn primary" data-act="sup" style="width:100%;margin-top:8px">💬 تواصل معنا ${S.tkNew?'<span class="tkdot">جديد</span>':''}</button></section>
   ${aboutHTML()}
   <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button>${ACC.user?'<button class="btn danger" data-act="delacc" id="dela" style="width:100%">🗑️ حذف حسابي نهائيًا</button>':''}</section>`;return}
@@ -3825,7 +3824,7 @@ function rResults(m){
   <header class="lhead"><button class="icon" data-act="home" aria-label="إغلاق">${I.x}</button>
    <div class="ltitle"><span>نهاية الدرس ${LBL[les.id]}</span></div><span style="width:44px"></span></header>
   ${band(1)}
-  <section class="res">${masc('mres')}<h2>أحسنت، أنجزت «${les.ar}».</h2>
+  <section class="res"><h2>أحسنت، أنجزت «${les.ar}».</h2>
    <div class="tiles">
     <div class="tile"><b><bdi>${a}%</bdi></b><span>دقة الكتابة</span></div>
     <div class="tile"><b>${les.s.length}</b><span>جمل مكتوبة</span></div>
@@ -5187,7 +5186,7 @@ function wsumData(){const w=weekData(),t0=+weekStart();let best=null,bn=0;
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];const n=(v&&v.sents)||0;if(n>bn){bn=n;best=d}}
   return{w,best,bn,xp:weekXP(),st:streak()}}
 function wsumHTML(){const {w,best,bn,xp,st}=wsumData();
-  return `<div class="wsum">${masc('mws')}<h3>ملخّص أسبوعك 🗓️</h3><div class="tiles">
+  return `<div class="wsum"><h3>ملخّص أسبوعك 🗓️</h3><div class="tiles">
    <div class="tile"><b><bdi>${w.sents}</bdi></b><span>جملة كتبتها</span></div><div class="tile"><b><bdi>${w.lessons}</bdi></b><span>دروس أنهيتها</span></div>
    <div class="tile"><b><bdi>${w.known}</bdi></b><span>كلمة تعلّمتها</span></div><div class="tile"><b><bdi>${w.days}</bdi>/7</b><span>أيام نشاط</span></div></div>
    <p class="hintp" style="text-align:center">${best?`⭐ أفضل يوم: <b>${WL[best.getDay()]}</b> (<bdi>${bn}</bdi> جملة) · `:''}🔥 سلسلتك <bdi>${st}</bdi> · <bdi>${xp}</bdi> نقطة</p>
@@ -5196,7 +5195,7 @@ function wsumOpen(){S.wsumW=weekKey();save(true);openSheet('🗓️ ملخّص �
 function wsumAuto(){const d=new Date().getDay();if(d>=5&&S.wsumW!==weekKey()&&weekData().days>0&&!S.upQ)setTimeout(wsumOpen,900)}
 async function wsumShare(){const {w,best,bn,xp,st}=wsumData(),c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#0d8f4f');g.addColorStop(1,'#0a5c35');x.fillStyle=g;x.fillRect(0,0,1080,1350);
-  try{const im=new Image();im.src='img/mascot.webp';await im.decode();x.drawImage(im,620,60,420,448)}catch(e){}
+  
   x.direction='rtl';x.textAlign='right';x.fillStyle='#fff';x.font='bold 64px system-ui,sans-serif';x.fillText('ملخّص أسبوعي',1000,620);
   x.font='500 36px system-ui,sans-serif';x.globalAlpha=.85;x.fillText('أتعلّم الإنجليزية مع Lafzo',1000,680);x.globalAlpha=1;
   const T=[[w.sents,'جملة كتبتها'],[w.lessons,'دروس أنهيتها'],[w.known,'كلمة تعلّمتها'],[st,'يوم متتالٍ 🔥']];
