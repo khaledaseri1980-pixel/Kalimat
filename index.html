@@ -41,6 +41,7 @@
 .hero2{gap:8px;padding:14px 16px;border-radius:20px}.hero2 .hgreet{font-size:.85rem;opacity:.85}.hero2 .hnext{padding:8px 10px}.hero2 .hgo{min-height:42px;padding:8px}.hero2 .hprog small{font-size:.75rem}.hero2+*{margin-top:12px}
 .hitem{margin:10px 0;padding:12px;border-radius:16px;background:var(--surface);opacity:.6}.hitem.cur{opacity:1;box-shadow:0 2px 10px rgba(0,0,0,.06)}.hitem .note{margin-top:8px}
 .fclist{display:grid;gap:6px}.fcrow{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);font:inherit;color:inherit;text-align:start;cursor:pointer}.fcrow b{flex:1;font-weight:600}.fcrow bdi{opacity:.6}.fcrad{width:18px;height:18px;border-radius:50%;border:2px solid #bbb;flex:none}.fcrow[aria-pressed=true]{border-color:#0f9d58}.fcrow[aria-pressed=true] .fcrad{border:5px solid #0f9d58}.fcnum{display:grid;grid-template-columns:48px 1fr 48px auto;gap:8px}.fcnum input{text-align:center;font:inherit;font-size:1.1rem;border:1.5px solid var(--line);border-radius:12px;min-width:0}.fcnum .btn[aria-pressed=true]{border-color:#0f9d58;color:#0f9d58}
+.lxbox{margin-top:16px}.lxin{width:100%;font-size:1.1rem;padding:12px 14px;border:2px solid var(--line,#dde3df);border-radius:14px;background:var(--card,#fff);color:inherit;font-family:inherit}.lxfb{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:.95rem}.lxfb.ok{background:#e3f5ea;color:#0b6b3a}.lxfb.no{background:#fdeaea;color:#a12626}.lxfb div{margin-top:4px;font-weight:600}.lxans{min-height:54px;border-bottom:2px dashed var(--line,#cfd8d3);display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;margin-top:10px}.lxbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.lxw{border:1.5px solid var(--line,#cfd8d3);background:var(--card,#fff);color:inherit;border-radius:10px;padding:8px 12px;font-size:1rem;font-family:inherit}.lxw.on{background:#e3f5ea;border-color:#0d8f4f}.lxsecs{display:grid;gap:6px;margin:14px 0}.lxsec{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line,#e2e8e4);font-size:.9rem}.lxsec.bad b{color:#c0392b}
 .sbxbar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;background:#1f2937;color:#fff;font-size:.78rem;padding:4px 10px;border-radius:0 0 10px 10px;display:flex;gap:8px;align-items:center;white-space:nowrap}.sbxbar button{background:#0d8f4f;color:#fff;border:0;border-radius:8px;padding:3px 8px;font:inherit}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
@@ -7496,33 +7497,36 @@ Return JSON only: {"parts":[{"text":"exact words from the sentence","role":"subj
 let LX=null;
 const lvLessons=lv=>LESSONS.filter(l=>!l.ai&&l.lv.replace('+','')===lv);
 const lvComplete=lv=>{const ls=lvLessons(lv);return ls.length>0&&ls.every(l=>S.done[l.id])};
-const LXN=20,LXPASS=16;
+const LXN=15,LXPASS=11,LXSEC={d:['🎧','الاستماع والإملاء'],t:['✍️','الترجمة إلى الإنجليزية'],o:['🧩','ترتيب الجملة'],w:['💬','معاني الكلمات']};
+const lxTok=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' -]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
+function lxLev(a,b,eq){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(eq(a[i-1],b[j-1])?0:1));return d[m][n]}
+const lxWeq=(x,y)=>x===y||(x.length>3&&y.length>3&&lxLev([...x],[...y],(p,q)=>p===q)<=1);
+function lxGrade(typed,ans,loose){const a=lxTok(typed),b=lxTok(ans);if(!a.length)return false;const d=lxLev(a,b,lxWeq);return d<=(loose?Math.max(1,Math.ceil(b.length*.25)):(b.length<=6?0:1))}
 function buildLvExam(lv){
-  const les=lvLessons(lv),qs=[],used=new Set();
-  const words=shuffle([...new Set(les.flatMap(l=>l.focus))].filter(w=>DICT[w]&&DICT[w][2]!=='اسم علم'));
-  const distW=w=>shuffle(words.filter(x=>x!==w&&DICT[x][0]!==DICT[w][0])).slice(0,3);
-  // 1) word -> meaning
-  words.slice(0,6).forEach(w=>{const o=distW(w);if(o.length===3){used.add(w);qs.push({kind:'w',prompt:w,ans:DICT[w][0],opts:shuffle([DICT[w][0],...o.map(x=>DICT[x][0])])})}});
-  // 2) meaning -> word
-  words.filter(w=>!used.has(w)).slice(0,4).forEach(w=>{const o=distW(w);if(o.length===3){used.add(w);qs.push({kind:'r',prompt:DICT[w][0],ans:w,opts:shuffle([w,...o])})}});
-  // 3) fill the blank with a lesson word
-  const ss=shuffle(les.flatMap(l=>l.s.map(x=>[x,l])));let fb=0;
-  for(const [x] of ss){if(fb>=5)break;const toks=x[0].split(' ');const ix=toks.findIndex(t=>{const k=lemma(t);return words.includes(k)&&t.replace(/[^A-Za-z']/g,'').toLowerCase()===k});if(ix<0)continue;
-    const k=lemma(toks[ix]);const o=distW(k);if(o.length<3)continue;const blank=toks.map((t,i)=>i===ix?t.replace(/[A-Za-z']+/,'_____'):t).join(' ');
-    qs.push({kind:'b',prompt:blank,sub:x[1],ans:k,opts:shuffle([k,...o])});fb++}
-  // 4) sentence -> translation
-  const left=LXN-qs.length;ss.filter(([x])=>!qs.some(q=>q.sub===x[1])).slice(0,left).forEach(([x])=>{const o=shuffle(ss.filter(([y])=>y[1]!==x[1])).slice(0,3).map(([y])=>y[1]);qs.push({kind:'s',prompt:x[0],ans:x[1],opts:shuffle([x[1],...o])})});
-  return qs.slice(0,LXN);
+  const les=lvLessons(lv),qs=[],ki=LVO.indexOf(lv);
+  const ss=shuffle(les.flatMap(l=>l.s.filter(x=>!/["“”]/.test(x[0])))),used=new Set(),take=(n,f)=>{const r=[];for(const x of ss){if(r.length>=n)break;if(!used.has(x[0])&&f(x)){used.add(x[0]);r.push(x)}}return r};
+  const wc=x=>x[0].split(' ').length;
+  take(4,x=>wc(x)<=9&&!/^\S+.*\s[A-Z]|^[A-Z][a-z]+[ -](?:[A-Z]|al)/.test(x[0].replace(/\bI\b/g,'i'))).forEach(x=>qs.push({kind:'d',ans:x[0],sub:x[1]}));
+  take(4,x=>wc(x)<=8).forEach(x=>qs.push({kind:'t',prompt:x[1],ans:x[0]}));
+  take(4,x=>wc(x)>=4&&wc(x)<=9).forEach(x=>{const t=x[0].split(' ');let o;do{o=shuffle(t.map((w,i)=>i))}while(t.length>1&&o.every((v,i)=>v===i));qs.push({kind:'o',sub:x[1],ans:x[0],toks:t,ord:o,pick:[]})});
+  const okW=w=>DICT[w]&&OX[w]&&LVO.indexOf(OX[w])<=ki&&DICT[w][2]!=='اسم علم';
+  const pool=[...new Set(Object.keys(OX).filter(okW))];
+  const words=shuffle([...new Set(les.flatMap(l=>l.focus))].filter(okW));
+  const src=words.length>=3?words:shuffle(pool);
+  src.slice(0,3).forEach(w=>{const o=shuffle(pool.filter(x=>x!==w&&DICT[x][0]!==DICT[w][0])).slice(0,3);qs.push({kind:'w',prompt:w,ans:DICT[w][0],opts:shuffle([DICT[w][0],...o.map(x=>DICT[x][0])])})});
+  return qs;
 }
+function lxSecs(){const r={};LX.qs.forEach(q=>{const s=r[q.kind]=r[q.kind]||{ok:0,n:0};s.n++;if(q.ok)s.ok++});return r}
+function lxWait(lv){const t=((S.lxFail||{})[lv])||0,w=t+36e5-Date.now();return (S.devAll&&isAdm())?0:Math.max(0,w)}
 function lvExamRow(k,dn,tot){
   const c=(S.certs||{})[k];
   if(c)return `<button class="lrow lvxrow ok" data-act="certview" data-v="${k}"><span class="num">🎓</span><span class="t"><b>الاختبار النهائي</b><span>اجتزته · <bdi>${c.score}/${c.n||10}</bdi> · اعرض شهادتك</span></span><span class="tag done">✓</span></button>`;
   if(dn<tot&&!(S.devAll&&isAdm()))return `<div class="lrow lvxrow lock"><span class="num">🔒</span><span class="t"><b>الاختبار النهائي</b><span>أنهِ كل دروس المستوى أولًا (<bdi>${dn}</bdi>/<bdi>${tot}</bdi>)</span></span><span class="tag">مقفل</span></div>`;
-  return `<button class="lrow lvxrow" data-act="lvx" data-v="${k}"><span class="num">🎓</span><span class="t"><b>الاختبار النهائي</b><span><bdi>${LXN}</bdi> سؤالًا · تنجح بـ <bdi>${LXPASS}</bdi> فأكثر ويُفتح المستوى التالي</span></span><span class="tag">ابدأ</span></button>`;
+  return `<button class="lrow lvxrow" data-act="lvx" data-v="${k}"><span class="num">🎓</span><span class="t"><b>الاختبار النهائي</b><span>${lxWait(k)?'تقدر تعيده بعد <bdi>'+Math.ceil(lxWait(k)/6e4)+'</bdi> دقيقة':'<bdi>'+LXN+'</bdi> سؤالًا: استماع وترجمة وترتيب ومعاني'}</span></span><span class="tag">ابدأ</span></button>`;
 }
 function lvExamCard(){
   const lv=LVO.find(k=>lvComplete(k)&&!(S.certs||{})[k]);if(!lv)return '';
-  return `<section class="card2 sec certcta"><h3>🎓 أنهيت كل دروس المستوى <bdi>${lv}</bdi>!</h3><p class="hintp">خذ الاختبار النهائي (<bdi>${LXN}</bdi> سؤالًا). إذا أجبت عن <bdi>${LXPASS}</bdi> أو أكثر يُفتح المستوى التالي وتحصل على شهادة باسمك.</p>
+  return `<section class="card2 sec certcta"><h3>🎓 أنهيت كل دروس المستوى <bdi>${lv}</bdi>!</h3><p class="hintp">خذ الاختبار النهائي (<bdi>${LXN}</bdi> سؤالًا). إذا أجبت عن <bdi>${LXPASS}</bdi> أو أكثر، ونصف كل قسم على الأقل، يُفتح المستوى التالي وتحصل على شهادة باسمك.</p>
    <button class="btn primary" data-act="lvx" data-v="${lv}" style="margin-top:8px">ابدأ اختبار ${lv}</button></section>`;
 }
 function certsHTML(){
@@ -7532,23 +7536,36 @@ function certsHTML(){
 function rLvx(m){
   const head=`<header class="lhead"><button class="icon" data-act="home" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>الاختبار النهائي للمستوى ${LX.lv}</span></div><span style="width:44px"></span></header>`;
   if(LX.i>=LX.qs.length){
-    const ok=LX.qs.filter(q=>q.ok).length,N=LX.qs.length,pass=ok>=Math.ceil(N*.8);
-    if(pass&&!LX.saved){LX.saved=true;S.certs=S.certs||{};S.certs[LX.lv]={score:ok,n:N,t:Date.now(),name:certName()};gemAdd('exam','x'+LX.lv);joyQ('اجتزت اختبار المستوى '+LX.lv);save()}
+    const ok=LX.qs.filter(q=>q.ok).length,N=LX.qs.length,sec=lxSecs(),secOk=Object.values(sec).every(s=>s.ok*2>=s.n),pass=ok>=Math.ceil(N*.7)&&secOk;
+    if(!LX.saved){LX.saved=true;if(pass){S.certs=S.certs||{};S.certs[LX.lv]={score:ok,n:N,t:Date.now(),name:certName()};gemAdd('exam','x'+LX.lv);joyQ('اجتزت اختبار المستوى '+LX.lv)}else{S.lxFail=S.lxFail||{};S.lxFail[LX.lv]=Date.now()}save()}
+    const rows=Object.keys(LXSEC).filter(k=>sec[k]).map(k=>{const s=sec[k],p=s.ok/s.n,tx=p>=.99?'ممتاز':p>=.74?'جيد':p>=.5?'مقبول':'يحتاج مراجعة';return `<div class="lxsec ${p<.5?'bad':''}"><span>${LXSEC[k][0]} ${LXSEC[k][1]}</span><b><bdi>${s.ok}/${s.n}</bdi> · ${tx}</b></div>`}).join('');
     m.innerHTML=`${head}${band(1)}<section class="res"><h2>${pass?'🎉 نجحت في اختبار '+LX.lv:'لم تنجح هذه المرة'}</h2>
-     <div class="tiles"><div class="tile"><b><bdi>${ok}/${N}</bdi></b><span>إجابات صحيحة</span></div><div class="tile"><b>${pass?'✓':'<bdi>'+Math.ceil(N*.8)+'</bdi>'}</b><span>${pass?'حصلت على الشهادة':'المطلوب للنجاح'}</span></div></div>
-     <div class="stack">${pass?`<button class="btn primary" data-act="certview" data-v="${LX.lv}">🎓 اعرض شهادتك</button>`:`<button class="btn primary" data-act="lvx" data-v="${LX.lv}">أعد الاختبار</button>`}<button class="btn" data-act="home">الرئيسية</button></div></section>`;
+     <div class="tiles"><div class="tile"><b><bdi>${ok}/${N}</bdi></b><span>إجابات صحيحة</span></div><div class="tile"><b>${pass?'✓':'<bdi>'+Math.ceil(N*.7)+'</bdi>'}</b><span>${pass?'حصلت على الشهادة':'المطلوب للنجاح'}</span></div></div>
+     <div class="lxsecs">${rows}</div>
+     ${pass?'':`<p class="hintp">${ok>=Math.ceil(N*.7)?'مجموعك كافٍ، لكن يلزم نصف أسئلة كل قسم على الأقل. ':''}راجع دروس المستوى، وتقدر تعيد الاختبار بعد ساعة بأسئلة مختلفة.</p>`}
+     <div class="stack">${pass?`<button class="btn primary" data-act="certview" data-v="${LX.lv}">🎓 اعرض شهادتك</button>`:''}<button class="btn${pass?'':' primary'}" data-act="home">الرئيسية</button></div></section>`;
     return;
   }
-  const q=LX.qs[LX.i];
-  m.innerHTML=`${head}${band(LX.i/LX.qs.length)}
-   <div class="qhead"><span class="qtag">🎓 السؤال <bdi>${LX.i+1}</bdi> من <bdi>${LX.qs.length}</bdi></span></div>
-   ${q.kind==='w'?`<div class="qword" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">وش معناها؟</p>`:q.kind==='r'?`<div class="qword" style="margin-top:20px;font-family:inherit">${esc(q.prompt)}</div><p class="qask">ما الكلمة الإنجليزية؟</p>`:q.kind==='b'?`<div class="exs" dir="ltr" style="margin-top:20px">${esc(q.prompt)}</div><p class="hintp" style="text-align:center">${esc(q.sub)}</p><p class="qask">اختر الكلمة المناسبة للفراغ</p>`:`<div class="exs" dir="ltr" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">ما الترجمة الصحيحة؟</p>`}
-   <div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="lvxopt" data-i="${i}"><span>${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>`;
+  const q=LX.qs[LX.i],done=q.ok!==undefined;
+  const fb=done?`<div class="lxfb ${q.ok?'ok':'no'}"><b>${q.ok?'✓ صحيح':'✗ الإجابة الصحيحة:'}</b>${q.ok&&q.kind!=='t'?'':`<div dir="ltr">${esc(q.ans)}</div>`}</div><button class="btn primary" data-act="lxnext" style="width:100%;margin-top:10px">${LX.i+1<LX.qs.length?'التالي':'النتيجة'}</button>`:'';
+  let body='';
+  if(q.kind==='d')body=`<p class="qask" style="margin-top:20px">اسمع الجملة واكتبها</p><div style="text-align:center"><button class="btn" data-act="lxplay">🔊 اسمع مرة أخرى</button></div>${done?`<p class="hintp" style="text-align:center">${esc(q.sub)}</p>`:''}`;
+  else if(q.kind==='t')body=`<p class="qask" style="margin-top:20px">اكتبها بالإنجليزية</p><div class="qword" style="font-family:inherit;font-size:1.25rem">${esc(q.prompt)}</div>`;
+  else if(q.kind==='o')body=`<p class="qask" style="margin-top:20px">رتّب الكلمات لتكوّن الجملة</p><p class="hintp" style="text-align:center">${esc(q.sub)}</p><div class="lxans" dir="ltr">${q.pick.map((ix,j)=>`<button class="lxw on" data-act="lxun" data-i="${j}" ${done?'disabled':''}>${esc(q.toks[ix])}</button>`).join('')||'&nbsp;'}</div><div class="lxbank" dir="ltr">${q.ord.map(ix=>q.pick.includes(ix)?'':`<button class="lxw" data-act="lxpk" data-i="${ix}" ${done?'disabled':''}>${esc(q.toks[ix])}</button>`).join('')}</div>`;
+  else body=`<div class="qword" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">وش معناها؟</p><div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt ${done?(o===q.ans?'right':i===q.picked?'wrong':''):''}" data-act="lvxopt" data-i="${i}"><span>${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>`;
+  const inp=(q.kind==='d'||q.kind==='t')?`<input id="lxin" class="lxin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب هنا" value="${esc(q.typed||'')}" ${done?'disabled':''}>`:'';
+  const chk=!done&&q.kind!=='w'?`<button class="btn primary" data-act="lxchk" style="width:100%;margin-top:10px" ${q.kind==='o'&&q.pick.length<q.toks.length?'disabled':''}>تحقّق</button>`:'';
+  m.innerHTML=`${head}${band(LX.i/LX.qs.length)}<div class="qhead"><span class="qtag">${LXSEC[q.kind][0]} ${LXSEC[q.kind][1]} · <bdi>${LX.i+1}</bdi> من <bdi>${LX.qs.length}</bdi></span></div>${body}<div class="lxbox">${inp}${chk}${fb}</div>`;
+  const ip=$('#lxin');if(ip&&!done){ip.focus();ip.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();lxCheck()}})}
+  if(q.kind==='d'&&!done&&!q.played){q.played=1;setTimeout(()=>say(q.ans),250)}
 }
+function lxCheck(){const q=LX.qs[LX.i];if(!q||q.ok!==undefined)return;
+  if(q.kind==='o'){if(q.pick.length<q.toks.length)return;q.ok=q.pick.map(i=>q.toks[i]).join(' ')===q.ans}
+  else{const v=($('#lxin')||{}).value||'';if(!v.trim())return;q.typed=v;q.ok=lxGrade(v,q.ans,q.kind==='t')}
+  FX.sound(q.ok?'ok':'bad');render()}
 function lvxAnswer(i){
-  const q=LX.qs[LX.i];if(!q||q.picked!==undefined)return;q.picked=i;q.ok=q.opts[i]===q.ans;
-  const bs=$$('#opts .opt');bs[i].classList.add(q.ok?'right':'wrong');if(!q.ok)bs[q.opts.indexOf(q.ans)].classList.add('right');FX.sound(q.ok?'ok':'bad');
-  setTimeout(()=>{if(V==='lvx'){LX.i++;render()}},q.ok?450:1100);
+  const q=LX.qs[LX.i];if(!q||q.picked!==undefined)return;q.picked=i;q.ok=q.opts[i]===q.ans;FX.sound(q.ok?'ok':'bad');
+  if(q.ok){const bs=$$('#opts .opt');bs[i].classList.add('right');setTimeout(()=>{if(V==='lvx'&&LX.qs[LX.i]===q){LX.i++;render()}},450)}else render();
 }
 function certName(){return (ACC.user&&ACC.user.displayName)||S.name||''}
 function certCanvas(lv){
@@ -8092,8 +8109,13 @@ function act(a,el){
   case 'pstart':P.intro=false;render();break;
   case 'psay':if(P&&P.cur)say(P.cur.prompt,+(el.dataset.r||.9));break;
   case 'placeopt':placeAnswer(+el.dataset.i);break;
-  case 'lvx':LX={lv:el.dataset.v,qs:buildLvExam(el.dataset.v),i:0};go('lvx');break;
+  case 'lvx':if(lxWait(el.dataset.v)){FX.good(null,{msg:'تقدر تعيد الاختبار بعد '+Math.ceil(lxWait(el.dataset.v)/6e4)+' دقيقة'});break}LX={lv:el.dataset.v,qs:buildLvExam(el.dataset.v),i:0};go('lvx');break;
   case 'lvxopt':lvxAnswer(+el.dataset.i);break;
+  case 'lxchk':lxCheck();break;
+  case 'lxnext':LX.i++;render();break;
+  case 'lxplay':say(LX.qs[LX.i].ans);break;
+  case 'lxpk':{const q=LX.qs[LX.i];if(q.ok===undefined){q.pick.push(+el.dataset.i);render()}break}
+  case 'lxun':{const q=LX.qs[LX.i];if(q.ok===undefined){q.pick.splice(+el.dataset.i,1);render()}break}
   case 'certview':certView(el.dataset.v);break;
   case 'certname':{const v=($('#certnm').value||'').trim().slice(0,40);if(!v)break;S.name=v;const c=S.certs[el.dataset.v];if(c)c.name=v;save(true);closeSheet();setTimeout(()=>certView(el.dataset.v),250);break}
   case 'remind':{const on=el.getAttribute('aria-checked')!=='true';remEnable(on).then(ok=>{if(ok&&V==='settings')render()});break}
