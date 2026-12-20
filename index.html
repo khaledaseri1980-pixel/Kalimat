@@ -1239,8 +1239,8 @@ function chBuild(n,fb){const A=Object.keys(DICT);return chWords(n,fb).map(w=>{co
 function chNeedLogin(){if(ACC.user)return false;openSheet('🤝 الأصدقاء','<p class="hintp">سجّل الدخول من صفحة «الحساب» لتضيف أصدقاءك وتتحداهم.</p><button class="btn primary block" data-act="botpick">🎯 تحدَّ منافسًا بدون حساب</button>');return true}
 async function chHome(){if(chNeedLogin())return;const F=S.friends||[];
   openSheet('👥 أصدقائي',`<button class="btn block" data-act="botpick" style="margin-bottom:10px">🎯 تحدَّ منافسًا · اختر الصعوبة</button><div class="frbox"><div class="lab">أضف صديقًا باسم المستخدم</div>
-  <div style="display:flex;gap:6px"><input id="frin" dir="ltr" placeholder="@username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px"><button class="btn primary" data-act="fradd">إضافة</button></div>
-  <div class="lab">اسم المستخدم الخاص بك</div>${S.uname?`<div class="dashrow"><b dir="ltr">@${esc(S.uname)}</b><span><button class="btn" data-act="frcode">نسخ</button> <button class="btn" data-act="frshare">📤 رابط</button></span></div>`:`<p class="hintp">اختر اسم مستخدم ليضيفك أصدقاؤك (حروف إنجليزية صغيرة وأرقام و _ من ٣ إلى ٢٠)</p><div style="display:flex;gap:6px"><input id="unin" dir="ltr" placeholder="username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px"><button class="btn primary" data-act="unset">حفظ</button></div>`}</div>
+  <div style="display:flex;gap:6px"><input id="frin" dir="auto" placeholder="@username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px"><button class="btn primary" data-act="fradd">إضافة</button></div>
+  <div class="lab">اسم المستخدم الخاص بك</div>${S.uname?`<div class="dashrow"><b dir="ltr">@${esc(S.uname)}</b><span><button class="btn" data-act="frcode">نسخ</button> <button class="btn" data-act="frshare">📤 رابط</button></span></div>`:`<p class="hintp">اختر اسم مستخدم ليضيفك أصدقاؤك (حروف إنجليزية صغيرة وأرقام و _ من ٣ إلى ٢٠)</p><div style="display:flex;gap:6px"><input id="unin" dir="auto" placeholder="username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px"><button class="btn primary" data-act="unset">حفظ</button></div>`}</div>
   <div id="frreq"></div>
   <div id="frrank">${frRankHTML()}</div><div class="lab">أصدقاؤك <bdi>${F.length||''}</bdi></div><div id="frlist">${frListHTML()}</div>
   <div id="chinv"><p class="hintp">جارٍ تحميل التحديات…</p></div>
@@ -1322,10 +1322,12 @@ function chNextOrd(){CH.i++;CH.o=null;chDraw()}
 function chAns(k){const c=CH,q=c.q[c.i];if(!c||c.lk)return;c.lk=1;clearTimeout(c.bt);const b=$(`#sbody [data-act="chans"][data-k="${k}"]`),ok=k===q.a;if(b)b.classList.add(ok?'cok':'cbad');if(ok){c.s++;FX.sound&&FX.sound('ok')}else FX.bad&&FX.bad();setTimeout(()=>chNx(c),ok?500:900)}
 async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);if(c.bot)return botEnd(c);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
   $('#sbody').innerHTML=`<div class="note">نتيجتك: <b><bdi>${c.s}</bdi>${c.t==='bz'?' كلمة في دقيقة':'/<bdi>'+c.q.length+'</bdi>'}</b><br>ستظهر المقارنة عندما ينهي ${esc(c.by)} التحدي.</div><button class="btn primary block" data-act="chhome">رجوع للتحديات</button>`}catch(e){$('#sbody').innerHTML='<p class="hintp">تعذّر الحفظ.</p>'}}
-const UNRE=/^[a-z0-9_]{3,20}$/;
-async function unSet(){const u=($('#unin').value||'').trim().toLowerCase().replace(/^@/,'');if(!UNRE.test(u)){FX.good(null,{msg:'اسم المستخدم من ٣ إلى ٢٠ حرفًا: حروف إنجليزية صغيرة أو أرقام أو _'});return}
+const UNRE=/^[a-z0-9_\u0621-\u064A]{3,20}$/;
+/* one spelling per name: lower case, no diacritics or tatweel, and look-alike Arabic letters folded together */
+const unN=u=>String(u).trim().toLowerCase().replace(/^@/,'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+async function unSet(){const u=unN($('#unin').value||'');if(!UNRE.test(u)){FX.good(null,{msg:'اسم المستخدم من ٣ إلى ٢٠ حرفًا: حروف عربية أو إنجليزية أو أرقام أو _'});return}
   try{const ok=await ACC.unameSet(u);if(!ok){FX.good(null,{msg:'الاسم محجوز، اختر غيره'});return}S.uname=u;save(true);localStorage.removeItem('lf.pub');ACC.pubSet();FX.good(null,{msg:'تم حفظ @'+u});chHome()}catch(e){FX.good(null,{msg:'تعذّر الحفظ'})}}
-async function frAdd(uid){uid=(uid||'').trim();const un=uid.toLowerCase().replace(/^@/,'');
+async function frAdd(uid){uid=(uid||'').trim();const un=unN(uid);
   if(UNRE.test(un)&&!/^[\w-]{25,40}$/.test(uid)){try{uid=await ACC.unameFind(un)}catch(e){uid=null}if(!uid){FX.good(null,{msg:'لا يوجد مستخدم بهذا الاسم'});return}}
   if(!/^[\w-]{10,40}$/.test(uid)||uid===ACC.user.uid){FX.good(null,{msg:'اسم مستخدم غير صحيح'});return}
   if((S.friends||[]).some(f=>f.uid===uid)){FX.good(null,{msg:'موجود في أصدقائك'});return}
@@ -2433,7 +2435,7 @@ async function famSheet(){if(!isFamOwner())return;openSheet('عائلتك','<p c
    <p class="hintp">من ينضم يبقى في الخطة ولا يمكن حذفه.</p>
    ${left>0?`<div class="lab">أضف باسم المستخدم</div>
    <p class="hintp">اطلب منه اسم المستخدم من صفحة حسابه. تصله الدعوة عند تسجيل دخوله.</p>
-   <div class="row" style="display:flex;gap:6px;margin-top:8px"><input id="famu" dir="ltr" placeholder="@username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line)"><button class="btn" data-act="famuser">أرسل</button></div>
+   <div class="row" style="display:flex;gap:6px;margin-top:8px"><input id="famu" dir="auto" placeholder="@username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line)"><button class="btn" data-act="famuser">أرسل</button></div>
    <div class="lab">أو من أصدقائك</div>${fr.length?fr.map(f=>`<div class="prow"><span>${esc(f.name)}</span><button class="btn sm" data-act="faminv" data-u="${f.uid}">ادعُه</button></div>`).join(''):'<p class="hintp">لا يوجد أصدقاء بعد. أضفهم أولًا ثم ادعُهم من هنا.</p><button class="btn block" data-act="chhome" style="width:100%">👥 أصدقائي</button>'}`:'<p class="note">الخطة مكتملة.</p>'}`}
 async function famInv(uid,el){try{await ACC.famInvite(uid);if(el){el.disabled=true;el.textContent='أُرسلت'}FX.good(null,{msg:'📨 أُرسلت الدعوة'})}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
 function payRe(){const b=$('#sbody');if(b)b.innerHTML=payBody()}
@@ -4312,7 +4314,7 @@ function act(a,el){
   case 'trialgo':FX.bad(null,'الاشتراك عبر Google Play يتوفر قريبًا');break;
   case 'shop':shopSheet();break;case 'proinfo':proSheet();break;case 'offaud':offAud();break;case 'acctab':ACCTAB=el.dataset.v;render();scrollTo(0,0);break;case 'fam':famSheet();break;case 'famjoin':famJoinGo(el.dataset.u,el.dataset.k);break;case 'faminv':famInv(el.dataset.u,el);break;
   case 'famlink':{const l=el.dataset.l;(navigator.share?navigator.share({title:'Lafzo',text:'انضم لاشتراكي العائلي في Lafzo',url:l}):navigator.clipboard.writeText(l)).then(()=>FX.good(null,{msg:'جاهز للإرسال'})).catch(()=>{});break}
-  case 'famuser':{const u=(($('#famu')||{}).value||'').trim().toLowerCase().replace(/^@/,'');if(!UNRE.test(u)){FX.good(null,{msg:'اكتب اسم مستخدم صحيح'});break}ACC.unameFind(u).then(id=>{if(!id||id===ACC.user.uid)return FX.good(null,{msg:'لم نجد هذا المستخدم'});famInv(id)}).catch(()=>{});break}case 'shopbuy':shopBuy(+el.dataset.i);break;case 'shopuse':shopUse(+el.dataset.i);break;case 'gift':giftSheet(el.dataset.u);break;case 'giftgo':giftGo(el.dataset.u,+el.dataset.g||0,+el.dataset.s||0);break;
+  case 'famuser':{const u=unN((($('#famu')||{}).value||''));if(!UNRE.test(u)){FX.good(null,{msg:'اكتب اسم مستخدم صحيح'});break}ACC.unameFind(u).then(id=>{if(!id||id===ACC.user.uid)return FX.good(null,{msg:'لم نجد هذا المستخدم'});famInv(id)}).catch(()=>{});break}case 'shopbuy':shopBuy(+el.dataset.i);break;case 'shopuse':shopUse(+el.dataset.i);break;case 'gift':giftSheet(el.dataset.u);break;case 'giftgo':giftGo(el.dataset.u,+el.dataset.g||0,+el.dataset.s||0);break;
   case 'buyshield':if((S.gems||0)>=SHCOST){S.gems-=SHCOST;S.shields=(S.shields||0)+1;save(true);FX.good(null,{msg:'🛡️ اشتريت درعًا للسلسلة'});gemsSheet()}else FX.bad(null,'عملاتك لا تكفي');break;
   case 'plan':PLSEL=el.dataset.v;document.querySelectorAll('.pricebox button').forEach(b=>{const on=b.dataset.v===PLSEL;b.classList.toggle('best',on);b.setAttribute('aria-pressed',on)});{const b=$('#plbtn');if(b)b.textContent=plBtn()}break;
   case 'devfake':{const has=(S.friends||[]).some(f=>f.fake);S.friends=(S.friends||[]).filter(f=>!f.fake);
