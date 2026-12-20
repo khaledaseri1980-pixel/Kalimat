@@ -296,6 +296,7 @@ service cloud.firestore {
     }
 
     match /challenges/{id} {
+      function okInt(d, k, hi) { return !(k in d) || (d[k] is int && d[k] >= 0 && d[k] <= hi); }
       allow read: if isAdmin() || (signedIn() && (resource.data.by == request.auth.uid || resource.data.to == request.auth.uid));
       allow create: if signedIn() && notBanned()
         && request.resource.data.keys().hasOnly(['by','name','to','toName','q','n','s1','s2','st','t'])
@@ -307,12 +308,15 @@ service cloud.firestore {
         && request.resource.data.st == 'pending';
       allow update: if signedIn() && (
         (resource.data.to == request.auth.uid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','s2'])
-          && request.resource.data.s2 is int && request.resource.data.s2 >= -1 && request.resource.data.s2 <= resource.data.n
-          && request.resource.data.st in ['pending','accepted'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','s2','go','p2','q2'])
+          && request.resource.data.s2 is int && request.resource.data.s2 >= -1 && request.resource.data.s2 <= 100
+          && request.resource.data.st in ['pending','accepted']
+          && (!('go' in request.resource.data) || request.resource.data.go is int)
+          && okInt(request.resource.data, 'p2', 100) && okInt(request.resource.data, 'q2', 100))
         || (resource.data.by == request.auth.uid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s1'])
-          && request.resource.data.s1 is int && request.resource.data.s1 >= -1 && request.resource.data.s1 <= resource.data.n));
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s1','p1','q1'])
+          && request.resource.data.s1 is int && request.resource.data.s1 >= -1 && request.resource.data.s1 <= 100
+          && okInt(request.resource.data, 'p1', 100) && okInt(request.resource.data, 'q1', 100)));
       allow delete: if isAdmin() || (signedIn() && (resource.data.by == request.auth.uid || resource.data.to == request.auth.uid));
     }
 

@@ -1273,14 +1273,14 @@ function chPick(uid){CHF=(S.friends||[]).find(f=>f.uid===uid);const L=chSrcW().l
   <div style="text-align:center;font-size:42px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">`:''}
   <button class="btn primary block" data-act="chinvite" style="margin-top:12px">📩 أرسل الدعوة</button>`)}
 function chTabs(){return `<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="chtype" data-v="${k}" data-u="${CHF.uid}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>`}
-async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}if(Object.values(CHL).filter(c=>c.mine&&c.to===CHF.uid&&!(c.s1>=0&&c.s2>=0)&&Date.now()-c.t<14*864e5).length>=5){FX.good(null,{msg:'لديك ٥ تحديات مفتوحة مع '+CHF.name+'، انتظر حتى ينهيها'});return}try{const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length});FX.good(null,{msg:'أُرسلت الدعوة إلى '+CHF.name});chHome()}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
+async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}if(Object.values(CHL).filter(c=>c.mine&&c.to===CHF.uid&&!(c.s1>=0&&c.s2>=0)&&Date.now()-c.t<14*864e5).length>=5){FX.good(null,{msg:'لديك ٥ تحديات مفتوحة مع '+CHF.name+'، انتظر حتى ينهيها'});return}try{const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}const id=await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length});CHL[id]={id,q,n:q.length,mine:1,to:CHF.uid,toName:CHF.name,name:CHF.name,s1:-1,s2:-1,st:'pending',t:Date.now()};chWait(id)}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
 function chPlay(id){const c=CHL[id],t=chType(c.q);clearTimeout(CH&&CH.bt);clearInterval(CH&&CH.tm);CH={id,q:c.q,t,i:0,s:0,bs:0,mine:c.mine,by:c.mine?c.toName:c.name,bot:id==='bot'?BOTK:0};openSheet(CHTN[t][0]+' مع '+CH.by,'');const sh=$('#host .sheet');if(sh)sh.classList.add('chfull');
   if(CH.bot&&t==='bz'){const L=BOTL[CH.bot];CH.bn=Date.now()+60000/((L[2][0]+L[2][1])/2)*(.7+Math.random()*.6)}
   if(t==='bz'){CH.end=Date.now()+60000;clearInterval(CH.tm);CH.tm=setInterval(()=>{const b=$('#chtime');if(!b||!CH){clearInterval(CH&&CH.tm);return}const l=Math.max(0,Math.ceil((CH.end-Date.now())/1000));b.textContent=l;const c=CH;if(c.bot&&Date.now()>=c.bn){const L=BOTL[c.bot];c.bs++;c.bn+=60000/(L[2][0]+Math.random()*(L[2][1]-L[2][0]))*(.6+Math.random()*.8);const e=$('#chbs');if(e)e.textContent=c.bs}if(!l){clearInterval(CH.tm);chEnd()}},250)}
   if(t==='or')CH.o=null;chDraw()}
-function chDraw(){const c=CH;if(!c||c.done)return;if(c.i>=c.q.length)return chEnd();const q=c.q[c.i],B=$('#sbody');if(!B)return;
+function chDraw(){const c=CH;if(!c||c.done)return;if(c.live)chProgQ(c);if(c.i>=c.q.length)return chEnd();const q=c.q[c.i],B=$('#sbody');if(!B)return;
   if(c.bot&&c.t!=='bz'&&c.bq!==c.i)botArm(c);
-  const top=c.bot?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> / <bdi>${c.q.length}</bdi></small>`}<span>المنافس<b id="chbs">${c.bs}</b></span></div>`:c.t==='bz'?`<div class="bhead"><span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span><span class="bscore">✓ <b>${c.s}</b></span></div>`:`<p class="hintp">${c.t==='or'?'جملة':'سؤال'} <bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></p>`;
+  const top=c.live?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> / <bdi>${c.q.length}</bdi></small>`}<span>${esc(c.by)}<b id="chos">${c.os||0}</b><small id="choq">${c.t==='bz'?'':c.od?'أنهى':'سؤال '+((c.oq||0)+1)}</small></span></div>`:c.bot?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> / <bdi>${c.q.length}</bdi></small>`}<span>المنافس<b id="chbs">${c.bs}</b></span></div>`:c.t==='bz'?`<div class="bhead"><span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span><span class="bscore">✓ <b>${c.s}</b></span></div>`:`<p class="hintp">${c.t==='or'?'جملة':'سؤال'} <bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></p>`;
   if(c.t==='mc'){B.innerHTML=`${top}<h2 dir="ltr" style="text-align:center;font-family:var(--en)">${esc(q.w)}</h2>
   <div class="tmodes">${q.c.map((t,k)=>`<button class="tmode" data-act="chans" data-k="${k}"><span class="tm-t"><b>${esc(t)}</b></span></button>`).join('')}</div>`;return}
   if(c.t==='sp'||c.t==='bz'){const w=String(q.w);B.innerHTML=`${top}<div class="bmean">${esc(q.m)}</div><div class="bhint" id="chh" dir="ltr">${w[0]} ${'_ '.repeat(w.length-1).trim()}</div>
@@ -1323,8 +1323,33 @@ function chOrd(k){const o=CH&&CH.o;if(!o)return;const x=o.sh[k],need=o.got.lengt
   if(CH.lk)return;if(o.T[x.i]===o.T[need]){o.got.push(need);if(o.got.length===o.T.length){if(!o.err)CH.s++;if(CH.bot){CH.lk=1;clearTimeout(CH.bt);const c=CH;setTimeout(()=>chNx(c),700)}}}else{o.err++;FX.bad&&FX.bad()}chDraw()}
 function chNextOrd(){CH.i++;CH.o=null;chDraw()}
 function chAns(k){const c=CH,q=c.q[c.i];if(!c||c.lk)return;c.lk=1;clearTimeout(c.bt);const b=$(`#sbody [data-act="chans"][data-k="${k}"]`),ok=k===q.a;if(b)b.classList.add(ok?'cok':'cbad');if(ok){c.s++;FX.sound&&FX.sound('ok')}else FX.bad&&FX.bad();setTimeout(()=>chNx(c),ok?500:900)}
-async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);if(c.bot)return botEnd(c);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
+async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);if(c.bot)return botEnd(c);if(c.live)return chLiveEnd(c);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
   $('#sbody').innerHTML=`<div class="note">نتيجتك: <b><bdi>${c.s}</bdi>${c.t==='bz'?' كلمة في دقيقة':'/<bdi>'+c.q.length+'</bdi>'}</b><br>ستظهر المقارنة عندما ينهي ${esc(c.by)} التحدي.</div><button class="btn primary block" data-act="chhome">رجوع للتحديات</button>`}catch(e){$('#sbody').innerHTML='<p class="hintp">تعذّر الحفظ.</p>'}}
+/* live challenges: the friend gets an invite at once, and both enter together when it is accepted */
+let CHW=null,CHLV=null,CHSEEN={};
+function chUnwatch(){if(CHW){try{CHW()}catch(e){}CHW=null}}
+function chLiveOn(){if(CHLV||!ACC.user||!ACC.chLive)return;CHLV=ACC.chLive(L=>{const now=Date.now();
+  for(const c of L){if(CHSEEN[c.id]||now-(c.t||0)>10*6e4)continue;CHSEEN[c.id]=1;CHL[c.id]=Object.assign(c,{mine:0});
+    if(V==='lesson'||(CH&&!CH.done)){FX.good(null,{big:true,msg:esc(c.name)+' يتحداك الآن، افتح «الأصدقاء» للقبول'});continue}
+    try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}FX.sound&&FX.sound('ok');
+    openSheet('تحدٍّ مباشر',`<div style="text-align:center"><span class="fr-av big">${esc((c.name||'?')[0])}</span><h2>${esc(c.name)} يتحداك الآن</h2><p class="hintp">${CHTN[chType(c.q)][0]}${chType(c.q)==='bz'?'':' · <bdi>'+c.n+'</bdi> '+CHTN[chType(c.q)][1]}. تبدآن معًا بعد القبول.</p></div><button class="btn primary block" data-act="chacc" data-id="${c.id}" style="width:100%">اقبل وابدأ</button><button class="btn block" data-act="chrej" data-id="${c.id}" style="width:100%;margin-top:8px">ليس الآن</button>`)}
+  invSet((S.inv&&S.inv.f||[]).map(r=>({id:r.id,from:r.u,fromName:r.n})),L);if(V==='home')render()})}
+function chWait(id){const c=CHL[id];openSheet('بانتظار '+c.toName,`<div style="text-align:center"><span class="fr-av big">${esc((c.toName||'?')[0])}</span><h2>أُرسل التحدي إلى ${esc(c.toName)}</h2><p class="hintp" id="chwt">بانتظار قبوله… تبدآن معًا فور القبول.</p></div><button class="btn block" data-act="chcancel" data-id="${id}" style="width:100%">إلغاء التحدي</button>`);
+  chUnwatch();CHW=ACC.chWatch(id,d=>{if(!d){chUnwatch();if(!(CH&&CH.id===id)){closeSheet();FX.good(null,{msg:c.toName+' لم يقبل التحدي'})}return}chLiveUpd(d);if(d.st==='accepted'&&d.go&&!(CH&&CH.id===id))chCount(id,d.go)})}
+async function chJoin(id){if(!CHL[id]){const c=((S.inv||{}).c||[]).find(x=>x.id===id);if(c)CHL[id]=Object.assign({},c,{mine:0})}if(!CHL[id])return;
+  try{await ACC.chAccept(id)}catch(e){FX.good(null,{msg:'انتهى هذا التحدي أو أُلغي'});invDrop(id);return}invDrop(id);CHL[id].st='accepted';
+  chUnwatch();CHW=ACC.chWatch(id,d=>{if(!d){chUnwatch();if(!(CH&&CH.done)){closeSheet();FX.good(null,{msg:'أُلغي التحدي'})}return}chLiveUpd(d);if(d.go&&!(CH&&CH.id===id))chCount(id,d.go)})}
+function chCount(id,go){const c=CHL[id];if(CH&&CH.id===id)return;CH={id,pre:1};const by=c.mine?c.toName:c.name;
+  openSheet('تحدٍّ مع '+by,`<div style="text-align:center"><p class="hintp">قبل ${c.mine?esc(by)+' التحدي':'التحدي'}. استعد!</p><div style="font-size:72px;font-weight:800" id="chcd">3</div></div>`);
+  const t=setInterval(()=>{const l=Math.ceil((Math.min(go,Date.now()+4000)-Date.now())/1000),e=$('#chcd');if(l<=0||!e){clearInterval(t);if(e){chPlay(id);CH.live=1;CH.os=0;CH.oq=0;chDraw()}return}e.textContent=l},200)}
+function chLiveUpd(d){const c=CHL[d.id];if(c)Object.assign(c,d);if(!CH||CH.id!==d.id||!CH.live)return;const mine=CH.mine,os=mine?d.p2:d.p1,oq=mine?d.q2:d.q1,of=mine?d.s2:d.s1;
+  CH.os=Math.max(0,of>=0?of:(os||0));CH.oq=oq||0;CH.od=of>=0;const a=$('#chos'),b=$('#choq');if(a)a.textContent=CH.os;if(b&&CH.t!=='bz')b.textContent=CH.od?'أنهى':'سؤال '+(CH.oq+1);
+  if(CH.done&&CH.od)chLiveRes(CH,mine?d.s1:d.s2)}
+function chProgQ(c){if(c.ps===c.s&&c.pi===c.i)return;c.ps=c.s;c.pi=c.i;clearTimeout(c.pt);c.pt=setTimeout(()=>{if(!c.done)ACC.chProg(c.id,c.mine,c.s,Math.min(c.i,c.q.length)).catch(()=>{})},700)}
+async function chLiveEnd(c){clearTimeout(c.pt);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s)}catch(e){}
+  if(c.od)return chLiveRes(c,c.s);$('#sbody').innerHTML=`<div class="chvs"><span>أنت<b>${c.s}</b></span><small>انتهيت</small><span>${esc(c.by)}<b id="chos">${c.os||0}</b><small id="choq">يلعب الآن…</small></span></div><p class="hintp" style="text-align:center">بانتظار أن ينهي ${esc(c.by)}…</p><button class="btn block" data-act="chhome" style="width:100%">رجوع للأصدقاء</button>`}
+function chLiveRes(c,me){if(c.shown)return;c.shown=1;chUnwatch();me=c.s;const o=c.os,win=me>o,tie=me===o;
+  $('#sbody').innerHTML=`<section class="res" style="text-align:center"><h2>${win?'فزت':tie?'تعادل':'خسرت'}</h2><div class="bhead" style="justify-content:space-around"><span>أنت<br><b style="font-size:28px"><bdi>${me}</bdi></b></span><span>${esc(c.by)}<br><b style="font-size:28px"><bdi>${o}</bdi></b></span></div><div class="stack"><button class="btn primary" data-act="chpick" data-u="${c.mine?CHL[c.id].to:CHL[c.id].by}">تحدٍّ جديد</button><button class="btn" data-act="chhome">رجوع للأصدقاء</button></div></section>`}
 const UNRE=/^[a-z0-9_\u0621-\u063F\u0641-\u064A]{3,20}$/;
 /* a name shows as typed (unD), but its key folds look-alike Arabic letters (unN), so أحمد and احمد are one name */
 const unD=u=>String(u).trim().toLowerCase().replace(/^@/,'').replace(/[\u064B-\u065F\u0670\u0640]/g,''),unN=u=>unD(u).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
@@ -1514,8 +1539,8 @@ function gAct(a,el){const FL={ordopen:'order',huntopen:'hunt',chhome:'fr',chpick
   case 'treeopen':treeOpen();return 1;case 'treepoke':treePoke();return 1;case 'fgarden':frGarden(el.dataset.u);return 1;case 'gwater':gWater(el.dataset.u);return 1;case 'gtap':gTap(el.dataset.k,el);return 1;case 'gitem':gItem(el.dataset.k);return 1;case 'gbuy':gBuy(el.dataset.k);return 1;case 'gshow':gShow(el.dataset.k);return 1;case 'gup':gUp(el.dataset.k);return 1;case 'ghide':gHide(el.dataset.k);return 1;case 'treeshare':treeShare();return 1;case 'treepick':treePick();return 1;
   case 'treeset':if(el.dataset.v!=='green'&&!isPro()){closeSheet();paywall('أنواع الأشجار الإضافية');return 1}S.tree=el.dataset.v;save(true);closeSheet();render();return 1;
   case 'chhome':chHome();return 1;case 'chans':chAns(+el.dataset.k);return 1;case 'chpick':chPick(el.dataset.u);return 1;case 'chinvite':chInvite();return 1;case 'botpick':botPick();return 1;case 'bottype':CHT=el.dataset.v;botPick();return 1;case 'botlv':if(el.dataset.v==='x'&&!isPro()){paywall('مستوى «بطل» للمشتركين. جرّب «صعب» أو اشترك لتحدي البطل.');return 1}BOTK=el.dataset.v;botPick();return 1;case 'botgo':botGo();return 1;case 'chtype':CHT=el.dataset.v;chPick(el.dataset.u);return 1;case 'chsp':chSp();return 1;case 'chskip':chSkip();return 1;case 'chord':chOrd(+el.dataset.k);return 1;case 'chnext':chNx(CH);return 1;
-  case 'chplay':chPlay(el.dataset.id);return 1;case 'chacc':{const id=el.dataset.id;if(!CHL[id]){const c=((S.inv||{}).c||[]).find(x=>x.id===id);if(c)CHL[id]=Object.assign({},c,{mine:0})}ACC.chAccept(id).then(()=>{invDrop(id);CHL[id].st='accepted';chPlay(id)}).catch(()=>FX.good(null,{msg:'تعذّر القبول'}));return 1}
-  case 'chrej':invDrop(el.dataset.id);ACC.chDel(el.dataset.id).then(()=>V==='home'?render():chHome()).catch(()=>{});return 1;case 'fradd':frAdd($('#frin').value);return 1;
+  case 'chplay':chPlay(el.dataset.id);return 1;case 'chacc':{const id=el.dataset.id;if(!CHL[id]){const c=((S.inv||{}).c||[]).find(x=>x.id===id);if(c)CHL[id]=Object.assign({},c,{mine:0})}chJoin(id);return 1}
+  case 'chcancel':chUnwatch();ACC.chDel(el.dataset.id).catch(()=>{});closeSheet();FX.good(null,{msg:'أُلغي التحدي'});return 1;case 'chrej':invDrop(el.dataset.id);ACC.chDel(el.dataset.id).then(()=>V==='home'?render():chHome()).catch(()=>{});return 1;case 'fradd':frAdd($('#frin').value);return 1;
   case 'fropen':frOpen(el.dataset.u);return 1;case 'fracc':frAccept(el);return 1;case 'frrej':invDrop(el.dataset.id);ACC.frAnswer(el.dataset.id,'no').then(()=>V==='home'?render():chHome()).catch(()=>{});return 1;
   case 'frdel':S.friends=(S.friends||[]).filter(f=>f.uid!==el.dataset.u);save(true);chHome();return 1;
   case 'frcode':navigator.clipboard.writeText('@'+S.uname).then(()=>FX.good(null,{msg:'نُسخ اسم المستخدم'}));return 1;case 'unset':unSet();return 1;
@@ -4654,7 +4679,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
       const ref=fb.firestore().doc('users/'+u.uid);
       doc={get:async()=>{const x=await ref.get();return{exists:x.exists,data:()=>x.data(),metadata:x.metadata}},set:o=>ref.set(o)};
       bootHad=hasData(S);await pull();redraw();if(!S.uname&&!SBX)setTimeout(()=>{if(ACC.user&&!S.uname)unReq()},900);
-      refTick(u);ACC.pubSet();setTimeout(chTick,800);setTimeout(famTick,2400);setTimeout(grTick,1600);if(S.dev)tkAdmTick();
+      refTick(u);ACC.pubSet();setTimeout(chTick,800);setTimeout(chLiveOn,1200);setTimeout(famTick,2400);setTimeout(grTick,1600);if(S.dev)tkAdmTick();
       try{const lt=+localStorage.getItem('lf.tkc')||0;if(S.tkAny&&Date.now()-lt>432e5){localStorage.setItem('lf.tkc',Date.now());tkMine().then(L=>{const r=L.reduce((a,t)=>Math.max(a,t.rts||0),0);if(r>(S.tkSeen||0)){S.tkNew=1;save(true);if(V==='settings')render();FX.good(null,{msg:'💬 وصلك رد على رسالتك في صفحة الحساب'})}}).catch(()=>{})}}catch(e){}
       if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e4)pull()});addEventListener('online',()=>{if(state==='err')push()})}
     });
@@ -4771,13 +4796,17 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   const famInvDel=id=>FS().doc('famInv/'+id).delete();
   async function unameFind(u){const d=await FS().doc('unames/'+u).get();return d.exists?d.data().uid:null}
   async function pubName(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?d.data().name:null}
-  async function chCreate(o){await FS().collection('challenges').add(Object.assign({by:user.uid,name:(user.displayName||'صديقك').split(' ')[0].slice(0,20),s1:-1,s2:-1,st:'pending',t:Date.now()},o))}
+  async function chCreate(o){return (await FS().collection('challenges').add(Object.assign({by:user.uid,name:(user.displayName||'صديقك').split(' ')[0].slice(0,20),s1:-1,s2:-1,st:'pending',t:Date.now()},o))).id}
   const chQ=async(f)=>{const q=await FS().collection('challenges').where(f,'==',user.uid).limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['n','s1','s2','t'])))};
   const chInbox=()=>chQ('to'),chMine=()=>chQ('by');
-  const chAccept=id=>FS().doc('challenges/'+id).update({st:'accepted'});
+  const chAccept=id=>FS().doc('challenges/'+id).update({st:'accepted',go:Date.now()+4000});
+  const chNum=d=>Object.assign({id:d.id},numz(d.data(),['n','s1','s2','t','go','p1','q1','p2','q2']));
+  const chWatch=(id,cb)=>FS().doc('challenges/'+id).onSnapshot(d=>cb(d.exists?chNum(d):null),()=>{});
+  const chLive=cb=>FS().collection('challenges').where('to','==',user.uid).where('st','==','pending').limit(10).onSnapshot(q=>cb(q.docs.map(chNum)),()=>{});
+  const chProg=(id,mine,s,i)=>FS().doc('challenges/'+id).update(mine?{p1:s,q1:i}:{p2:s,q2:i});
   const chScore=(id,mine,s)=>FS().doc('challenges/'+id).update(mine?{s1:s}:{s2:s});
   const chDel=id=>FS().doc('challenges/'+id).delete();
-  return{get fs(){return fb&&fb.firestore()},lbK:()=>lbGK(),pubGet,frSend,frInbox,frOut,frAnswer,frDel,famGet,famOpen,famJoin,famKeyNew,famInvite,famInbox,famInvDel,giftSend,giftInbox,giftDel,unameSet,unameFind,pubSet,pubName,chCreate,chInbox,chMine,chAccept,chScore,chDel,tkNewCount,lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,pushSync,pushOff,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
+  return{get fs(){return fb&&fb.firestore()},lbK:()=>lbGK(),pubGet,frSend,frInbox,frOut,frAnswer,frDel,famGet,famOpen,famJoin,famKeyNew,famInvite,famInbox,famInvDel,giftSend,giftInbox,giftDel,unameSet,unameFind,pubSet,pubName,chCreate,chInbox,chMine,chAccept,chScore,chDel,chWatch,chLive,chProg,tkNewCount,lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,pushSync,pushOff,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
 /* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */
