@@ -272,8 +272,11 @@ service cloud.firestore {
     match /unames/{name} {
       allow get: if signedIn();
       allow create: if signedIn()
-        && name.matches('^[a-z0-9_ء-ي]{3,20}$')
-        && request.resource.data.keys().hasOnly(['uid'])
+        && name.matches('^[a-z0-9_ء-ؿف-ي]{3,20}$')
+        && request.resource.data.keys().hasOnly(['uid','d'])
+        && request.resource.data.d is string
+        && request.resource.data.d.matches('^[a-z0-9_ء-ؿف-ي]{3,20}$')
+        && name == request.resource.data.d.replace('[أإآ]', 'ا').replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
         && request.resource.data.uid == request.auth.uid;
       allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
     }
