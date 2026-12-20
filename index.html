@@ -1274,7 +1274,7 @@ function chPick(uid){CHF=(S.friends||[]).find(f=>f.uid===uid);const L=chSrcW().l
   <div style="text-align:center;font-size:42px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">`:''}
   <button class="btn primary block" data-act="chinvite" style="margin-top:12px">📩 أرسل الدعوة</button>`)}
 function chTabs(){return `<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="chtype" data-v="${k}" data-u="${CHF.uid}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>`}
-async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}if(Object.values(CHL).filter(c=>c.mine&&c.to===CHF.uid&&!(c.s1>=0&&c.s2>=0)&&Date.now()-c.t<14*864e5).length>=5){FX.good(null,{msg:'لديك ٥ تحديات مفتوحة مع '+CHF.name+'، انتظر حتى ينهيها'});return}try{const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}const id=await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length});CHL[id]={id,q,n:q.length,mine:1,to:CHF.uid,toName:CHF.name,name:CHF.name,s1:-1,s2:-1,st:'pending',t:Date.now()};chWait(id)}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
+async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}if(Object.values(CHL).filter(c=>c.mine&&c.to===CHF.uid&&!(c.s1>=0&&c.s2>=0)&&Date.now()-c.t<14*864e5).length>=5){FX.good(null,{msg:'لديك ٥ تحديات مفتوحة مع '+CHF.name+'، انتظر حتى ينهيها'});return}try{const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}const id=await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length}).catch(e=>{throw new Error('wait')});CHL[id]={id,q,n:q.length,mine:1,to:CHF.uid,toName:CHF.name,name:CHF.name,s1:-1,s2:-1,st:'pending',t:Date.now()};chWait(id)}catch(e){FX.good(null,{msg:e.message==='wait'?'انتظر دقيقة قبل إرسال تحدٍّ آخر لهذا الصديق':'تعذّر الإرسال'})}}
 function chPlay(id){const c=CHL[id],t=chType(c.q);clearTimeout(CH&&CH.bt);clearInterval(CH&&CH.tm);CH={id,q:c.q,t,i:0,s:0,bs:0,mine:c.mine,by:c.mine?c.toName:c.name,bot:id==='bot'?BOTK:0};openSheet(CHTN[t][0]+' مع '+CH.by,'');const sh=$('#host .sheet');if(sh)sh.classList.add('chfull');
   if(CH.bot&&t==='bz'){const L=BOTL[CH.bot];CH.bn=Date.now()+60000/((L[2][0]+L[2][1])/2)*(.7+Math.random()*.6)}
   if(t==='bz'){CH.end=Date.now()+60000;clearInterval(CH.tm);CH.tm=setInterval(()=>{const b=$('#chtime');if(!b||!CH){clearInterval(CH&&CH.tm);return}const l=Math.max(0,Math.ceil((CH.end-Date.now())/1000));b.textContent=l;const c=CH;if(c.bot&&Date.now()>=c.bn){const L=BOTL[c.bot];c.bs++;c.bn+=60000/(L[2][0]+Math.random()*(L[2][1]-L[2][0]))*(.6+Math.random()*.8);const e=$('#chbs');if(e)e.textContent=c.bs}if(!l){clearInterval(CH.tm);chEnd()}},250)}
@@ -1408,7 +1408,7 @@ function invHTML(){const v=S.inv||{};const L=[...(v.c||[]).map(c=>`<div class="i
 async function chTick(force){if(!ACC.user)return;const lt=+localStorage.getItem('lf.chk')||0;if(!force&&Date.now()-lt<36e5)return;localStorage.setItem('lf.chk',Date.now());
   try{const [I,R]=await Promise.all([ACC.chInbox(),ACC.frInbox()]);const nw=invSet(R,I);if(nw){setTimeout(()=>FX.good(null,{big:true,msg:'📩 لديك '+nw+' دعوة جديدة'}),1500);if(V==='home'||V==='settings')render()}}catch(e){}
   try{const G=await ACC.giftInbox();for(const g of G){await ACC.giftDel(g.id);const gm=Math.min(30,Math.max(0,g.gm|0)),sh=Math.min(1,Math.max(0,g.sh|0));S.gems=(S.gems||0)+gm;S.shields=(S.shields||0)+sh;S.msgs=(S.msgs||[]).concat({t:Date.now(),msg:g.w?'💧 سقى '+(g.fromName||'صديق')+' شجرتك، وصلتك عملة':'🎁 أهداك '+(g.fromName||'صديق')+(gm?' '+gm+' عملة':'')+(sh?' ودرعًا':''),r:0});setTimeout(()=>FX.good(null,{big:!g.w,msg:g.w?'💧 '+(g.fromName||'صديق')+' سقى شجرتك':'🎁 هدية من '+(g.fromName||'صديق')}),3000)}if(G.length){save(true);if(V==='home')render()}}catch(e){}
-  try{const O=await ACC.frOut();for(const r of O){if(r.st==='ok'&&!(S.friends||[]).some(f=>f.uid===r.to)){const n=await ACC.pubName(r.to).catch(()=>null)||'صديق';S.friends=(S.friends||[]).concat({uid:r.to,name:n});setTimeout(()=>FX.good(null,{big:true,msg:'🎉 قبل '+n+' طلب صداقتك'}),4500)}if(r.st!=='pending')ACC.frDel(r.id).catch(()=>{})}save(true)}catch(e){}
+  try{const O=await ACC.frOut();for(const r of O){if(r.st==='ok'&&!(S.friends||[]).some(f=>f.uid===r.to)){const n=await ACC.pubName(r.to).catch(()=>null)||'صديق';S.friends=(S.friends||[]).concat({uid:r.to,name:n});setTimeout(()=>FX.good(null,{big:true,msg:'🎉 قبل '+n+' طلب صداقتك'}),4500)}if(r.st==='ok')ACC.frDel(r.id).catch(()=>{})}save(true)}catch(e){}
   const a=localStorage.getItem('lf.add');if(a){localStorage.removeItem('lf.add');frAdd(a)}}
 try{const c=new URLSearchParams(location.search).get('add');if(c&&/^[\w-]{10,40}$/.test(c)){localStorage.setItem('lf.add',c);localStorage.removeItem('lf.chk');history.replaceState(null,'',location.pathname)}}catch(e){}
 let CFG=(()=>{try{return JSON.parse(localStorage.getItem('lf.cfg')||'{}').d||{}}catch(e){return{}}})();
@@ -4371,7 +4371,7 @@ function act(a,el){
   case 'lbrep':{const id=el.dataset.v,n=el.dataset.n;
     openSheet('⚑ إبلاغ عن اسم',`<p class="hintp">هل اسم «<b>${esc(n)}</b>» مسيء أو غير لائق؟ سيراجعه فريق Lafzo ويحذفه إن خالف الشروط.</p><div class="stack" style="margin-top:12px"><button class="btn primary" data-act="lbrepok" data-v="${esc(id)}" data-n="${esc(n)}">إرسال البلاغ</button><button class="btn" data-act="sheetx">إلغاء</button></div>`);break}
   case 'lbrepok':{const id=el.dataset.v,n=el.dataset.n;el.disabled=true;
-    ACC.tkSend('report','إبلاغ عن اسم في الدوري الأسبوعي: «'+n+'» (المعرّف: '+id+')').then(()=>{closeSheet();FX.good(null,{msg:'شكرًا، وصلنا بلاغك وسنراجعه'})}).catch(()=>{el.disabled=false;FX.bad(null,'تعذّر الإرسال')});break}
+    ACC.tkSend('report','إبلاغ عن اسم في الدوري الأسبوعي: «'+n+'» (المعرّف: '+id+')').then(()=>{closeSheet();FX.good(null,{msg:'شكرًا، وصلنا بلاغك وسنراجعه'})}).catch(e=>{el.disabled=false;FX.bad(null,e.message==='lim'?'وصلت حد الرسائل اليوم (٥ رسائل). حاول غدًا':'تعذّر الإرسال')});break}
   case 'sheetx':closeSheet();break;
   case 'plfam':PLFAM=el.dataset.v;payRe();break;
   case 'trial':trialSheet();break;
@@ -4481,7 +4481,7 @@ function act(a,el){
   case 'sup':supOpen();break;
   case 'tktype':TKSEL=el.dataset.v;document.querySelectorAll('.tkseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===TKSEL));break;
   case 'tksend':{const x=$('#tktx'),t=(x&&x.value||'').trim();if(t.length<5){FX.bad(null,'اكتب رسالة أوضح');break}el.disabled=true;
-    ACC.tkSend(TKSEL,t).then(()=>{S.tkAny=1;save(true);FX.good(null,{msg:'وصلتنا رسالتك، سنرد عليك هنا'});SUPL=[{type:TKSEL,text:t,ts:Date.now(),reply:''}].concat(SUPL);const b=$('#sbody');if(b)b.innerHTML=supHTML(SUPL)}).catch(()=>{el.disabled=false;FX.bad(null,'تعذّر الإرسال، تأكد من الإنترنت')});break}
+    ACC.tkSend(TKSEL,t).then(()=>{S.tkAny=1;save(true);FX.good(null,{msg:'وصلتنا رسالتك، سنرد عليك هنا'});SUPL=[{type:TKSEL,text:t,ts:Date.now(),reply:''}].concat(SUPL);const b=$('#sbody');if(b)b.innerHTML=supHTML(SUPL)}).catch(e=>{el.disabled=false;FX.bad(null,e.message==='lim'?'وصلت حد الرسائل اليوم (٥ رسائل). حاول غدًا':'تعذّر الإرسال، تأكد من الإنترنت')});break}
   case 'tkrep':{const id=el.dataset.v,x=$('#rp_'+id),t=(x&&x.value||'').trim();if(!t)break;el.disabled=true;ACC.tkReply(id,t).then(()=>{FX.good(null,{msg:'تم إرسال الرد'});el.textContent='✓ أُرسل'}).catch(e=>{el.disabled=false;FX.bad(null,'تعذّر: '+((e&&e.code)||''))});break}
   case 'devtk':adminTk();break;
   case 'delacc':if(el.dataset.armed!=='1'){el.dataset.armed='1';el.textContent='⚠️ اضغط مرة أخرى: سيُحذف حسابك وكل بياناتك نهائيًا';break}
@@ -4789,7 +4789,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);d.push([k,{users:A['d_'+k]||0}])}
     return{all:A,d}}
   const FS=()=>fb.firestore();
-  async function tkSend(type,text){if(!fb||!user)throw new Error('out');await FS().collection('tickets').add({uid:user.uid,name:user.displayName||'',email:user.email||'',type,text,ts:Date.now(),reply:'',rts:0})}
+  async function tkSend(type,text){if(!fb||!user)throw new Error('out');const d=Math.floor(Date.now()/864e5),k=S.tkD&&S.tkD.d===d?S.tkD.n:0;if(k>=5)throw new Error('lim');S.tkD={d,n:k+1};save(true);await FS().doc('tickets/'+user.uid+'_'+d+'_'+k).set({uid:user.uid,name:user.displayName||'',email:user.email||'',type,text,ts:Date.now(),reply:'',rts:0})}
   async function tkMine(){const q=await FS().collection('tickets').where('uid','==',user.uid).get();return q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((x,y)=>y.ts-x.ts)}
   async function tkNewCount(since){const q=await FS().collection('tickets').where('ts','>',since||0).limit(50).get();return q.size}
   async function tkAll(){const q=await FS().collection('tickets').orderBy('ts','desc').limit(100).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
@@ -4822,7 +4822,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   const famInvDel=id=>FS().doc('famInv/'+id).delete();
   async function unameFind(u){const d=await FS().doc('unames/'+u).get();return d.exists?d.data().uid:null}
   async function pubName(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?d.data().name:null}
-  async function chCreate(o){return (await FS().collection('challenges').add(Object.assign({by:user.uid,name:(user.displayName||'صديقك').split(' ')[0].slice(0,20),s1:-1,s2:-1,st:'pending',t:Date.now()},o))).id}
+  async function chCreate(o){const id=user.uid+'_'+o.to+'_'+Math.floor(Date.now()/6e4);await FS().doc('challenges/'+id).set(Object.assign({by:user.uid,name:(user.displayName||'صديقك').split(' ')[0].slice(0,20),s1:-1,s2:-1,st:'pending',t:Date.now()},o));return id}
   const chQ=async(f)=>{const q=await FS().collection('challenges').where(f,'==',user.uid).limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['n','s1','s2','t'])))};
   const chInbox=()=>chQ('to'),chMine=()=>chQ('by');
   const chAccept=id=>FS().doc('challenges/'+id).update({st:'accepted',go:Date.now()+4000});

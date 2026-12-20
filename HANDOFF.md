@@ -169,7 +169,10 @@ service cloud.firestore {
     }
 
     match /tickets/{id} {
-      allow create: if signedIn()
+      function tkDay() { return string(int(math.floor(request.time.toMillis() / 86400000))); }
+      function tkSlot(d) { return id in [request.auth.uid + '_' + d + '_0', request.auth.uid + '_' + d + '_1', request.auth.uid + '_' + d + '_2', request.auth.uid + '_' + d + '_3', request.auth.uid + '_' + d + '_4']; }
+      allow create: if signedIn() && notBanned()
+        && (tkSlot(tkDay()) || tkSlot(string(int(math.floor(request.time.toMillis() / 86400000)) - 1)))
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.type in ['complaint','report','question','idea']
         && request.resource.data.text is string
@@ -292,16 +295,20 @@ service cloud.firestore {
       allow update: if signedIn() && resource.data.to == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st'])
         && request.resource.data.st in ['ok','no'];
-      allow delete: if isAdmin() || (signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid));
+      allow delete: if isAdmin() || (signedIn() && resource.data.to == request.auth.uid)
+        || (signedIn() && resource.data.from == request.auth.uid && resource.data.st != 'no');
     }
 
     match /challenges/{id} {
+      function chMin() { return int(math.floor(request.time.toMillis() / 60000)); }
       function okInt(d, k, hi) { return !(k in d) || (d[k] is int && d[k] >= 0 && d[k] <= hi); }
       allow read: if isAdmin() || (signedIn() && (resource.data.by == request.auth.uid || resource.data.to == request.auth.uid));
       allow create: if signedIn() && notBanned()
         && request.resource.data.keys().hasOnly(['by','name','to','toName','q','n','s1','s2','st','t'])
         && request.resource.data.by == request.auth.uid
         && request.resource.data.to != request.auth.uid
+        && (id == request.auth.uid + '_' + request.resource.data.to + '_' + string(chMin())
+          || id == request.auth.uid + '_' + request.resource.data.to + '_' + string(chMin() - 1))
         && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 50
         && request.resource.data.q is list && request.resource.data.q.size() == request.resource.data.n
         && request.resource.data.s1 == -1 && request.resource.data.s2 == -1
