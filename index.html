@@ -2528,6 +2528,7 @@ function rSettings(m){
   m.innerHTML=`<header class="top"><h1 class="pg">الحساب</h1></header>
   <button class="setbar" data-act="setp" data-v="set"><span>⚙️</span><b>الإعدادات</b><small>البطاقات، الهدف، المظهر</small><i aria-hidden="true">‹</i></button>
   <section class="set-sec" id="accsec">${ACC.html()}</section>
+  ${isPro()?`<section class="set-sec"><h2>اشتراكك</h2><p class="hintp">${S.famOf?'أنت عضو في الخطة العائلية'+(S.famName?' لـ'+esc(S.famName):''):'أنت مشترك في Premium'}.</p><button class="btn block" data-act="proinfo" style="width:100%">تفاصيل اشتراكك</button>${isFamOwner()?'<button class="btn primary block" data-act="fam" style="width:100%;margin-top:8px">عائلتك: أضف أفرادًا</button>':''}</section>`:''}
   ${INST.html()}
   <section class="set-sec"><h2><i>🎯</i>مستواك</h2>
    <div class="setrow"><span class="lvbadge" dir="ltr">${S.placed?S.placed.lv:'—'}</span><span class="st"><b>${S.placed?'مستواك الحالي '+S.placed.lv:'لم تحدد مستواك بعد'}</b><small>${S.placed?'آخر اختبار: '+new Date(S.placed.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'اختبار من ٣٠ سؤالًا في المفردات والقواعد والاستماع'}</small></span></div>
