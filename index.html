@@ -2426,14 +2426,13 @@ async function famAsk(o,n,k){if(S.famOf)return;let d=null;try{d=await ACC.famGet
 async function famJoinGo(o,k){try{await ACC.famJoin(o,k);ACC.famInvDel(o+'_'+ACC.user.uid).catch(()=>{});const d=await ACC.famGet(o);S.famOf=o;S.famUntil=d.until||0;S.famName=d.name;save(true);closeSheet();render();FX.good(null,{big:true,msg:'🎉 انضممت للخطة العائلية'})}catch(e){FX.good(null,{msg:'تعذّر الانضمام، ربما تكون الخطة مكتملة'})}}
 async function famKeyGet(){if(!S.famKey){const a=new Uint8Array(18);crypto.getRandomValues(a);const k=btoa(String.fromCharCode(...a)).replace(/[+/=]/g,c=>c=='+'?'-':c=='/'?'_':'');await ACC.famKeyNew(k);S.famKey=k;save(true)}return S.famKey}
 async function famSheet(){if(!isFamOwner())return;openSheet('عائلتك','<p class="hintp">جارٍ التحميل…</p>');let d=null;try{d=await ACC.famGet(ACC.user.uid)}catch(e){}
-  let fk='';try{fk=await famKeyGet()}catch(e){}
-  const M=(d&&d.members)||[],N=(d&&d.names)||{},left=FAMMAX-M.length,link=location.origin+location.pathname+'?fam='+ACC.user.uid+'.'+fk;
+  const M=(d&&d.members)||[],N=(d&&d.names)||{},left=FAMMAX-M.length;
   const fr=(S.friends||[]).filter(f=>!f.fake&&!M.includes(f.uid));
   $('#sbody').innerHTML=`<div class="prow"><span>الأعضاء</span><b><bdi>${M.length+1}</bdi> من ٤</b></div>
    <ul class="pfeat" style="margin-top:8px"><li><span>أنت</span><b>صاحب الخطة</b></li>${M.map(u=>`<li><span>${esc(N[u]||'عضو')}</span><b>عضو</b></li>`).join('')}</ul>
    <p class="hintp">من ينضم يبقى في الخطة ولا يمكن حذفه.</p>
-   ${left>0?`<div class="lab">أضف من</div>
-   <button class="btn block" data-act="famlink" data-l="${esc(link)}">🔗 انسخ رابط الدعوة</button>
+   ${left>0?`<div class="lab">أضف باسم المستخدم</div>
+   <p class="hintp">اطلب منه اسم المستخدم من صفحة حسابه. تصله الدعوة عند تسجيل دخوله.</p>
    <div class="row" style="display:flex;gap:6px;margin-top:8px"><input id="famu" dir="ltr" placeholder="username" style="flex:1"><button class="btn" data-act="famuser">أرسل</button></div>
    ${fr.length?`<div class="lab">من أصدقائك</div>${fr.map(f=>`<div class="prow"><span>${esc(f.name)}</span><button class="btn sm" data-act="faminv" data-u="${f.uid}">ادعُه</button></div>`).join('')}`:''}`:'<p class="note">الخطة مكتملة.</p>'}`}
 async function famInv(uid,el){try{await ACC.famInvite(uid);if(el){el.disabled=true;el.textContent='أُرسلت'}FX.good(null,{msg:'📨 أُرسلت الدعوة'})}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
