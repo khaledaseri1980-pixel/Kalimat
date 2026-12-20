@@ -159,7 +159,7 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .lrow .num{width:44px;height:44px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font:600 1.05rem var(--en)}
 .lrow .t{display:grid;gap:0}
 .lrow .t b{font-weight:600}
-.lrow .t span{font-size:.88rem;color:var(--mute)}.stars{display:block;color:#f59e0b;letter-spacing:1px;font-size:.95rem;line-height:1}.stars i{font-style:normal;color:var(--line)}
+.lrow .t span{font-size:.88rem;color:var(--mute)}.lck{display:block;width:18px;height:18px;margin:0 auto 2px;color:var(--accent)}.lck svg{width:100%;height:100%}.stars i{font-style:normal;color:var(--line)}
 .lrow .t .en{font-family:var(--en);direction:ltr;text-align:start}
 .tag{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--mute);white-space:nowrap}
 .tag.done{background:var(--accent-soft);color:var(--accent)}
@@ -2992,7 +2992,7 @@ function lesNew(l){const u=new Set();l.s.forEach(x=>x[0].split(/\s+/).forEach(w=
 const lsStars=a=>a>=95?3:a>=85?2:1;
 function lessonRow(l,i,snip){const d=S.done[l.id],nw=lesNew(l),bst=d?(d.best||d.acc):0,st=d?lsStars(bst):0;return `<button class="lrow" data-act="open" data-i="${i}"><span class="num">${LNUM[l.id]}</span>
    <span class="t"><b>${l.ar}</b><span class="en">${l.en}</span><span>${l.ai?`<i class="tag ai" style="font-style:normal">${l.mine?'نصّك':'Claude'}</i> `:''}⏱️ ~<bdi>${lesMin(l)}</bdi> د · ${nw?`<bdi>${nw}</bdi> ${nw===1?'كلمة جديدة':nw===2?'كلمتان جديدتان':'كلمات جديدة'}`:'لا كلمات جديدة'} · ${l.lv}</span>${snip?`<span class="snip" dir="ltr">${snip}</span>`:''}</span>
-   <span class="tag ${d?'done':''}">${d?`<span class="stars" aria-label="${st} من 3 نجوم">${'★'.repeat(st)}<i>${'★'.repeat(3-st)}</i></span><bdi>${bst}%</bdi>`:'لم يبدأ'}</span></button>`}
+   <span class="tag ${d?'done':''}">${d?`<span class="lck" aria-hidden="true">${I.check}</span><bdi>${bst}%</bdi>`:'لم يبدأ'}</span></button>`}
 function lfPass(l){return LF==='all'||(LF==='done'?!!S.done[l.id]:!S.done[l.id])}
 function lqMatch(l){
   const q=LQ.trim();if(!q)return{ok:true};
