@@ -1278,7 +1278,7 @@ function chPlay(id){const c=CHL[id],t=chType(c.q);clearTimeout(CH&&CH.bt);clearI
   if(CH.bot&&t==='bz'){const L=BOTL[CH.bot];CH.bn=Date.now()+60000/((L[2][0]+L[2][1])/2)*(.7+Math.random()*.6)}
   if(t==='bz'){CH.end=Date.now()+60000;clearInterval(CH.tm);CH.tm=setInterval(()=>{const b=$('#chtime');if(!b||!CH){clearInterval(CH&&CH.tm);return}const l=Math.max(0,Math.ceil((CH.end-Date.now())/1000));b.textContent=l;const c=CH;if(c.bot&&Date.now()>=c.bn){const L=BOTL[c.bot];c.bs++;c.bn+=60000/(L[2][0]+Math.random()*(L[2][1]-L[2][0]))*(.6+Math.random()*.8);const e=$('#chbs');if(e)e.textContent=c.bs}if(!l){clearInterval(CH.tm);chEnd()}},250)}
   if(t==='or')CH.o=null;chDraw()}
-function chDraw(){const c=CH;if(!c||c.done)return;if(c.live)chProgQ(c);if(c.i>=c.q.length)return chEnd();const q=c.q[c.i],B=$('#sbody');if(!B)return;
+function chDraw(){const c=CH;if(!c||c.done)return;if(c.live&&c.t==='bz')chProgQ(c);if(c.i>=c.q.length)return chEnd();const q=c.q[c.i],B=$('#sbody');if(!B)return;
   if(c.bot&&c.t!=='bz'&&c.bq!==c.i)botArm(c);
   const top=c.live?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> / <bdi>${c.q.length}</bdi></small>`}<span>${esc(c.by)}<b id="chos">${c.os||0}</b><small id="choq">${c.t==='bz'?'':c.od?'أنهى':'سؤال '+((c.oq||0)+1)}</small></span></div>`:c.bot?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> / <bdi>${c.q.length}</bdi></small>`}<span>المنافس<b id="chbs">${c.bs}</b></span></div>`:c.t==='bz'?`<div class="bhead"><span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span><span class="bscore">✓ <b>${c.s}</b></span></div>`:`<p class="hintp">${c.t==='or'?'جملة':'سؤال'} <bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></p>`;
   if(c.t==='mc'){B.innerHTML=`${top}<h2 dir="ltr" style="text-align:center;font-family:var(--en)">${esc(q.w)}</h2>
@@ -1293,7 +1293,7 @@ function chDraw(){const c=CH;if(!c||c.done)return;if(c.live)chProgQ(c);if(c.i>=c
   if(!c.o){const T=String(q.e).split(' ');let sh=gShuf(T.map((t,i)=>({t,i})));if(sh.length>1&&sh.every((x,i)=>x.i===i))sh=sh.reverse();c.o={T,sh,got:[],err:0}}const o=c.o,fin=o.got.length===o.T.length;
   B.innerHTML=`${top}<p class="hintp">${esc(q.a||'')}</p><div class="gline" dir="ltr">${o.got.map(i=>`<span class="gw ok">${esc(o.T[i])}</span>`).join(' ')||'<span class="gph">اضغط الكلمات بالترتيب…</span>'}</div>
   <div class="gpool" dir="ltr">${o.sh.map((x,k)=>o.got.includes(x.i)?'':`<button class="gw" data-act="chord" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>
-  ${fin&&c.bot?'':fin?`<div class="note">${o.err?'رتّبتها بأخطاء ('+o.err+')':'✅ بدون أخطاء'}</div><button class="btn primary block" data-act="chnext">${c.i+1>=c.q.length?'النتيجة':'التالي ←'}</button>`:''}`}
+  ${fin&&(c.bot||c.live)?'':fin?`<div class="note">${o.err?'رتّبتها بأخطاء ('+o.err+')':'✅ بدون أخطاء'}</div><button class="btn primary block" data-act="chnext">${c.i+1>=c.q.length?'النتيجة':'التالي ←'}</button>`:''}`}
 const BOTL={e:['سهل',[.65,.75],[10,14],1],m:['متوسط',[.8,.88],[15,20],2],h:['صعب',[.92,.97],[23,29],3],x:['بطل',[.97,1],[28,35],5]};let BOTK='m';
 function botPick(){const L=chWords(50,!CHG).length,mx=CHT==='or'?10:CHT==='bz'?0:Math.max(1,Math.min(CHMAX(),L||10));if(mx)CHN=Math.max(1,Math.min(CHN,mx));
   openSheet('🎯 تحدّي المنافس',`<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="bottype" data-v="${k}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>
@@ -1317,12 +1317,12 @@ function botEnd(c){const L=BOTL[c.bot],o=c.bs;
   <div class="bhead" style="justify-content:space-around"><span>أنت<br><b style="font-size:28px"><bdi>${c.s}</bdi></b></span><span>المنافس (${L[0]})<br><b style="font-size:28px"><bdi>${o}</bdi></b></span></div>
   <div class="stack"><button class="btn primary" data-act="botgo">مرة أخرى</button><button class="btn" data-act="botpick">غيّر التحدي</button></div></section>`}
 function chSp(){const c=CH,q=c.q[c.i],i=$('#chin');if(!i||c.lk)return;const v=i.value.trim().toLowerCase();if(!v)return;
-  c.lk=1;clearTimeout(c.bt);i.disabled=true;if(v===q.w){c.s++;i.classList.add('ok');FX.good(null,{msg:'صح'})}else{i.classList.add('bad');FX.bad&&FX.bad();const h=$('#chh');if(h)h.innerHTML=`<span class="bok">${esc(q.w)}</span>`}setTimeout(()=>chNx(c),v===q.w?500:1100)}
+  c.lk=1;clearTimeout(c.bt);i.disabled=true;if(v===q.w){c.s++;i.classList.add('ok');FX.good(null,{msg:'صح'})}else{i.classList.add('bad');FX.bad&&FX.bad();const h=$('#chh');if(h)h.innerHTML=`<span class="bok">${esc(q.w)}</span>`}if(c.live)return chLiveAns(c,v===q.w);setTimeout(()=>chNx(c),v===q.w?500:1100)}
 function chSkip(){const c=CH;if(!c||c.t!=='bz')return;c.i++;chDraw()}
 function chOrd(k){const o=CH&&CH.o;if(!o)return;const x=o.sh[k],need=o.got.length;if(!x||o.got.includes(x.i))return;
-  if(CH.lk)return;if(o.T[x.i]===o.T[need]){o.got.push(need);if(o.got.length===o.T.length){if(!o.err)CH.s++;if(CH.bot){CH.lk=1;clearTimeout(CH.bt);const c=CH;setTimeout(()=>chNx(c),700)}}}else{o.err++;FX.bad&&FX.bad()}chDraw()}
+  if(CH.lk)return;if(o.T[x.i]===o.T[need]){o.got.push(need);if(o.got.length===o.T.length){if(!o.err)CH.s++;if(CH.live){CH.lk=1;chLiveAns(CH,!o.err)}else if(CH.bot){CH.lk=1;clearTimeout(CH.bt);const c=CH;setTimeout(()=>chNx(c),700)}}}else{o.err++;FX.bad&&FX.bad()}chDraw()}
 function chNextOrd(){CH.i++;CH.o=null;chDraw()}
-function chAns(k){const c=CH,q=c.q[c.i];if(!c||c.lk)return;c.lk=1;clearTimeout(c.bt);const b=$(`#sbody [data-act="chans"][data-k="${k}"]`),ok=k===q.a;if(b)b.classList.add(ok?'cok':'cbad');if(ok){c.s++;FX.sound&&FX.sound('ok')}else FX.bad&&FX.bad();setTimeout(()=>chNx(c),ok?500:900)}
+function chAns(k){const c=CH,q=c.q[c.i];if(!c||c.lk)return;c.lk=1;clearTimeout(c.bt);const b=$(`#sbody [data-act="chans"][data-k="${k}"]`),ok=k===q.a;if(b)b.classList.add(ok?'cok':'cbad');if(ok){c.s++;FX.sound&&FX.sound('ok')}else FX.bad&&FX.bad();if(c.live)return chLiveAns(c,ok);setTimeout(()=>chNx(c),ok?500:900)}
 async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);if(c.bot)return botEnd(c);if(c.live)return chLiveEnd(c);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
   $('#sbody').innerHTML=`<div class="note">نتيجتك: <b><bdi>${c.s}</bdi>${c.t==='bz'?' كلمة في دقيقة':'/<bdi>'+c.q.length+'</bdi>'}</b><br>ستظهر المقارنة عندما ينهي ${esc(c.by)} التحدي.</div><button class="btn primary block" data-act="chhome">رجوع للتحديات</button>`}catch(e){$('#sbody').innerHTML='<p class="hintp">تعذّر الحفظ.</p>'}}
 /* live challenges: the friend gets an invite at once, and both enter together when it is accepted */
@@ -1341,10 +1341,22 @@ async function chJoin(id){if(!CHL[id]){const c=((S.inv||{}).c||[]).find(x=>x.id=
   chUnwatch();CHW=ACC.chWatch(id,d=>{if(!d){chUnwatch();if(!(CH&&CH.done)){closeSheet();FX.good(null,{msg:'أُلغي التحدي'})}return}chLiveUpd(d);if(d.go&&!(CH&&CH.id===id))chCount(id,d.go)})}
 function chCount(id,go){const c=CHL[id];if(CH&&CH.id===id)return;CH={id,pre:1};const by=c.mine?c.toName:c.name;
   openSheet('تحدٍّ مع '+by,`<div style="text-align:center"><p class="hintp">قبل ${c.mine?esc(by)+' التحدي':'التحدي'}. استعد!</p><div style="font-size:72px;font-weight:800" id="chcd">3</div></div>`);
-  const t=setInterval(()=>{const l=Math.ceil((Math.min(go,Date.now()+4000)-Date.now())/1000),e=$('#chcd');if(l<=0||!e){clearInterval(t);if(e){chPlay(id);CH.live=1;CH.os=0;CH.oq=0;chDraw()}return}e.textContent=l},200)}
+  const t=setInterval(()=>{const l=Math.ceil((Math.min(go,Date.now()+4000)-Date.now())/1000),e=$('#chcd');if(l<=0||!e){clearInterval(t);if(e){chPlay(id);CH.live=1;CH.os=0;CH.oq=0;CH.osb=0;chDraw()}return}e.textContent=l},200)}
 function chLiveUpd(d){const c=CHL[d.id];if(c)Object.assign(c,d);if(!CH||CH.id!==d.id||!CH.live)return;const mine=CH.mine,os=mine?d.p2:d.p1,oq=mine?d.q2:d.q1,of=mine?d.s2:d.s1;
   CH.os=Math.max(0,of>=0?of:(os||0));CH.oq=oq||0;CH.od=of>=0;const a=$('#chos'),b=$('#choq');if(a)a.textContent=CH.os;if(b&&CH.t!=='bz')b.textContent=CH.od?'أنهى':'سؤال '+(CH.oq+1);
-  if(CH.done&&CH.od)chLiveRes(CH,mine?d.s1:d.s2)}
+  if(CH.done&&CH.od)chLiveRes(CH,mine?d.s1:d.s2);
+  const k=CH;if(k.t!=='bz'&&!k.done&&k.i<k.q.length&&k.oq>=k.i+1&&k.seen!==k.i){k.seen=k.i;const i=k.i,oppOk=k.os>(k.osb||0);
+    if(oppOk&&!(k.ans===i&&k.aok)){if(k.ans!==i){k.lk=1;liveMiss(k)}setTimeout(()=>chLiveNx(k,i),1100)}else if(k.ans===i)setTimeout(()=>chLiveNx(k,i),700)}}
+/* same questions for both: the first right answer takes the point, the other sees it in red, and both move on together */
+function chLiveAns(c,ok){const i=c.i;c.lk=1;c.ans=i;c.aok=ok;ACC.chProg(c.id,c.mine,c.s,i+1).catch(()=>{});
+  if(ok){setTimeout(()=>chLiveNx(c,i),650);return}
+  if(c.oq>=i+1&&c.seen!==i){c.seen=i;setTimeout(()=>chLiveNx(c,i),900);return}
+  clearTimeout(c.lt);c.lt=setTimeout(()=>chLiveNx(c,i),20000)}
+function chLiveNx(c,i){if(CH!==c||c.done||c.i!==i)return;clearTimeout(c.lt);c.i++;c.o=null;c.lk=0;c.osb=c.os||0;chDraw()}
+function liveMiss(c){const q=c.q[c.i];FX.bad&&FX.bad();
+  if(c.t==='mc'){const b=$(`#sbody [data-act="chans"][data-k="${q.a}"]`);if(b)b.classList.add('cbad')}
+  else if(c.t==='sp'){const h=$('#chh');if(h)h.innerHTML=`<span class="bx">${esc(q.w)}</span>`;const x=$('#chin');if(x)x.disabled=true}
+  else{const g=$('#sbody .gline');if(g)g.innerHTML=String(q.e).split(' ').map(t=>`<span class="gw cbad">${esc(t)}</span>`).join(' ')}}
 function chProgQ(c){if(c.ps===c.s&&c.pi===c.i)return;c.ps=c.s;c.pi=c.i;clearTimeout(c.pt);c.pt=setTimeout(()=>{if(!c.done)ACC.chProg(c.id,c.mine,c.s,Math.min(c.i,c.q.length)).catch(()=>{})},700)}
 async function chLiveEnd(c){clearTimeout(c.pt);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s)}catch(e){}
   if(c.od)return chLiveRes(c,c.s);$('#sbody').innerHTML=`<div class="chvs"><span>أنت<b>${c.s}</b></span><small>انتهيت</small><span>${esc(c.by)}<b id="chos">${c.os||0}</b><small id="choq">يلعب الآن…</small></span></div><p class="hintp" style="text-align:center">بانتظار أن ينهي ${esc(c.by)}…</p><button class="btn block" data-act="chhome" style="width:100%">رجوع للأصدقاء</button>`}
