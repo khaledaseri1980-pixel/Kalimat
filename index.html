@@ -6193,7 +6193,7 @@ function rSettings(m){
   <button class="setbar" data-act="setp" data-v="set"><span>⚙️</span><b>الإعدادات</b><small>الكتابة، النطق، البطاقات، الهدف، المظهر</small><i aria-hidden="true">‹</i></button>
   <section class="set-sec" id="accsec">${ACC.html()}</section>
   <section class="set-sec"><h2><i>📊</i>ملخّصك</h2><div class="tstats"><div><b><bdi>${c.k}</bdi></b><small>أعرفها</small></div><div><b><bdi>${c.l}</bdi></b><small>أتعلمها</small></div><div><b><bdi>${dn}</bdi></b><small>للمراجعة</small></div><div><b><bdi>${G}</bdi></b><small>مجموعات</small></div></div>
-   <p class="hintp" style="margin-top:8px">أنهيت <bdi>${done}</bdi> ${done===1?'درسًا':'دروس'} · <bdi>${qs.length}</bdi> اختبار بمتوسط دقة <bdi>${avg}%</bdi></p></section>
+   <p class="hintp" style="margin-top:8px">أنهيت <bdi>${done}</bdi> ${done===1?'درسًا':done>=3&&done<=10?'دروس':'درسًا'} · <bdi>${qs.length}</bdi> ${qs.length>=3&&qs.length<=10?'اختبارات':'اختبارًا'} بمتوسط دقة <bdi>${avg}%</bdi></p></section>
   ${INST.html()}
   <section class="set-sec"><h2><i>🎯</i>مستواك</h2>
    <div class="setrow"><span class="lvbadge" dir="ltr">${S.placed?S.placed.lv:'—'}</span><span class="st"><b>${S.placed?'مستواك الحالي '+S.placed.lv:'لم تحدد مستواك بعد'}</b><small>${S.placed?'آخر اختبار: '+new Date(S.placed.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'اختبار من ٣٠ سؤالًا في المفردات والقواعد والاستماع'}</small></span></div>
