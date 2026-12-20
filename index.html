@@ -1478,7 +1478,8 @@ async function admAct(a,el){const f=ACC.fs,uid=ADM.sel;switch(a){
   case 'bcx':S.bcSeen=CFG.msgT;save(true);render();return 1;case 'codeopen':codeOpen();return 1;case 'cdgo':codeGo();return 1}
   return 0}
 
-function mboxReady(){const t=today();return t.sents>=(S.set.goal||10)&&S.boxD!==dayKey()}
+const LG=()=>S.set.lgoal||1;
+function mboxReady(){const t=today();return (t.les||0)>=LG()&&S.boxD!==dayKey()}
 function mboxHTML(){return mboxReady()?`<button class="bcard mbox" data-act="mboxopen"><span class="mb-ic">🎁</span><span><b>حققت هدف اليوم! افتح صندوق المفاجأة</b><small>عملات، درع، أو يوم Premium نادر ✨</small></span></button>`:''}
 function mboxOpen(){if(!mboxReady())return;S.boxD=dayKey();const r=Math.random();let ic,t;
   if(r<.01){if(isPro()){S.gems=(S.gems||0)+15;ic='💎';t='١٥ عملة (جائزة نادرة!)'}else{S.proUntil=Math.max(S.proUntil||0,Date.now())+864e5;ic='⭐';t='يوم Premium مجانًا! (نادرة)'}}
@@ -5499,7 +5500,7 @@ function rHome(m){
    ${!S.placed&&!doneN?'<button class="hplace" data-act="place">لا تعرف مستواك؟ اختبار تحديد المستوى (٣٠ سؤالًا)</button>':''}
   </section>
   <div style="margin-top:14px">${treeHTML()}</div>
-  ${(()=>{const g=S.set.goal||10,pc=Math.min(1,t.sents/g);return `<section class="card2 sec todayc"><div class="gring" style="--p:${pc*360}deg"><b><bdi>${t.sents}</bdi></b><small>من <bdi>${g}</bdi></small></div><div class="tc-r"><h3>هدف اليوم${pc>=1?' 🎉':''}</h3><div class="tc-n"><span>✍️ <bdi>${t.sents}</bdi> جملة</span><span>🗂️ <bdi>${t.sorted}</bdi> كلمة</span><span>🔥 <bdi>${st}</bdi> ${st===1?'يوم':'أيام'}</span></div>${shieldHTML()}</div></section>`})()}
+  ${(()=>{const g=LG(),dn=t.les||0,pc=Math.min(1,dn/g);return `<section class="card2 sec todayc"><div class="gring" style="--p:${pc*360}deg"><b><bdi>${dn}</bdi></b><small>من <bdi>${g}</bdi> ${g===1?'درس':g===2?'درسين':'دروس'}</small></div><div class="tc-r"><h3>هدف اليوم${pc>=1?' تحقّق':''}</h3><div class="tc-n"><span>✍️ <bdi>${t.sents}</bdi> جملة</span><span>🗂️ <bdi>${t.sorted}</bdi> كلمة</span><span>🔥 <bdi>${st}</bdi> ${st===1?'يوم':'أيام'}</span></div>${shieldHTML()}</div></section>`})()}
   ${misHTML()}${mistHTML()}
   ${lvExamCard()}
   ${weeklyHTML()}
@@ -5710,7 +5711,7 @@ const BADGES=[
 function badgeFacts(){
   const v=Object.values(S.log.days),done=LESSONS.filter(l=>S.done[l.id]);
   return{sents:v.reduce((a,d)=>a+(d.sents||0),0),done:done.length,a1:LESSONS.filter(l=>l.lv.startsWith('A1')).every(l=>S.done[l.id]),
-    streak:streak(),goals:v.filter(d=>(d.sents||0)>=(S.set.goal||10)).length,known:counts().k,
+    streak:streak(),goals:v.filter(d=>(d.les||0)>=LG()).length,known:counts().k,
     perfect:S.log.quizzes.some(q=>q.n>=5&&q.ok===q.n),ai:done.some(l=>l.ai),weeks:Object.keys(S.weekly||{}).length,lvl:(()=>{try{return xpLevel(xpTotal()).n}catch(e){return 0}})()};
 }
 function checkBadges(silent){
@@ -6230,8 +6231,8 @@ function rSettings(m){
    <p class="hintp">كلما ارتفع المستوى قلّت الكلمات البسيطة التي تظهر في البطاقات.</p>
    <div class="lab">أقصى عدد للبطاقات بعد كل درس</div>
    ${`<div class="seg">${[4,6,8].map(n=>`<button data-act="cards" data-v="${n}" aria-pressed="${(S.set.cardsMax||8)===n}">${n}</button>`).join('')}</div>`}</section>
-  <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الجمل في اليوم</div>
-   ${numSeg('goal',[10,20,30,40],S.set.goal||10,1,300)}</section>
+  <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الدروس في اليوم</div>
+   <div class="seg">${[1,2,3,5].map(n=>`<button data-act="lgoal" data-v="${n}" aria-pressed="${LG()===n}">${n}</button>`).join('')}</div></section>
   <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
   ${remHTML()}
   <section class="set-sec"><h2><i>📴</i>بدون إنترنت</h2><p class="hintp">الدروس والقاموس والمراجعة تعمل بدون إنترنت. نزّل أصوات جمل الدروس لتسمعها أيضًا بدون إنترنت (حوالي ١٥ ميجا).${S.offAud?' <b>نزّلتها بلهجة '+(S.offAud==='gb'?'بريطانية':'أمريكية')+'.</b>':''}</p><button class="btn block" data-act="offaud">${S.offAud?'حدّث الأصوات':'نزّل أصوات الدروس'}</button><p class="hintp">الأصدقاء والدوري والمشاركة تحتاج إلى اتصال.</p></section></div>`;
@@ -6339,7 +6340,7 @@ const acc=()=>L.keys?Math.round((L.keys-L.wrong)/L.keys*100):100;
 function stats(){
   const les=LESSONS[L.li],a=acc();
   $('#count').innerHTML=`<bdi>${L.si}</bdi> من <bdi>${les.s.length}</bdi>`;
-  $('#dgoal').innerHTML=`الهدف <bdi>${today().sents}/${S.set.goal||10}</bdi>`;
+  $('#dgoal').innerHTML=`الهدف <bdi>${today().les||0}/${LG()}</bdi> ${LG()===1?'درس':'دروس'}`;
   const e=$('#acc');e.className='a '+(a>=90?'good':a>=80?'mid':'low');e.innerHTML=`دقة <bdi>${a}%</bdi>`;
 }
 function onInput(){if(V!=='lesson'||!L){const i=$('#inp');if(i){i.value='';i.blur()}return}
@@ -6374,7 +6375,7 @@ function sentenceDone(){
     try{$('#inp').blur()}catch(e){}
     hint();
   }
-  const perfect=L.wrong===T.w0,hit=today().sents===(S.set.goal||10);if(hit)gemAdd('goal','g'+dayKey());
+  const perfect=L.wrong===T.w0,hit=false;
   FX.good(last&&$('#fin .fin')?$('#fin .fin'):$('#sentence'),{big:last||hit,pulse:$('#count'),msg:hit?'حققت هدف اليوم! 🎯':(last?'أنهيت الدرس! 🎉':(perfect?'جملة بلا أخطاء ✨':''))});
 }
 function nextBtn(on,last){
@@ -6408,7 +6409,7 @@ function nextSent(){
 }
 function finishLesson(){
   const les=LESSONS[L.li];L.typed=Object.keys(L.ty||{}).length;L.partial=L.typed*2<les.s.length;
-  if(!L.partial){const o=S.done[les.id],a=acc();if(a>=90)joyQ('درس ممتاز بدقة '+a+'٪');if(!o&&a>=95)gemAdd('lesson','l'+les.id);{const sn=streak();if(sn&&sn%7===0)gemAdd('streak','s'+dayKey()+'_'+sn)}S.done[les.id]={acc:a,best:Math.max(a,(o&&(o.best||o.acc))||0),at:Date.now()}}save();offerCheck();
+  if(!L.partial){const o=S.done[les.id],a=acc();if(a>=90)joyQ('درس ممتاز بدقة '+a+'٪');if(!o&&a>=95)gemAdd('lesson','l'+les.id);{const sn=streak();if(sn&&sn%7===0)gemAdd('streak','s'+dayKey()+'_'+sn)}S.done[les.id]={acc:a,best:Math.max(a,(o&&(o.best||o.acc))||0),at:Date.now()};{const dk=dayKey(),dd=S.log.days[dk]=S.log.days[dk]||blank();dd.les=(dd.les||0)+1;if(dd.les===LG()){gemAdd('goal','g'+dk);try{FX.good(null,{big:true,msg:'حققت هدف اليوم'})}catch(e){}}}}save();offerCheck();
   const th=S.threshold,seen=new Set(),pool=[];
   les.s.forEach(s=>s[0].split(' ').forEach(w=>{const l=lemma(w);if(!seen.has(l)){seen.add(l);pool.push(l)}}));
   /* the story's own target words come first; if the learner already sorted them, fill the rest by the learner's level */
@@ -7612,7 +7613,7 @@ function certView(lv){
 function usualHour(){const t=today();S.hrs=S.hrs||{};if((t.sents||0)>0&&S.hrsD!==dayKey()){S.hrsD=dayKey();const h=new Date().getHours();S.hrs[h]=(S.hrs[h]||0)+1}
   const e=Object.entries(S.hrs);if(e.reduce((a,[,n])=>a+n,0)<3)return null;return +e.sort((a,b)=>b[1]-a[1])[0][0]}
 async function remState(){
-  try{const c=await caches.open('lafzo-state');await c.put('reminder.json',new Response(JSON.stringify({on:!!S.set.remind,time:S.set.remTime||'20:00',studied:(today().sents||0)>0?dayKey():'',goal:S.set.goal||10,done:today().sents||0,auto:S.set.remAuto!==false,usual:usualHour(),streak:streak(),due:dueWords().length,next:(()=>{try{return LESSONS[resumePoint().li].ar}catch(e){return ''}})(),name:(ACC.user&&ACC.user.displayName||'').split(' ')[0]})))}catch(e){}
+  try{const c=await caches.open('lafzo-state');await c.put('reminder.json',new Response(JSON.stringify({on:!!S.set.remind,time:S.set.remTime||'20:00',studied:(today().sents||0)>0?dayKey():'',goal:LG(),done:today().les||0,auto:S.set.remAuto!==false,usual:usualHour(),streak:streak(),due:dueWords().length,next:(()=>{try{return LESSONS[resumePoint().li].ar}catch(e){return ''}})(),name:(ACC.user&&ACC.user.displayName||'').split(' ')[0]})))}catch(e){}
   try{if(S.set.remind&&ACC.pushSync)ACC.pushSync()}catch(e){}
 }
 async function remEnable(on){
@@ -8085,6 +8086,7 @@ function act(a,el){
   case 'quizdue':startQuiz({src:'due',n:10,due:true,type:'mix'});break;
   case 'ttype':testType=el.dataset.v;render();break;
   case 'goal':S.set.goal=+el.dataset.v;save();render();break;
+  case 'lgoal':S.set.lgoal=+el.dataset.v;save();render();break;
   case 'check':answerTyped();break;
   case 'answer':answer(+el.dataset.i);break;
   case 'qnext':Q.i++;render();break;
