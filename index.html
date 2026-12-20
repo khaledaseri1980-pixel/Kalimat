@@ -564,7 +564,7 @@ body:has(.onb) .nav{display:none}
 .set-sec h2{font-size:1.05rem;font-weight:600;color:var(--mute);margin-bottom:4px}
 .wmsg{min-height:1.5em;margin:4px 0 2px;font-size:.88rem;font-weight:600;color:var(--bad);line-height:1.5}
 .wsents summary{cursor:pointer;font-weight:600;padding:6px 0}.wsent{display:block;width:100%;text-align:start;padding:8px 10px;margin:6px 0;border-radius:12px;background:var(--card2,rgba(0,0,0,.04));border:0;color:inherit;font:inherit}.wsent span{display:block;font-family:var(--en);text-align:left}.wsent small{display:block;opacity:.75;margin-top:2px}
-.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 72px);left:50%;transform:translate(-50%,-14px);z-index:1000;max-width:min(92vw,460px);padding:10px 16px;border-radius:14px;font-size:.95rem;font-weight:600;line-height:1.5;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;box-shadow:var(--shadow);background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);left:50%;transform:translate(-50%,14px);z-index:1000;max-width:min(92vw,460px);padding:10px 16px;border-radius:14px;font-size:.95rem;font-weight:600;line-height:1.5;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;box-shadow:var(--shadow);background:var(--surface);color:var(--fg);border:1px solid var(--line)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .wlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
 .wrow{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:start}
@@ -1683,7 +1683,6 @@ const norm=w=>w.toLowerCase().replace(/[^a-z']/g,'');
 const lemma=w=>{const n=norm(w);if(FORMS[n])return FORMS[n];if(typeof DICT==='undefined'||DICT[n]||n.length<4)return n;
  const c=[[/ies$/,'y'],[/ied$/,'y'],[/ier$/,'y'],[/iest$/,'y'],[/ily$/,'y'],[/ing$/,''],[/ing$/,'e'],[/ed$/,''],[/ed$/,'e'],[/([a-z])\1(ed|ing|er|est)$/,'$1'],[/es$/,''],[/s$/,''],[/er$/,''],[/er$/,'e'],[/est$/,''],[/est$/,'e'],[/ly$/,''],[/ves$/,'f'],[/ves$/,'fe']];
  for(const [r,t] of c){if(r.test(n)){const b=n.replace(r,t);if(b!==n&&DICT[b])return b}}return n};
-const MISSING=[...new Set(LESSONS.flatMap(l=>l.s.flatMap(s=>s[0].split(' ').map(lemma))))].filter(w=>!DICT[w]);
 
 const SBX=(()=>{try{return localStorage.getItem('lf.sbx')==='1'}catch(e){return false}})(),KEY=SBX?'icanstart.sbx':'icanstart.v1';
 const DEF={boxes:{},srs:{},groups:[],added:{},rev:{},boxSort:{by:'story',dir:1},streak:{},done:{},threshold:2,log:{days:{},quizzes:[]},set:{ignoreCase:true,trans:true,bubble:true,speak:false,theme:'system',cardsMax:8,auto:true,sound:true,fx:true,goal:10,dict:false,slow:false}};
@@ -2594,9 +2593,9 @@ function rSettings(m){
   <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button>${ACC.user?'<button class="btn danger" data-act="delacc" id="dela" style="width:100%">🗑️ حذف حسابي نهائيًا</button>':''}</section>`;return}
   m.innerHTML=`<header class="top" style="display:flex;align-items:center;gap:8px"><button class="icon" data-act="setp" data-v="acc" aria-label="رجوع إلى الحساب">→</button><h1 class="pg">الإعدادات</h1></header><div class="ios">
   <section class="set-sec"><h2><i>🗂️</i>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
-   <div class="lab">مستوى الكلمات في البطاقات</div>
+   ${S.set.auto?`<p class="hintp">مستوى الكلمات الآن: <b>${['','سهل','متوسط','صعب'][S.threshold]||'متوسط'}</b>. أوقف الضبط التلقائي إن أردت اختياره بنفسك.</p>`:`<div class="lab">مستوى الكلمات في البطاقات</div>
    <div class="seg">${[[1,'سهل'],[2,'متوسط'],[3,'صعب']].map(([v,t])=>`<button data-act="level" data-v="${v}" aria-pressed="${S.threshold===v}">${t}</button>`).join('')}</div>
-   <p class="hintp">كلما ارتفع المستوى قلّت الكلمات البسيطة التي تظهر في البطاقات.</p>
+   <p class="hintp">كلما ارتفع المستوى قلّت الكلمات البسيطة التي تظهر في البطاقات.</p>`}
    <div class="lab">أقصى عدد للبطاقات بعد كل درس</div>
    ${`<div class="seg">${[4,6,8].map(n=>`<button data-act="cards" data-v="${n}" aria-pressed="${(S.set.cardsMax||8)===n}">${n}</button>`).join('')}</div>`}</section>
   <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الدروس في اليوم</div>
@@ -2900,13 +2899,13 @@ function answerTyped(){
   const inp=$('#qin'),v=(inp?inp.value:'').trim();
   if(!v){Q.i++;render();return}
   const vv=v.toLowerCase().replace(/[‘’`´]/g,"'"),ok=vv===q.w;
-  if(!ok&&!q.near&&q.w.length>3&&lxLev([...vv],[...q.w],(a,b)=>a===b)+(swap1(vv,q.w)?-1:0)<=1){q.near=1;FX.bad(inp,'قريب جدًا: فيها خطأ إملائي بسيط، صحّحه وحاول مرة أخرى');try{inp.focus()}catch(e){}return}
+  if(!ok&&!q.near&&q.w.length>3&&lxLev([...vv],[...q.w],(a,b)=>a===b)+(swap1(vv,q.w)?-1:0)<=1){q.near=1;FX.bad(inp,'');{const f=$('#qfb');if(f)f.textContent='قريب جدًا: فيها خطأ إملائي بسيط، صحّحه وحاول مرة أخرى'}try{inp.focus()}catch(e){}return}
   q.picked='t';applyGrade(q,ok,S.boxes[q.w]);
   if(inp){inp.disabled=true;inp.style.borderColor=ok?'var(--accent)':'var(--bad)'}
   const promo=ok&&Q.promoted[Q.promoted.length-1]===q.w;
   const fb=$('#qfb');if(fb)fb.innerHTML=ok?'':`الصحيح: <b style="font-family:var(--en);direction:ltr;unicode-bidi:isolate">${esc(q.w)}</b>`;
   if(ok)FX.good(inp,{big:promo,msg:promo?'ممتاز! «'+ltr(q.w)+'» انتقلت إلى «أعرفها» 🎉':'إجابة صحيحة ✓'});
-  else FX.bad(inp,'إجابة خاطئة');
+  else FX.bad(inp,'');
   $('#qnext').innerHTML=`<button class="btn primary" data-act="qnext">${Q.i+1>=Q.list.length?'النتيجة':'التالي'} <kbd>Enter</kbd></button>`;
 }
 function nextRevHTML(ws){const t=new Date(dayKey()).getTime(),c={};[...new Set(ws)].forEach(w=>{const r=S.srs&&S.srs[w];if(!r)return;const d=Math.round((new Date(r.d).getTime()-t)/864e5);c[d]=(c[d]||0)+1});
