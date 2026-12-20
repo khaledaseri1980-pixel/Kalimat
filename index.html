@@ -6229,7 +6229,7 @@ function rSettings(m){
    <div class="seg">${[[1,'سهل'],[2,'متوسط'],[3,'صعب']].map(([v,t])=>`<button data-act="level" data-v="${v}" aria-pressed="${S.threshold===v}">${t}</button>`).join('')}</div>
    <p class="hintp">كلما ارتفع المستوى قلّت الكلمات البسيطة التي تظهر في البطاقات.</p>
    <div class="lab">أقصى عدد للبطاقات بعد كل درس</div>
-   ${numSeg('cards',[4,6,8],S.set.cardsMax||8,1,30)}</section>
+   ${`<div class="seg">${[4,6,8].map(n=>`<button data-act="cards" data-v="${n}" aria-pressed="${(S.set.cardsMax||8)===n}">${n}</button>`).join('')}</div>`}</section>
   <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الجمل في اليوم</div>
    ${numSeg('goal',[10,20,30,40],S.set.goal||10,1,300)}</section>
   <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
