@@ -4371,7 +4371,7 @@ function act(a,el){
   case 'lbrep':{const id=el.dataset.v,n=el.dataset.n;
     openSheet('⚑ إبلاغ عن اسم',`<p class="hintp">هل اسم «<b>${esc(n)}</b>» مسيء أو غير لائق؟ سيراجعه فريق Lafzo ويحذفه إن خالف الشروط.</p><div class="stack" style="margin-top:12px"><button class="btn primary" data-act="lbrepok" data-v="${esc(id)}" data-n="${esc(n)}">إرسال البلاغ</button><button class="btn" data-act="sheetx">إلغاء</button></div>`);break}
   case 'lbrepok':{const id=el.dataset.v,n=el.dataset.n;el.disabled=true;
-    ACC.tkSend('report','إبلاغ عن اسم في الدوري الأسبوعي: «'+n+'» (المعرّف: '+id+')').then(()=>{closeSheet();FX.good(null,{msg:'شكرًا، وصلنا بلاغك وسنراجعه'})}).catch(e=>{el.disabled=false;FX.bad(null,e.message==='lim'?'وصلت حد الرسائل اليوم (٥ رسائل). حاول غدًا':'تعذّر الإرسال')});break}
+    ACC.tkSend('report','إبلاغ عن اسم في الدوري الأسبوعي: «'+n+'» (المعرّف: '+id+')').then(()=>{closeSheet();FX.good(null,{msg:'شكرًا، وصلنا بلاغك وسنراجعه'})}).catch(e=>{el.disabled=false;FX.bad(null,e.message==='lim'?'وصلت حد الرسائل اليوم (رسالتان). حاول غدًا':'تعذّر الإرسال')});break}
   case 'sheetx':closeSheet();break;
   case 'plfam':PLFAM=el.dataset.v;payRe();break;
   case 'trial':trialSheet();break;
@@ -4481,7 +4481,7 @@ function act(a,el){
   case 'sup':supOpen();break;
   case 'tktype':TKSEL=el.dataset.v;document.querySelectorAll('.tkseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===TKSEL));break;
   case 'tksend':{const x=$('#tktx'),t=(x&&x.value||'').trim();if(t.length<5){FX.bad(null,'اكتب رسالة أوضح');break}el.disabled=true;
-    ACC.tkSend(TKSEL,t).then(()=>{S.tkAny=1;save(true);FX.good(null,{msg:'وصلتنا رسالتك، سنرد عليك هنا'});SUPL=[{type:TKSEL,text:t,ts:Date.now(),reply:''}].concat(SUPL);const b=$('#sbody');if(b)b.innerHTML=supHTML(SUPL)}).catch(e=>{el.disabled=false;FX.bad(null,e.message==='lim'?'وصلت حد الرسائل اليوم (٥ رسائل). حاول غدًا':'تعذّر الإرسال، تأكد من الإنترنت')});break}
+    ACC.tkSend(TKSEL,t).then(()=>{S.tkAny=1;save(true);FX.good(null,{msg:'وصلتنا رسالتك، سنرد عليك هنا'});SUPL=[{type:TKSEL,text:t,ts:Date.now(),reply:''}].concat(SUPL);const b=$('#sbody');if(b)b.innerHTML=supHTML(SUPL)}).catch(e=>{el.disabled=false;FX.bad(null,e.message==='lim'?'وصلت حد الرسائل اليوم (رسالتان). حاول غدًا':'تعذّر الإرسال، تأكد من الإنترنت')});break}
   case 'tkrep':{const id=el.dataset.v,x=$('#rp_'+id),t=(x&&x.value||'').trim();if(!t)break;el.disabled=true;ACC.tkReply(id,t).then(()=>{FX.good(null,{msg:'تم إرسال الرد'});el.textContent='✓ أُرسل'}).catch(e=>{el.disabled=false;FX.bad(null,'تعذّر: '+((e&&e.code)||''))});break}
   case 'devtk':adminTk();break;
   case 'delacc':if(el.dataset.armed!=='1'){el.dataset.armed='1';el.textContent='⚠️ اضغط مرة أخرى: سيُحذف حسابك وكل بياناتك نهائيًا';break}
@@ -4789,7 +4789,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);const k=dayKey(x);d.push([k,{users:A['d_'+k]||0}])}
     return{all:A,d}}
   const FS=()=>fb.firestore();
-  async function tkSend(type,text){if(!fb||!user)throw new Error('out');const d=Math.floor(Date.now()/864e5),k=S.tkD&&S.tkD.d===d?S.tkD.n:0;if(k>=5)throw new Error('lim');S.tkD={d,n:k+1};save(true);await FS().doc('tickets/'+user.uid+'_'+d+'_'+k).set({uid:user.uid,name:user.displayName||'',email:user.email||'',type,text,ts:Date.now(),reply:'',rts:0})}
+  async function tkSend(type,text){if(!fb||!user)throw new Error('out');const d=Math.floor(Date.now()/864e5),k=S.tkD&&S.tkD.d===d?S.tkD.n:0;if(k>=2)throw new Error('lim');S.tkD={d,n:k+1};save(true);await FS().doc('tickets/'+user.uid+'_'+d+'_'+k).set({uid:user.uid,name:user.displayName||'',email:user.email||'',type,text,ts:Date.now(),reply:'',rts:0})}
   async function tkMine(){const q=await FS().collection('tickets').where('uid','==',user.uid).get();return q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((x,y)=>y.ts-x.ts)}
   async function tkNewCount(since){const q=await FS().collection('tickets').where('ts','>',since||0).limit(50).get();return q.size}
   async function tkAll(){const q=await FS().collection('tickets').orderBy('ts','desc').limit(100).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}

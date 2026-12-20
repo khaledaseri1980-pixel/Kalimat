@@ -170,7 +170,7 @@ service cloud.firestore {
 
     match /tickets/{id} {
       function tkDay() { return string(int(math.floor(request.time.toMillis() / 86400000))); }
-      function tkSlot(d) { return id in [request.auth.uid + '_' + d + '_0', request.auth.uid + '_' + d + '_1', request.auth.uid + '_' + d + '_2', request.auth.uid + '_' + d + '_3', request.auth.uid + '_' + d + '_4']; }
+      function tkSlot(d) { return id in [request.auth.uid + '_' + d + '_0', request.auth.uid + '_' + d + '_1']; }
       allow create: if signedIn() && notBanned()
         && (tkSlot(tkDay()) || tkSlot(string(int(math.floor(request.time.toMillis() / 86400000)) - 1)))
         && request.resource.data.uid == request.auth.uid
