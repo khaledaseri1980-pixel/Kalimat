@@ -6108,17 +6108,19 @@ function proSheet(){const now=Date.now(),fd=t=>new Date(t).toLocaleDateString('a
 /* family plan: the owner invites by link, friend list or username; members cannot be removed */
 const FAMMAX=3,isFamOwner=()=>!!S.famPlan&&isPro()&&!S.famOf;
 async function famTick(force){if(!ACC.user)return;const me=ACC.user.uid;
-  const lk=localStorage.getItem('lf.fam');if(lk){localStorage.removeItem('lf.fam');if(lk!==me)return famAsk(lk)}
-  try{const I=await ACC.famInbox();if(I.length&&!S.famOf){const i=I[0];for(const x of I)ACC.famInvDel(x.id).catch(()=>{});return famAsk(i.from,i.fromName)}}catch(e){}
+  const lk=localStorage.getItem('lf.fam');if(lk){localStorage.removeItem('lf.fam');const[lo,lkk]=lk.split('.');if(lo!==me&&lkk)return famAsk(lo,'',lkk)}
+  try{const I=await ACC.famInbox();if(I.length&&!S.famOf){const i=I[0];for(const x of I.slice(1))ACC.famInvDel(x.id).catch(()=>{});return famAsk(i.from,i.fromName)}}catch(e){}
   if(isFamOwner()){const end=Math.max(S.proUntil||0,S.famEnd||0);if(end&&S.famSync!==end){try{await ACC.famOpen(end);S.famSync=end;save(true)}catch(e){}}}
   const lt=+localStorage.getItem('lf.famk')||0;if(!force&&Date.now()-lt<12*36e5)return;localStorage.setItem('lf.famk',Date.now());
   if(S.famOf){try{const d=await ACC.famGet(S.famOf);S.famUntil=d&&(d.members||[]).includes(me)?d.until||0:0;S.famName=d?d.name:'';save(true)}catch(e){}}}
-async function famAsk(o,n){if(S.famOf)return;let d=null;try{d=await ACC.famGet(o)}catch(e){}
+async function famAsk(o,n,k){if(S.famOf)return;let d=null;try{d=await ACC.famGet(o)}catch(e){}
   if(!d)return FX.good(null,{msg:'رابط العائلة غير صالح'});const full=(d.members||[]).length>=FAMMAX,inn=(d.members||[]).includes(ACC.user.uid);
-  openSheet('👨‍👩‍👧 دعوة للخطة العائلية',`<p class="hintp" style="text-align:center"><b>${esc(n||d.name)}</b> يدعوك للانضمام إلى اشتراكه العائلي في Lafzo Premium.</p>${full&&!inn?'<p class="note">الخطة مكتملة (٤ أشخاص).</p>':`<p class="hintp">بعد انضمامك تحصل على كل مزايا Premium ما دام اشتراكه فعّالًا. الانضمام نهائي.</p><button class="btn primary block" data-act="famjoin" data-u="${o}">انضم</button>`}<button class="btn block" data-act="closeSheet" style="margin-top:8px">لا، شكرًا</button>`)}
-async function famJoinGo(o){try{await ACC.famJoin(o);const d=await ACC.famGet(o);S.famOf=o;S.famUntil=d.until||0;S.famName=d.name;save(true);closeSheet();render();FX.good(null,{big:true,msg:'🎉 انضممت للخطة العائلية'})}catch(e){FX.good(null,{msg:'تعذّر الانضمام، ربما تكون الخطة مكتملة'})}}
+  openSheet('👨‍👩‍👧 دعوة للخطة العائلية',`<p class="hintp" style="text-align:center"><b>${esc(n||d.name)}</b> يدعوك للانضمام إلى اشتراكه العائلي في Lafzo Premium.</p>${full&&!inn?'<p class="note">الخطة مكتملة (٤ أشخاص).</p>':`<p class="hintp">بعد انضمامك تحصل على كل مزايا Premium ما دام اشتراكه فعّالًا. الانضمام نهائي.</p><button class="btn primary block" data-act="famjoin" data-u="${o}" data-k="${k||''}">انضم</button>`}<button class="btn block" data-act="closeSheet" style="margin-top:8px">لا، شكرًا</button>`)}
+async function famJoinGo(o,k){try{await ACC.famJoin(o,k);ACC.famInvDel(o+'_'+ACC.user.uid).catch(()=>{});const d=await ACC.famGet(o);S.famOf=o;S.famUntil=d.until||0;S.famName=d.name;save(true);closeSheet();render();FX.good(null,{big:true,msg:'🎉 انضممت للخطة العائلية'})}catch(e){FX.good(null,{msg:'تعذّر الانضمام، ربما تكون الخطة مكتملة'})}}
+async function famKeyGet(){if(!S.famKey){const a=new Uint8Array(18);crypto.getRandomValues(a);const k=btoa(String.fromCharCode(...a)).replace(/[+/=]/g,c=>c=='+'?'-':c=='/'?'_':'');await ACC.famKeyNew(k);S.famKey=k;save(true)}return S.famKey}
 async function famSheet(){if(!isFamOwner())return;openSheet('عائلتك','<p class="hintp">جارٍ التحميل…</p>');let d=null;try{d=await ACC.famGet(ACC.user.uid)}catch(e){}
-  const M=(d&&d.members)||[],N=(d&&d.names)||{},left=FAMMAX-M.length,link=location.origin+location.pathname+'?fam='+ACC.user.uid;
+  let fk='';try{fk=await famKeyGet()}catch(e){}
+  const M=(d&&d.members)||[],N=(d&&d.names)||{},left=FAMMAX-M.length,link=location.origin+location.pathname+'?fam='+ACC.user.uid+'.'+fk;
   const fr=(S.friends||[]).filter(f=>!f.fake&&!M.includes(f.uid));
   $('#sbody').innerHTML=`<div class="prow"><span>الأعضاء</span><b><bdi>${M.length+1}</bdi> من ٤</b></div>
    <ul class="pfeat" style="margin-top:8px"><li><span>أنت</span><b>صاحب الخطة</b></li>${M.map(u=>`<li><span>${esc(N[u]||'عضو')}</span><b>عضو</b></li>`).join('')}</ul>
@@ -8004,7 +8006,7 @@ function act(a,el){
   case 'trplan':PLSEL=el.dataset.v;trialSheet();break;
   case 'trfam':PLFAM=el.dataset.v;trialSheet();break;
   case 'trialgo':FX.bad(null,'الاشتراك عبر Google Play يتوفر قريبًا');break;
-  case 'shop':shopSheet();break;case 'proinfo':proSheet();break;case 'offaud':offAud();break;case 'acctab':ACCTAB=el.dataset.v;render();scrollTo(0,0);break;case 'fam':famSheet();break;case 'famjoin':famJoinGo(el.dataset.u);break;case 'faminv':famInv(el.dataset.u,el);break;
+  case 'shop':shopSheet();break;case 'proinfo':proSheet();break;case 'offaud':offAud();break;case 'acctab':ACCTAB=el.dataset.v;render();scrollTo(0,0);break;case 'fam':famSheet();break;case 'famjoin':famJoinGo(el.dataset.u,el.dataset.k);break;case 'faminv':famInv(el.dataset.u,el);break;
   case 'famlink':{const l=el.dataset.l;(navigator.share?navigator.share({title:'Lafzo',text:'انضم لاشتراكي العائلي في Lafzo',url:l}):navigator.clipboard.writeText(l)).then(()=>FX.good(null,{msg:'جاهز للإرسال'})).catch(()=>{});break}
   case 'famuser':{const u=(($('#famu')||{}).value||'').trim().toLowerCase().replace(/^@/,'');if(!UNRE.test(u)){FX.good(null,{msg:'اكتب اسم مستخدم صحيح'});break}ACC.unameFind(u).then(id=>{if(!id||id===ACC.user.uid)return FX.good(null,{msg:'لم نجد هذا المستخدم'});famInv(id)}).catch(()=>{});break}case 'shopbuy':shopBuy(+el.dataset.i);break;case 'shopuse':shopUse(+el.dataset.i);break;case 'gift':giftSheet(el.dataset.u);break;case 'giftgo':giftGo(el.dataset.u,+el.dataset.g||0,+el.dataset.s||0);break;
   case 'buyshield':if((S.gems||0)>=SHCOST){S.gems-=SHCOST;S.shields=(S.shields||0)+1;save(true);FX.good(null,{msg:'🛡️ اشتريت درعًا للسلسلة'});gemsSheet()}else FX.bad(null,'عملاتك لا تكفي');break;
@@ -8318,7 +8320,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     try{const td=dayKey();if(localStorage.getItem('lf.visd')!==td){const inc=firebase.firestore.FieldValue.increment,neu=!localStorage.getItem('lf.vis'),o={['d_'+td]:inc(1)};if(neu)o.users=inc(1);
       fb.firestore().doc('stats/all').set(o,{merge:true}).then(()=>{localStorage.setItem('lf.vis','1');localStorage.setItem('lf.visd',td)}).catch(()=>{})}}catch(e){}
     setTimeout(()=>cfgLoad(),300);
-    try{const fm=new URLSearchParams(location.search).get('fam');if(fm&&/^[\w-]{10,40}$/.test(fm)){localStorage.setItem('lf.fam',fm);history.replaceState(null,'',location.pathname)}}catch(e){}
+    try{const fm=new URLSearchParams(location.search).get('fam');if(fm&&/^[\w-]{10,40}\.[\w-]{20,40}$/.test(fm)){localStorage.setItem('lf.fam',fm);history.replaceState(null,'',location.pathname)}}catch(e){}
     try{const rf=new URLSearchParams(location.search).get('ref');if(rf&&/^[\w-]{10,40}$/.test(rf)){localStorage.setItem('lf.ref',rf);history.replaceState(null,'',location.pathname)}}catch(e){}
     fb.auth().onAuthStateChanged(async u=>{
       user=u;if(!u){doc=null;state='out';first=true;refresh();return}
@@ -8426,7 +8428,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   async function frSend(to){await FS().doc('frq/'+user.uid+'_'+to).set({from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,st:'pending',t:Date.now()})}
   async function frInbox(){const q=await FS().collection('frq').where('to','==',user.uid).where('st','==','pending').limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   async function frOut(){const q=await FS().collection('frq').where('from','==',user.uid).limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
-  async function giftSend(to,gm,sh,w){const o={from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,gm,sh,t:Date.now()};if(w)o.w=1;await FS().collection('gifts').add(o)}
+  async function giftSend(to,gm,sh,w){const wk=Math.floor(Date.now()/(w?864e5:6048e5));const o={from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,gm,sh,t:Date.now()};if(w)o.w=1;o.wk=wk;await FS().doc('gifts/'+user.uid+'_'+to+'_'+wk+(w?'w':'')).set(o)}
   async function giftInbox(){const q=await FS().collection('gifts').where('to','==',user.uid).limit(20).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   const giftDel=id=>FS().doc('gifts/'+id).delete();
   const frAnswer=(id,st)=>FS().doc('frq/'+id).update({st});const frDel=id=>FS().doc('frq/'+id).delete();
@@ -8434,7 +8436,8 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     if(localStorage.getItem('lf.un')&&localStorage.getItem('lf.un')!==u)FS().doc('unames/'+localStorage.getItem('lf.un')).delete().catch(()=>{});localStorage.setItem('lf.un',u);return true}
   async function famGet(o){const d=await FS().doc('fam/'+o).get();return d.exists?d.data():null}
   async function famOpen(until){const r=FS().doc('fam/'+user.uid),d=await r.get(),n=(user.displayName||'صاحب الخطة').split(' ')[0].slice(0,20);if(d.exists)await r.update({until,name:n});else await r.set({owner:user.uid,name:n,until,members:[],names:{},t:Date.now()})}
-  async function famJoin(o){const n=(user.displayName||'عضو').split(' ')[0].slice(0,20);await FS().doc('fam/'+o).update({members:firebase.firestore.FieldValue.arrayUnion(user.uid),['names.'+user.uid]:n})}
+  async function famKeyNew(k){await FS().doc('famKey/'+user.uid+'_'+k).set({o:user.uid,t:Date.now()})}
+  async function famJoin(o,k){const n=(user.displayName||'عضو').split(' ')[0].slice(0,20);if(k)await FS().doc('famReq/'+o+'_'+user.uid).set({o,by:user.uid,k,t:Date.now()});await FS().doc('fam/'+o).update({members:firebase.firestore.FieldValue.arrayUnion(user.uid),['names.'+user.uid]:n})}
   async function famInvite(to){await FS().doc('famInv/'+user.uid+'_'+to).set({from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,t:Date.now()})}
   async function famInbox(){const q=await FS().collection('famInv').where('to','==',user.uid).limit(5).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   const famInvDel=id=>FS().doc('famInv/'+id).delete();
@@ -8446,7 +8449,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   const chAccept=id=>FS().doc('challenges/'+id).update({st:'accepted'});
   const chScore=(id,mine,s)=>FS().doc('challenges/'+id).update(mine?{s1:s}:{s2:s});
   const chDel=id=>FS().doc('challenges/'+id).delete();
-  return{get fs(){return fb&&fb.firestore()},lbK:()=>lbGK(),pubGet,frSend,frInbox,frOut,frAnswer,frDel,famGet,famOpen,famJoin,famInvite,famInbox,famInvDel,giftSend,giftInbox,giftDel,unameSet,unameFind,pubSet,pubName,chCreate,chInbox,chMine,chAccept,chScore,chDel,tkNewCount,lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,pushSync,pushOff,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
+  return{get fs(){return fb&&fb.firestore()},lbK:()=>lbGK(),pubGet,frSend,frInbox,frOut,frAnswer,frDel,famGet,famOpen,famJoin,famKeyNew,famInvite,famInbox,famInvDel,giftSend,giftInbox,giftDel,unameSet,unameFind,pubSet,pubName,chCreate,chInbox,chMine,chAccept,chScore,chDel,tkNewCount,lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,pushSync,pushOff,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
 /* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */

@@ -208,9 +208,16 @@ service cloud.firestore {
     match /gifts/{id} {
       allow read, delete: if signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
       allow create: if signedIn() && notBanned()
-        && request.resource.data.keys().hasOnly(['from','fromName','to','gm','sh','w','t'])
+        && request.resource.data.keys().hasOnly(['from','fromName','to','gm','sh','w','t','wk'])
         && request.resource.data.from == request.auth.uid
         && request.resource.data.to != request.auth.uid
+        && request.resource.data.wk is int
+        && ((!('w' in request.resource.data)
+             && id == request.auth.uid + '_' + request.resource.data.to + '_' + string(request.resource.data.wk)
+             && request.resource.data.wk == int(math.floor(request.time.toMillis() / 604800000)))
+          || (request.resource.data.w == 1 && request.resource.data.gm <= 1 && request.resource.data.sh == 0
+             && id == request.auth.uid + '_' + request.resource.data.to + '_' + string(request.resource.data.wk) + 'w'
+             && request.resource.data.wk == int(math.floor(request.time.toMillis() / 86400000))))
         && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 20
         && request.resource.data.gm is int && request.resource.data.gm >= 0 && request.resource.data.gm <= 30
         && request.resource.data.sh is int && request.resource.data.sh >= 0 && request.resource.data.sh <= 1;
@@ -228,11 +235,29 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','names'])
           && !(request.auth.uid in resource.data.members)
           && request.auth.uid in request.resource.data.members
+          && (exists(/databases/$(database)/documents/famInv/$(o + '_' + request.auth.uid))
+            || exists(/databases/$(database)/documents/famReq/$(o + '_' + request.auth.uid)))
           && request.resource.data.members.hasAll(resource.data.members)
           && request.resource.data.members.size() == resource.data.members.size() + 1
           && request.resource.data.members.size() <= 3
           && request.resource.data.names.diff(resource.data.names).affectedKeys().hasOnly([request.auth.uid]));
       allow delete: if isAdmin();
+    }
+
+    match /famKey/{id} {
+      allow create: if isOwner(request.resource.data.o) && notBanned()
+        && id.matches(request.auth.uid + '_[A-Za-z0-9_-]{20,40}')
+        && request.resource.data.keys().hasOnly(['o','t']);
+    }
+
+    match /famReq/{id} {
+      allow get: if signedIn() && resource.data.by == request.auth.uid;
+      allow create: if signedIn() && notBanned()
+        && id == request.resource.data.o + '_' + request.auth.uid
+        && request.resource.data.keys().hasOnly(['o','by','k','t'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.k is string
+        && exists(/databases/$(database)/documents/famKey/$(request.resource.data.o + '_' + request.resource.data.k));
     }
 
     match /famInv/{id} {
