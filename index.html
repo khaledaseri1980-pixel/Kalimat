@@ -7517,7 +7517,7 @@ function buildLvExam(lv){
 function lvExamRow(k,dn,tot){
   const c=(S.certs||{})[k];
   if(c)return `<button class="lrow lvxrow ok" data-act="certview" data-v="${k}"><span class="num">🎓</span><span class="t"><b>الاختبار النهائي</b><span>اجتزته · <bdi>${c.score}/${c.n||10}</bdi> · اعرض شهادتك</span></span><span class="tag done">✓</span></button>`;
-  if(dn<tot)return `<div class="lrow lvxrow lock"><span class="num">🔒</span><span class="t"><b>الاختبار النهائي</b><span>أنهِ كل دروس المستوى أولًا (<bdi>${dn}</bdi>/<bdi>${tot}</bdi>)</span></span><span class="tag">مقفل</span></div>`;
+  if(dn<tot&&!(S.devAll&&isAdm()))return `<div class="lrow lvxrow lock"><span class="num">🔒</span><span class="t"><b>الاختبار النهائي</b><span>أنهِ كل دروس المستوى أولًا (<bdi>${dn}</bdi>/<bdi>${tot}</bdi>)</span></span><span class="tag">مقفل</span></div>`;
   return `<button class="lrow lvxrow" data-act="lvx" data-v="${k}"><span class="num">🎓</span><span class="t"><b>الاختبار النهائي</b><span><bdi>${LXN}</bdi> سؤالًا · تنجح بـ <bdi>${LXPASS}</bdi> فأكثر ويُفتح المستوى التالي</span></span><span class="tag">ابدأ</span></button>`;
 }
 function lvExamCard(){
