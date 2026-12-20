@@ -2760,7 +2760,7 @@ function skipSent(){
 }
 const chName=c=>c===' '?'مسافة':ltr(c);
 function firstBad(){for(let i=0;i<T.typed.length;i++)if(!same(T.typed[i],T.target[i]))return i;return -1}
-function wrongMsg(i){const f=firstBad();return f>=0&&f<i?'ما زال في الجملة خطأ، ارجع بـ Backspace وصحّحه':'حرف خاطئ، المطلوب «'+chName(T.target[i])+'»'}
+function wrongMsg(i){const f=firstBad();if(f>=0&&f<i)return 'ما زال في الجملة خطأ، ارجع بـ Backspace وصحّحه';const c=T.typed[i],a=T.target[i],b=T.target[i+1];if(c&&b&&/[a-z]/i.test(a)&&same(c,b))return 'قريب: يبدو أنك تجاوزت حرف «'+chName(a)+'» أو قدّمت الحرف الذي بعده';return 'حرف خاطئ، المطلوب «'+chName(a)+'»'}
 let lastEnter=0;
 function onEnter(){
   const n=Date.now();if(n-lastEnter<120)return;lastEnter=n;
@@ -2894,7 +2894,8 @@ function answerTyped(){
   const q=Q&&Q.list[Q.i];if(!q||q.type!=='type'||q.picked!==null)return;
   const inp=$('#qin'),v=(inp?inp.value:'').trim();
   if(!v){Q.i++;render();return}
-  const ok=v.toLowerCase().replace(/[‘’`´]/g,"'")===q.w;
+  const vv=v.toLowerCase().replace(/[‘’`´]/g,"'"),ok=vv===q.w;
+  if(!ok&&!q.near&&q.w.length>3&&lxLev([...vv],[...q.w],(a,b)=>a===b)+(swap1(vv,q.w)?-1:0)<=1){q.near=1;FX.bad(inp,'قريب جدًا: فيها خطأ إملائي بسيط، صحّحه وحاول مرة أخرى');try{inp.focus()}catch(e){}return}
   q.picked='t';applyGrade(q,ok,S.boxes[q.w]);
   if(inp){inp.disabled=true;inp.style.borderColor=ok?'var(--accent)':'var(--bad)'}
   const promo=ok&&Q.promoted[Q.promoted.length-1]===q.w;
@@ -3895,6 +3896,7 @@ const lvLessons=lv=>LESSONS.filter(l=>!l.ai&&l.lv.replace('+','')===lv);
 const lvComplete=lv=>{const ls=lvLessons(lv);return ls.length>0&&ls.every(l=>S.done[l.id])};
 const LXN=15,LXPASS=11,LXSEC={d:['🎧','الاستماع والإملاء'],t:['✍️','من العربي إلى الإنجليزي'],o:['🧩','ترتيب الجملة'],w:['💬','معاني الكلمات']};
 const lxTok=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' -]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
+const swap1=(a,b)=>{if(a.length!==b.length)return false;const d=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])d.push(i);return d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]]};
 function lxLev(a,b,eq){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(eq(a[i-1],b[j-1])?0:1));return d[m][n]}
 const lxWeq=(x,y)=>x===y||(x.length>3&&y.length>3&&lxLev([...x],[...y],(p,q)=>p===q)<=1);
 function lxGrade(typed,ans,loose){const a=lxTok(typed),b=lxTok(ans);if(!a.length)return false;const d=lxLev(a,b,lxWeq);return d<=(loose?Math.max(1,Math.ceil(b.length*.25)):(b.length<=6?0:1))}
@@ -4602,6 +4604,14 @@ const SURE={frdel:a=>['تزيل '+(a.dataset.n||'هذا الصديق')+' من أ
  delacc:()=>['يُحذف حسابك وكل بياناتك نهائيًا. هل أنت متأكد؟','حذف الحساب']};
 function sure(msg,yes,fn){const d=document.createElement('div');d.className='cfm-bg';d.innerHTML=`<div class="cfm" role="alertdialog" aria-modal="true"><p>${esc(msg)}</p><div><button class="btn" data-c="0">إلغاء</button><button class="btn cdanger" data-c="1">${esc(yes)}</button></div></div>`;
  d.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-c]');if(e.target===d||b){d.remove();if(b&&b.dataset.c==='1')fn()}});document.body.appendChild(d);setTimeout(()=>d.querySelector('[data-c="0"]').focus(),30)}
+/* typed on an Arabic keyboard by mistake: map each key back to its QWERTY letter, in English answer fields only */
+const KBA={'ض':'q','ص':'w','ث':'e','ق':'r','ف':'t','غ':'y','ع':'u','ه':'i','خ':'o','ح':'p','ج':'[','د':']','ش':'a','س':'s','ي':'d','ب':'f','ل':'g','ا':'h','ت':'j','ن':'k','م':'l','ك':';','ط':"'",'ئ':'z','ء':'x','ؤ':'c','ر':'v','ى':'n','ة':'m','و':',','ز':'.','ظ':'/','ذ':'`','أ':'h','إ':'y','آ':'n','،':'k','؛':'p','؟':'?','ـ':'j'};
+let KBT=0;
+document.addEventListener('input',e=>{const t=e.target;if(!t||!(t.id==='inp'||(t.classList&&t.classList.contains('qin')&&t.tagName==='INPUT'&&t.getAttribute('dir')==='ltr')||t.id==='lxin'))return;
+  const v=t.value;if(!/[\u0600-\u06FF]/.test(v))return;
+  const w=v.replace(/لا/g,'b').replace(/[\u0600-\u06FF]/g,c=>KBA[c]||'').replace(/[\[\];',.\/`]/g,c=>t.id==='inp'?c:'');
+  if(w===v)return;t.value=w;
+  if(Date.now()-KBT>6000){KBT=Date.now();setTimeout(()=>FX.good(null,{msg:'لوحة المفاتيح على العربية، فحوّلنا ما كتبته. غيّرها إلى الإنجليزية'}),0)}},true);
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='inp'){const c=document.getElementById('coach');if(c)c.remove()}},true);
 document.addEventListener('pointerover',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');const r=$('#chrd')||$('#heatrd');if(g&&V==='stats'&&r)r.textContent=g.dataset.t});
 document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');const r=$('#chrd')||$('#heatrd');if(g&&V==='stats'&&r)r.textContent=g.dataset.t});
