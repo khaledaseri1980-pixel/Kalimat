@@ -1523,7 +1523,7 @@ laptop:['#2563eb','<rect x="10" y="10" width="28" height="20" rx="2"/><path d="M
 column:['#a16207','<path d="M6 18L24 7l18 11zM8 41h32M10 36h28M13 20v14M21 20v14M27 20v14M35 20v14"/>'],
 leaf:['#16a34a','<path d="M10 38C10 18 22 9 40 8c0 18-9 30-28 30z"/><path d="M10 38L28 20"/>'],
 ball:['#334155','<circle cx="24" cy="24" r="17"/><path d="M24 16l7 5-3 8h-8l-3-8z"/>'],
-aa:['#4f46e5','<text x="24" y="35" font-size="30" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">Aa</text>'],
+aa:['#4f46e5','<text x="24" y="37" font-size="36" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">Aa</text>'],
 fire:['#ff6a3d','<path d="M24 5c2 7 10 11 10 21a10 10 0 0 1-20 0c0-5 3-8 5-10 0 4 2 6 4 6-2-6 1-12 1-17z"/><path d="M24 30c2 2 3 3 3 5a3 3 0 0 1-6 0c0-2 1-3 3-5z"/>'],
 coin:['#d69e00',''],gem:['#0891b2','<path d="M14 9h20l9 10-19 22L5 19zM5 19h38M18 19l6 22 6-22M14 9l4 10M34 9l-4 10"/>'],
 star:['#f59e0b','<path d="M24 6l5.4 11 12.1 1.8-8.8 8.5 2.1 12L24 33.6l-10.8 5.7 2.1-12-8.8-8.5 12.1-1.8z"/>'],
@@ -6221,7 +6221,7 @@ function rSettings(m){
   ${aboutHTML()}
   <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button>${ACC.user?'<button class="btn danger" data-act="delacc" id="dela" style="width:100%">🗑️ حذف حسابي نهائيًا</button>':''}</section>`;return}
   m.innerHTML=`<header class="top" style="display:flex;align-items:center;gap:8px"><button class="icon" data-act="setp" data-v="acc" aria-label="رجوع إلى الحساب">→</button><h1 class="pg">الإعدادات</h1></header><div class="ios">
-  <section class="set-sec"><h2><i>⌨️</i>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('dict','وضع الإملاء: استمع للجملة واكتبها دون أن تراها')}${swh('slow','نطق أبطأ')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
+  <section class="set-sec"><h2><i>⌨️</i>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('fx','مؤثرات الحركة والاهتزاز')}
    <div class="lab">لهجة النطق</div>${accentSeg()}</section>
   <section class="set-sec"><h2><i>🗂️</i>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
    <div class="lab">مستوى الكلمات في البطاقات</div>
