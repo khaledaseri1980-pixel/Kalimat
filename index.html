@@ -8228,9 +8228,9 @@ const SURE={frdel:a=>['تزيل '+(a.dataset.n||'هذا الصديق')+' من أ
  delacc:()=>['يُحذف حسابك وكل بياناتك نهائيًا. هل أنت متأكد؟','حذف الحساب']};
 function sure(msg,yes,fn){const d=document.createElement('div');d.className='cfm-bg';d.innerHTML=`<div class="cfm" role="alertdialog" aria-modal="true"><p>${esc(msg)}</p><div><button class="btn" data-c="0">إلغاء</button><button class="btn cdanger" data-c="1">${esc(yes)}</button></div></div>`;
  d.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-c]');if(e.target===d||b){d.remove();if(b&&b.dataset.c==='1')fn()}});document.body.appendChild(d);setTimeout(()=>d.querySelector('[data-c="0"]').focus(),30)}
-document.addEventListener('pointerover',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');if(g&&V==='stats')$('#chrd').textContent=g.dataset.t});
-document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');if(g&&V==='stats')$('#chrd').textContent=g.dataset.t});
-document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');if(g&&V==='stats')$('#chrd').textContent=g.dataset.t});
+document.addEventListener('pointerover',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');const r=$('#chrd')||$('#heatrd');if(g&&V==='stats'&&r)r.textContent=g.dataset.t});
+document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');const r=$('#chrd')||$('#heatrd');if(g&&V==='stats'&&r)r.textContent=g.dataset.t});
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');const r=$('#chrd')||$('#heatrd');if(g&&V==='stats'&&r)r.textContent=g.dataset.t});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&sheetOpen){closeSheet();return}
   if(sheetOpen)return;
