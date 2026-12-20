@@ -2433,8 +2433,8 @@ async function famSheet(){if(!isFamOwner())return;openSheet('عائلتك','<p c
    <p class="hintp">من ينضم يبقى في الخطة ولا يمكن حذفه.</p>
    ${left>0?`<div class="lab">أضف باسم المستخدم</div>
    <p class="hintp">اطلب منه اسم المستخدم من صفحة حسابه. تصله الدعوة عند تسجيل دخوله.</p>
-   <div class="row" style="display:flex;gap:6px;margin-top:8px"><input id="famu" dir="ltr" placeholder="username" style="flex:1"><button class="btn" data-act="famuser">أرسل</button></div>
-   ${fr.length?`<div class="lab">من أصدقائك</div>${fr.map(f=>`<div class="prow"><span>${esc(f.name)}</span><button class="btn sm" data-act="faminv" data-u="${f.uid}">ادعُه</button></div>`).join('')}`:''}`:'<p class="note">الخطة مكتملة.</p>'}`}
+   <div class="row" style="display:flex;gap:6px;margin-top:8px"><input id="famu" dir="ltr" placeholder="@username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line)"><button class="btn" data-act="famuser">أرسل</button></div>
+   <div class="lab">أو من أصدقائك</div>${fr.length?fr.map(f=>`<div class="prow"><span>${esc(f.name)}</span><button class="btn sm" data-act="faminv" data-u="${f.uid}">ادعُه</button></div>`).join(''):'<p class="hintp">لا يوجد أصدقاء بعد. أضفهم أولًا ثم ادعُهم من هنا.</p><button class="btn block" data-act="chhome" style="width:100%">👥 أصدقائي</button>'}`:'<p class="note">الخطة مكتملة.</p>'}`}
 async function famInv(uid,el){try{await ACC.famInvite(uid);if(el){el.disabled=true;el.textContent='أُرسلت'}FX.good(null,{msg:'📨 أُرسلت الدعوة'})}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
 function payRe(){const b=$('#sbody');if(b)b.innerHTML=payBody()}
 
