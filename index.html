@@ -789,7 +789,7 @@ button:active:not(:disabled){transform:scale(.965)}
 .pricebox s{color:var(--mute);font-size:.8rem}
 .offerbar{margin-top:6px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#f59e0b22,#ef444422);border:1px solid #f59e0b66;font-size:.88rem;text-align:center}
 .promo{display:flex;justify-content:space-between;align-items:center;width:100%;margin:10px 0 0;padding:12px 16px;border-radius:16px;color:#fff;font-weight:700;background:#d97706;box-shadow:none}
-.promo.pt{background:#4f46e5;box-shadow:none}.promo small{font-weight:500;opacity:.95}
+.risk{display:block;margin:10px 0 0;padding:12px 14px;border-radius:16px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.risk.ok{background:#eff6ff;color:#1e3a8a;border-color:#bfdbfe}.risk b{display:block}.risk small{display:block;margin-top:4px;line-height:1.6}.rk-b{display:flex;gap:6px;margin-top:8px}:root[data-theme="dark"] .risk{background:#450a0a;color:#fecaca;border-color:#7f1d1d}:root[data-theme="dark"] .risk.ok{background:#172554;color:#bfdbfe;border-color:#1e3a8a}.promo.pt{background:#4f46e5;box-shadow:none}.promo small{font-weight:500;opacity:.95}
 .shbuy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}.shbuy span{display:grid}.shbuy small{color:var(--mute);font-size:.78rem}
 .prost{font-size:.8em}
 .masc{display:block;pointer-events:none;user-select:none}
@@ -1847,7 +1847,7 @@ function rHome(m){
   m.innerHTML=`
   <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div><div class="hchips">${netBadge()}${isPro()?'<button class="prochip" data-act="proinfo" aria-label="Premium">P</button>':''}${gemChip()}${xpChip()}</div></header>${offerOn()&&!isPro()?`<button class="promo" data-act="paywall">🎁 خصم ٣٠٪ على أول اشتراك<small>ينتهي خلال <b dir="ltr">${offerLeft()}</b> ‹</small></button>`:trialLeft()&&!S.pro?`<button class="promo pt" data-act="paywall">⭐ تجربة Premium<small>باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'} ‹</small></button>`:''}
   ${band(doneN/LESSONS.length)}
-  ${msgHome()}${mboxHTML()}${wbHTML()}${bcHTML()}${invHTML()}
+  ${riskHTML()}${msgHome()}${mboxHTML()}${wbHTML()}${bcHTML()}${invHTML()}
   <section class="hero2">
    <div class="hgreet">${(h=>h<12?'صباح الخير':h<18?'مساء الخير':'مساء النور')(new Date().getHours())}</div>
    <h1 hidden>${allDone&&!S.last?'أنهيت كل الدروس 🎉':(doneN||S.last)?'تابع من حيث توقفت':'ابدأ رحلتك في الإنجليزية'}</h1>
@@ -3618,6 +3618,13 @@ function streakInfo(){
   return{n:n,fz,used:recent?fz[0]:null};
 }
 function streak(){return streakInfo().n}
+/* streak-at-risk banner: shown on home when today has no activity yet, says whether a shield will save the streak */
+const dN=n=>n===1?'يوم واحد':n===2?'يومين':'<bdi>'+n+'</bdi> '+(n<=10?'أيام':'يومًا');
+const shN=n=>n===1?'درع واحد':n===2?'درعان':'<bdi>'+n+'</bdi> دروع';
+function riskHTML(){const n=streak();if(n<2||active(today())||new Date().getHours()<12)return '';
+  const free=!streakInfo().used,sh=S.shields||0;
+  if(free||sh>0)return `<div class="risk ok"><b>لم تدرس اليوم بعد، وسلسلتك (${dN(n)}) محمية</b><small>إن فاتك اليوم ${free?'تحميها الحماية الأسبوعية المجانية':'يحميها درع من دروعك'}${sh?' · لديك '+shN(sh):''}. ادرس الآن لتحتفظ بالحماية ليوم آخر.</small></div>`;
+  return `<div class="risk"><b>سلسلتك (${dN(n)}) ستنقطع إن لم تدرس اليوم</b><small>ليس لديك درع يحميها. ادرس درسًا قصيرًا، أو اشترِ درعًا بـ <bdi>${SHCOST}</bdi> جوهرة.</small><span class="rk-b"><button class="btn sm primary" data-act="open" data-i="${resumePoint().li}" data-s="${resumePoint().si}">ادرس الآن</button><button class="btn sm" data-act="shop">اشترِ درعًا</button></span></div>`}
 function shieldHTML(){
   const s=streakInfo();
   if(s.used){const d=new Date(s.used+'T12:00');return `<small class="shield used" title="يحمي السلسلة من يوم فائت واحد كل أسبوع">🛡️ حمت سلسلتك يوم ${WL[d.getDay()]}</small>`}
