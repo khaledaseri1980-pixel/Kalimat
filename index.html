@@ -6235,13 +6235,13 @@ function rSettings(m){
    ${numSeg('lgoal',[1,2,3,5],LG(),1,20)}</section>
   <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
   ${remHTML()}
-  <section class="set-sec"><h2><i>📴</i>بدون إنترنت</h2><p class="hintp">الدروس والقاموس والمراجعة تعمل بدون إنترنت. نزّل أصوات جمل الدروس لتسمعها أيضًا بدون إنترنت (حوالي ١٥ ميجا).${S.offAud?' <b>نزّلتها بلهجة '+(S.offAud==='gb'?'بريطانية':'أمريكية')+'.</b>':''}</p><button class="btn block" data-act="offaud">${S.offAud?'حدّث الأصوات':'نزّل أصوات الدروس'}</button><p class="hintp">الأصدقاء والدوري والمشاركة تحتاج إلى اتصال.</p></section></div>`;
+  <section class="set-sec"><h2><i>📴</i>بدون إنترنت</h2><p class="hintp">الدروس والقاموس والمراجعة تعمل بدون إنترنت. نزّل أصوات جمل الدروس لتسمعها أيضًا بدون إنترنت (حوالي ٣٠ ميجا).${S.offAud?' <b>نزّلتها بلهجة '+(S.offAud==='gb'?'بريطانية':'أمريكية')+'.</b>':''}</p><button class="btn block" data-act="offaud">${S.offAud?'حدّث الأصوات':'نزّل أصوات الدروس'}</button><p class="hintp">الأصدقاء والدوري والمشاركة تحتاج إلى اتصال.</p></section></div>`;
 }
 /* account page tabs: sections are grouped by their heading */
 let ACCTAB='me';const ACCT=[['me','حسابي'],['fr','الأصدقاء'],['msg','الرسائل'],['help','المساعدة'],['dev','المطوّر']];
 async function offAud(){if(!navigator.onLine)return FX.good(null,{msg:'تحتاج إلى اتصال للتنزيل'});const ac=S.set.accent==='gb'?'gb':'us',L=[...new Set(LESSONS.flatMap(l=>l.s.map(x=>x[0])))];let n=0,bad=0,stop=false;
-  openSheet('تنزيل الأصوات',`<p class="hintp" id="offp">جارٍ التنزيل… <bdi>0</bdi> من <bdi>${L.length}</bdi></p><div class="pc-bar"><i id="offb" style="width:0"></i></div><button class="btn block" data-act="closeSheet" style="margin-top:12px">إيقاف</button>`);
-  const one=async t=>{if(stop)return;try{const r=await fetch('audio/'+ac+'/'+audH(t)+'.mp3');if(!r.ok)bad++}catch(e){bad++}n++;const p=$('#offp'),b=$('#offb');if(!p){stop=true;return}p.innerHTML=`جارٍ التنزيل… <bdi>${n}</bdi> من <bdi>${L.length}</bdi>`;b.style.width=(n/L.length*100)+'%'};
+  openSheet('تنزيل الأصوات',`<p class="hintp" id="offp">جارٍ تنزيل أصوات الجمل: <bdi>0</bdi> من <bdi>${L.length}</bdi> جملة</p><div class="pc-bar"><i id="offb" style="width:0"></i></div><button class="btn block" data-act="closeSheet" style="margin-top:12px">إيقاف</button>`);
+  const one=async t=>{if(stop)return;try{const r=await fetch('audio/'+ac+'/'+audH(t)+'.mp3');if(!r.ok)bad++}catch(e){bad++}n++;const p=$('#offp'),b=$('#offb');if(!p){stop=true;return}p.innerHTML=`جارٍ تنزيل أصوات الجمل: <bdi>${n}</bdi> من <bdi>${L.length}</bdi> جملة`;b.style.width=(n/L.length*100)+'%'};
   for(let i=0;i<L.length&&!stop;i+=6)await Promise.all(L.slice(i,i+6).map(one));
   if(stop)return;S.offAud=ac;save(true);const p=$('#offp');if(p)p.textContent=bad>20?'نزل جزء من الأصوات، حاول مرة أخرى.':'تم ✓ الأصوات جاهزة بدون إنترنت.'}
 function netBadge(){return navigator.onLine?'':'<span class="offchip">بدون إنترنت</span>'}
