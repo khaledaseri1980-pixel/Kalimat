@@ -1457,7 +1457,7 @@ function admAna(m){const U=ADM.U||[],now=Date.now(),gone=U.filter(u=>now-(u.last
   <p class="hintp">نسبة التحويل: <bdi>${U.length?Math.round(pro/U.length*1000)/10:0}</bdi>٪ · تفاصيل نوع الخطة تظهر بعد ربط Google Play Billing.</p>
   <div class="lab">📉 أين يتوقف المستخدمون (غير نشطين ٧ أيام+)</div>${top.length?top.map(([k,n])=>bar(+k?'بعد الدرس '+k+(LESSONS[k-1]?' · '+esc(LESSONS[k-1].ar):''):'لم يُنهِ أي درس',n,top[0][1])).join(''):'<p class="hintp">لا بيانات بعد.</p>'}
   <div class="lab">❌ أكثر الكلمات خطأً</div>${tw.length?tw.map(([w,n])=>bar(`<span dir="ltr">${esc(w)}</span>`,n,tw[0][1])).join(''):'<p class="hintp">لا بيانات بعد.</p>'}`}
-async function admAct(a,el){const f=ACC.fs,uid=ADM.sel;switch(a){
+async function admAct(a,el){if(/^adm/.test(a)&&!isAdm())return 1;const f=ACC.fs,uid=ADM.sel;switch(a){
   case 'admopen':admOpen();return 1;case 'admtab':ADM.tab=el.dataset.v;ADM.sel=null;admDraw();return 1;case 'admsel':ADM.sel=el.dataset.u;admDraw();return 1;case 'admback':ADM.sel=null;admDraw();return 1;
   case 'admgrant':{const pd=+$('#agpd').value||0,gm=+$('#aggm').value||0,sh=+$('#agsh').value||0,msg=($('#agmsg').value||'').trim().slice(0,1000);if(!pd&&!gm&&!sh&&!msg){FX.good(null,{msg:'لا يوجد شيء للإرسال'});return 1}
     try{await f.collection('grants/'+uid+'/g').add({pd,gm,sh,msg,t:Date.now()});FX.good(null,{msg:'✅ أُرسل، سيصله خلال ١٢ ساعة أو عند فتح التطبيق'});['agpd','aggm','agsh','agmsg'].forEach(i=>$('#'+i).value='')}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}return 1}
@@ -6203,7 +6203,7 @@ const tkBadge=()=>S.tkAdmN?`<span class="tkdot">${S.tkAdmN} جديد</span>`:'';
 function tkAdmTick(){if(!ACC.user||!S.dev)return;const lt=+localStorage.getItem('lf.tka')||0;if(Date.now()-lt<18e5)return;localStorage.setItem('lf.tka',Date.now());
   ACC.tkNewCount(S.tkAdmSeen||0).then(n=>{if(n!==(S.tkAdmN||0)){const more=n>(S.tkAdmN||0);S.tkAdmN=n;save(true);if(more)FX.good(null,{msg:'📨 وصلتك '+n+' رسالة جديدة من المستخدمين'});if(V==='settings')render()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')try{tkAdmTick()}catch(e){}});
-function adminTk(){S.tkAdmSeen=Date.now();S.tkAdmN=0;save(true);openSheet('📨 الرسائل الواردة','<p class="hintp">جارٍ التحميل…</p>');
+function adminTk(){if(!isAdm())return;S.tkAdmSeen=Date.now();S.tkAdmN=0;save(true);openSheet('📨 الرسائل الواردة','<p class="hintp">جارٍ التحميل…</p>');
   ACC.tkAll().then(L=>{const b=$('#sbody');if(!b)return;b.innerHTML=L.length?L.map(t=>`<div class="tk"><div class="tkh"><span class="tkb">${TKT[t.type]||t.type}</span><small>${tkDate(t.ts)}</small></div><small dir="ltr">${esc(t.name)} · ${esc(t.email)}</small><p>${esc(t.text)}</p>${t.reply?`<div class="tkr"><b>ردّك</b><p>${esc(t.reply)}</p></div>`:''}<textarea class="tktx" id="rp_${t.id}" placeholder="اكتب الرد…">${esc(t.reply||'')}</textarea><button class="btn sm primary" data-act="tkrep" data-v="${t.id}">${t.reply?'تعديل الرد':'إرسال الرد'}</button></div>`).join(''):'<p class="hintp">لا توجد رسائل.</p>'})
   .catch(e=>{const b=$('#sbody');if(b)b.innerHTML='<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>تأكد من إضافة قاعدة tickets في Firestore.</p>'})}
 function rSettings(m){
@@ -7847,7 +7847,7 @@ async function wsumShare(){const {w,best,bn,xp,st}=wsumData(),c=document.createE
     else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lafzo-week.png';a.click()}},'image/png')}
 /* owner dashboard: one read of ustats (≤300 docs) + stats/all, cached 10 minutes */
 let DASH=null,DASHF='all';
-function dashOpen(){openSheet('📈 لوحة التحكم','<p class="hintp">جارٍ التحميل…</p>');
+function dashOpen(){if(!isAdm())return;openSheet('📈 لوحة التحكم','<p class="hintp">جارٍ التحميل…</p>');
   if(DASH&&Date.now()-DASH.t<6e5){dashDraw();return}
   Promise.all([ACC.usList(),ACC.stats()]).then(([U,st])=>{DASH={U,st,t:Date.now()};dashDraw()})
   .catch(e=>{const b=$('#sbody');if(b)b.innerHTML='<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'</p>'})}
@@ -8154,7 +8154,7 @@ function act(a,el){
       <p class="hintp" style="margin-top:8px">الدقائق تُحسب من وقت فتح التطبيق، والبيانات تتحدّث عند كل مزامنة.</p>`;const b2=$('#sbody');if(b2)b2.innerHTML=h})
     .catch(e=>{const b2=$('#sbody');if(b2)b2.innerHTML='<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>تأكد أنك أضفت قاعدة <bdi dir="ltr">ustats</bdi> في Firestore.</p>'});break}
   case 'devall':S.devAll=S.devAll?0:1;save(true);render();break;
-  case 'dash':dashOpen();break;
+  case 'dash':if(isAdm())dashOpen();break;
   case 'dashf':DASHF=el.dataset.v;dashDraw();break;
   case 'devstats':openSheet('📊 إحصائية المستخدمين','<p class="hintp">جارٍ التحميل…</p>');
     ACC.stats().then(r=>{const a=r.all,T=r.d.reduce((x,[,v])=>x+(v.users||0),0);
