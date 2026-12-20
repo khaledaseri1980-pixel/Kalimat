@@ -42,6 +42,7 @@
 .hitem{margin:10px 0;padding:12px;border-radius:16px;background:var(--surface);opacity:.6}.hitem.cur{opacity:1;box-shadow:0 2px 10px rgba(0,0,0,.06)}.hitem .note{margin-top:8px}
 .fclist{display:grid;gap:6px}.fcrow{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);font:inherit;color:inherit;text-align:start;cursor:pointer}.fcrow b{flex:1;font-weight:600}.fcrow bdi{opacity:.6}.fcrad{width:18px;height:18px;border-radius:50%;border:2px solid #bbb;flex:none}.fcrow[aria-pressed=true]{border-color:#0f9d58}.fcrow[aria-pressed=true] .fcrad{border:5px solid #0f9d58}.fcnum{display:grid;grid-template-columns:48px 1fr 48px auto;gap:8px}.fcnum input{text-align:center;font:inherit;font-size:1.1rem;border:1.5px solid var(--line);border-radius:12px;min-width:0}.fcnum .btn[aria-pressed=true]{border-color:#0f9d58;color:#0f9d58}
 .lxbox{margin-top:16px}.lxin{width:100%;font-size:1.1rem;padding:12px 14px;border:2px solid var(--line,#dde3df);border-radius:14px;background:var(--card,#fff);color:inherit;font-family:inherit}.lxfb{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:.95rem}.lxfb.ok{background:#e3f5ea;color:#0b6b3a}.lxfb.no{background:#fdeaea;color:#a12626}.lxfb div{margin-top:4px;font-weight:600}.lxans{min-height:54px;border-bottom:2px dashed var(--line,#cfd8d3);display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;margin-top:10px}.lxbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.lxw{border:1.5px solid var(--line,#cfd8d3);background:var(--card,#fff);color:inherit;border-radius:10px;padding:8px 12px;font-size:1rem;font-family:inherit}.lxw.on{background:#e3f5ea;border-color:#0d8f4f}.lxsecs{display:grid;gap:6px;margin:14px 0}.lxsec{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line,#e2e8e4);font-size:.9rem}.lxsec.bad b{color:#c0392b}
+.stmore{margin-top:14px}.stmore>summary{cursor:pointer;list-style:none;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line,#e2e8e4);background:var(--card,#fff);font-weight:600}.stmore>summary::-webkit-details-marker{display:none}.stmore[open]>summary{margin-bottom:10px}
 .sbxbar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;background:#1f2937;color:#fff;font-size:.78rem;padding:4px 10px;border-radius:0 0 10px 10px;display:flex;gap:8px;align-items:center;white-space:nowrap}.sbxbar button{background:#0d8f4f;color:#fff;border:0;border-radius:8px;padding:3px 8px;font:inherit}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
@@ -557,7 +558,7 @@ body:has(.onb) .nav{display:none}
 .lvbadge{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;font:700 1.1rem var(--en);flex:none}
 .setrow .st{display:grid;gap:2px}.setrow small{color:var(--mute);font-size:.85rem}
 .set-sec h2{font-size:1.05rem;font-weight:600;color:var(--mute);margin-bottom:4px}
-.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translate(-50%,-14px);z-index:1000;max-width:min(92vw,460px);padding:10px 16px;border-radius:14px;font-size:.95rem;font-weight:600;line-height:1.5;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;box-shadow:var(--shadow);background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 72px);left:50%;transform:translate(-50%,-14px);z-index:1000;max-width:min(92vw,460px);padding:10px 16px;border-radius:14px;font-size:.95rem;font-weight:600;line-height:1.5;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;box-shadow:var(--shadow);background:var(--surface);color:var(--fg);border:1px solid var(--line)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .wlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
 .wrow{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:start}
@@ -5877,8 +5878,8 @@ function lBoxes(m){
   const SORTS=[['story','ترتيب الدروس'],['new','الأحدث'],['alpha','أبجدي'],['level','المستوى']],LV={1:'سهل',2:'متوسط',3:'صعب'};
   const dirTxt={story:['من الأولى / طابق','من الأخيرة'],new:['الأحدث أولًا','الأقدم أولًا'],alpha:['A ← Z','Z ← A'],level:['الأصعب أولًا','الأسهل أولًا']}[bs.by]||['',''];
   const tabsH=`<div class="tabs t5" role="tablist" style="margin-top:14px">
-   <button role="tab" aria-selected="${boxTab==='know'}" data-act="tab" data-t="know">أعرفها (<bdi>${c.k}</bdi>)</button>
    <button role="tab" aria-selected="${boxTab==='learn'}" data-act="tab" data-t="learn">أتعلمها (<bdi>${c.l}</bdi>)</button>
+   <button role="tab" aria-selected="${boxTab==='know'}" data-act="tab" data-t="know">أعرفها (<bdi>${c.k}</bdi>)</button>
    <button role="tab" aria-selected="${boxTab==='dict'}" data-act="tab" data-t="dict">القاموس</button>
    <button role="tab" aria-selected="${boxTab==='grp'}" data-act="tab" data-t="grp">المجموعات</button>
    <button role="tab" aria-selected="${boxTab==='phr'}" data-act="tab" data-t="phr">التعابير</button></div>`;
@@ -6135,7 +6136,6 @@ function rStats(m){
   ${lbHTML()}
   ${xpHTML()}
   ${weekHTML()}
-  ${recHTML()}
   <h3 class="sth">أرقامك</h3><div class="tiles">
    <div class="tile"><b>${sum('sents')}</b><span>جمل مكتوبة</span></div>
    <div class="tile"><b><bdi>${acc}</bdi></b><span>دقة الكتابة</span></div>
@@ -6147,8 +6147,8 @@ function rStats(m){
    <div class="stackbar" role="img" aria-label="أعرفها ${c.k} وأتعلمها ${c.l}"><i class="k" style="width:${tot?c.k/tot*100:0}%"></i><i class="l" style="width:${tot?c.l/tot*100:0}%"></i></div>
    <div class="legend"><span><i style="background:var(--accent)"></i>أعرفها <bdi>${c.k}</bdi></span><span><i style="background:var(--warn)"></i>أتعلمها <bdi>${c.l}</bdi></span></div>
    <p class="hintp" style="margin-top:12px">عرفت <bdi>${tk}</bdi> من <bdi>${targets.length}</bdi> كلمة مستهدفة في الدروس.</p></section>
-  ${badgesHTML()}
-  ${certsHTML()}`;
+  ${certsHTML()}
+  <details class="stmore"><summary>المزيد: الأرقام القياسية والإنجازات</summary>${recHTML()}${badgesHTML()}</details>`;
 }
 
 /* preset buttons plus a field for any number */
@@ -6702,6 +6702,7 @@ document.addEventListener('input',e=>{if(e.target.id==='lq'){LQ=e.target.value;c
 let P=null;
 function placeCardHTML(){
   if(S.placed)return `<p class="hintp" style="margin-top:12px">مستواك حسب اختبار تحديد المستوى: <b><bdi>${S.placed.lv}</bdi></b> · <button class="linkb" data-act="place">أعد الاختبار</button></p>`;
+  if(Object.keys(S.done).length>=3)return '';
   return `<section class="card2 sec" style="margin-top:14px"><h3>🎯 لا تعرف من أين تبدأ؟</h3><p class="hintp">اختبار تحديد المستوى: ٣٠ سؤالًا في المفردات والقواعد والاستماع، ثم نقترح عليك الدروس المناسبة.</p>
    <button class="btn primary" data-act="place" style="margin-top:8px">ابدأ الاختبار</button></section>`;
 }
