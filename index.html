@@ -7,7 +7,7 @@
 .ios .set-sec>h2{margin:0 16px 6px!important;padding:0!important;font-size:.8rem!important;font-weight:600!important;color:var(--mute)!important;letter-spacing:.02em}
 .ios .set-sec>h2 i{display:none}
 .ios .set-sec>*:not(h2){margin-inline:0}
-.ios .set-sec>*:not(h2){background:var(--surface)}
+.ios .set-sec>*:not(h2):not(.btn):not(.numseg){background:none}
 .ios .set-sec{--r:14px}
 .ios .set-sec>:nth-child(2){border-radius:var(--r) var(--r) 0 0}
 .ios .set-sec>:last-child{border-radius:0 0 var(--r) var(--r);padding-bottom:12px}
@@ -19,8 +19,8 @@
 .ios .stx b{font-weight:500;font-size:.98rem}.ios .stx small{color:var(--mute);font-size:.78rem}
 .ios .sw i{width:46px;height:28px}.ios .sw i::after{width:24px;height:24px}.ios .sw[aria-checked="true"] i::after{transform:translateX(-18px)}
 .ios .sw[aria-checked="true"] i{background:#34c759}
-.ios .set-sec .lab{margin:0;padding:12px 14px 2px;font-size:.82rem;border-top:1px solid var(--line)}
-.ios .set-sec .seg:not(.numseg){margin:0;padding:6px 14px 10px;border-radius:0;background:var(--surface)}.ios .set-sec .numseg{margin:6px 14px 12px}
+.ios .set-sec .lab{margin:0;padding:12px 14px 2px;font-size:.82rem;}
+.ios .set-sec .seg:not(.numseg){margin:0;padding:6px 14px 10px;border-radius:0;background:none}.ios .set-sec .numseg{margin:6px 14px 12px}
 .ios .set-sec .seg:not(.numseg){display:flex;gap:0}.ios .set-sec .numseg{display:grid;padding:3px;border-radius:10px;background:rgba(120,120,128,.12)}.ios .set-sec .numseg button{background:transparent!important;border-radius:8px!important}.ios .set-sec .numseg button[aria-pressed="true"]{background:var(--surface)!important}
 .ios .set-sec .seg:not(.numseg) button{flex:1;background:rgba(120,120,128,.12);border-radius:0}
 .ios .set-sec .seg button:first-child{border-start-start-radius:10px;border-end-start-radius:10px}
