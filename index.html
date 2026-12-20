@@ -1670,6 +1670,8 @@ const AUDS=new Map(LESSONS.flatMap(l=>l.s.map(x=>[audN(x[0]),x[0]])));['Hello, t
 let AUDW=null;fetch('audio/words.json').then(r=>r.json()).then(j=>{AUDW=new Set(j)}).catch(()=>{});
 function audH(t){let x=5381;for(const c of t)x=(Math.imul(x,33)^c.codePointAt(0))>>>0;return x.toString(16).padStart(8,'0')}
 let AEL=null;
+/* warm the cache for sentences about to be spoken, so playback starts at once */
+const AUDP=new Set();function audPre(t){const n=audN(t);t=AUDS.get(n);if(!t)return;const u='audio/'+(S.set.accent==='gb'?'gb':'us')+'/'+audH(t)+'.mp3';if(AUDP.has(u))return;AUDP.add(u);fetch(u).catch(()=>AUDP.delete(u))}
 /* recorded voice (Michael / George) for built-in lesson sentences; resolves false when it can't play */
 function playRec(t,rate){const n=audN(t);t=AUDS.get(n)||(AUDW&&AUDW.has(n)&&!n.includes(' ')?n:null);if(!t)return null;
   return new Promise(ok=>{try{if(AEL)AEL.pause();try{speechSynthesis.cancel()}catch(e){}
@@ -2670,7 +2672,8 @@ function loadSentence(){
   $('#stext').innerHTML=sentenceHTML(T.target);
   T.tr=s[1];applyHelp();
   paint();stats();focusInp();
-  if(S.set.dict||S.set.autoplay!==false){const t0=T.target;setTimeout(()=>{if(V==='lesson'&&!T.typed&&T.target===t0&&!sheetOpen)say(T.target)},250)}
+  try{les.s.slice(L.si,L.si+3).forEach(x=>audPre(x[0]))}catch(e){}
+  if(S.set.dict||S.set.autoplay!==false){const t0=T.target;setTimeout(()=>{if(V==='lesson'&&!T.typed&&T.target===t0&&!sheetOpen)say(T.target)},60)}
 }
 function applyHelp(){
   const se=$('#sentence');if(se)se.classList.toggle('dict',!!S.set.dict);
