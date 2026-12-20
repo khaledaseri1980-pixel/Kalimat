@@ -46,6 +46,7 @@
 .tmode::before,.tmode::after{display:none!important}.tm-x{color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 10%,transparent)!important}
 .sw .stx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start}
 .pc-bar:has(#offb){background:color-mix(in srgb,var(--accent,#0d8f4f) 18%,transparent)!important}#offb{background:var(--accent,#0d8f4f)!important}
+.offbtn{width:100%;display:flex;align-items:center;justify-content:center;min-height:52px;margin-bottom:24px;background:var(--card,#fff);color:var(--accent,#0d8f4f);border:1.5px solid color-mix(in srgb,var(--accent,#0d8f4f) 35%,transparent);font-weight:700;border-radius:16px;padding:14px}
 .sbxbar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;background:#1f2937;color:#fff;font-size:.78rem;padding:4px 10px;border-radius:0 0 10px 10px;display:flex;gap:8px;align-items:center;white-space:nowrap}.sbxbar button{background:#0d8f4f;color:#fff;border:0;border-radius:8px;padding:3px 8px;font:inherit}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
@@ -6236,7 +6237,7 @@ function rSettings(m){
    ${numSeg('lgoal',[1,2,3,5],LG(),1,20)}</section>
   <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
   ${remHTML()}
-  <section class="set-sec"><button class="btn block" data-act="offaud">${S.offAud?'حدّث أصوات الدروس':'نزّل أصوات الدروس'}</button></section></div>`;
+  <section class="set-sec"><button class="btn offbtn" data-act="offaud">${S.offAud?'حدّث أصوات الدروس':'نزّل أصوات الدروس'}</button></section></div>`;
 }
 /* account page tabs: sections are grouped by their heading */
 let ACCTAB='me';const ACCT=[['me','حسابي'],['fr','الأصدقاء'],['msg','الرسائل'],['help','المساعدة'],['dev','المطوّر']];
