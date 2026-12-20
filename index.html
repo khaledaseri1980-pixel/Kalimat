@@ -1739,7 +1739,9 @@ document.addEventListener('mousedown',e=>{
   if(V==='lesson'&&!sheetOpen&&e.target.closest('.helprow button,.toolbar button'))e.preventDefault();
 });
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
-function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
+/* once, after the second finished lesson: invite a guest to sign in */
+function signAskMaybe(){if(S.signAsk!=='due'||ACC.user||SBX)return;S.signAsk=1;save(true);setTimeout(()=>{if(sheetOpen)return;openSheet('احفظ تقدّمك','<p class="hintp">أنهيت درسين. سجّل الدخول ليُحفظ تقدّمك في حسابك.</p><button class="btn primary" data-act="accin" style="width:100%;margin-top:8px">سجّل الدخول بحساب Google</button><button class="btn" data-act="closeSheet" style="width:100%;margin-top:8px">لاحقًا</button>')},700)}
+function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';if(TOP.includes(v))signAskMaybe();stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
 function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb,hunt:rHunt,ord:rOrd})[V](m);drawNav();uiEnter(m);const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 Object.assign(I,{
@@ -2727,6 +2729,7 @@ function nextSent(){
 }
 function finishLesson(){
   const les=LESSONS[L.li];L.typed=Object.keys(L.ty||{}).length;L.partial=L.typed*2<les.s.length;
+  if(!L.partial&&!S.signAsk&&!SBX&&!ACC.user&&Object.keys(S.done||{}).length>=1&&!S.done[les.id])S.signAsk='due';
   if(!L.partial){const o=S.done[les.id],a=acc();if(a>=90)joyQ('درس ممتاز بدقة '+a+'٪');if(!o&&a>=95)gemAdd('lesson','l'+les.id);{const sn=streak();if(sn&&sn%7===0)gemAdd('streak','s'+dayKey()+'_'+sn)}S.done[les.id]={acc:a,best:Math.max(a,(o&&(o.best||o.acc))||0),at:Date.now()};{const dk=dayKey(),dd=S.log.days[dk]=S.log.days[dk]||blank();dd.les=(dd.les||0)+1;if(dd.les===LG()){gemAdd('goal','g'+dk);try{FX.good(null,{big:true,msg:'حققت هدف اليوم'})}catch(e){}}}}save();offerCheck();
   const th=S.threshold,seen=new Set(),pool=[];
   les.s.forEach(s=>s[0].split(' ').forEach(w=>{const l=lemma(w);if(!seen.has(l)){seen.add(l);pool.push(l)}}));
