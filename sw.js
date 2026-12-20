@@ -1,6 +1,8 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-20.70';
+const VERSION='2026-12-20.71';
 const CACHE = 'lafzo-' + VERSION;
+/* lesson data file: its name changes only when its content changes, so it is kept across app updates */
+const DATA = 'data/d-ee8cb554de.js', DC = 'lafzo-data';
 const FILES = [
   './', 'index.html', 'manifest.json', 'whyd.json', 'audio/words.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
@@ -8,14 +10,16 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+  e.waitUntil(Promise.all([caches.open(CACHE).then(c => c.addAll(FILES)),
+    caches.open(DC).then(c => c.match(DATA).then(r => r || c.add(DATA)))]));
   self.skipWaiting();
 });
 
 /* remove caches from older versions */
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('lafzo-') && k !== CACHE && k !== AUD && k !== 'lafzo-state').map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('lafzo-') && k !== CACHE && k !== AUD && k !== DC && k !== 'lafzo-state').map(k => caches.delete(k))))
+    .then(() => caches.open(DC)).then(c => c.keys().then(ks => Promise.all(ks.filter(r => !r.url.endsWith(DATA)).map(r => c.delete(r)))))
     .then(() => self.clients.claim()));
 });
 
@@ -27,9 +31,9 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (/\/(audio\/(us|gb)|icons|vendor)\//.test(url.pathname)) {
+  if (/\/(audio\/(us|gb)|icons|vendor|data)\//.test(url.pathname)) {
     e.respondWith(caches.match(req, {ignoreSearch: true}).then(r => r || fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(/\/audio\//.test(url.pathname) ? AUD : CACHE).then(c => c.put(req, copy)); }
+      if (res.ok) { const copy = res.clone(); caches.open(/\/audio\//.test(url.pathname) ? AUD : /\/data\//.test(url.pathname) ? DC : CACHE).then(c => c.put(req, copy)); }
       return res;
     })));
     return;

@@ -329,3 +329,7 @@ service cloud.firestore {
 ```
 - **ustats:** ملخص لكل مستخدم مسجّل (الاسم، الإيميل، الدقائق، الدروس، الكلمات) يظهر للمالك في أدوات المطوّر ← إحصائية المستخدمين ← المستخدمون المسجّلون. يُكتب فقط إذا تغيّرت الدروس أو الكلمات أو زادت الدقائق ١٠، أو مرة يوميًا.
 - **تقليل الاستهلاك:** المستخدم طلب تقليل القراءات والكتابات على Firebase قدر الإمكان، فحافظ على ذلك في أي ميزة جديدة.
+
+## Lesson data file
+Lesson sentences (LESSONS) and the dictionary (DICT, OX, GEN, FORMS) live in `data/d-<hash>.js`, not in index.html.
+After editing that file run `python3 tools/data_hash.py` (renames it and updates index.html and sw.js), then bump VERSION.
