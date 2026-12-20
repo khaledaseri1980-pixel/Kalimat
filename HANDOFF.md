@@ -184,6 +184,10 @@ service cloud.firestore {
     match /refs/{uid} {
       allow create: if isOwner(uid)
         && request.resource.data.keys().hasOnly(['by','t'])
+        && request.resource.data.by is string
+        && request.resource.data.by.size() >= 10
+        && request.resource.data.by.size() <= 40
+        && request.resource.data.t is int
         && request.resource.data.by != uid;
       allow read: if signedIn() && resource.data.by == request.auth.uid;
     }

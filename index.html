@@ -6222,7 +6222,7 @@ function rSettings(m){
   <section class="set-sec frsec"><h2><i>👥</i>أصدقائي</h2><p class="hintp">${(S.friends||[]).length?'لديك <bdi>'+S.friends.length+'</bdi> '+(S.friends.length===1?'صديق':'أصدقاء')+'. ':''}أضف أصدقاءك، تابع تقدّمهم وتنافسوا.</p><button class="btn primary block" data-act="chhome">👥 أصدقائي${invB()}</button></section>
   <section class="set-sec"><h2><i>📬</i>صندوق الرسائل ${msgB()}</h2><p class="hintp">رسائل فريق Lafzo والهدايا التي وصلتك.</p><button class="btn block" data-act="msgopen">📬 افتح الرسائل ${msgB()}</button></section>
   <section class="set-sec"><h2><i>🎟️</i>كود هدية أو خصم</h2><p class="hintp">إذا كان لديك كود من عرض أو مسابقة، فعّله هنا.</p><button class="btn block" data-act="codeopen">🎟️ أدخل الكود</button></section>
-  <section class="set-sec invite"><h2><i>🎁</i>ادعُ صديقًا</h2><p class="hintp">كل صديق يسجّل من رابطك تحصلان أنتما الاثنين على <b>٣ أيام Premium</b> مجانًا.${S.refN?` دعوت <bdi>${S.refN}</bdi> حتى الآن 🎉`:''}${(S.proUntil||0)>Date.now()?`<br>⭐ Premium من الدعوات: المتبقي <bdi>${Math.ceil((S.proUntil-Date.now())/864e5)}</bdi> أيام`:''}</p><button class="btn primary" data-act="invite" style="width:100%;margin-top:8px">${ACC.user?'📤 شارك رابط الدعوة':'سجّل الدخول لتحصل على رابطك'}</button></section>
+  <section class="set-sec invite"><h2><i>🎁</i>ادعُ صديقًا</h2><p class="hintp">كل صديق جديد يسجّل من رابطك تحصلان أنتما الاثنين على <b>٣ أيام Premium</b> مجانًا، حتى ١٠ أصدقاء.${S.refN?` دعوت <bdi>${S.refN}</bdi> حتى الآن 🎉`:''}${(S.proUntil||0)>Date.now()?`<br>⭐ Premium من الدعوات: المتبقي <bdi>${Math.ceil((S.proUntil-Date.now())/864e5)}</bdi> أيام`:''}</p><button class="btn primary" data-act="invite" style="width:100%;margin-top:8px">${ACC.user?'📤 شارك رابط الدعوة':'سجّل الدخول لتحصل على رابطك'}</button></section>
   <section class="set-sec"><h2><i>🛟</i>الدعم والتواصل</h2><p class="hintp">أرسل شكوى أو بلاغًا أو استفسارًا أو اقتراحًا، وسيصلك الرد هنا داخل التطبيق.</p><button class="btn primary" data-act="sup" style="width:100%;margin-top:8px">💬 تواصل معنا ${S.tkNew?'<span class="tkdot">جديد</span>':''}</button></section>
   ${aboutHTML()}
   <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button>${ACC.user?'<button class="btn danger" data-act="delacc" id="dela" style="width:100%">🗑️ حذف حسابي نهائيًا</button>':''}</section>`;return}
@@ -8335,11 +8335,12 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     let p={};try{p=JSON.parse(localStorage.getItem('lf.us')||'{}')}catch(e){}
     if(p.uid===user.uid&&p.pro===o.pro&&p.lessons===o.lessons&&p.words===o.words&&o.min-(p.min||0)<10&&Date.now()-(p.t||0)<864e5)return;
     fb.firestore().doc('ustats/'+user.uid).set(o).then(()=>localStorage.setItem('lf.us',JSON.stringify({uid:user.uid,pro:o.pro,lessons:o.lessons,words:o.words,min:o.min,t:Date.now()}))).catch(()=>{})}
+  const REFMAX=10;
   async function refTick(u){const f=FS(),me=u.uid;
-    try{const rf=localStorage.getItem('lf.ref');if(rf&&rf!==me&&!S.refDone){S.refDone=1;localStorage.removeItem('lf.ref');
+    try{const rf=localStorage.getItem('lf.ref');const fresh=Date.now()-new Date((u.metadata&&u.metadata.creationTime)||0).getTime()<7*864e5;if(rf&&!fresh)localStorage.removeItem('lf.ref');if(rf&&fresh&&rf!==me&&!S.refDone){S.refDone=1;localStorage.removeItem('lf.ref');
       await f.doc('refs/'+me).set({by:rf,t:Date.now()});S.proUntil=Math.max(S.proUntil||0,Date.now())+3*864e5;save(true);setTimeout(()=>FX.good(null,{big:true,msg:'🎁 حصلت على ٣ أيام Premium من دعوة صديقك'}),1500);render()}}catch(e){}
     try{const lt=+localStorage.getItem('lf.rfc')||0;if(Date.now()-lt<864e5)return;localStorage.setItem('lf.rfc',Date.now());
-      const q=await f.collection('refs').where('by','==',me).get(),n=q.size,old=S.refN||0;
+      const q=await f.collection('refs').where('by','==',me).get(),n=Math.min(q.size,REFMAX),old=S.refN||0;
       if(n>old){S.refN=n;S.proUntil=Math.max(S.proUntil||0,Date.now())+(n-old)*3*864e5;save(true);FX.good(null,{big:true,msg:'🎉 انضم '+(n-old)+' من أصدقائك! أُضيفت '+((n-old)*3)+' أيام Premium'});render()}}catch(e){}}
   async function usList(){const q=await fb.firestore().collection('ustats').orderBy('last','desc').limit(300).get();return q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['first','last','lessons','words','known','min','streak','xp','pro','trial','pu','lg','refN','gems','days','sents','acc'])))}
   /* daily reminder by push: one small doc push/{uid}; written only when token, hour, timezone or study day changes */
