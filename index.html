@@ -1515,6 +1515,15 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 <script>
 /* Lafzo icon set: 48-grid line paths + accent color. Rendered clay (light) or neon (dark). */
 const JI={
+play:['#16a34a','<path d="M17 11l21 13-21 13z"/>'],
+heart:['#e11d48','<path d="M24 40S8 30 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22z"/>'],
+steth:['#0d9488','<path d="M12 6v12a8 8 0 0 0 16 0V6"/><path d="M20 26v4a10 10 0 0 0 20 0v-6"/><circle cx="40" cy="20" r="4"/>'],
+flask:['#7c3aed','<path d="M19 6h10M21 6v13L10 38a3 3 0 0 0 3 4h22a3 3 0 0 0 3-4L27 19V6"/><path d="M15 30h18"/>'],
+laptop:['#2563eb','<rect x="10" y="10" width="28" height="20" rx="2"/><path d="M5 36h38l-3 4H8z"/>'],
+column:['#a16207','<path d="M6 18L24 7l18 11zM8 41h32M10 36h28M13 20v14M21 20v14M27 20v14M35 20v14"/>'],
+leaf:['#16a34a','<path d="M10 38C10 18 22 9 40 8c0 18-9 30-28 30z"/><path d="M10 38L28 20"/>'],
+ball:['#334155','<circle cx="24" cy="24" r="17"/><path d="M24 16l7 5-3 8h-8l-3-8z"/>'],
+aa:['#4f46e5','<text x="24" y="35" font-size="30" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">Aa</text>'],
 fire:['#ff6a3d','<path d="M24 5c2 7 10 11 10 21a10 10 0 0 1-20 0c0-5 3-8 5-10 0 4 2 6 4 6-2-6 1-12 1-17z"/><path d="M24 30c2 2 3 3 3 5a3 3 0 0 1-6 0c0-2 1-3 3-5z"/>'],
 coin:['#d69e00',''],gem:['#0891b2','<path d="M14 9h20l9 10-19 22L5 19zM5 19h38M18 19l6 22 6-22M14 9l4 10M34 9l-4 10"/>'],
 star:['#f59e0b','<path d="M24 6l5.4 11 12.1 1.8-8.8 8.5 2.1 12L24 33.6l-10.8 5.7 2.1-12-8.8-8.5 12.1-1.8z"/>'],
@@ -1578,9 +1587,10 @@ phone:['#0ea5e9','<rect x="13" y="5" width="22" height="38" rx="5"/><path d="M21
 info:['#0ea5e9','<circle cx="24" cy="24" r="17"/><path d="M24 22v11M24 15v1"/>'],
 plane:['#0ea5e9','<path d="M42 10L6 22l12 5 5 13 5-10 10 6z"/><path d="M18 27l24-17"/>'],
 };
-const JE={'⭐':'star','🌟':'star','🎉':'party','🎯':'target','🔁':'review','🔄':'review','💎':'coin','🎧':'listen','🗂️':'cards','🔥':'fire','🎁':'gift','⏱️':'timer','🕒':'timer','📚':'books','🔒':'lock','🔓':'unlock','✍️':'pen','✏️':'pen','📝':'pen','🔀':'shuffle','🏆':'trophy','🛡️':'shield','🎓':'grad','📖':'book','📘':'book','📗':'book','✨':'sparkle','✅':'check','🗑️':'trash','💬':'chat','📅':'cal','🗓️':'cal','👏':'clap','👑':'crown','🧠':'brain','📨':'mail','📊':'chart','📈':'trend','⚙️':'gear','💪':'muscle','💡':'bulb','🏁':'flag','🏅':'medal','🎖️':'medal','🥇':'medal','🥈':'medal','🥉':'medal','🏠':'home','👤':'user','👥':'users','👨‍👩‍👧‍👦':'family','🛟':'buoy','❓':'q','📄':'doc','📜':'doc','👋':'wave','🌱':'seed','🧩':'puzzle','❌':'x','📋':'list','🔔':'bell','📤':'share','🎤':'mic','🎙️':'mic','⚡':'bolt','💰':'cash','🚀':'rocket','🌐':'globe','🐢':'turtle','🎨':'palette','🔊':'speaker','⚠️':'warn','🛠️':'tools','📲':'phone','✈️':'plane','ℹ️':'info'};
+const JE={'🫀':'heart','🩺':'steth','🔬':'flask','💻':'laptop','🏛️':'column','🏛':'column','🌿':'leaf','⚽':'ball','▶️':'play','▶':'play','🔠':'aa','⭐':'star','🌟':'star','🎉':'party','🎯':'target','🔁':'review','🔄':'review','💎':'coin','🎧':'listen','🗂️':'cards','🔥':'fire','🎁':'gift','⏱️':'timer','🕒':'timer','📚':'books','🔒':'lock','🔓':'unlock','✍️':'pen','✏️':'pen','📝':'pen','🔀':'shuffle','🏆':'trophy','🛡️':'shield','🎓':'grad','📖':'book','📘':'book','📗':'book','✨':'sparkle','✅':'check','🗑️':'trash','💬':'chat','📅':'cal','🗓️':'cal','👏':'clap','👑':'crown','🧠':'brain','📨':'mail','📊':'chart','📈':'trend','⚙️':'gear','💪':'muscle','💡':'bulb','🏁':'flag','🏅':'medal','🎖️':'medal','🥇':'medal','🥈':'medal','🥉':'medal','🏠':'home','👤':'user','👥':'users','👨‍👩‍👧‍👦':'family','🛟':'buoy','❓':'q','📄':'doc','📜':'doc','👋':'wave','🌱':'seed','🧩':'puzzle','❌':'x','📋':'list','🔔':'bell','📤':'share','🎤':'mic','🎙️':'mic','⚡':'bolt','💰':'cash','🚀':'rocket','🌐':'globe','🐢':'turtle','🎨':'palette','🔊':'speaker','⚠️':'warn','🛠️':'tools','📲':'phone','✈️':'plane','ℹ️':'info'};
 
 /* swap keyboard emoji for Lafzo icons everywhere the page shows text */
+let STMORE=0;document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('stmore'))STMORE=e.target.open?1:0},true);
 const JRX=new RegExp('('+Object.keys(JE).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(\uFE0F)?','gu');
 const COINSVG=`<svg viewBox="0 0 100 100" class="coin" aria-hidden="true"><defs><radialGradient id="cgd" cx=".35" cy=".3"><stop offset="0" stop-color="#fff1a8"/><stop offset=".6" stop-color="#f2b705"/><stop offset="1" stop-color="#b37a00"/></radialGradient></defs><circle cx="50" cy="50" r="45" fill="url(#cgd)" stroke="#8a5a00" stroke-width="5"/><circle cx="50" cy="50" r="35" fill="none" stroke="#8a5a00" stroke-width="3"/><text x="50" y="67" text-anchor="middle" font-size="46" font-weight="900" fill="#7a4c00" font-family="Georgia,serif">L</text></svg>`;
 const JSKIP=/^(INPUT|TEXTAREA|SCRIPT|STYLE|SELECT|OPTION|svg|TITLE|NOSCRIPT)$/;
@@ -6153,7 +6163,7 @@ function rStats(m){
    <div class="legend"><span><i style="background:var(--accent)"></i>أعرفها <bdi>${c.k}</bdi></span><span><i style="background:var(--warn)"></i>أتعلمها <bdi>${c.l}</bdi></span></div>
    <p class="hintp" style="margin-top:12px">عرفت <bdi>${tk}</bdi> من <bdi>${targets.length}</bdi> كلمة مستهدفة في الدروس.</p></section>
   ${certsHTML()}
-  <details class="stmore"><summary>المزيد: الأرقام القياسية والإنجازات</summary>${recHTML()}${badgesHTML()}</details>`;
+  <details class="stmore"${STMORE?' open':''}><summary>المزيد: الأرقام القياسية والإنجازات</summary>${recHTML()}${badgesHTML()}</details>`;
 }
 
 /* preset buttons plus a field for any number */
@@ -6162,7 +6172,7 @@ function numSeg(act,presets,cur,min,max){
   return `<div class="seg numseg" style="grid-template-columns:repeat(${presets.length},1fr) 1.3fr">${presets.map(n=>`<button data-act="${act}" data-v="${n}" aria-pressed="${cur===n}">${n}</button>`).join('')}
    <input type="number" inputmode="numeric" class="numin${custom?' on':''}" data-num="${act}" min="${min}" max="${max}" placeholder="عدد آخر" value="${custom?cur:''}" aria-label="عدد آخر"></div>`;
 }
-const SWI={ignoreCase:['Aa','#5e5ce6','تجاهل حالة الأحرف','i تُقبل مكان I'],bubble:['💬','#0a84ff','معنى الكلمة','يظهر فوق الكلمة أثناء الكتابة'],trans:['🌐','#30b0c7','ترجمة الجملة','تظهر تحت الجملة'],autoplay:['▶️','#34c759','النطق التلقائي','تُنطق الجملة عند ظهورها'],speak:['🔁','#32ade6','النطق بعد الكتابة','تُنطق الجملة بعد إكمالها'],dict:['🎧','#af52de','وضع الإملاء','استمع واكتب دون رؤية الجملة'],slow:['🐢','#ff9f0a','نطق أبطأ','سرعة أقل للمبتدئين'],sound:['🔔','#ff3b30','أصوات التنبيه','صوت للصواب والخطأ'],fx:['✨','#ff2d55','الحركة والاهتزاز','مؤثرات بصرية واهتزاز'],auto:['⚙️','#8e8e93','ضبط المستوى تلقائيًا','بعد كل درس']};
+const SWI={ignoreCase:['🔠','#5e5ce6','تجاهل حالة الأحرف','i تُقبل مكان I'],bubble:['💬','#0a84ff','معنى الكلمة','يظهر فوق الكلمة أثناء الكتابة'],trans:['🌐','#30b0c7','ترجمة الجملة','تظهر تحت الجملة'],autoplay:['▶️','#34c759','النطق التلقائي','تُنطق الجملة عند ظهورها'],speak:['🔁','#32ade6','النطق بعد الكتابة','تُنطق الجملة بعد إكمالها'],dict:['🎧','#af52de','وضع الإملاء','استمع واكتب دون رؤية الجملة'],slow:['🐢','#ff9f0a','نطق أبطأ','سرعة أقل للمبتدئين'],sound:['🔔','#ff3b30','أصوات التنبيه','صوت للصواب والخطأ'],fx:['✨','#ff2d55','الحركة والاهتزاز','مؤثرات بصرية واهتزاز'],auto:['⚙️','#8e8e93','ضبط المستوى تلقائيًا','بعد كل درس']};
 function swRow(k,t,on,act){const m=SWI[k];return `<button class="sw" role="switch" aria-checked="${on}" data-act="${act}" data-k="${k}">${m?`<em class="sico" style="background:${m[1]}">${m[0]}</em><span class="stx"><b>${m[2]}</b><small>${m[3]}</small></span>`:`<span class="stx"><b>${t}</b></span>`}<i></i></button>`}
 function swhOn(k,t){return swRow(k,t,S.set[k]!==false,'toggleOn')}
 function swh(k,t){return swRow(k,t,!!S.set[k],'toggle')}
