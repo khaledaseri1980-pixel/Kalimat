@@ -1316,13 +1316,13 @@ function botEnd(c){const L=BOTL[c.bot],o=c.bs;
   $('#sbody').innerHTML=`<section class="res" style="text-align:center"><h2>${win?'🏆 فزت':tie?'🤝 تعادل':'💪 خسرت'}</h2>
   <div class="bhead" style="justify-content:space-around"><span>أنت<br><b style="font-size:28px"><bdi>${c.s}</bdi></b></span><span>المنافس (${L[0]})<br><b style="font-size:28px"><bdi>${o}</bdi></b></span></div>
   <div class="stack"><button class="btn primary" data-act="botgo">مرة أخرى</button><button class="btn" data-act="botpick">غيّر التحدي</button></div></section>`}
-function chSp(){const c=CH,q=c.q[c.i],i=$('#chin');if(!i||c.lk)return;const v=i.value.trim().toLowerCase();if(!v)return;
+function chSp(){const c=CH,q=c.q[c.i],i=$('#chin');if(!i||c.lk)return;const v=i.value.trim().toLowerCase();if(!v)return;if(c.live&&v!==q.w){i.classList.add('bad');FX.bad&&FX.bad();setTimeout(()=>{i.classList.remove('bad');i.value='';i.focus()},600);return}
   c.lk=1;clearTimeout(c.bt);i.disabled=true;if(v===q.w){c.s++;i.classList.add('ok');FX.good(null,{msg:'صح'})}else{i.classList.add('bad');FX.bad&&FX.bad();const h=$('#chh');if(h)h.innerHTML=`<span class="bok">${esc(q.w)}</span>`}if(c.live)return chLiveAns(c,v===q.w);setTimeout(()=>chNx(c),v===q.w?500:1100)}
 function chSkip(){const c=CH;if(!c||c.t!=='bz')return;c.i++;chDraw()}
 function chOrd(k){const o=CH&&CH.o;if(!o)return;const x=o.sh[k],need=o.got.length;if(!x||o.got.includes(x.i))return;
-  if(CH.lk)return;if(o.T[x.i]===o.T[need]){o.got.push(need);if(o.got.length===o.T.length){if(!o.err)CH.s++;if(CH.live){CH.lk=1;chLiveAns(CH,!o.err)}else if(CH.bot){CH.lk=1;clearTimeout(CH.bt);const c=CH;setTimeout(()=>chNx(c),700)}}}else{o.err++;FX.bad&&FX.bad()}chDraw()}
+  if(CH.lk)return;if(o.T[x.i]===o.T[need]){o.got.push(need);if(o.got.length===o.T.length){if(!o.err||CH.live)CH.s++;if(CH.live){CH.lk=1;chLiveAns(CH,true)}else if(CH.bot){CH.lk=1;clearTimeout(CH.bt);const c=CH;setTimeout(()=>chNx(c),700)}}}else{o.err++;FX.bad&&FX.bad()}chDraw()}
 function chNextOrd(){CH.i++;CH.o=null;chDraw()}
-function chAns(k){const c=CH,q=c.q[c.i];if(!c||c.lk)return;c.lk=1;clearTimeout(c.bt);const b=$(`#sbody [data-act="chans"][data-k="${k}"]`),ok=k===q.a;if(b)b.classList.add(ok?'cok':'cbad');if(ok){c.s++;FX.sound&&FX.sound('ok')}else FX.bad&&FX.bad();if(c.live)return chLiveAns(c,ok);setTimeout(()=>chNx(c),ok?500:900)}
+function chAns(k){const c=CH,q=c.q[c.i];if(!c||c.lk)return;if(c.live&&k!==q.a){const b=$(`#sbody [data-act="chans"][data-k="${k}"]`);if(b){b.classList.add('cbad');b.disabled=true}FX.bad&&FX.bad();return}c.lk=1;clearTimeout(c.bt);const b=$(`#sbody [data-act="chans"][data-k="${k}"]`),ok=k===q.a;if(b)b.classList.add(ok?'cok':'cbad');if(ok){c.s++;FX.sound&&FX.sound('ok')}else FX.bad&&FX.bad();if(c.live)return chLiveAns(c,ok);setTimeout(()=>chNx(c),ok?500:900)}
 async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);if(c.bot)return botEnd(c);if(c.live)return chLiveEnd(c);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
   $('#sbody').innerHTML=`<div class="note">نتيجتك: <b><bdi>${c.s}</bdi>${c.t==='bz'?' كلمة في دقيقة':'/<bdi>'+c.q.length+'</bdi>'}</b><br>ستظهر المقارنة عندما ينهي ${esc(c.by)} التحدي.</div><button class="btn primary block" data-act="chhome">رجوع للتحديات</button>`}catch(e){$('#sbody').innerHTML='<p class="hintp">تعذّر الحفظ.</p>'}}
 /* live challenges: the friend gets an invite at once, and both enter together when it is accepted */
@@ -1347,11 +1347,9 @@ function chLiveUpd(d){const c=CHL[d.id];if(c)Object.assign(c,d);if(!CH||CH.id!==
   if(CH.done&&CH.od)chLiveRes(CH,mine?d.s1:d.s2);
   const k=CH;if(k.t!=='bz'&&!k.done&&k.i<k.q.length&&k.oq>=k.i+1&&k.seen!==k.i){k.seen=k.i;const i=k.i,oppOk=k.os>(k.osb||0);
     if(oppOk&&!(k.ans===i&&k.aok)){if(k.ans!==i){k.lk=1;liveMiss(k)}setTimeout(()=>chLiveNx(k,i),1100)}else if(k.ans===i)setTimeout(()=>chLiveNx(k,i),700)}}
-/* same questions for both: the first right answer takes the point, the other sees it in red, and both move on together */
+/* same questions for both: a wrong answer can be tried again; the first right answer takes the point, the other sees it in red, and both move on together */
 function chLiveAns(c,ok){const i=c.i;c.lk=1;c.ans=i;c.aok=ok;ACC.chProg(c.id,c.mine,c.s,i+1).catch(()=>{});
-  if(ok){setTimeout(()=>chLiveNx(c,i),650);return}
-  if(c.oq>=i+1&&c.seen!==i){c.seen=i;setTimeout(()=>chLiveNx(c,i),900);return}
-  clearTimeout(c.lt);c.lt=setTimeout(()=>chLiveNx(c,i),20000)}
+  setTimeout(()=>chLiveNx(c,i),650)}
 function chLiveNx(c,i){if(CH!==c||c.done||c.i!==i)return;clearTimeout(c.lt);c.i++;c.o=null;c.lk=0;c.osb=c.os||0;chDraw()}
 function liveMiss(c){const q=c.q[c.i];FX.bad&&FX.bad();
   if(c.t==='mc'){const b=$(`#sbody [data-act="chans"][data-k="${q.a}"]`);if(b)b.classList.add('cbad')}
