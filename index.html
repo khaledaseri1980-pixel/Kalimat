@@ -1323,7 +1323,7 @@ function chAns(k){const c=CH,q=c.q[c.i];if(!c||c.lk)return;c.lk=1;clearTimeout(c
 async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);if(c.bot)return botEnd(c);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
   $('#sbody').innerHTML=`<div class="note">نتيجتك: <b><bdi>${c.s}</bdi>${c.t==='bz'?' كلمة في دقيقة':'/<bdi>'+c.q.length+'</bdi>'}</b><br>ستظهر المقارنة عندما ينهي ${esc(c.by)} التحدي.</div><button class="btn primary block" data-act="chhome">رجوع للتحديات</button>`}catch(e){$('#sbody').innerHTML='<p class="hintp">تعذّر الحفظ.</p>'}}
 const UNRE=/^[a-z0-9_]{3,20}$/;
-async function unSet(){const u=($('#unin').value||'').trim().toLowerCase().replace(/^@/,'');if(!UNRE.test(u)){FX.good(null,{msg:'اسم غير صالح'});return}
+async function unSet(){const u=($('#unin').value||'').trim().toLowerCase().replace(/^@/,'');if(!UNRE.test(u)){FX.good(null,{msg:'اسم المستخدم من ٣ إلى ٢٠ حرفًا: حروف إنجليزية صغيرة أو أرقام أو _'});return}
   try{const ok=await ACC.unameSet(u);if(!ok){FX.good(null,{msg:'الاسم محجوز، اختر غيره'});return}S.uname=u;save(true);localStorage.removeItem('lf.pub');ACC.pubSet();FX.good(null,{msg:'تم حفظ @'+u});chHome()}catch(e){FX.good(null,{msg:'تعذّر الحفظ'})}}
 async function frAdd(uid){uid=(uid||'').trim();const un=uid.toLowerCase().replace(/^@/,'');
   if(UNRE.test(un)&&!/^[\w-]{25,40}$/.test(uid)){try{uid=await ACC.unameFind(un)}catch(e){uid=null}if(!uid){FX.good(null,{msg:'لا يوجد مستخدم بهذا الاسم'});return}}
