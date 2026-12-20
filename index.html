@@ -44,6 +44,7 @@
 .lxbox{margin-top:16px}.lxin{width:100%;font-size:1.1rem;padding:12px 14px;border:2px solid var(--line,#dde3df);border-radius:14px;background:var(--card,#fff);color:inherit;font-family:inherit}.lxfb{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:.95rem}.lxfb.ok{background:#e3f5ea;color:#0b6b3a}.lxfb.no{background:#fdeaea;color:#a12626}.lxfb div{margin-top:4px;font-weight:600}.lxans{min-height:54px;border-bottom:2px dashed var(--line,#cfd8d3);display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;margin-top:10px}.lxbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.lxw{border:1.5px solid var(--line,#cfd8d3);background:var(--card,#fff);color:inherit;border-radius:10px;padding:8px 12px;font-size:1rem;font-family:inherit}.lxw.on{background:#e3f5ea;border-color:#0d8f4f}.lxsecs{display:grid;gap:6px;margin:14px 0}.lxsec{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line,#e2e8e4);font-size:.9rem}.lxsec.bad b{color:#c0392b}
 .stmore{margin-top:14px}.stmore>summary{cursor:pointer;list-style:none;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line,#e2e8e4);background:var(--card,#fff);font-weight:600}.stmore>summary::-webkit-details-marker{display:none}.stmore[open]>summary{margin-bottom:10px}
 .tmode::before,.tmode::after{display:none!important}.tm-x{color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 10%,transparent)!important}
+.sw .stx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start}
 .sbxbar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;background:#1f2937;color:#fff;font-size:.78rem;padding:4px 10px;border-radius:0 0 10px 10px;display:flex;gap:8px;align-items:center;white-space:nowrap}.sbxbar button{background:#0d8f4f;color:#fff;border:0;border-radius:8px;padding:3px 8px;font:inherit}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
@@ -6207,7 +6208,7 @@ function rSettings(m){
   if(SETP==='acc'){const c=counts(),G=(S.groups||[]).length,dn=dueWords().length,qs=S.log.quizzes||[],avg=qs.length?Math.round(qs.reduce((a,q)=>a+q.ok/q.n,0)/qs.length*100):0,done=Object.keys(S.done||{}).length;
   queueMicrotask(()=>accTabs(m));
   m.innerHTML=`<header class="top"><h1 class="pg">الحساب</h1></header>
-  <button class="setbar" data-act="setp" data-v="set"><span>⚙️</span><b>الإعدادات</b><small>الكتابة، النطق، البطاقات، الهدف، المظهر</small><i aria-hidden="true">‹</i></button>
+  <button class="setbar" data-act="setp" data-v="set"><span>⚙️</span><b>الإعدادات</b><small>البطاقات، الهدف، المظهر</small><i aria-hidden="true">‹</i></button>
   <section class="set-sec" id="accsec">${ACC.html()}</section>
   <section class="set-sec"><h2><i>📊</i>ملخّصك</h2><div class="tstats"><div><b><bdi>${c.k}</bdi></b><small>أعرفها</small></div><div><b><bdi>${c.l}</bdi></b><small>أتعلمها</small></div><div><b><bdi>${dn}</bdi></b><small>للمراجعة</small></div><div><b><bdi>${G}</bdi></b><small>مجموعات</small></div></div>
    <p class="hintp" style="margin-top:8px">أنهيت <bdi>${done}</bdi> ${done===1?'درسًا':done>=3&&done<=10?'دروس':'درسًا'} · <bdi>${qs.length}</bdi> ${qs.length>=3&&qs.length<=10?'اختبارات':'اختبارًا'} بمتوسط دقة <bdi>${avg}%</bdi></p></section>
@@ -6223,8 +6224,6 @@ function rSettings(m){
   ${aboutHTML()}
   <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button>${ACC.user?'<button class="btn danger" data-act="delacc" id="dela" style="width:100%">🗑️ حذف حسابي نهائيًا</button>':''}</section>`;return}
   m.innerHTML=`<header class="top" style="display:flex;align-items:center;gap:8px"><button class="icon" data-act="setp" data-v="acc" aria-label="رجوع إلى الحساب">→</button><h1 class="pg">الإعدادات</h1></header><div class="ios">
-  <section class="set-sec"><h2><i>⌨️</i>الكتابة</h2>${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('fx','مؤثرات الحركة والاهتزاز')}
-   <div class="lab">لهجة النطق</div>${accentSeg()}</section>
   <section class="set-sec"><h2><i>🗂️</i>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
    <div class="lab">مستوى الكلمات في البطاقات</div>
    <div class="seg">${[[1,'سهل'],[2,'متوسط'],[3,'صعب']].map(([v,t])=>`<button data-act="level" data-v="${v}" aria-pressed="${S.threshold===v}">${t}</button>`).join('')}</div>
@@ -6645,7 +6644,7 @@ function openSheet(title,body){
 function closeSheet(){stopRead();if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}$('#host').innerHTML='';sheetOpen=false;if(V==='lesson')focusInp()}
 function settingsHTML(){
   return `${swh('ignoreCase','تجاهل حالة الأحرف (i تساوي I)')}${swh('bubble','إظهار معنى الكلمة فوقها أثناء الكتابة')}${swh('trans','إظهار ترجمة الجملة تحت الجملة')}${swhOn('autoplay','نطق الجملة عندما تظهر')}${swh('speak','نطق الجملة بعد كتابتها')}${swh('sound','أصوات النجاح والخطأ')}${swh('fx','مؤثرات الحركة والاهتزاز')}
-   <div class="lab">لهجة النطق</div>${accentSeg()}<div class="lab">المظهر</div>${themeSeg()}`;
+   <div class="lab">لهجة النطق</div>${accentSeg()}`;
 }
 function sentsHTML(){
   const les=LESSONS[L.li];
