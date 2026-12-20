@@ -1053,7 +1053,7 @@ function treeHTML(){treeGrowCheck();const st=treeStage(),k=LDN(),nx=TSK[st],pv=s
    so shadows fall to the lower right. Items stand in fixed spots around the tree, back to front. */
 const GK=1.12,GB=[100,114],gM=(x,y)=>[GB[0]+(x-60)*GK,GB[1]+(y-97)*GK];
 const GPOS={house:[22,112],post:[178,110],bench:[40,122],fount:[150,128],bedL:[52,104],bedR:[62,137],pic:[114,101]};
-const GINFO={tree:['شجرتك',''],fount:['النافورة','العصافير تشرب منها، وكل مستوى يضيف لها طبقة وماء أكثر'],house:['بيت العصافير','عصفورك يدخله ويطلع منه'],bench:['المقعد الخشبي','مكان للزوار يرتاحون فيه'],post:['عمود الإنارة','ينوّر أكثر في الليل'],bed:['أحواض الزهور','الفراشات تحوم حولها'],bfly:['الفراشات','تزيد مع أحواض الزهور ومع سلسلتك'],vis:['الزوار','كل مستوى يجيب زوار أكثر'],swing:['الأرجوحة','معلّقة على أقوى غصن في شجرتك'],lamp:['الفانوس','معلّق على الغصن، ويضيء في الليل']};
+const GINFO={tree:['شجرتك',''],fount:['النافورة','العصافير تشرب منها، وكل مستوى يضيف لها طبقة وماء أكثر'],house:['بيت العصافير','يدخله عصفورك ويخرج منه'],bench:['المقعد الخشبي','مكان للزوار يرتاحون فيه'],post:['عمود الإنارة','يزداد نوره في الليل'],bed:['أحواض الزهور','الفراشات تحوم حولها'],bfly:['الفراشات','تزيد مع أحواض الزهور ومع سلسلتك'],vis:['الزوار','كل مستوى يجذب زوارًا أكثر'],swing:['الأرجوحة','معلّقة على أقوى غصن في شجرتك'],lamp:['الفانوس','معلّق على الغصن، ويضيء في الليل']};
 function gSky(D,wilt){/* sky top, sky bottom, far hills, near meadow, plot top, plot rim */
   if(wilt)return ['#c9ced6','#e9e6df','#c3c6b4','#b3b59c','#bdb98f','#8f8a68'];
   return D.sky==='night'?['#0a1030','#2d2a6e','#1f3d4a','#173a2c','#1f5a35','#123a22']:D.sky==='sunset'?['#f6855a','#fde3a7','#c7a96a','#8fae55','#7fbf4d','#4d7c2a']:['#8fd3f4','#eaf7fc','#b9dcc0','#9ed38a','#8fd96b','#4f9a3a']}
@@ -1179,7 +1179,7 @@ function gTap(k,el){if(k==='tree')treePoke();else{let w=el.querySelector(':scope
   if(k==='fount'){const [X,Y]=GPOS.fount;gFx([0,1,2,3,4,5].map(i=>`<circle class="drop" style="--dx:${(i-2.5)*4}px;animation-delay:${i*.04}s" cx="${X}" cy="${Y-12}" r="1" fill="#7dd3fc"/>`).join(''),900)}
   if(k==='vis'||k==='bench')gFx(`<path class="heart" d="M0 0c-2 -3 -6 -1 -4 2l4 4l4 -4c2 -3 -2 -5 -4 -2z" fill="#f43f5e" transform="translate(${k==='bench'?GPOS.bench[0]:100} ${k==='bench'?GPOS.bench[1]-14:124})"/>`,1200);
   const box=$('#gpop');if(!box||GFRV)return;const st=treeStage();
-  if(k==='tree'){const nx=TSK[st];box.innerHTML=`<span class="gtx"><b>${TSN[st]}</b><small>${nx?'باقي <bdi>'+(nx-LDN())+'</bdi> '+dWord(nx-LDN())+' وتصير «'+TSN[st+1]+'»':'وصلت لأعلى مرحلة'} · 🍃 <bdi>${counts().k}</bdi> كلمة تعرفها</small></span>`;document.querySelectorAll('.gitems button').forEach(b=>b.classList.remove('sel'));return}
+  if(k==='tree'){const nx=TSK[st];box.innerHTML=`<span class="gtx"><b>${TSN[st]}</b><small>${nx?'باقي <bdi>'+(nx-LDN())+'</bdi> '+dWord(nx-LDN())+' لتصبح «'+TSN[st+1]+'»':'وصلت لأعلى مرحلة'} · 🍃 <bdi>${counts().k}</bdi> كلمة تعرفها</small></span>`;document.querySelectorAll('.gitems button').forEach(b=>b.classList.remove('sel'));return}
   gInfo(k)}
 function gItems(){const D=S.deco||{},O=S.own||{};return `<div class="gitems">${GDECO().map(i=>{const own=!!O['deco.'+i.k],on=own&&!!D[i.k];return `<button data-act="gitem" data-k="${i.k}" class="${on?'on':own?'off':'lock'}" aria-label="${i.n}">${shopIco(i)}<small>${on?'✓':own?'مخفي':'💎 <bdi>'+gPc(i,i.c)+'</bdi>'}</small></button>`}).join('')}</div>`}
 function gItem(k){const D=S.deco||{},el=D[k]&&document.querySelector(`.tscene [data-k="${k}"]`);if(el)gTap(k,el);else gInfo(k)}
@@ -1193,9 +1193,9 @@ function gPack(){const D=S.deco||{},O=S.own||{};return JSON.stringify({t:S.tree&
 function gWith(g,fn){const sv=[S.deco,S.own,S.fruit];try{const D={};(g.d||'').split(',').filter(Boolean).forEach(k=>D[k]=1);if(g.s)D.sky=g.s;S.deco=D;S.own={'deco.fount':(g.l||[])[0]||1,'deco.vis':(g.l||[])[1]||1};S.fruit=g.f||'';GV={t:g.t||'green',st:+g.st||0,k:+g.k||0};return fn()}finally{GV=null;[S.deco,S.own,S.fruit]=sv}}
 async function frGarden(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)return;let p=f.p||{};try{if(!f.fake)p=await ACC.pubGet(uid)||p}catch(e){}
   let g=null;try{g=p.gd?JSON.parse(p.gd):null}catch(e){}if(!g&&f.fake)g={t:'green',d:'house,swing,fount,bed,bfly',l:[3,2],st:p.tr||3,k:120};
-  if(!g)return openSheet('🌳 حديقة '+f.name,'<p class="hintp">حديقة صديقك تظهر بعد ما يفتح آخر نسخة من التطبيق.</p>');
+  if(!g)return openSheet('🌳 حديقة '+f.name,'<p class="hintp">تظهر حديقة صديقك بعد أن يفتح أحدث نسخة من التطبيق.</p>');
   const wd=(S.wat||{})[uid]===dayKey();GFRV=true;
-  openSheet('🌳 حديقة '+f.name,`${gWith(g,treeScene)}<div class="gpop"><b>${TSN[Math.min(5,+g.st||0)]}</b><span>${wd?'سقيت شجرته اليوم 💧 تعال بكرة':'اسقِ شجرته مرة باليوم ويحصل على عملة'}</span>${wd?'':`<button class="btn sm primary" data-act="gwater" data-u="${uid}">💧 اسقِ</button>`}</div>`)}
+  openSheet('🌳 حديقة '+f.name,`${gWith(g,treeScene)}<div class="gpop"><b>${TSN[Math.min(5,+g.st||0)]}</b><span>${wd?'سقيت شجرته اليوم 💧 عُد غدًا':'اسقِ شجرته مرة في اليوم ويحصل على عملة'}</span>${wd?'':`<button class="btn sm primary" data-act="gwater" data-u="${uid}">💧 اسقِ</button>`}</div>`)}
 async function gWater(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f||(S.wat||{})[uid]===dayKey())return;
   try{if(!f.fake){if(!ACC.user)return FX.good(null,{msg:'سجّل الدخول أولًا'});await ACC.giftSend(uid,1,0,1)}S.wat=Object.assign({},S.wat,{[uid]:dayKey()});save(true);
     gFx([0,1,2,3,4,5,6,7].map(i=>`<circle class="drop" style="--dx:${(i-3.5)*3}px;animation-delay:${i*.05}s" cx="${92+i*2}" cy="60" r="1.2" fill="#38bdf8"/>`).join(''),1000);
@@ -1204,7 +1204,7 @@ function gUp(k){const ix=SHOP.findIndex(i=>i.k===k);if(ix<0)return;const before=
 function gHide(k){const D=S.deco=S.deco||{};D[k]=0;save(true);treeOpen(k)}
 /* celebrate when the tree reaches a new stage */
 function treeGrowCheck(){const st=treeStage();if(S.tst===undefined){S.tst=st;return}if(st>S.tst){S.tst=st;save(true);setTimeout(treeGrow,900)}else if(st<S.tst)S.tst=st}
-function treeGrow(){const st=treeStage();openSheet('🎉 شجرتك كبرت',`<div class="ggrow grow">${treeScene()}<div class="grays"></div><div class="gconf">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%6)*.15}s;--c:${['#f472b6','#facc15','#22c55e','#60a5fa','#fb923c'][i%5]}"></i>`).join('')}</div></div><h2 style="text-align:center;margin:10px 0 2px">صارت ${TSN[st]}</h2><p class="hintp" style="text-align:center">${['','طلعت أول أوراقها','صار لها جذع وأغصان','تفرّعت أغصانها وكثرت أوراقها','صارت تاجًا كاملًا وبدأت تثمر','أزهرت وامتلأت بالثمار'][st]||''}</p><button class="btn primary block" data-act="treeopen">شوف حديقتك</button>`);try{FX.good(null,{big:true,msg:'🌳 شجرتك صارت '+TSN[st]})}catch(e){}}
+function treeGrow(){const st=treeStage();openSheet('🎉 شجرتك كبرت',`<div class="ggrow grow">${treeScene()}<div class="grays"></div><div class="gconf">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%6)*.15}s;--c:${['#f472b6','#facc15','#22c55e','#60a5fa','#fb923c'][i%5]}"></i>`).join('')}</div></div><h2 style="text-align:center;margin:10px 0 2px">أصبحت ${TSN[st]}</h2><p class="hintp" style="text-align:center">${['','ظهرت أول أوراقها','أصبح لها جذع وأغصان','تفرّعت أغصانها وكثرت أوراقها','أصبحت تاجًا كاملًا وبدأت تثمر','أزهرت وامتلأت بالثمار'][st]||''}</p><button class="btn primary block" data-act="treeopen">شاهد حديقتك</button>`);try{FX.good(null,{big:true,msg:'🌳 أصبحت شجرتك '+TSN[st]})}catch(e){}}
 const lvOf=k=>(S.deco||{})[k]?Math.max(1,+((S.own||{})['deco.'+k])||1):0;
 function treeOpen(sel){GFRV=false;const st=treeStage(),k=LDN(),wilt=treeAway()>=3,nx=TSK[st],pv=st?TSK[st-1]:0,pc=nx?Math.min(100,(k-pv)/(nx-pv)*100):100;
   openSheet('🌳 حديقتك',`<div class="gwrap">${treeScene()}</div><div id="gpop" class="gpop"><span class="gtx"><small>اضغط على الشجرة أو أي شيء في حديقتك</small></span></div>
@@ -1264,7 +1264,7 @@ function chPick(uid){CHF=(S.friends||[]).find(f=>f.uid===uid);const L=chSrcW().l
   <div style="text-align:center;font-size:42px;font-weight:800"><bdi id="chnv">${CHN}</bdi></div><input id="chn" type="range" min="1" max="${mx}" value="${CHN}" style="width:100%" oninput="CHN=+this.value;$('#chnv').textContent=this.value">`:''}
   <button class="btn primary block" data-act="chinvite" style="margin-top:12px">📩 أرسل الدعوة</button>`)}
 function chTabs(){return `<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="chtype" data-v="${k}" data-u="${CHF.uid}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>`}
-async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}if(Object.values(CHL).filter(c=>c.mine&&c.to===CHF.uid&&!(c.s1>=0&&c.s2>=0)&&Date.now()-c.t<14*864e5).length>=5){FX.good(null,{msg:'عندك ٥ تحديات مفتوحة مع '+CHF.name+'، انتظر حتى ينهيها'});return}try{const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length});FX.good(null,{msg:'أُرسلت الدعوة إلى '+CHF.name});chHome()}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
+async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}if(Object.values(CHL).filter(c=>c.mine&&c.to===CHF.uid&&!(c.s1>=0&&c.s2>=0)&&Date.now()-c.t<14*864e5).length>=5){FX.good(null,{msg:'لديك ٥ تحديات مفتوحة مع '+CHF.name+'، انتظر حتى ينهيها'});return}try{const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length});FX.good(null,{msg:'أُرسلت الدعوة إلى '+CHF.name});chHome()}catch(e){FX.good(null,{msg:'تعذّر الإرسال'})}}
 function chPlay(id){const c=CHL[id],t=chType(c.q);clearTimeout(CH&&CH.bt);clearInterval(CH&&CH.tm);CH={id,q:c.q,t,i:0,s:0,bs:0,mine:c.mine,by:c.mine?c.toName:c.name,bot:id==='bot'?BOTK:0};openSheet(CHTN[t][0]+' مع '+CH.by,'');const sh=$('#host .sheet');if(sh)sh.classList.add('chfull');
   if(CH.bot&&t==='bz'){const L=BOTL[CH.bot];CH.bn=Date.now()+60000/((L[2][0]+L[2][1])/2)*(.7+Math.random()*.6)}
   if(t==='bz'){CH.end=Date.now()+60000;clearInterval(CH.tm);CH.tm=setInterval(()=>{const b=$('#chtime');if(!b||!CH){clearInterval(CH&&CH.tm);return}const l=Math.max(0,Math.ceil((CH.end-Date.now())/1000));b.textContent=l;const c=CH;if(c.bot&&Date.now()>=c.bn){const L=BOTL[c.bot];c.bs++;c.bn+=60000/(L[2][0]+Math.random()*(L[2][1]-L[2][0]))*(.6+Math.random()*.8);const e=$('#chbs');if(e)e.textContent=c.bs}if(!l){clearInterval(CH.tm);chEnd()}},250)}
@@ -1383,7 +1383,7 @@ function msgOpen(){const L=(S.msgs||[]).slice().reverse();
 function codeOpen(){if(!ACC.user){FX.good(null,{msg:'سجّل الدخول أولًا'});return}openSheet('🎟️ استخدام كود',`<input id="cdin" dir="ltr" placeholder="CODE" autocapitalize="characters" style="width:100%;padding:12px;border-radius:12px;font-size:18px;text-align:center;letter-spacing:2px"><button class="btn primary block" data-act="cdgo" style="margin-top:10px">تفعيل</button>`)}
 async function codeGo(cc){const c=(cc||$('#cdin').value||'').trim().toUpperCase();if(!/^[A-Z0-9_-]{3,20}$/.test(c)){FX.good(null,{msg:'كود غير صحيح'});return}
   try{const f=ACC.fs,r=f.doc('codes/'+c),d=await r.get();if(!d.exists){FX.good(null,{msg:'الكود غير موجود'});return}const k=d.data(),now=Date.now();
-    if(!k.on||(k.until&&k.until<now)){FX.good(null,{msg:'الكود منتهي'});return}if(k.max&&k.used>=k.max){if(cc){S.dropDone=cc;save(true);render()}FX.good(null,{msg:cc?'😔 انتهى العرض، سبقك غيرك':'نفدت مرات استخدام الكود'});return}
+    if(!k.on||(k.until&&k.until<now)){FX.good(null,{msg:'الكود منتهي'});return}if(k.max&&k.used>=k.max){if(cc){S.dropDone=cc;save(true);render()}FX.good(null,{msg:cc?'😔 انتهى العرض، فقد سبقك غيرك':'نفدت مرات استخدام الكود'});return}
     if(k.newOnly&&S.first&&now-S.first>7*D1){FX.good(null,{msg:'الكود للمستخدمين الجدد فقط'});return}if(k.freeOnly&&isPro()){FX.good(null,{msg:'الكود لغير المشتركين فقط'});return}
     const b=f.batch();b.set(f.doc('codes/'+c+'/r/'+ACC.user.uid),{t:now});b.update(r,{used:(k.used||0)+1});await b.commit();
     let m='';if(k.type==='days'){S.proUntil=Math.max(S.proUntil||0,now)+k.v*D1;m='🎁 حصلت على '+k.v+' يوم Premium'}else if(k.type==='gems'){S.gems=(S.gems||0)+k.v;m='💎 حصلت على '+k.v+' عملة'}else if(k.type==='shield'){S.shields=(S.shields||0)+k.v;m='🛡️ حصلت على '+k.v+' درع'}
@@ -1421,7 +1421,7 @@ function admApp(m){const F=CFG.off||{},fl=[['order','🧩 رتّب الجملة'
   <div class="lab">🔒 قفل دروس مؤقتًا (أرقام الدروس مفصولة بفاصلة)</div><input id="aclk" dir="ltr" value="${esc((CFG.lock||[]).map(id=>LESSONS.findIndex(l=>l.id===id)+1).filter(x=>x>0).join(','))}" placeholder="3,7,12" style="width:100%;padding:10px;border-radius:12px">
   <div class="lab">🎉 عرض لكل المستخدمين</div><input id="acpt" placeholder="نص العرض، مثل: خصم ٥٠٪ لمدة ٣ أيام" value="${esc((CFG.promo&&CFG.promo.text)||'')}" style="width:100%;padding:10px;border-radius:12px"><input id="acpd" type="number" min="0" placeholder="مدة العرض بالأيام (0 = إيقاف)" style="width:100%;padding:10px;border-radius:12px;margin-top:6px">
   <div class="lab">⭐ Premium مجانًا للجميع</div><p class="hintp">${(CFG.freeUntil||0)>Date.now()?'مفعّل حتى '+new Date(CFG.freeUntil).toLocaleString('ar'):'غير مفعّل'}</p><input id="acfr" type="number" min="0" placeholder="عدد الأيام (0 = إيقاف، فارغ = بدون تغيير)" style="width:100%;padding:10px;border-radius:12px">
-  <div class="lab">🎁 هدية Premium في الرئيسية لأول عدد من الأشخاص</div>${CFG.drop&&(CFG.drop.until||0)>Date.now()?`<p class="hintp">مفعّلة: <bdi>${CFG.drop.days}</bdi> يوم لأول <bdi>${CFG.drop.max}</bdi> · الكود <b dir="ltr">${esc(CFG.drop.code)}</b></p><button class="btn block" data-act="admdropoff">⛔ إيقاف الهدية</button>`:`<input id="adt" placeholder="نص الهدية (اختياري)" style="width:100%;padding:10px;border-radius:12px"><div class="admg"><input id="add" type="number" min="1" placeholder="أيام Premium"><input id="adm2" type="number" min="1" placeholder="لأول كم شخص"><input id="adh" type="number" min="1" placeholder="تظهر لكم ساعة"></div><button class="btn block" data-act="admdrop" style="margin-top:6px">🚀 أطلق الهدية</button>`}
+  <div class="lab">🎁 هدية Premium في الرئيسية لأول عدد من الأشخاص</div>${CFG.drop&&(CFG.drop.until||0)>Date.now()?`<p class="hintp">مفعّلة: <bdi>${CFG.drop.days}</bdi> يوم لأول <bdi>${CFG.drop.max}</bdi> · الكود <b dir="ltr">${esc(CFG.drop.code)}</b></p><button class="btn block" data-act="admdropoff">⛔ إيقاف الهدية</button>`:`<input id="adt" placeholder="نص الهدية (اختياري)" style="width:100%;padding:10px;border-radius:12px"><div class="admg"><input id="add" type="number" min="1" placeholder="أيام Premium"><input id="adm2" type="number" min="1" placeholder="عدد الأشخاص الأوائل"><input id="adh" type="number" min="1" placeholder="مدة الظهور بالساعات"></div><button class="btn block" data-act="admdrop" style="margin-top:6px">🚀 أطلق الهدية</button>`}
   <button class="btn primary block" data-act="admsave" style="margin-top:12px">💾 حفظ ونشر</button>`}
 async function admSave(){const c=Object.assign({},CFG),now=Date.now(),v=id=>$('#'+id).value.trim();delete c.dropLeft;
   const msg=v('acmsg');if(msg!==(CFG.msg||'')){c.msg=msg;c.msgT=now}c.maint=$('#acmt').checked;c.maintMsg=v('acmm');
@@ -5715,7 +5715,7 @@ const wkey=w=>{const n=String(w).toLowerCase().replace(/[‘’ʼ`´]/g,"'").rep
 let ADD={w:'',info:null,busy:false,t:0,edited:false,cache:{}};
 try{ADD.cache=JSON.parse(localStorage.getItem('icanstart.wcache')||'{}')}catch(e){}
 function addHTML(){
-  return `<section class="card2 addw"><div class="addhd"><span class="addic" aria-hidden="true">＋</span><div><h3>أضف كلمة من عندك</h3><p>اكتبها بالإنجليزية أو العربية، ونقترح المعنى تلقائيًا.</p></div></div>
+  return `<section class="card2 addw"><div class="addhd"><span class="addic" aria-hidden="true">＋</span><div><h3>أضف كلمتك الخاصة</h3><p>اكتبها بالإنجليزية أو العربية، ونقترح المعنى تلقائيًا.</p></div></div>
    <div class="addbox"><div class="addrow"><input id="addw" class="gin" dir="auto" placeholder="English word أو كلمة عربية" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(ADD.w)}">
    <button class="speak" data-act="addsay" aria-label="استمع">${I.vol}</button></div>
    <input id="addm" class="gin" placeholder="المعنى بالعربية" maxlength="60"></div>
@@ -5853,7 +5853,7 @@ function dictRows(){
   else ws.sort((a,b)=>a.localeCompare(b));
   const tot=ws.length;ws=ws.slice(0,DN);
   if(!tot)return '<div class="empty empty2 emp2"><span aria-hidden="true">🔎</span><b>لا نتائج</b><p>جرّب كلمة أخرى أو غيّر المستوى.</p></div>';
-  return `<p class="dcount"><bdi>${tot}</bdi> كلمة · تقدر تضيف اليوم <bdi>${Math.max(0,DADDMAX-dAddDay().n)}</bdi>${locked?` · <button class="linkb" data-act="paywall">🔒 <bdi>${locked}</bdi> كلمة أخرى في Premium</button>`:''}</p><ul class="dlist">${ws.map(w=>{const d=DICT[w],st=S.boxes[w];
+  return `<p class="dcount"><bdi>${tot}</bdi> كلمة · يمكنك أن تضيف اليوم <bdi>${Math.max(0,DADDMAX-dAddDay().n)}</bdi>${locked?` · <button class="linkb" data-act="paywall">🔒 <bdi>${locked}</bdi> كلمة أخرى في Premium</button>`:''}</p><ul class="dlist">${ws.map(w=>{const d=DICT[w],st=S.boxes[w];
    return `<li class="drow"><button class="speak sm" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><button class="dmain" data-act="chip" data-w="${esc(w)}"><b dir="ltr">${esc(w)}</b><span>${esc(d[0])}${d[2]?` · <small>${esc(d[2])}</small>`:''}</span></button><span class="cef c${d[3]}">${SRC[w]}</span>${st==='learn'?'<span class="dadd on" aria-label="في أتعلمها">✓</span>':st==='know'?'<span class="dadd kn" title="تعرفها">✓</span>':`<button class="dadd" data-act="dadd" data-w="${esc(w)}" aria-label="أضف إلى أتعلمها">＋</button>`}</li>`}).join('')}</ul>${tot>DN?'<button class="btn ghost dmore" data-act="dmore">اعرض المزيد</button>':''}`;
 }
 function dictTab(){
@@ -5901,8 +5901,8 @@ const GPRE=[['✈️ السفر',['travel','trip','fly','flight','passport','air
  ['💼 العمل',['job','work','office','manager','meeting','salary','career','colleague','interview','company','project','deadline','employee','boss']],
  ['🏠 المنزل',['house','kitchen','bedroom','bathroom','sofa','table','chair','door','window','garden','pillow','mattress','drawer','balcony']]];
 const grpGet=id=>(S.groups||[]).find(g=>g.id===id);
-function grpNew(n,ws){n=(n||'').trim().slice(0,30);if(!n){FX.warn('اكتب اسم المجموعة');return null}{const L=isPro()?FREE.proGroups:FREE.groups;if(gweek().n>=L){if(isPro())FX.warn('وصلت حد ٢٠ مجموعة هذا الأسبوع. تقدر تنشئ مجموعات جديدة الأسبوع الجاي.');else paywall('أنشأت ٥ مجموعات هذا الأسبوع، وهو الحد المجاني. تقدر تنشئ مجموعات جديدة الأسبوع الجاي، أو ٢٠ مجموعة أسبوعيًا مع Premium.');return null}}S.groups=S.groups||[];
- if(S.groups.some(g=>g.n===n)){FX.warn('عندك مجموعة بهذا الاسم');return null}
+function grpNew(n,ws){n=(n||'').trim().slice(0,30);if(!n){FX.warn('اكتب اسم المجموعة');return null}{const L=isPro()?FREE.proGroups:FREE.groups;if(gweek().n>=L){if(isPro())FX.warn('وصلت حد ٢٠ مجموعة هذا الأسبوع. يمكنك إنشاء مجموعات جديدة الأسبوع القادم.');else paywall('أنشأت ٥ مجموعات هذا الأسبوع، وهو الحد المجاني. يمكنك إنشاء مجموعات جديدة الأسبوع القادم، أو ٢٠ مجموعة أسبوعيًا مع Premium.');return null}}S.groups=S.groups||[];
+ if(S.groups.some(g=>g.n===n)){FX.warn('لديك مجموعة بهذا الاسم');return null}
  const g={id:Date.now().toString(36),n,w:(ws||[]).filter(w=>DICT[w])};S.groups.push(g);gweek().n++;save();return g}
 function grpAddWords(g,txt){const ws=String(txt).toLowerCase().split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean);let ok=0;const bad=[];
  ws.forEach(w=>{if(!DICT[w]){const l=lemma(w);if(DICT[l])w=l;else if(DICT[w.replace(/e?s$/,'')])w=w.replace(/e?s$/,'');else if(DICT[w.replace(/s$/,'')])w=w.replace(/s$/,'')}if(!DICT[w]){bad.push(w);return}if(!g.w.includes(w)){g.w.push(w);S.gAt=S.gAt||{};S.gAt[w]=S.gAt[w]||Date.now();ok++}});
@@ -5949,7 +5949,7 @@ const offerLeft=()=>{const ms=Math.max(0,(S.offer||0)-Date.now()),h=Math.floor(m
 /* soft upsell at happy moments: queued, shown on the next home visit, at most once every 3 days */
 function joyQ(why){if(isPro()||Date.now()-(S.upAt||0)<3*DAYMS)return;S.upQ=why;save(true)}
 function joyShow(){if(!S.upQ||isPro()){S.upQ=0;return}const w=S.upQ;S.upQ=0;S.upAt=Date.now();save(true);
-  setTimeout(()=>openSheet('🎉 '+w,`<p class="hintp">أنت تتقدّم بسرعة! مع Premium تكمّل بنفس الحماس بلا حدود يومية، والقاموس كاملًا، ودروع لسلسلتك.</p>
+  setTimeout(()=>openSheet('🎉 '+w,`<p class="hintp">أنت تتقدّم بسرعة! مع Premium تُكمل بالحماس نفسه بلا حدود يومية، والقاموس كاملًا، ودروع لسلسلتك.</p>
    <div class="stack" style="margin-top:12px">${!S.trial?'<button class="btn primary" data-act="trial">🎁 جرّب Premium مجانًا ٧ أيام</button>':'<button class="btn primary" data-act="paywall">⭐ اعرض الخطط</button>'}<button class="btn" data-act="sheetx">ليس الآن</button></div>`),700)}
 /* streak shields: Premium gets 2 a month, anyone can buy one for gems; used automatically on a missed day */
 const SHCOST=15;
@@ -5967,8 +5967,8 @@ const gemChipIn=()=>`💎 <bdi>${S.gems||0}</bdi>`;
 const gemChip=()=>`<button class="gemchip" id="gemc" data-act="shop" aria-label="عملاتك">${gemChipIn()}</button>`;
 const gPc=(i,c)=>/^(deco|sky|fruit)$/.test(i.g||'')&&isPro()?Math.ceil(c*.7):c;
 const SHOP=[
- {k:'xb',ic:'⚡',n:'نقاط مضاعفة',d:'١٥ دقيقة، مرتين باليوم',c:20},
- {k:'sh',ic:'🛡️',n:'درع السلسلة',d:'يحفظ سلسلتك لو غبت يوم',c:15},
+ {k:'xb',ic:'⚡',n:'نقاط مضاعفة',d:'١٥ دقيقة، مرتين في اليوم',c:20},
+ {k:'sh',ic:'🛡️',n:'درع السلسلة',d:'يحفظ سلسلتك إذا غبت يومًا',c:15},
  {g:'fruit',k:'orange',ic:'🍊',n:'برتقال',d:'',c:25},{g:'fruit',k:'lemon',ic:'🍋',n:'ليمون',d:'',c:25},{g:'fruit',k:'cherry',ic:'🍒',n:'كرز',d:'',c:25},{g:'fruit',k:'plum',ic:'🫐',n:'برقوق',d:'',c:25},
  {g:'deco',k:'house',ic:'🏠',n:'بيت عصافير',d:'',c:30},{g:'deco',k:'bench',ic:'🪑',n:'مقعد خشبي',d:'',c:45},{g:'deco',k:'post',ic:'💡',n:'عمود إنارة',d:'',c:35},{g:'deco',k:'bed',ic:'🌷',n:'أحواض زهور',d:'',c:30},{g:'deco',k:'bfly',ic:'🦋',n:'فراشات',d:'',c:30},{g:'deco',k:'swing',ic:'🎠',n:'أرجوحة',d:'',c:35},{g:'deco',k:'lamp',ic:'🏮',n:'فانوس',d:'',c:30},{g:'deco',k:'fount',ic:'⛲',n:'نافورة',d:'',c:40,cs:[40,60,80,110,150]},{g:'deco',k:'vis',ic:'👥',n:'زوار',d:'',c:50,cs:[50,70,90,120,160]},
  {g:'sky',k:'sunset',ic:'🌅',n:'غروب',d:'',c:35},{g:'sky',k:'night',ic:'🌙',n:'ليل',d:'',c:35},
@@ -6000,11 +6000,11 @@ function shopSheet(){const O=S.own||{},g=S.gems||0;
     else if(O[i.g+'.'+i.k])b=`<button class="btn sm ${shopOn(i)?'primary':''}" data-act="shopuse" data-i="${ix}">${shopOn(i)?'مستخدم':'استخدمه'}</button>`;
     else if(i.win)b=`<small>🔒 فز بالدوري الماسي</small>`;
     else b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=gPc(i,i.c)?'':'disabled'}>💎 <bdi>${gPc(i,i.c)}</bdi></button>`;
-    return `<div class="shopi"><span class="sic">${shopIco(i)}</span><span><b>${i.n}</b>${i.cs?`<small>${(+O[i.g+'.'+i.k]||0)?'المستوى '+(+O[i.g+'.'+i.k])+' من ٥':'٥ مستويات، كل مستوى يضيف أكثر'}</small>`:''}${i.d||i.k==='sh'?`<small>${i.d}${i.k==='sh'?' · عندك <bdi>'+(S.shields||0)+'</bdi>':''}</small>`:''}</span>${b}</div>`};
+    return `<div class="shopi"><span class="sic">${shopIco(i)}</span><span><b>${i.n}</b>${i.cs?`<small>${(+O[i.g+'.'+i.k]||0)?'المستوى '+(+O[i.g+'.'+i.k])+' من ٥':'٥ مستويات، كل مستوى يضيف أكثر'}</small>`:''}${i.d||i.k==='sh'?`<small>${i.d}${i.k==='sh'?' · لديك <bdi>'+(S.shields||0)+'</bdi>':''}</small>`:''}</span>${b}</div>`};
   const sec=(t,f)=>`<div class="lab">${t}</div>`+SHOP.map((i,ix)=>f(i)?row(i,ix):'').join('');
   openSheet('المتجر',`<div class="gemhero"><b><bdi>${g}</bdi></b><span>عملة معك</span></div>
-  ${sec('للتعلّم',i=>!i.g)}${sec('ثمار الشجرة',i=>i.g==='fruit')}${sec(isPro()?'حديقتك · خصم المشتركين ٣٠٪':'حديقتك',i=>i.g==='deco')}${sec('السماء',i=>i.g==='sky')}${sec('إطار صورتك',i=>i.g==='frame')}<p class="hintp">أصدقاؤك يشوفون الإطار حول صورتك.</p>
-  <button class="btn block" data-act="gems" style="margin-top:10px">من وين أجمع العملات؟</button>`)}
+  ${sec('للتعلّم',i=>!i.g)}${sec('ثمار الشجرة',i=>i.g==='fruit')}${sec(isPro()?'حديقتك · خصم المشتركين ٣٠٪':'حديقتك',i=>i.g==='deco')}${sec('السماء',i=>i.g==='sky')}${sec('إطار صورتك',i=>i.g==='frame')}<p class="hintp">يرى أصدقاؤك الإطار حول صورتك.</p>
+  <button class="btn block" data-act="gems" style="margin-top:10px">كيف أجمع العملات؟</button>`)}
 function shopBuy(ix){const i=SHOP[ix];if(!i||i.win)return;if(i.cs){S.own=S.own||{};const key=i.g+'.'+i.k,l=+S.own[key]||0;if(l>=5||(S.gems||0)<gPc(i,i.cs[l]))return;S.gems-=gPc(i,i.cs[l]);S.own[key]=l+1;shopUse(ix,1);save(true);FX.good(null,{msg:i.n+': المستوى '+(l+1)});return shopSheet()}if((S.gems||0)<gPc(i,i.c))return;
   if(i.k==='xb'){if(xbLeft()||xbToday()>=2)return;S.xb=Date.now()+15*6e4;S.xbd={d:dayKey(),n:xbToday()+1}}
   else if(i.k==='sh'){if((S.shields||0)>=3)return;S.shields=(S.shields||0)+1}
@@ -6015,10 +6015,10 @@ function shopUse(ix,on){const i=SHOP[ix],D=S.deco=S.deco||{};const t=on||!shopOn
   save(true);if(!on)shopSheet()}
 const GFW=30;function gftW(){const w=weekKey();if(!S.gfw||S.gfw.w!==w)S.gfw={w,gm:0,sh:0};return S.gfw}
 function giftSheet(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)return;const W=gftW(),left=GFW-W.gm;
-  openSheet('🎁 أهدِ '+f.name,`<p class="hintp">تنقص من رصيدك وتوصله داخل التطبيق. تقدر تهدي في الأسبوع <bdi>${GFW}</bdi> عملة ودرعًا واحدًا.</p>
+  openSheet('🎁 أهدِ '+f.name,`<p class="hintp">تُخصم من رصيدك وتصله داخل التطبيق. يمكنك أن تهدي في الأسبوع <bdi>${GFW}</bdi> عملة ودرعًا واحدًا.</p>
   <div class="lseg">${[5,10,20].map(n=>`<button data-act="giftgo" data-u="${uid}" data-g="${n}" ${n<=left&&(S.gems||0)>=n?'':'disabled'}>💎 <bdi>${n}</bdi></button>`).join('')}</div>
   <button class="btn block" data-act="giftgo" data-u="${uid}" data-s="1" style="margin-top:10px" ${W.sh<1&&(S.shields||0)>0?'':'disabled'}>🛡️ أهده درع</button>
-  <p class="hintp">باقي لك هالأسبوع: <bdi>${left}</bdi> عملة · <bdi>${1-W.sh}</bdi> درع</p>`)}
+  <p class="hintp">المتبقي لك هذا الأسبوع: <bdi>${left}</bdi> عملة · <bdi>${1-W.sh}</bdi> درع</p>`)}
 async function giftGo(uid,gm,sh){const f=(S.friends||[]).find(x=>x.uid===uid),W=gftW();if(!f)return;
   if(gm&&(gm>GFW-W.gm||(S.gems||0)<gm))return;if(sh&&(W.sh>=1||(S.shields||0)<1))return;
   try{if(!f.fake){if(!ACC.user)return FX.good(null,{msg:'سجّل الدخول أولًا'});await ACC.giftSend(uid,gm,sh)}
@@ -6032,7 +6032,7 @@ function lday(){const d=dayKey();if(!S.lday||S.lday.d!==d)S.lday={d,ids:[],extra
 function lessonGate(id){if(isPro())return true;const L=lday();if(L.ids.includes(id))return true;
   if(L.ids.length<FREE.lessons+L.extra){L.ids.push(id);save(true);return true}return false}
 function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost,dn=dueWords().length;
-  openSheet('🔥 أنت متحمس اليوم!',`<p class="hintp">أنهيت <bdi>${L.ids.length}</bdi> دروس اليوم، رائع! كمّل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 كمّل الآن: جرّب Premium مجانًا ٧ أيام</button>':''}
+  openSheet('🔥 أنت متحمس اليوم!',`<p class="hintp">أنهيت <bdi>${L.ids.length}</bdi> دروس اليوم، رائع! أكمل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 أكمل الآن: جرّب Premium مجانًا ٧ أيام</button>':''}
    <div class="stack" style="margin-top:12px">
     <button class="btn${S.trial?' primary':''}" data-act="gemopen" data-i="${i}" ${ok?'':'disabled'}>💎 افتح هذا الدرس بـ <bdi>${FREE.gemCost}</bdi> عملات (معك <bdi>${g}</bdi>)</button>
     <button class="btn" data-act="limrev">🔁 راجع كلماتك مجانًا${dn?` (<bdi>${dn}</bdi> مستحقة)`:''}</button>
@@ -6065,9 +6065,9 @@ function trialSheet(){const P=PLANS[PLFAM],p=P.find(x=>x[0]===PLSEL)||P[0],end=n
 function paywall(why){openSheet('⭐ Lafzo Premium',(wbOn()?'<div class="note">💚 عرض العودة: خصم ٤٠٪ على أي خطة — يُطبَّق في صفحة الدفع</div>':'')+(S.disc&&(!S.disc.until||S.disc.until>Date.now())?`<div class="note">💸 لديك كود خصم <b dir="ltr">${esc(S.disc.c)}</b>: <bdi>${S.disc.pct}</bdi>٪ على ${({all:'كل الخطط',m:'الشهري',q:'٣ أشهر',y:'السنوي',fam:'العائلي'})[S.disc.plan]||''} — يُطبَّق في صفحة الدفع</div>`:'')+payBody(why))}
 function proSheet(){const now=Date.now(),fd=t=>new Date(t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short',year:'numeric'}),tl=trialLeft();
   let kind,end,from,note;
-  if(tl){kind='تجربة مجانية';end=S.trial+TRIALD*DAYMS;from=S.trial;note='بعد انتهائها ترجع للخطة المجانية ما لم تشترك'}
+  if(tl){kind='تجربة مجانية';end=S.trial+TRIALD*DAYMS;from=S.trial;note='بعد انتهائها تعود إلى الخطة المجانية ما لم تشترك'}
   else if((S.famUntil||0)>now&&S.famOf){kind='عضو في خطة عائلية';end=S.famUntil;note='ضمن اشتراك '+esc(S.famName||'العائلة')}
-  else if((S.proUntil||0)>now){kind='أيام مُهداة';end=S.proUntil;note='هدية من Lafzo، ما تتجدد تلقائيًا'}
+  else if((S.proUntil||0)>now){kind='أيام مُهداة';end=S.proUntil;note='هدية من Lafzo، ولا تتجدد تلقائيًا'}
   else if((CFG.freeUntil||0)>now){kind='مفتوح للجميع';end=CFG.freeUntil;note='فترة مجانية لكل المستخدمين'}
   else{kind=isAdm()?'حساب المالك':'اشتراك';note=isAdm()?'كل المزايا مفتوحة لك دائمًا':'يتجدد من Google Play'}
   const left=end?Math.max(1,Math.ceil((end-now)/DAYMS)):0,pct=end&&from?Math.min(100,Math.max(3,(now-from)/(end-from)*100)):0,since=from||0;
@@ -6093,14 +6093,14 @@ async function famTick(force){if(!ACC.user)return;const me=ACC.user.uid;
   if(S.famOf){try{const d=await ACC.famGet(S.famOf);S.famUntil=d&&(d.members||[]).includes(me)?d.until||0:0;S.famName=d?d.name:'';save(true)}catch(e){}}}
 async function famAsk(o,n){if(S.famOf)return;let d=null;try{d=await ACC.famGet(o)}catch(e){}
   if(!d)return FX.good(null,{msg:'رابط العائلة غير صالح'});const full=(d.members||[]).length>=FAMMAX,inn=(d.members||[]).includes(ACC.user.uid);
-  openSheet('👨‍👩‍👧 دعوة للخطة العائلية',`<p class="hintp" style="text-align:center"><b>${esc(n||d.name)}</b> يدعوك تنضم لاشتراكه العائلي في Lafzo Premium.</p>${full&&!inn?'<p class="note">الخطة مكتملة (٤ أشخاص).</p>':`<p class="hintp">بعد ما تنضم تصير عندك كل مزايا Premium طول ما اشتراكه شغّال. الانضمام نهائي.</p><button class="btn primary block" data-act="famjoin" data-u="${o}">انضم</button>`}<button class="btn block" data-act="closeSheet" style="margin-top:8px">لا، شكرًا</button>`)}
-async function famJoinGo(o){try{await ACC.famJoin(o);const d=await ACC.famGet(o);S.famOf=o;S.famUntil=d.until||0;S.famName=d.name;save(true);closeSheet();render();FX.good(null,{big:true,msg:'🎉 انضممت للخطة العائلية'})}catch(e){FX.good(null,{msg:'تعذّر الانضمام، ممكن الخطة مكتملة'})}}
+  openSheet('👨‍👩‍👧 دعوة للخطة العائلية',`<p class="hintp" style="text-align:center"><b>${esc(n||d.name)}</b> يدعوك للانضمام إلى اشتراكه العائلي في Lafzo Premium.</p>${full&&!inn?'<p class="note">الخطة مكتملة (٤ أشخاص).</p>':`<p class="hintp">بعد انضمامك تحصل على كل مزايا Premium ما دام اشتراكه فعّالًا. الانضمام نهائي.</p><button class="btn primary block" data-act="famjoin" data-u="${o}">انضم</button>`}<button class="btn block" data-act="closeSheet" style="margin-top:8px">لا، شكرًا</button>`)}
+async function famJoinGo(o){try{await ACC.famJoin(o);const d=await ACC.famGet(o);S.famOf=o;S.famUntil=d.until||0;S.famName=d.name;save(true);closeSheet();render();FX.good(null,{big:true,msg:'🎉 انضممت للخطة العائلية'})}catch(e){FX.good(null,{msg:'تعذّر الانضمام، ربما تكون الخطة مكتملة'})}}
 async function famSheet(){if(!isFamOwner())return;openSheet('عائلتك','<p class="hintp">جارٍ التحميل…</p>');let d=null;try{d=await ACC.famGet(ACC.user.uid)}catch(e){}
   const M=(d&&d.members)||[],N=(d&&d.names)||{},left=FAMMAX-M.length,link=location.origin+location.pathname+'?fam='+ACC.user.uid;
   const fr=(S.friends||[]).filter(f=>!f.fake&&!M.includes(f.uid));
   $('#sbody').innerHTML=`<div class="prow"><span>الأعضاء</span><b><bdi>${M.length+1}</bdi> من ٤</b></div>
    <ul class="pfeat" style="margin-top:8px"><li><span>أنت</span><b>صاحب الخطة</b></li>${M.map(u=>`<li><span>${esc(N[u]||'عضو')}</span><b>عضو</b></li>`).join('')}</ul>
-   <p class="hintp">اللي ينضم يبقى في الخطة، ما ينحذف.</p>
+   <p class="hintp">من ينضم يبقى في الخطة ولا يمكن حذفه.</p>
    ${left>0?`<div class="lab">أضف من</div>
    <button class="btn block" data-act="famlink" data-l="${esc(link)}">🔗 انسخ رابط الدعوة</button>
    <div class="row" style="display:flex;gap:6px;margin-top:8px"><input id="famu" dir="ltr" placeholder="username" style="flex:1"><button class="btn" data-act="famuser">أرسل</button></div>
@@ -6200,8 +6200,8 @@ function rSettings(m){
    <button class="btn primary" data-act="place" style="width:100%;margin-top:10px">${S.placed?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى'}</button></section>
   <section class="set-sec frsec"><h2><i>👥</i>أصدقائي</h2><p class="hintp">${(S.friends||[]).length?'لديك <bdi>'+S.friends.length+'</bdi> '+(S.friends.length===1?'صديق':'أصدقاء')+'. ':''}أضف أصدقاءك، تابع تقدّمهم وتنافسوا.</p><button class="btn primary block" data-act="chhome">👥 أصدقائي${invB()}</button></section>
   <section class="set-sec"><h2><i>📬</i>صندوق الرسائل ${msgB()}</h2><p class="hintp">رسائل فريق Lafzo والهدايا التي وصلتك.</p><button class="btn block" data-act="msgopen">📬 افتح الرسائل ${msgB()}</button></section>
-  <section class="set-sec"><h2><i>🎟️</i>كود هدية أو خصم</h2><p class="hintp">إذا عندك كود من عرض أو مسابقة، فعّله هنا.</p><button class="btn block" data-act="codeopen">🎟️ أدخل الكود</button></section>
-  <section class="set-sec invite"><h2><i>🎁</i>ادعُ صديقًا</h2><p class="hintp">كل صديق يسجّل من رابطك تحصلان أنتما الاثنين على <b>٣ أيام Premium</b> مجانًا.${S.refN?` دعوت <bdi>${S.refN}</bdi> حتى الآن 🎉`:''}${(S.proUntil||0)>Date.now()?`<br>⭐ Premium من الدعوات: باقي <bdi>${Math.ceil((S.proUntil-Date.now())/864e5)}</bdi> أيام`:''}</p><button class="btn primary" data-act="invite" style="width:100%;margin-top:8px">${ACC.user?'📤 شارك رابط الدعوة':'سجّل الدخول لتحصل على رابطك'}</button></section>
+  <section class="set-sec"><h2><i>🎟️</i>كود هدية أو خصم</h2><p class="hintp">إذا كان لديك كود من عرض أو مسابقة، فعّله هنا.</p><button class="btn block" data-act="codeopen">🎟️ أدخل الكود</button></section>
+  <section class="set-sec invite"><h2><i>🎁</i>ادعُ صديقًا</h2><p class="hintp">كل صديق يسجّل من رابطك تحصلان أنتما الاثنين على <b>٣ أيام Premium</b> مجانًا.${S.refN?` دعوت <bdi>${S.refN}</bdi> حتى الآن 🎉`:''}${(S.proUntil||0)>Date.now()?`<br>⭐ Premium من الدعوات: المتبقي <bdi>${Math.ceil((S.proUntil-Date.now())/864e5)}</bdi> أيام`:''}</p><button class="btn primary" data-act="invite" style="width:100%;margin-top:8px">${ACC.user?'📤 شارك رابط الدعوة':'سجّل الدخول لتحصل على رابطك'}</button></section>
   <section class="set-sec"><h2><i>🛟</i>الدعم والتواصل</h2><p class="hintp">أرسل شكوى أو بلاغًا أو استفسارًا أو اقتراحًا، وسيصلك الرد هنا داخل التطبيق.</p><button class="btn primary" data-act="sup" style="width:100%;margin-top:8px">💬 تواصل معنا ${S.tkNew?'<span class="tkdot">جديد</span>':''}</button></section>
   ${aboutHTML()}
   <section class="set-sec"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button>${ACC.user?'<button class="btn danger" data-act="delacc" id="dela" style="width:100%">🗑️ حذف حسابي نهائيًا</button>':''}</section>`;return}
@@ -6218,17 +6218,17 @@ function rSettings(m){
    ${numSeg('goal',[10,20,30,40],S.set.goal||10,1,300)}</section>
   <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
   ${remHTML()}
-  <section class="set-sec"><h2><i>📴</i>بدون إنترنت</h2><p class="hintp">الدروس والقاموس والمراجعة تشتغل بدون نت. نزّل أصوات جمل الدروس عشان تسمعها بعد بدون نت (حوالي ١٥ ميجا).${S.offAud?' <b>نزّلتها بلهجة '+(S.offAud==='gb'?'بريطانية':'أمريكية')+'.</b>':''}</p><button class="btn block" data-act="offaud">${S.offAud?'حدّث الأصوات':'نزّل أصوات الدروس'}</button><p class="hintp">الأصدقاء والدوري والمشاركة تحتاج اتصال.</p></section></div>`;
+  <section class="set-sec"><h2><i>📴</i>بدون إنترنت</h2><p class="hintp">الدروس والقاموس والمراجعة تعمل بدون إنترنت. نزّل أصوات جمل الدروس لتسمعها أيضًا بدون إنترنت (حوالي ١٥ ميجا).${S.offAud?' <b>نزّلتها بلهجة '+(S.offAud==='gb'?'بريطانية':'أمريكية')+'.</b>':''}</p><button class="btn block" data-act="offaud">${S.offAud?'حدّث الأصوات':'نزّل أصوات الدروس'}</button><p class="hintp">الأصدقاء والدوري والمشاركة تحتاج إلى اتصال.</p></section></div>`;
 }
 /* account page tabs: sections are grouped by their heading */
 let ACCTAB='me';const ACCT=[['me','حسابي'],['fr','الأصدقاء'],['msg','الرسائل'],['help','المساعدة'],['dev','المطوّر']];
-async function offAud(){if(!navigator.onLine)return FX.good(null,{msg:'تحتاج اتصال للتنزيل'});const ac=S.set.accent==='gb'?'gb':'us',L=[...new Set(LESSONS.flatMap(l=>l.s.map(x=>x[0])))];let n=0,bad=0,stop=false;
+async function offAud(){if(!navigator.onLine)return FX.good(null,{msg:'تحتاج إلى اتصال للتنزيل'});const ac=S.set.accent==='gb'?'gb':'us',L=[...new Set(LESSONS.flatMap(l=>l.s.map(x=>x[0])))];let n=0,bad=0,stop=false;
   openSheet('تنزيل الأصوات',`<p class="hintp" id="offp">جارٍ التنزيل… <bdi>0</bdi> من <bdi>${L.length}</bdi></p><div class="pc-bar"><i id="offb" style="width:0"></i></div><button class="btn block" data-act="closeSheet" style="margin-top:12px">إيقاف</button>`);
   const one=async t=>{if(stop)return;try{const r=await fetch('audio/'+ac+'/'+audH(t)+'.mp3');if(!r.ok)bad++}catch(e){bad++}n++;const p=$('#offp'),b=$('#offb');if(!p){stop=true;return}p.innerHTML=`جارٍ التنزيل… <bdi>${n}</bdi> من <bdi>${L.length}</bdi>`;b.style.width=(n/L.length*100)+'%'};
   for(let i=0;i<L.length&&!stop;i+=6)await Promise.all(L.slice(i,i+6).map(one));
-  if(stop)return;S.offAud=ac;save(true);const p=$('#offp');if(p)p.textContent=bad>20?'نزل جزء من الأصوات، حاول مرة ثانية.':'تم ✓ الأصوات جاهزة بدون نت.'}
+  if(stop)return;S.offAud=ac;save(true);const p=$('#offp');if(p)p.textContent=bad>20?'نزل جزء من الأصوات، حاول مرة أخرى.':'تم ✓ الأصوات جاهزة بدون إنترنت.'}
 function netBadge(){return navigator.onLine?'':'<span class="offchip">بدون إنترنت</span>'}
-addEventListener('offline',()=>{FX.good(null,{msg:'📴 أنت بدون إنترنت: الدروس شغالة'});if(V==='home')render()});addEventListener('online',()=>{if(V==='home')render()});
+addEventListener('offline',()=>{FX.good(null,{msg:'📴 أنت بدون إنترنت: الدروس تعمل'});if(V==='home')render()});addEventListener('online',()=>{if(V==='home')render()});
 function accTabs(m){const map=[['fr',/أصدقائي|ادعُ صديقًا/],['msg',/صندوق الرسائل|كود هدية/],['help',/الدعم والتواصل|عن التطبيق/],['dev',/أدوات المطوّر/]];
   const secs=[...m.querySelectorAll(':scope>section.set-sec')];if(!secs.length)return;const has={me:1};
   secs.forEach(sc=>{const h=(sc.querySelector('h2')||{}).textContent||'';const t=(map.find(([,r])=>r.test(h))||['me'])[0];sc.dataset.tab=t;has[t]=1});
@@ -6547,7 +6547,7 @@ function rQuiz(m){
    <div class="qhead"><span class="qtag">${I.spark} اختبار سريع</span><span style="color:var(--mute)"><bdi>${Q.i+1}</bdi> / <bdi>${Q.list.length}</bdi></span></div>
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px"><div class="qword">${esc(q.w)}</div><button class="speak" data-act="speak" data-w="${esc(q.w)}" aria-label="استمع" style="width:48px;height:48px">${I.vol}</button></div>
    <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><span class="pron" style="font-weight:500">${d[1]}</span><span class="pos" style="font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--surface2);color:var(--mute)">${d[2]}</span></div>
-   <p class="qask">وش معناها؟</p>
+   <p class="qask">ما معناها؟</p>
    <div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="answer" data-i="${i}"><span>${o}</span><span class="k">${i+1}</span></button>`).join('')}</div>
    <div style="margin-top:16px;min-height:52px" id="qnext"></div>`;
   if(q.type!=='mean'){
@@ -6556,7 +6556,7 @@ function rQuiz(m){
     if(q.type==='rev')m.innerHTML=`${head('مراجعة')}${band(Q.i/Q.list.length)}${tag}
      <div class="qword" style="direction:rtl;text-align:start;font-family:var(--ui);font-size:clamp(2rem,9vw,2.8rem);margin-top:20px">${esc(d[0])}</div>
      <span class="pos" style="display:inline-block;margin-top:6px;font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--surface2);color:var(--mute)">${d[2]}</span>
-     <p class="qask">وش الكلمة بالإنجليزية؟</p>
+     <p class="qask">ما الكلمة بالإنجليزية؟</p>
      <div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="answer" data-i="${i}"><span style="direction:ltr;font-family:var(--en)">${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>${nx}`;
     else{m.innerHTML=`${head('مراجعة')}${band(Q.i/Q.list.length)}${tag}
      <div style="display:flex;justify-content:center;margin-top:26px"><button class="speak" data-act="speak" data-w="${esc(q.w)}" aria-label="استمع" style="width:84px;height:84px">${I.vol}</button></div>
@@ -7203,7 +7203,7 @@ function weekSum(off){
 }
 function weekHTML(){
   const a=weekSum(0),b=weekSum(1);
-  const rows=[['days','أيام نشطة'],['sents','جمل كتبتها'],['acc','دقة الكتابة','%'],['min','دقائق الكتابة'],['lessons','دروس أنجزتها'],['sorted','كلمات فرزتها'],['known','كلمات صارت «أعرفها»'],['quiz','إجابات الاختبارات'],['ex','تمارين الدروس'],['pron','محاولات النطق']];
+  const rows=[['days','أيام نشطة'],['sents','جمل كتبتها'],['acc','دقة الكتابة','%'],['min','دقائق الكتابة'],['lessons','دروس أنجزتها'],['sorted','كلمات فرزتها'],['known','كلمات أصبحت في «أعرفها»'],['quiz','إجابات الاختبارات'],['ex','تمارين الدروس'],['pron','محاولات النطق']];
   const fmt=(v,u)=>v===null?'—':v+(u||'');
   const delta=(x,y)=>{if(x===null||y===null||x===y)return '<i class="dl eq">—</i>';return x>y?'<i class="dl up">▲</i>':'<i class="dl dn">▼</i>'};
   const better=rows.filter(([k])=>a[k]!==null&&b[k]!==null&&a[k]>b[k]).length,worse=rows.filter(([k])=>a[k]!==null&&b[k]!==null&&a[k]<b[k]).length;
@@ -7254,7 +7254,7 @@ if(window.claude&&window.claude.use){
 
 let genMode='claude',pasteLv='auto',pasteTxt='';
 function pasteHTML(){
-  return `<section class="card2 gen"><h3>📄 درس من نص عندك</h3>
+  return `<section class="card2 gen"><h3>📄 درس من نصّك</h3>
    <p class="hintp">الصق مقالًا أو فقرة بالإنجليزية. اختر مستوى ليعيد Claude كتابتها عليه، أو اختر «تلقائي» ليبقى النص كما هو ويحدد Claude مستواه.</p>
    <textarea id="pastetxt" class="gin pin" dir="ltr" maxlength="4000" placeholder="Paste an English text here…">${esc(pasteTxt)}</textarea>
    <div class="seg" style="grid-template-columns:1.4fr repeat(5,1fr);margin-top:10px">${[['auto','تلقائي'],...LVO.map(v=>[v,v])].map(([v,t])=>`<button data-act="pastelv" data-v="${v}" aria-pressed="${pasteLv===v}">${t}</button>`).join('')}</div>
@@ -7264,7 +7264,7 @@ function pasteHTML(){
 }
 function genTabs(){
   if(!SAMPLE)return '';
-  return `<div class="sortbar" style="margin-top:14px"><div class="sortchips">${[['claude','✨ درس من Claude'],['paste','📄 من نص عندك']].map(([v,t])=>`<button data-act="genmode" data-v="${v}" aria-pressed="${genMode===v}">${t}</button>`).join('')}</div></div>
+  return `<div class="sortbar" style="margin-top:14px"><div class="sortchips">${[['claude','✨ درس من Claude'],['paste','📄 من نصّك']].map(([v,t])=>`<button data-act="genmode" data-v="${v}" aria-pressed="${genMode===v}">${t}</button>`).join('')}</div></div>
    <div style="margin-top:10px">${genMode==='paste'?pasteHTML():genHTML()}</div>`;
 }
 async function fillDict(sents){
@@ -7387,7 +7387,7 @@ function confOpt(i){
   $('#qnext').innerHTML=`<button class="btn primary" data-act="confnext">${CF.i+1>=CF.list.length?'النتيجة':'التالي'} <kbd>Enter</kbd></button>`;
 }
 
-function noteHTML(w){return `<div><div class="lab" style="margin:0 0 6px">ملاحظتك</div><textarea class="gin wnote" id="wnote" data-w="${esc(w)}" maxlength="300" placeholder="اكتب مثالًا من عندك أو طريقة تتذكر بها الكلمة">${esc((S.notes||{})[w]||'')}</textarea></div>`}
+function noteHTML(w){return `<div><div class="lab" style="margin:0 0 6px">ملاحظتك</div><textarea class="gin wnote" id="wnote" data-w="${esc(w)}" maxlength="300" placeholder="اكتب مثالًا من تأليفك أو طريقة تتذكر بها الكلمة">${esc((S.notes||{})[w]||'')}</textarea></div>`}
 let noteT=0;
 document.addEventListener('input',e=>{if(e.target.id!=='wnote')return;const w=e.target.dataset.w,v=e.target.value.trim();
   clearTimeout(noteT);noteT=setTimeout(()=>{S.notes=S.notes||{};if(v)S.notes[w]=v;else delete S.notes[w];save(true);if(window.ACCQ)window.ACCQ()},500)});
@@ -7522,7 +7522,7 @@ function lvExamRow(k,dn,tot){
   const c=(S.certs||{})[k];
   if(c)return `<button class="lrow lvxrow ok" data-act="certview" data-v="${k}"><span class="num">🎓</span><span class="t"><b>الاختبار النهائي</b><span>اجتزته · <bdi>${c.score}/${c.n||10}</bdi> · اعرض شهادتك</span></span><span class="tag done">✓</span></button>`;
   if(dn<tot&&!(S.devAll&&isAdm()))return `<div class="lrow lvxrow lock"><span class="num">🔒</span><span class="t"><b>الاختبار النهائي</b><span>أنهِ كل دروس المستوى أولًا (<bdi>${dn}</bdi>/<bdi>${tot}</bdi>)</span></span><span class="tag">مقفل</span></div>`;
-  return `<button class="lrow lvxrow" data-act="lvx" data-v="${k}"><span class="num">🎓</span><span class="t"><b>الاختبار النهائي</b><span>${lxWait(k)?'تقدر تعيده بعد <bdi>'+Math.ceil(lxWait(k)/6e4)+'</bdi> دقيقة':'<bdi>'+LXN+'</bdi> سؤالًا: استماع وترجمة وترتيب ومعاني'}</span></span><span class="tag">ابدأ</span></button>`;
+  return `<button class="lrow lvxrow" data-act="lvx" data-v="${k}"><span class="num">🎓</span><span class="t"><b>الاختبار النهائي</b><span>${lxWait(k)?'يمكنك إعادته بعد <bdi>'+Math.ceil(lxWait(k)/6e4)+'</bdi> دقيقة':'<bdi>'+LXN+'</bdi> سؤالًا: استماع وترجمة وترتيب ومعاني'}</span></span><span class="tag">ابدأ</span></button>`;
 }
 function lvExamCard(){
   const lv=LVO.find(k=>lvComplete(k)&&!(S.certs||{})[k]);if(!lv)return '';
@@ -7542,7 +7542,7 @@ function rLvx(m){
     m.innerHTML=`${head}${band(1)}<section class="res"><h2>${pass?'🎉 نجحت في اختبار '+LX.lv:'لم تنجح هذه المرة'}</h2>
      <div class="tiles"><div class="tile"><b><bdi>${ok}/${N}</bdi></b><span>إجابات صحيحة</span></div><div class="tile"><b>${pass?'✓':'<bdi>'+Math.ceil(N*.7)+'</bdi>'}</b><span>${pass?'حصلت على الشهادة':'المطلوب للنجاح'}</span></div></div>
      <div class="lxsecs">${rows}</div>
-     ${pass?'':`<p class="hintp">${ok>=Math.ceil(N*.7)?'مجموعك كافٍ، لكن يلزم نصف أسئلة كل قسم على الأقل. ':''}راجع دروس المستوى، وتقدر تعيد الاختبار بعد ساعة بأسئلة مختلفة.</p>`}
+     ${pass?'':`<p class="hintp">${ok>=Math.ceil(N*.7)?'مجموعك كافٍ، لكن يلزم نصف أسئلة كل قسم على الأقل. ':''}راجع دروس المستوى، ويمكنك إعادة الاختبار بعد ساعة بأسئلة مختلفة.</p>`}
      <div class="stack">${pass?`<button class="btn primary" data-act="certview" data-v="${LX.lv}">🎓 اعرض شهادتك</button>`:''}<button class="btn${pass?'':' primary'}" data-act="home">الرئيسية</button></div></section>`;
     return;
   }
@@ -7551,7 +7551,7 @@ function rLvx(m){
   let body='';
   if(q.kind==='d')body=`<p class="qask" style="margin-top:20px">اسمع الجملة واكتبها</p><div style="text-align:center"><button class="btn" data-act="lxplay">🔊 اسمع مرة أخرى</button></div>${done?`<p class="hintp" style="text-align:center">${esc(q.sub)}</p>`:''}`;
   else if(q.kind==='o'||q.kind==='t')body=`${q.kind==='t'?`<p class="qask" style="margin-top:20px">كوّن الجملة بالإنجليزية</p><div class="qword" dir="rtl" style="font-family:inherit;font-size:1.2rem">${esc(q.prompt)}</div><p class="hintp" style="text-align:center">بعض الكلمات زائدة</p>`:`<p class="qask" style="margin-top:20px">رتّب الكلمات لتكوّن جملة صحيحة</p>${done?`<p class="hintp" style="text-align:center">${esc(q.sub)}</p>`:''}`}<div class="lxans" dir="ltr">${q.pick.map((ix,j)=>`<button class="lxw on" data-act="lxun" data-i="${j}" ${done?'disabled':''}>${esc(q.toks[ix])}</button>`).join('')||'&nbsp;'}</div><div class="lxbank" dir="ltr">${q.ord.map(ix=>q.pick.includes(ix)?'':`<button class="lxw" data-act="lxpk" data-i="${ix}" ${done?'disabled':''}>${esc(q.toks[ix])}</button>`).join('')}</div>`;
-  else body=`<div class="qword" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">وش معناها؟</p><div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt ${done?(o===q.ans?'right':i===q.picked?'wrong':''):''}" data-act="lvxopt" data-i="${i}"><span>${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>`;
+  else body=`<div class="qword" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">ما معناها؟</p><div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt ${done?(o===q.ans?'right':i===q.picked?'wrong':''):''}" data-act="lvxopt" data-i="${i}"><span>${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>`;
   const inp=q.kind==='d'?`<input id="lxin" class="lxin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب هنا" value="${esc(q.typed||'')}" ${done?'disabled':''}>`:'';
   const chk=!done&&q.kind!=='w'?`<button class="btn primary" data-act="lxchk" style="width:100%;margin-top:10px" ${(q.kind==='o'&&q.pick.length<q.toks.length)||(q.kind==='t'&&q.pick.length<2)?'disabled':''}>تحقّق</button>`:'';
   m.innerHTML=`${head}${band(LX.i/LX.qs.length)}<div class="qhead"><span class="qtag">${LXSEC[q.kind][0]} ${LXSEC[q.kind][1]} · <bdi>${LX.i+1}</bdi> من <bdi>${LX.qs.length}</bdi></span></div>${body}<div class="lxbox">${inp}${chk}${fb}</div>`;
@@ -7626,7 +7626,7 @@ function rOnb(m){
    <div class="ob-txt"><h1>${p.t}</h1><p>${p.d}</p></div>
    <ul class="ob-f">${p.f.map(([i,t])=>`<li><span>${i}</span>${t}</li>`).join('')}</ul>
    ${pages.length>1?`<div class="onbdots" role="tablist">${pages.map((_,i)=>`<button class="${i===OB?'on':''}" data-act="onbgo" data-v="${i}" aria-label="الصفحة ${i+1}" aria-selected="${i===OB}"></button>`).join('')}</div>`:''}
-   <div class="onbbtn">${last?'<button class="btn primary" data-act="onbstart">ابدأ أول درس</button><button class="btn" data-act="onbplace">عندك أساس؟ حدّد مستواك</button>':`<div class="ob-nav">${OB?'<button class="btn" data-act="onbprev" aria-label="السابق">→</button>':''}<button class="btn primary" data-act="onbnext">التالي</button></div>`}</div></section>`;
+   <div class="onbbtn">${last?'<button class="btn primary" data-act="onbstart">ابدأ أول درس</button><button class="btn" data-act="onbplace">لديك أساس؟ حدّد مستواك</button>':`<div class="ob-nav">${OB?'<button class="btn" data-act="onbprev" aria-label="السابق">→</button>':''}<button class="btn primary" data-act="onbnext">التالي</button></div>`}</div></section>`;
   const el=$('#onb');let x0=null;
   el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;
@@ -7796,8 +7796,8 @@ function rLb(m){
    <div style="text-align:center;margin:8px 0 24px"><button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div>`;
 }
 /* weekly prize: once per week, read last week's top 3 (3 docs) */
-function lgHTML(){const lg=S.league||0,L=LGS[lg],msg=S.lgMsg==='diam'?'فزت بالدوري الماسي، وصار عندك إطار «بطل الماسي» في المتجر':S.lgMsg==='up'?'🎉 صعدت إلى الدوري '+L[1]+'!':S.lgMsg==='down'?'نزلت إلى الدوري '+L[1]+'، تقدر ترجع هذا الأسبوع 💪':'';S.lgMsg=0;
-  return `<div class="lgrow">${LGS.map((x,i)=>`<span class="lgb${i===lg?' on':''}${i>lg?' lk':''}" style="--lc:${x[2]}">${x[0]}</span>`).join('')}</div><b class="lgname">الدوري ${L[1]}</b>${msg?`<div class="lgmsg">${msg}</div>`:''}<div class="lgrule"><span class="up"><b>١٠</b>${lg<LGS.length-1?'يصعدون':'أبطال الماسي'}</span><span><b>١٠</b>يبقون</span><span class="dn"><b>١٠</b>${lg>0?'ينزلون':'يبقون'}</span></div><small class="lghint">كل مجموعة ٣٠ لاعب من نفس دوريك${lg===LGS.length-1?' · أول ٣ يكسبون العملات وإطار البطل':' · أول ٣ يكسبون العملات'}</small>`}
+function lgHTML(){const lg=S.league||0,L=LGS[lg],msg=S.lgMsg==='diam'?'فزت بالدوري الماسي، وأصبح لديك إطار «بطل الماسي» في المتجر':S.lgMsg==='up'?'🎉 صعدت إلى الدوري '+L[1]+'!':S.lgMsg==='down'?'نزلت إلى الدوري '+L[1]+'، يمكنك العودة هذا الأسبوع 💪':'';S.lgMsg=0;
+  return `<div class="lgrow">${LGS.map((x,i)=>`<span class="lgb${i===lg?' on':''}${i>lg?' lk':''}" style="--lc:${x[2]}">${x[0]}</span>`).join('')}</div><b class="lgname">الدوري ${L[1]}</b>${msg?`<div class="lgmsg">${msg}</div>`:''}<div class="lgrule"><span class="up"><b>١٠</b>${lg<LGS.length-1?'يصعدون':'أبطال الماسي'}</span><span><b>١٠</b>يبقون</span><span class="dn"><b>١٠</b>${lg>0?'ينزلون':'يبقون'}</span></div><small class="lghint">كل مجموعة ٣٠ لاعبًا من نفس دوريك${lg===LGS.length-1?' · أول ٣ يكسبون العملات وإطار البطل':' · أول ٣ يكسبون العملات'}</small>`}
 function wsumData(){const w=weekData(),t0=+weekStart();let best=null,bn=0;
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];const n=(v&&v.sents)||0;if(n>bn){bn=n;best=d}}
   return{w,best,bn,xp:weekXP(),st:streak()}}
@@ -7842,8 +7842,8 @@ function dashDraw(){const b=$('#sbody');if(!b||!DASH)return;const {U,st}=DASH,no
   const L=F[DASHF][1].slice().sort((x,y)=>(y.last||0)-(x.last||0));
   const tile=(n,t,c='')=>`<div class="tile ${c}"><b><bdi>${n}</bdi></b><span>${t}</span></div>`;
   b.innerHTML=`<div class="lab">💰 الاشتراكات</div><div class="tiles dt">${tile(pro.length,'مشترك Premium','acc')}${tile(mrr+' ﷼','دخل شهري تقديري')}${tile(conv+'%','نسبة التحويل')}${tile(trial.length,'في التجربة المجانية')}${tile(ref.length,'Premium من الدعوات')}${tile(U.reduce((a,u)=>a+(u.refN||0),0),'دعوات ناجحة')}</div>
-   <div class="lab">👥 المستخدمون</div><div class="tiles dt">${tile(U.length,'مسجّل')}${tile(newW,'جديد هذا الأسبوع')}${tile(a1,'نشط اليوم')}${tile(a7,'نشط ٧ أيام')}${tile(a30,'نشط ٣٠ يوم')}${tile(st.all.users||0,'جهاز منذ البداية')}</div>
-   <div class="lab">🔁 الاستمرار</div><div class="tiles dt">${tile(ret(1)??'—','% رجعوا بعد يوم')}${tile(ret(7)??'—','% استمروا أسبوع')}${tile(ret(30)??'—','% استمروا شهر')}${tile(risk.length,'معرّضون للتوقف ٣–١٤ يوم','wrn')}${tile(churn.length,'متوقفون +١٤ يوم','bad')}${tile(avgMin+' د','متوسط الدقائق')}</div>
+   <div class="lab">👥 المستخدمون</div><div class="tiles dt">${tile(U.length,'مسجّل')}${tile(newW,'جديد هذا الأسبوع')}${tile(a1,'نشط اليوم')}${tile(a7,'نشط ٧ أيام')}${tile(a30,'نشط ٣٠ يومًا')}${tile(st.all.users||0,'جهاز منذ البداية')}</div>
+   <div class="lab">🔁 الاستمرار</div><div class="tiles dt">${tile(ret(1)??'—','% رجعوا بعد يوم')}${tile(ret(7)??'—','% استمروا أسبوعًا')}${tile(ret(30)??'—','% استمروا شهرًا')}${tile(risk.length,'معرّضون للتوقف ٣–١٤ يوم','wrn')}${tile(churn.length,'متوقفون +١٤ يوم','bad')}${tile(avgMin+' د','متوسط الدقائق')}</div>
    <div class="lab">📅 الزيارات آخر ٧ أيام</div><div class="dbars">${days.map(([k,v])=>`<div><i style="height:${Math.round((v.users||0)/mx*100)}%"></i><b><bdi>${v.users||0}</bdi></b><small>${k.slice(8)}</small></div>`).join('')}</div>
    <div class="lab">🎯 المستويات والأجهزة</div><div class="sortchips">${Object.entries(lv).map(([k,n])=>`<span class="dchip">${k}: <bdi>${n}</bdi></span>`).join('')}${Object.entries(pl).map(([k,n])=>`<span class="dchip">${k}: <bdi>${n}</bdi></span>`).join('')}<span class="dchip">متوسط الدروس: <bdi>${avgL}</bdi></span></div>
    <div class="lab">📋 القائمة</div><div class="sortchips">${Object.entries(F).map(([k,[t,a]])=>`<button data-act="dashf" data-v="${k}" aria-pressed="${DASHF===k}">${t} (<bdi>${a.length}</bdi>)</button>`).join('')}</div>
@@ -7928,7 +7928,7 @@ function checkWeekly(){
 }
 function weeklyHTML(){
   const ch=weekChallenges(),done=(S.weekly||{})[weekKey()],left=7-new Date().getDay();
-  return `<details class="card2 sec tv"><summary>🏁 تحديات الأسبوع <small dir="ltr">${ch.filter(c=>c.v>=c.n).length}/3</small></summary><p class="hintp">${done?'أنجزتها كلها ✓ ترجع تحديات جديدة يوم الأحد.':'باقي <bdi>'+left+'</bdi> '+(left===1?'يوم':'أيام')+' · أنجز الثلاثة لتحصل على ١٠٠ نقطة'}</p>
+  return `<details class="card2 sec tv"><summary>🏁 تحديات الأسبوع <small dir="ltr">${ch.filter(c=>c.v>=c.n).length}/3</small></summary><p class="hintp">${done?'أنجزتها كلها ✓ تبدأ تحديات جديدة يوم الأحد.':'باقي <bdi>'+left+'</bdi> '+(left===1?'يوم':'أيام')+' · أنجز الثلاثة لتحصل على ١٠٠ نقطة'}</p>
    <div class="wch">${ch.map(c=>`<div class="wc ${c.v>=c.n?'ok':''}"><span class="wi">${c.v>=c.n?'✓':c.ic}</span><div><b>${c.t}</b><div class="xpb"><i style="width:${c.v/c.n*100}%"></i></div></div><bdi class="wv">${c.v}/${c.n}</bdi></div>`).join('')}</div></details>`;
 }
 
@@ -7967,7 +7967,7 @@ function act(a,el){
   case 'limrev':closeSheet();if(dueWords().length)startQuiz({src:'due',n:10,due:true,type:'mix'});else{learnTab='boxes';boxTab='learn';go('learn')}break;
   case 'limfc':closeSheet();learnTab='test';go('learn');break;
   case 'devpro':S.pro=S.pro?0:1;save(true);render();FX.good(null,{msg:S.pro?'⭐ فُعّل Premium (تجربة)':'أُلغي Premium'});break;
-  case 'invite':{if(!ACC.user){ACC.signIn();break}const u=location.origin+location.pathname+'?ref='+ACC.user.uid,t='أتعلّم الإنجليزية مع Lafzo 📚 سجّل من رابطي ونحصل أنا وأنت على ٣ أيام Premium مجانًا:';
+  case 'invite':{if(!ACC.user){ACC.signIn();break}const u=location.origin+location.pathname+'?ref='+ACC.user.uid,t='أتعلّم الإنجليزية مع Lafzo 📚 سجّل من رابطي لنحصل معًا على ٣ أيام Premium مجانًا:';
     if(navigator.share)navigator.share({title:'Lafzo',text:t,url:u}).catch(()=>{});else navigator.clipboard.writeText(t+' '+u).then(()=>FX.good(null,{msg:'نُسخ رابط الدعوة'})).catch(()=>{});break}
   case 'wsum':wsumOpen();break;
   case 'wshare':wsumShare();break;
@@ -7983,7 +7983,7 @@ function act(a,el){
   case 'trialgo':FX.bad(null,'الاشتراك عبر Google Play يتوفر قريبًا');break;
   case 'shop':shopSheet();break;case 'proinfo':proSheet();break;case 'offaud':offAud();break;case 'acctab':ACCTAB=el.dataset.v;render();scrollTo(0,0);break;case 'fam':famSheet();break;case 'famjoin':famJoinGo(el.dataset.u);break;case 'faminv':famInv(el.dataset.u,el);break;
   case 'famlink':{const l=el.dataset.l;(navigator.share?navigator.share({title:'Lafzo',text:'انضم لاشتراكي العائلي في Lafzo',url:l}):navigator.clipboard.writeText(l)).then(()=>FX.good(null,{msg:'جاهز للإرسال'})).catch(()=>{});break}
-  case 'famuser':{const u=(($('#famu')||{}).value||'').trim().toLowerCase().replace(/^@/,'');if(!UNRE.test(u)){FX.good(null,{msg:'اكتب اسم مستخدم صحيح'});break}ACC.unameFind(u).then(id=>{if(!id||id===ACC.user.uid)return FX.good(null,{msg:'ما لقينا هذا المستخدم'});famInv(id)}).catch(()=>{});break}case 'shopbuy':shopBuy(+el.dataset.i);break;case 'shopuse':shopUse(+el.dataset.i);break;case 'gift':giftSheet(el.dataset.u);break;case 'giftgo':giftGo(el.dataset.u,+el.dataset.g||0,+el.dataset.s||0);break;
+  case 'famuser':{const u=(($('#famu')||{}).value||'').trim().toLowerCase().replace(/^@/,'');if(!UNRE.test(u)){FX.good(null,{msg:'اكتب اسم مستخدم صحيح'});break}ACC.unameFind(u).then(id=>{if(!id||id===ACC.user.uid)return FX.good(null,{msg:'لم نجد هذا المستخدم'});famInv(id)}).catch(()=>{});break}case 'shopbuy':shopBuy(+el.dataset.i);break;case 'shopuse':shopUse(+el.dataset.i);break;case 'gift':giftSheet(el.dataset.u);break;case 'giftgo':giftGo(el.dataset.u,+el.dataset.g||0,+el.dataset.s||0);break;
   case 'buyshield':if((S.gems||0)>=SHCOST){S.gems-=SHCOST;S.shields=(S.shields||0)+1;save(true);FX.good(null,{msg:'🛡️ اشتريت درعًا للسلسلة'});gemsSheet()}else FX.bad(null,'عملاتك لا تكفي');break;
   case 'plan':PLSEL=el.dataset.v;document.querySelectorAll('.pricebox button').forEach(b=>{const on=b.dataset.v===PLSEL;b.classList.toggle('best',on);b.setAttribute('aria-pressed',on)});{const b=$('#plbtn');if(b)b.textContent=plBtn()}break;
   case 'devfake':{const has=(S.friends||[]).some(f=>f.fake);S.friends=(S.friends||[]).filter(f=>!f.fake);
@@ -8108,7 +8108,7 @@ function act(a,el){
   case 'pstart':P.intro=false;render();break;
   case 'psay':if(P&&P.cur)say(P.cur.prompt,+(el.dataset.r||.9));break;
   case 'placeopt':placeAnswer(+el.dataset.i);break;
-  case 'lvx':if(lxWait(el.dataset.v)){FX.good(null,{msg:'تقدر تعيد الاختبار بعد '+Math.ceil(lxWait(el.dataset.v)/6e4)+' دقيقة'});break}LX={lv:el.dataset.v,qs:buildLvExam(el.dataset.v),i:0};go('lvx');break;
+  case 'lvx':if(lxWait(el.dataset.v)){FX.good(null,{msg:'يمكنك إعادة الاختبار بعد '+Math.ceil(lxWait(el.dataset.v)/6e4)+' دقيقة'});break}LX={lv:el.dataset.v,qs:buildLvExam(el.dataset.v),i:0};go('lvx');break;
   case 'lvxopt':lvxAnswer(+el.dataset.i);break;
   case 'lxchk':lxCheck();break;
   case 'lxnext':LX.i++;render();break;
@@ -8151,7 +8151,7 @@ function act(a,el){
   case 'lbjoin':S.lbOn=1;save(true);LB=null;render();lbRefresh();break;
   case 'lbretry':LB=null;lbRefresh.force=1;render();lbRefresh();break;
   case 'lbopen':go('lb');lbRefresh();break;
-  case 'lbleave':openSheet('الخروج من الدوري',`<p>إذا خرجت ينحذف تقدّمك في الدوري: نقاط هذا الأسبوع في الدوري، ومكانك في مجموعتك، ودوريك يرجع إلى البرونزي.</p><p class="hintp">نقاط الخبرة ودروسك ما تتأثر.</p><button class="btn danger" data-act="lbleavego" style="width:100%;margin-top:10px">نعم، اخرج واحذف تقدّمي</button><button class="btn" data-act="sheetx" style="width:100%;margin-top:8px">إلغاء</button>`);break;
+  case 'lbleave':openSheet('الخروج من الدوري',`<p>إذا خرجت يُحذف تقدّمك في الدوري: نقاط هذا الأسبوع في الدوري، ومكانك في مجموعتك، ويعود دوريك إلى البرونزي.</p><p class="hintp">لا تتأثر نقاط الخبرة ودروسك.</p><button class="btn danger" data-act="lbleavego" style="width:100%;margin-top:10px">نعم، اخرج واحذف تقدّمي</button><button class="btn" data-act="sheetx" style="width:100%;margin-top:8px">إلغاء</button>`);break;
   case 'lbleavego':{const b=lbK();ACC.lbLeave().then(()=>{if(S.lbGs){delete S.lbGs[b];save(true)}})}S.lbOn=0;S.league=0;S.lbSent=null;S.lbBase={w:weekKey(),x:weekXP()};LB=null;lbRefresh.c=null;save(true);closeSheet();render();break;
   case 'exstart':closeSheet();startEx(+el.dataset.i);break;
   case 'exopt':exOpt(+el.dataset.i);break;
@@ -8195,11 +8195,11 @@ document.addEventListener('click',e=>{
 });
 const SURE={frdel:a=>['تزيل '+(a.dataset.n||'هذا الصديق')+' من أصدقائك؟','إزالة'],
  frrej:()=>['ترفض طلب الصداقة؟','رفض'],chrej:()=>['ترفض هذا التحدي؟','رفض'],
- grm:a=>['تشيل «'+a.dataset.w+'» من هذه المجموعة؟','إزالة'],
+ grm:a=>['تزيل «'+a.dataset.w+'» من هذه المجموعة؟','إزالة'],
  gdel:()=>{const g=grpGet(GRP);return g&&['تحذف مجموعة «'+g.n+'»؟ الكلمات نفسها تبقى.','حذف']},
  delword:a=>['تحذف «'+a.dataset.w+'» من قاموسك؟','حذف'],
  reset:()=>['تمسح كل تقدّمك وتبدأ من الصفر؟ لا يمكن التراجع.','مسح'],
- delacc:()=>['يُحذف حسابك وكل بياناتك نهائيًا. متأكد؟','حذف الحساب']};
+ delacc:()=>['يُحذف حسابك وكل بياناتك نهائيًا. هل أنت متأكد؟','حذف الحساب']};
 function sure(msg,yes,fn){const d=document.createElement('div');d.className='cfm-bg';d.innerHTML=`<div class="cfm" role="alertdialog" aria-modal="true"><p>${esc(msg)}</p><div><button class="btn" data-c="0">إلغاء</button><button class="btn cdanger" data-c="1">${esc(yes)}</button></div></div>`;
  d.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-c]');if(e.target===d||b){d.remove();if(b&&b.dataset.c==='1')fn()}});document.body.appendChild(d);setTimeout(()=>d.querySelector('[data-c="0"]').focus(),30)}
 document.addEventListener('pointerover',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');if(g&&V==='stats')$('#chrd').textContent=g.dataset.t});
@@ -8362,7 +8362,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     const h='<h2><i>👤</i>الحساب والحفظ</h2>';
     if(state==='local')return h+'<p class="hintp">تقدمك محفوظ في هذا المتصفح فقط. افتح الصفحة من رابطها على Claude ليُحفظ في حسابك ويظهر على كل أجهزتك.</p>';
     if(state==='wait')return h+'<p class="hintp">جارٍ الاتصال بحسابك…</p>';
-    if(state==='out')return h+`<p class="hintp">تقدمك محفوظ في هذا الجهاز فقط. سجّل الدخول ليُحفظ في حسابك ويظهر على كل أجهزتك، ولا يضيع لو حذفت التطبيق.</p>
+    if(state==='out')return h+`<p class="hintp">تقدمك محفوظ في هذا الجهاز فقط. سجّل الدخول ليُحفظ في حسابك ويظهر على كل أجهزتك، ولا يضيع إذا حذفت التطبيق.</p>
       <button class="btn primary" data-act="accin" style="width:100%;margin-top:8px">سجّل الدخول بحساب Google</button>`;
     const st=state==='err'?'<span style="color:var(--bad)">تعذّر الحفظ في حسابك، سنحاول مرة أخرى</span>':busy?'جارٍ الحفظ…':'محفوظ في حسابك';
     return h+`<div class="acc-card"><span class="av">${I.check}</span><div style="flex:1;min-width:0"><b>${user?esc(user.displayName||'حسابك على Google'):'حسابك على Claude'}</b>${user&&user.email?'<div class="hintp" dir="ltr" style="margin:0;text-align:right">'+esc(user.email)+'</div>':''}<div class="hintp" style="margin:2px 0 0">${st}</div></div></div>

@@ -1,5 +1,5 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-20.43';
+const VERSION='2026-12-20.44';
 const CACHE = 'lafzo-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.json', 'whyd.json', 'audio/words.json',
@@ -60,10 +60,10 @@ self.addEventListener('fetch', e => {
 const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 function pickMsg(st, now) {
   const n = st.name ? st.name + '، ' : '', L = [];
-  if (st.streak > 1) L.push(`${n}سلسلتك ${st.streak} يوم 🔥 لا تكسرها اليوم!`, `🔥 ${st.streak} يوم متتالي! جملة واحدة تكفي لتحافظ عليها.`);
-  if (st.due > 0) L.push(`🔁 عندك ${st.due} كلمة تنتظر المراجعة، دقيقتين وتخلص.`);
+  if (st.streak > 1) L.push(`${n}سلسلتك ${st.streak} أيام 🔥 لا تقطعها اليوم!`, `🔥 ${st.streak} أيام متتالية! جملة واحدة تكفي لتحافظ عليها.`);
+  if (st.due > 0) L.push(`🔁 لديك ${st.due} كلمة تنتظر المراجعة، تكفيها دقيقتان.`);
   if (st.next) L.push(`📘 درسك التالي «${st.next}» جاهز لك.`);
-  L.push(`${n}درس قصير اليوم يقرّبك من هدفك ✍️`, 'الإنجليزية تتحسّن بالاستمرار، خمس دقائق فقط؟ ⏱️', 'Lafzo ينتظرك 👋 تعال نكمل.');
+  L.push(`${n}درس قصير اليوم يقرّبك من هدفك ✍️`, 'الإنجليزية تتحسّن بالاستمرار، خمس دقائق فقط؟ ⏱️', 'Lafzo ينتظرك 👋 هيا نُكمل.');
   return L[(now.getDate() + now.getMonth()) % L.length];
 }
 async function remindCheck() {
