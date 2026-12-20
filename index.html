@@ -7497,7 +7497,7 @@ Return JSON only: {"parts":[{"text":"exact words from the sentence","role":"subj
 let LX=null;
 const lvLessons=lv=>LESSONS.filter(l=>!l.ai&&l.lv.replace('+','')===lv);
 const lvComplete=lv=>{const ls=lvLessons(lv);return ls.length>0&&ls.every(l=>S.done[l.id])};
-const LXN=15,LXPASS=11,LXSEC={d:['🎧','الاستماع والإملاء'],t:['✍️','الترجمة إلى الإنجليزية'],o:['🧩','ترتيب الجملة'],w:['💬','معاني الكلمات']};
+const LXN=15,LXPASS=11,LXSEC={d:['🎧','الاستماع والإملاء'],t:['✍️','من العربي إلى الإنجليزي'],o:['🧩','ترتيب الجملة'],w:['💬','معاني الكلمات']};
 const lxTok=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' -]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
 function lxLev(a,b,eq){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(eq(a[i-1],b[j-1])?0:1));return d[m][n]}
 const lxWeq=(x,y)=>x===y||(x.length>3&&y.length>3&&lxLev([...x],[...y],(p,q)=>p===q)<=1);
@@ -7507,7 +7507,7 @@ function buildLvExam(lv){
   const ss=shuffle(les.flatMap(l=>l.s.filter(x=>!/["“”]/.test(x[0])))),used=new Set(),take=(n,f)=>{const r=[];for(const x of ss){if(r.length>=n)break;if(!used.has(x[0])&&f(x)){used.add(x[0]);r.push(x)}}return r};
   const wc=x=>x[0].split(' ').length;
   take(4,x=>wc(x)<=9&&!/^\S+.*\s[A-Z]|^[A-Z][a-z]+[ -](?:[A-Z]|al)/.test(x[0].replace(/\bI\b/g,'i'))).forEach(x=>qs.push({kind:'d',ans:x[0],sub:x[1]}));
-  take(4,x=>wc(x)<=8).forEach(x=>qs.push({kind:'t',prompt:x[1],ans:x[0]}));
+  const tw=x=>x[0].split(' ');take(4,x=>wc(x)<=8).forEach(x=>{const t=tw(x),low=new Set(t.map(w=>w.toLowerCase().replace(/[^a-z']/g,''))),ex=shuffle(ss.flatMap(tw).filter(w=>!low.has(w.toLowerCase().replace(/[^a-z']/g,'')))).filter((w,i,a)=>a.findIndex(y=>y.toLowerCase()===w.toLowerCase())===i).slice(0,3),all=t.concat(ex);qs.push({kind:'t',prompt:x[1],ans:x[0],toks:all,n:t.length,ord:shuffle(all.map((w,i)=>i)),pick:[]})});
   take(4,x=>wc(x)>=4&&wc(x)<=9).forEach(x=>{const t=x[0].split(' ');let o;do{o=shuffle(t.map((w,i)=>i))}while(t.length>1&&o.every((v,i)=>v===i));qs.push({kind:'o',sub:x[1],ans:x[0],toks:t,ord:o,pick:[]})});
   const okW=w=>DICT[w]&&OX[w]&&LVO.indexOf(OX[w])<=ki&&DICT[w][2]!=='اسم علم';
   const pool=[...new Set(Object.keys(OX).filter(okW))];
@@ -7547,21 +7547,20 @@ function rLvx(m){
     return;
   }
   const q=LX.qs[LX.i],done=q.ok!==undefined;
-  const fb=done?`<div class="lxfb ${q.ok?'ok':'no'}"><b>${q.ok?'✓ صحيح':'✗ الإجابة الصحيحة:'}</b>${q.ok&&q.kind!=='t'?'':`<div dir="ltr">${esc(q.ans)}</div>`}</div><button class="btn primary" data-act="lxnext" style="width:100%;margin-top:10px">${LX.i+1<LX.qs.length?'التالي':'النتيجة'}</button>`:'';
+  const fb=done?`<div class="lxfb ${q.ok?'ok':'no'}"><b>${q.ok?'✓ صحيح':'✗ الإجابة الصحيحة:'}</b>${q.ok?'':`<div dir="ltr">${esc(q.ans)}</div>`}</div><button class="btn primary" data-act="lxnext" style="width:100%;margin-top:10px">${LX.i+1<LX.qs.length?'التالي':'النتيجة'}</button>`:'';
   let body='';
   if(q.kind==='d')body=`<p class="qask" style="margin-top:20px">اسمع الجملة واكتبها</p><div style="text-align:center"><button class="btn" data-act="lxplay">🔊 اسمع مرة أخرى</button></div>${done?`<p class="hintp" style="text-align:center">${esc(q.sub)}</p>`:''}`;
-  else if(q.kind==='t')body=`<p class="qask" style="margin-top:20px">اكتبها بالإنجليزية</p><div class="qword" style="font-family:inherit;font-size:1.25rem">${esc(q.prompt)}</div>`;
-  else if(q.kind==='o')body=`<p class="qask" style="margin-top:20px">رتّب الكلمات لتكوّن الجملة</p><p class="hintp" style="text-align:center">${esc(q.sub)}</p><div class="lxans" dir="ltr">${q.pick.map((ix,j)=>`<button class="lxw on" data-act="lxun" data-i="${j}" ${done?'disabled':''}>${esc(q.toks[ix])}</button>`).join('')||'&nbsp;'}</div><div class="lxbank" dir="ltr">${q.ord.map(ix=>q.pick.includes(ix)?'':`<button class="lxw" data-act="lxpk" data-i="${ix}" ${done?'disabled':''}>${esc(q.toks[ix])}</button>`).join('')}</div>`;
+  else if(q.kind==='o'||q.kind==='t')body=`${q.kind==='t'?`<p class="qask" style="margin-top:20px">كوّن الجملة بالإنجليزية</p><div class="qword" dir="rtl" style="font-family:inherit;font-size:1.2rem">${esc(q.prompt)}</div><p class="hintp" style="text-align:center">بعض الكلمات زائدة</p>`:`<p class="qask" style="margin-top:20px">رتّب الكلمات لتكوّن جملة صحيحة</p>${done?`<p class="hintp" style="text-align:center">${esc(q.sub)}</p>`:''}`}<div class="lxans" dir="ltr">${q.pick.map((ix,j)=>`<button class="lxw on" data-act="lxun" data-i="${j}" ${done?'disabled':''}>${esc(q.toks[ix])}</button>`).join('')||'&nbsp;'}</div><div class="lxbank" dir="ltr">${q.ord.map(ix=>q.pick.includes(ix)?'':`<button class="lxw" data-act="lxpk" data-i="${ix}" ${done?'disabled':''}>${esc(q.toks[ix])}</button>`).join('')}</div>`;
   else body=`<div class="qword" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">وش معناها؟</p><div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt ${done?(o===q.ans?'right':i===q.picked?'wrong':''):''}" data-act="lvxopt" data-i="${i}"><span>${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>`;
-  const inp=(q.kind==='d'||q.kind==='t')?`<input id="lxin" class="lxin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب هنا" value="${esc(q.typed||'')}" ${done?'disabled':''}>`:'';
-  const chk=!done&&q.kind!=='w'?`<button class="btn primary" data-act="lxchk" style="width:100%;margin-top:10px" ${q.kind==='o'&&q.pick.length<q.toks.length?'disabled':''}>تحقّق</button>`:'';
+  const inp=q.kind==='d'?`<input id="lxin" class="lxin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب هنا" value="${esc(q.typed||'')}" ${done?'disabled':''}>`:'';
+  const chk=!done&&q.kind!=='w'?`<button class="btn primary" data-act="lxchk" style="width:100%;margin-top:10px" ${(q.kind==='o'&&q.pick.length<q.toks.length)||(q.kind==='t'&&q.pick.length<2)?'disabled':''}>تحقّق</button>`:'';
   m.innerHTML=`${head}${band(LX.i/LX.qs.length)}<div class="qhead"><span class="qtag">${LXSEC[q.kind][0]} ${LXSEC[q.kind][1]} · <bdi>${LX.i+1}</bdi> من <bdi>${LX.qs.length}</bdi></span></div>${body}<div class="lxbox">${inp}${chk}${fb}</div>`;
   const ip=$('#lxin');if(ip&&!done){ip.focus();ip.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();lxCheck()}})}
   if(q.kind==='d'&&!done&&!q.played){q.played=1;setTimeout(()=>say(q.ans),250)}
 }
 function lxCheck(){const q=LX.qs[LX.i];if(!q||q.ok!==undefined)return;
-  if(q.kind==='o'){if(q.pick.length<q.toks.length)return;q.ok=q.pick.map(i=>q.toks[i]).join(' ')===q.ans}
-  else{const v=($('#lxin')||{}).value||'';if(!v.trim())return;q.typed=v;q.ok=lxGrade(v,q.ans,q.kind==='t')}
+  if(q.kind==='o'||q.kind==='t'){if(q.kind==='o'&&q.pick.length<q.toks.length)return;q.ok=lxTok(q.pick.map(i=>q.toks[i]).join(' ')).join(' ')===lxTok(q.ans).join(' ')}
+  else{const v=($('#lxin')||{}).value||'';if(!v.trim())return;q.typed=v;q.ok=lxGrade(v,q.ans)}
   FX.sound(q.ok?'ok':'bad');render()}
 function lvxAnswer(i){
   const q=LX.qs[LX.i];if(!q||q.picked!==undefined)return;q.picked=i;q.ok=q.opts[i]===q.ans;FX.sound(q.ok?'ok':'bad');
