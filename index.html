@@ -1605,7 +1605,7 @@ function jiSvg(n){if(n==='coin')return COINSVG;const d=JI[n];return `<svg viewBo
 const PICT=/\s*(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\p{Extended_Pictographic}|\p{Emoji_Modifier})*\s*/gu,PSTRIP='.tdesc,.btn,.toast,.hintp,p,h1,h2,h3,.qtag,.note,label,small,li,.opt,summary,.promo,.qask,.linkb';
 function unemo(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())L.push(w.currentNode);
   for(const t of L){PICT.lastIndex=0;if(!PICT.test(t.data))continue;const par=t.parentNode;if(!par||par.nodeType!==1||JSKIP.test(par.nodeName)||par.isContentEditable)continue;
-    if(par.childNodes.length===1&&t.data.replace(PICT,'').trim()==='')continue;if(!par.closest(PSTRIP))continue;
+    if(par.childNodes.length===1&&t.data.replace(PICT,'').trim()==='')continue;
     const lead=/^\s/.test(t.data),trail=/\s$/.test(t.data);let v=t.data.replace(PICT,' ').replace(/ {2,}/g,' ');if(!lead)v=v.replace(/^ /,'');if(!trail)v=v.replace(/ $/,'');t.data=v}}
 function emojify(root){if(!root)return;try{unemo(root.nodeType===1?root:root.parentNode||root)}catch(e){}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(t){if(!t.data||!JRX.test(t.data)){JRX.lastIndex=0;return 2}JRX.lastIndex=0;let e=t.parentNode;while(e&&e!==root.parentNode){if(e.nodeType===1&&(JSKIP.test(e.nodeName)||e.isContentEditable||e.classList.contains('ji')))return 2;e=e.parentNode}return 1}}),L=[];
   while(w.nextNode())L.push(w.currentNode);
@@ -2005,17 +2005,17 @@ const BADGES=[
  ['s100','📝','١٠٠ جملة','اكتب ١٠٠ جملة',x=>x.sents>=100],
  ['s500','📚','٥٠٠ جملة','اكتب ٥٠٠ جملة',x=>x.sents>=500],
  ['l1','🎉','أول درس','أنهِ أول درس',x=>x.done>=1],
- ['a1','🌱','أنهيت A1','أنهِ كل دروس المستوى A1',x=>x.a1],
+ ['a1','🌿','أنهيت A1','أنهِ كل دروس المستوى A1',x=>x.a1],
  ['l10','🏆','١٠ دروس','أنهِ ١٠ دروس',x=>x.done>=10],
  ['st3','🔥','٣ أيام متتالية','تعلّم ٣ أيام متتالية',x=>x.streak>=3],
- ['st7','⚡','أسبوع كامل','تعلّم ٧ أيام متتالية',x=>x.streak>=7],
- ['st30','👑','شهر كامل','تعلّم ٣٠ يومًا متتاليًا',x=>x.streak>=30],
+ ['st7','📅','أسبوع كامل','تعلّم ٧ أيام متتالية',x=>x.streak>=7],
+ ['st30','🏆','شهر كامل','تعلّم ٣٠ يومًا متتاليًا',x=>x.streak>=30],
  ['g7','🎯','الهدف ٧ مرات','حقق الهدف اليومي في ٧ أيام',x=>x.goals>=7],
- ['k25','💡','٢٥ كلمة','ضع ٢٥ كلمة في «أعرفها»',x=>x.known>=25],
- ['k100','🧠','١٠٠ كلمة','ضع ١٠٠ كلمة في «أعرفها»',x=>x.known>=100],
- ['q1','💯','اختبار كامل','أجب صحيحًا على كل أسئلة اختبار من ٥ أسئلة أو أكثر',x=>x.perfect],
- ['wk1','🏁','تحديات أسبوع','أنجز تحديات أسبوع كامل',x=>x.weeks>=1],
- ['wk4','🎖️','٤ أسابيع','أنجز تحديات ٤ أسابيع',x=>x.weeks>=4],
+ ['k25','📖','٢٥ كلمة','ضع ٢٥ كلمة في «أعرفها»',x=>x.known>=25],
+ ['k100','🎓','١٠٠ كلمة','ضع ١٠٠ كلمة في «أعرفها»',x=>x.known>=100],
+ ['q1','✅','اختبار كامل','أجب صحيحًا على كل أسئلة اختبار من ٥ أسئلة أو أكثر',x=>x.perfect],
+ ['wk1','🗓️','تحديات أسبوع','أنجز تحديات أسبوع كامل',x=>x.weeks>=1],
+ ['wk4','🛡️','٤ أسابيع','أنجز تحديات ٤ أسابيع',x=>x.weeks>=4],
  ['xp5','⭐','المستوى ٥','اجمع نقاطًا تكفي للمستوى ٥',x=>x.lvl>=5]];
 function badgeFacts(){
   const v=Object.values(S.log.days),done=LESSONS.filter(l=>S.done[l.id]);
