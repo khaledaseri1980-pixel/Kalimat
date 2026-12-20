@@ -195,14 +195,14 @@ service cloud.firestore {
     match /pub/{uid} {
       allow get: if signedIn();
       allow write: if (isOwner(uid) || isAdmin())
-        && request.resource.data.keys().hasOnly(['name','u','xp','st','ls','wd','tr','fr','gd','wk','wx','t'])
+        && request.resource.data.keys().hasOnly(['name','u','xp','st','ls','wd','tr','fr','gd','wk','wx','t','on'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 20
         && optStr(request.resource.data, 'u', 20) && optStr(request.resource.data, 'fr', 10)
         && optStr(request.resource.data, 'wk', 12) && optStr(request.resource.data, 'gd', 400)
         && optNum(request.resource.data, 'xp') && optNum(request.resource.data, 'st')
         && optNum(request.resource.data, 'ls') && optNum(request.resource.data, 'wd')
         && optNum(request.resource.data, 'tr') && optNum(request.resource.data, 'wx')
-        && optNum(request.resource.data, 't');
+        && optNum(request.resource.data, 't') && optNum(request.resource.data, 'on');
     }
 
     match /gifts/{id} {

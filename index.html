@@ -691,6 +691,7 @@ body.kbd .helprow{margin-top:4px;min-height:0;justify-content:flex-end}
 body.kbd .stage{min-height:0}body.kbd .sentence{min-height:0;padding-top:2.4rem}
 .pill>span{white-space:nowrap}
 .funnel{display:grid;gap:8px}.fnr{display:grid;grid-template-columns:8.5em 1fr auto;align-items:center;gap:8px;font-size:.88rem}.fnr i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.fnr em{display:block;height:100%;background:var(--accent);border-radius:5px}.fnr small{grid-column:1/-1;color:var(--bad);font-size:.78rem;margin-top:-4px}
+.ondot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-inline-end:5px;vertical-align:middle}.ondot.off{background:var(--line)}
 .coach{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft,#e7f6ec);color:var(--fg);font-size:.95rem;line-height:1.6}
 body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
 /* phones: the sentence sits right under the title, the tools move below it, so the keyboard never covers it */
@@ -1371,10 +1372,17 @@ async function frAdd(uid){uid=(uid||'').trim();const un=unN(uid);
   if((S.friends||[]).some(f=>f.uid===uid)){FX.good(null,{msg:'موجود في أصدقائك'});return}
   try{const n=await ACC.pubName(uid);if(!n){FX.good(null,{msg:'لم يُعثر على المستخدم'});return}await ACC.frSend(uid);FX.good(null,{msg:'📨 أُرسل طلب صداقة إلى '+n});const i=$('#frin');if(i)i.value=''}catch(e){FX.good(null,{msg:'تعذّر الإرسال (ربما أرسلت طلبًا من قبل)'})}}
 const TEM=['🌰','🌱','🌿','🪴','🌳','🍎'];
+/* online status: a light heartbeat while the app is open (every 5 minutes), cleared when it is hidden */
+let PRES=0;function presTick(){if(ACC.user&&document.visibilityState==='visible')ACC.pubOn(Date.now()).catch(()=>{})}
+function presOn(){if(PRES||!ACC.user)return;PRES=setInterval(presTick,5*6e4);presTick();document.addEventListener('visibilitychange',()=>{if(!ACC.user)return;if(document.visibilityState==='visible')presTick();else ACC.pubOn(0).catch(()=>{})})}
+const isOn=p=>!!(p&&p.on&&Date.now()-p.on<6*6e4);
+const arN=(n,w)=>n===1?'قبل '+w[0]:n===2?'قبل '+w[1]:'قبل <bdi>'+n+'</bdi> '+(n<=10?w[2]:w[3]);
+function presTxt(p){if(isOn(p))return '<span class="ondot"></span>متصل الآن';const t=(p&&(p.on||p.t))||0,m=Math.floor((Date.now()-t)/6e4),d=Math.floor(m/1440);
+  return '<span class="ondot off"></span>غير متصل'+(t?' · آخر ظهور '+(m<60?arN(Math.max(1,m),['دقيقة','دقيقتين','دقائق','دقيقة']):m<1440?arN(Math.floor(m/60),['ساعة','ساعتين','ساعات','ساعة']):d===1?'أمس':arN(d,['يوم','يومين','أيام','يومًا'])):'')}
 function frAgo(t){if(!t)return '';const d=Math.floor((Date.now()-t)/864e5);return d<=0?'نشط اليوم':d===1?'نشط أمس':'آخر نشاط قبل '+d+' أيام'}
 function frListHTML(){const F=S.friends||[];if(!F.length)return '<p class="hintp">لا يوجد أصدقاء بعد. أضف صديقك باسم المستخدم من الأعلى.</p>';
-  return F.map(f=>{const p=f.p||{};return `<button class="frcard" data-act="fropen" data-u="${f.uid}"><span class="fr-av ${f.p&&f.p.fr?'frm-'+esc(f.p.fr):''}">${esc((f.name||'?')[0])}</span><span class="fr-t"><b>${esc(f.name)}</b><small>${p.t?frAgo(p.t):''}</small></span><span class="fr-s">${p.t?`<span>🔥 <bdi>${p.st||0}</bdi></span><span>${TEM[p.tr||0]}</span><span>⭐ <bdi>${p.xp||0}</bdi></span>`:''}</span></button>`}).join('')}
-async function frRefresh(force){const F=S.friends||[];if(!F.length)return;const lt=+localStorage.getItem('lf.frr')||0;if(!force&&Date.now()-lt<6*36e5)return;localStorage.setItem('lf.frr',Date.now());
+  return F.map(f=>{const p=f.p||{};return `<button class="frcard" data-act="fropen" data-u="${f.uid}"><span class="fr-av ${f.p&&f.p.fr?'frm-'+esc(f.p.fr):''}">${esc((f.name||'?')[0])}</span><span class="fr-t"><b>${esc(f.name)}</b><small>${f.fake?'':presTxt(p)}</small></span><span class="fr-s">${p.t?`<span>🔥 <bdi>${p.st||0}</bdi></span><span>${TEM[p.tr||0]}</span><span>⭐ <bdi>${p.xp||0}</bdi></span>`:''}</span></button>`}).join('')}
+async function frRefresh(force){const F=S.friends||[];if(!F.length)return;const lt=+localStorage.getItem('lf.frr')||0;if(!force&&Date.now()-lt<6e4)return;localStorage.setItem('lf.frr',Date.now());
   try{const P=await Promise.all(F.map(f=>f.fake?null:ACC.pubGet(f.uid).catch(()=>null)));P.forEach((p,i)=>{if(p){F[i].p=p;F[i].name=p.name||F[i].name}});save(true);const el=$('#frlist');if(el)el.innerHTML=frListHTML();const er=$('#frrank');if(er)er.innerHTML=frRankHTML()}catch(e){}}
 async function frReqLoad(){try{const R=await ACC.frInbox(),el=$('#frreq');if(!el)return;
   el.innerHTML=R.length?'<div class="lab">طلبات الصداقة 📨</div>'+R.map(r=>`<div class="dashrow"><span>👤 ${esc(r.fromName)}</span><span><button class="btn primary" data-act="fracc" data-id="${r.id}" data-u="${r.from}" data-n="${esc(r.fromName)}">قبول</button> <button class="btn" data-act="frrej" data-id="${r.id}">رفض</button></span></div>`).join(''):''}catch(e){}}
@@ -1382,7 +1390,7 @@ async function frAccept(el){const {id,u,n}=el.dataset;try{await ACC.frAnswer(id,
 async function frOpen(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)return;openSheet('👤 '+f.name,'<p class="hintp">جارٍ التحميل…</p>');
   let p=f.p;try{if(!f.fake)p=await ACC.pubGet(uid)||p;if(p){f.p=p;save(true)}}catch(e){}p=p||{};
   const me={xp:xpTotal(),st:streak(),ls:LDN(),wd:counts().k},row=(ic,t,a,b)=>`<div class="frcmp"><span>${ic} ${t}</span><b class="${a>b?'win':''}"><bdi>${a}</bdi></b><b class="${b>a?'win':''}"><bdi>${b}</bdi></b></div>`;
-  $('#sbody').innerHTML=`<div class="frprof"><span class="fr-av big ${p.fr?'frm-'+esc(p.fr):''}">${esc((f.name||'?')[0])}</span><h2>${esc(f.name)}</h2>${p.u?`<small dir="ltr">@${esc(p.u)}</small>`:''}<small>${frAgo(p.t)}</small>
+  $('#sbody').innerHTML=`<div class="frprof"><span class="fr-av big ${p.fr?'frm-'+esc(p.fr):''}">${esc((f.name||'?')[0])}</span><h2>${esc(f.name)}</h2>${p.u?`<small dir="ltr">@${esc(p.u)}</small>`:''}<small>${f.fake?frAgo(p.t):presTxt(p)}</small>
    <div class="frtree">${TEM[p.tr||0]} <b>${TSN[p.tr||0]}</b></div></div>
    <div class="frcmp hd"><span></span><b>${esc(f.name)}</b><b>أنت</b></div>
    ${row('⭐','النقاط',p.xp||0,me.xp)}${row('🔥','السلسلة',p.st||0,me.st)}${row('📚','الدروس',p.ls||0,me.ls)}${row('🧠','كلمات يعرفها',p.wd||0,me.wd)}
@@ -4689,7 +4697,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
       const ref=fb.firestore().doc('users/'+u.uid);
       doc={get:async()=>{const x=await ref.get();return{exists:x.exists,data:()=>x.data(),metadata:x.metadata}},set:o=>ref.set(o)};
       bootHad=hasData(S);await pull();redraw();if(!S.uname&&!SBX)setTimeout(()=>{if(ACC.user&&!S.uname)unReq()},900);
-      refTick(u);ACC.pubSet();setTimeout(chTick,800);setTimeout(chLiveOn,1200);setTimeout(famTick,2400);setTimeout(grTick,1600);if(S.dev)tkAdmTick();
+      refTick(u);ACC.pubSet();setTimeout(chTick,800);setTimeout(chLiveOn,1200);setTimeout(presOn,2000);setTimeout(famTick,2400);setTimeout(grTick,1600);if(S.dev)tkAdmTick();
       try{const lt=+localStorage.getItem('lf.tkc')||0;if(S.tkAny&&Date.now()-lt>432e5){localStorage.setItem('lf.tkc',Date.now());tkMine().then(L=>{const r=L.reduce((a,t)=>Math.max(a,t.rts||0),0);if(r>(S.tkSeen||0)){S.tkNew=1;save(true);if(V==='settings')render();FX.good(null,{msg:'💬 وصلك رد على رسالتك في صفحة الحساب'})}}).catch(()=>{})}}catch(e){}
       if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e4)pull()});addEventListener('online',()=>{if(state==='err')push()})}
     });
@@ -4787,7 +4795,8 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('push/'+id).delete(),f.doc('leaderboard/'+lbGK()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us');localStorage.removeItem('lf.pk')}
   async function pubSet(){try{const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20),k=user.uid+n+dayKey();if(localStorage.getItem('lf.pub')===k)return;
     await FS().doc('pub/'+user.uid).set({name:n,u:S.uname||'',xp:Math.min(1e7,xpTotal()),st:streak(),ls:LDN(),wd:counts().k,tr:treeStage(),fr:S.frame||'',gd:gPack(),wk:weekKey(),wx:weekXP(),t:Date.now()});localStorage.setItem('lf.pub',k)}catch(e){}}
-  async function pubGet(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?numz(d.data(),['xp','st','ls','wd','tr','wx','t']):null}
+  async function pubGet(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?numz(d.data(),['xp','st','ls','wd','tr','wx','t','on']):null}
+  const pubOn=v=>FS().doc('pub/'+user.uid).set({on:v},{merge:true});
   async function frSend(to){await FS().doc('frq/'+user.uid+'_'+to).set({from:user.uid,fromName:(user.displayName||'صديق').split(' ')[0].slice(0,20),to,st:'pending',t:Date.now()})}
   async function frInbox(){const q=await FS().collection('frq').where('to','==',user.uid).where('st','==','pending').limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   async function frOut(){const q=await FS().collection('frq').where('from','==',user.uid).limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
@@ -4816,7 +4825,7 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   const chProg=(id,mine,s,i)=>FS().doc('challenges/'+id).update(mine?{p1:s,q1:i}:{p2:s,q2:i});
   const chScore=(id,mine,s)=>FS().doc('challenges/'+id).update(mine?{s1:s}:{s2:s});
   const chDel=id=>FS().doc('challenges/'+id).delete();
-  return{get fs(){return fb&&fb.firestore()},lbK:()=>lbGK(),pubGet,frSend,frInbox,frOut,frAnswer,frDel,famGet,famOpen,famJoin,famKeyNew,famInvite,famInbox,famInvDel,giftSend,giftInbox,giftDel,unameSet,unameFind,pubSet,pubName,chCreate,chInbox,chMine,chAccept,chScore,chDel,chWatch,chLive,chProg,tkNewCount,lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,pushSync,pushOff,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
+  return{get fs(){return fb&&fb.firestore()},lbK:()=>lbGK(),pubGet,frSend,frInbox,frOut,frAnswer,frDel,famGet,famOpen,famJoin,famKeyNew,famInvite,famInbox,famInvDel,giftSend,giftInbox,giftDel,unameSet,unameFind,pubSet,pubName,pubOn,chCreate,chInbox,chMine,chAccept,chScore,chDel,chWatch,chLive,chProg,tkNewCount,lbTopW,tkSend,tkMine,tkAll,tkReply,delAcc,delData,stats,usList,usDel,pushSync,pushOff,get user(){return user},lbSubmit,lbTop,lbLeave,init,html,syncNow,queue,signIn,signOut,get cloud(){return !!doc}};
 })();
 
 /* on phones the on-screen keyboard covers the lower half: compact the lesson and keep the sentence in view */
