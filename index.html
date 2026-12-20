@@ -43,6 +43,7 @@
 .fclist{display:grid;gap:6px}.fcrow{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);font:inherit;color:inherit;text-align:start;cursor:pointer}.fcrow b{flex:1;font-weight:600}.fcrow bdi{opacity:.6}.fcrad{width:18px;height:18px;border-radius:50%;border:2px solid #bbb;flex:none}.fcrow[aria-pressed=true]{border-color:#0f9d58}.fcrow[aria-pressed=true] .fcrad{border:5px solid #0f9d58}.fcnum{display:grid;grid-template-columns:48px 1fr 48px auto;gap:8px}.fcnum input{text-align:center;font:inherit;font-size:1.1rem;border:1.5px solid var(--line);border-radius:12px;min-width:0}.fcnum .btn[aria-pressed=true]{border-color:#0f9d58;color:#0f9d58}
 .lxbox{margin-top:16px}.lxin{width:100%;font-size:1.1rem;padding:12px 14px;border:2px solid var(--line,#dde3df);border-radius:14px;background:var(--card,#fff);color:inherit;font-family:inherit}.lxfb{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:.95rem}.lxfb.ok{background:#e3f5ea;color:#0b6b3a}.lxfb.no{background:#fdeaea;color:#a12626}.lxfb div{margin-top:4px;font-weight:600}.lxans{min-height:54px;border-bottom:2px dashed var(--line,#cfd8d3);display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;margin-top:10px}.lxbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.lxw{border:1.5px solid var(--line,#cfd8d3);background:var(--card,#fff);color:inherit;border-radius:10px;padding:8px 12px;font-size:1rem;font-family:inherit}.lxw.on{background:#e3f5ea;border-color:#0d8f4f}.lxsecs{display:grid;gap:6px;margin:14px 0}.lxsec{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line,#e2e8e4);font-size:.9rem}.lxsec.bad b{color:#c0392b}
 .stmore{margin-top:14px}.stmore>summary{cursor:pointer;list-style:none;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line,#e2e8e4);background:var(--card,#fff);font-weight:600}.stmore>summary::-webkit-details-marker{display:none}.stmore[open]>summary{margin-bottom:10px}
+.tmode::before,.tmode::after{display:none!important}.tm-x{color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 10%,transparent)!important}
 .sbxbar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;background:#1f2937;color:#fff;font-size:.78rem;padding:4px 10px;border-radius:0 0 10px 10px;display:flex;gap:8px;align-items:center;white-space:nowrap}.sbxbar button{background:#0d8f4f;color:#fff;border:0;border-radius:8px;padding:3px 8px;font:inherit}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d8f4f"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lafzo"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <title>Lafzo</title><meta name="claude:search" content="An Arabic-language app for learning English by typing short lessons (stories and informative texts) sentence by sentence, then sorting new words into known and learning boxes and reviewing them in quizzes. Includes daily goals, statistics and settings, and saves progress to the viewer's account. Green and white mobile-style interface with bottom navigation.">
@@ -816,9 +817,9 @@ button:active:not(:disabled){transform:scale(.965)}
 
 .btn.primary .ji svg,.promo .ji svg,.hero .ji svg{stroke:currentColor!important;filter:none!important}.btn.primary .ji.solo,.promo .ji.solo{background:none!important;border:0!important;box-shadow:none!important}
 .ji{display:inline-grid;place-items:center;width:1.2em;height:1.2em;vertical-align:-.22em;line-height:0}
-.ji svg{width:100%;height:100%;stroke:color-mix(in srgb,var(--c) 88%,#000)}
-.ji.solo{width:1.9em;height:1.9em;border-radius:.62em;vertical-align:middle;background:color-mix(in srgb,var(--c) 20%,#fff);
- box-shadow:inset -2px -3px 5px color-mix(in srgb,var(--c) 28%,transparent),inset 2px 2px 5px rgba(255,255,255,.9),0 4px 8px -4px color-mix(in srgb,var(--c) 50%,transparent)}
+.ji svg{width:100%;height:100%;stroke:var(--accent,#0d8f4f)}
+.ji.solo{width:1.9em;height:1.9em;border-radius:.62em;vertical-align:middle;background:color-mix(in srgb,var(--accent,#0d8f4f) 10%,transparent)}
+.set-sec h2>i,.sw>.sico{display:none!important}
 .ji.solo svg{width:62%;height:62%}
 :is(.set-sec h2 i,.dvi,.addic,.ti,.mi,.xi,.ri,.pi-badge,.lgb,.sico):has(>.ji.solo){background:none!important;box-shadow:none!important;border:0!important}
 :is(.set-sec h2 i,.dvi,.addic):has(>.ji.solo) .ji.solo{width:100%;height:100%;font-size:inherit}
@@ -1482,11 +1483,11 @@ function mboxOpen(){if(!mboxReady())return;S.boxD=dayKey();const r=Math.random()
   if(r<.01){if(isPro()){S.gems=(S.gems||0)+15;ic='💎';t='١٥ عملة (جائزة نادرة!)'}else{S.proUntil=Math.max(S.proUntil||0,Date.now())+864e5;ic='⭐';t='يوم Premium مجانًا! (نادرة)'}}
   else if(r<.21){S.shields=(S.shields||0)+1;ic='🛡️';t='درع حماية للسلسلة'}
   else{const n=1+Math.floor(Math.random()*3);S.gems=(S.gems||0)+n;ic='💎';t=['عملة واحدة','عملتان','٣ عملات'][n-1]}
-  save(true);render();openSheet('🎁 صندوق المفاجأة',`<div class="mbx"><div class="mbx-b">🎁</div><div class="mbx-r"><div style="font-size:64px">${ic}</div><h2>${t}</h2><p class="hintp">عد غدًا بعد تحقيق هدفك لصندوق جديد</p></div></div><button class="btn primary block" data-act="closeSheet">رائع!</button>`);setTimeout(()=>{const b=document.querySelector('.mbx');if(b)b.classList.add('open');FX.good(null,{big:true,msg:'🎉 '+t})},900)}
+  save(true);render();openSheet('🎁 صندوق المفاجأة',`<div class="mbx"><div class="mbx-b">🎁</div><div class="mbx-r"><div style="font-size:64px">${ic}</div><h2>${t}</h2><p class="hintp">عد غدًا بعد تحقيق هدفك لصندوق جديد</p></div></div><button class="btn primary block" data-act="closeSheet">حسنًا</button>`);setTimeout(()=>{const b=document.querySelector('.mbx');if(b)b.classList.add('open');FX.good(null,{big:true,msg:'🎉 '+t})},900)}
 function wbTick(){const now=Date.now();if(isPro()){S.proSeen=now;return}
   if(S.proSeen&&now-S.proSeen>7*864e5&&!S.wb){S.wb=now+72*36e5;save(true)}}
 const wbOn=()=>!isPro()&&S.wb&&Date.now()<S.wb;
-function wbHTML(){if(!wbOn())return '';const ms=S.wb-Date.now(),h=Math.floor(ms/36e5);return `<button class="bcard wbc" data-act="wbopen"><b>💚 اشتقنا لك! عرض خاص للعودة إلى Premium</b><small>خصم ٤٠٪ · ينتهي خلال <bdi>${h}</bdi> ساعة</small></button>`}
+function wbHTML(){if(!wbOn())return '';const ms=S.wb-Date.now(),h=Math.floor(ms/36e5);return `<button class="bcard wbc" data-act="wbopen"><b>💚 عرض العودة إلى Premium</b><small>خصم ٤٠٪ · ينتهي خلال <bdi>${h}</bdi> ساعة</small></button>`}
 function frRankHTML(){const F=(S.friends||[]).filter(f=>f.p),wk=weekKey();if(!F.length)return '';
   const me={name:'أنت',wx:weekXP(),me:1},L=F.map(f=>({name:f.name,wx:f.p.wk===wk?(f.p.wx||0):0,uid:f.uid})).concat(me).sort((a,b)=>b.wx-a.wx);
   return `<div class="lab">🏆 ترتيب الأسبوع بين أصدقائك</div><div class="frrank">${L.map((x,i)=>`<div class="frr${x.me?' me':''}"><span class="frn r${i+1}"><bdi>${i+1}</bdi></span><b>${esc(x.name)}</b><span><bdi>${x.wx}</bdi> نقطة</span></div>`).join('')}</div><p class="hintp" style="font-size:12px">يتجدد كل أسبوع · نقاط الأصدقاء تتحدث مرة يوميًا</p>`}
@@ -1515,6 +1516,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 <script>
 /* Lafzo icon set: 48-grid line paths + accent color. Rendered clay (light) or neon (dark). */
 const JI={
+search:['#0d8f4f','<circle cx="21" cy="21" r="12"/><path d="M30 30l10 10"/>'],
 play:['#16a34a','<path d="M17 11l21 13-21 13z"/>'],
 heart:['#e11d48','<path d="M24 40S8 30 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22z"/>'],
 steth:['#0d9488','<path d="M12 6v12a8 8 0 0 0 16 0V6"/><path d="M20 26v4a10 10 0 0 0 20 0v-6"/><circle cx="40" cy="20" r="4"/>'],
@@ -1587,7 +1589,7 @@ phone:['#0ea5e9','<rect x="13" y="5" width="22" height="38" rx="5"/><path d="M21
 info:['#0ea5e9','<circle cx="24" cy="24" r="17"/><path d="M24 22v11M24 15v1"/>'],
 plane:['#0ea5e9','<path d="M42 10L6 22l12 5 5 13 5-10 10 6z"/><path d="M18 27l24-17"/>'],
 };
-const JE={'🫀':'heart','🩺':'steth','🔬':'flask','💻':'laptop','🏛️':'column','🏛':'column','🌿':'leaf','⚽':'ball','▶️':'play','▶':'play','🔠':'aa','⭐':'star','🌟':'star','🎉':'party','🎯':'target','🔁':'review','🔄':'review','💎':'coin','🎧':'listen','🗂️':'cards','🔥':'fire','🎁':'gift','⏱️':'timer','🕒':'timer','📚':'books','🔒':'lock','🔓':'unlock','✍️':'pen','✏️':'pen','📝':'pen','🔀':'shuffle','🏆':'trophy','🛡️':'shield','🎓':'grad','📖':'book','📘':'book','📗':'book','✨':'sparkle','✅':'check','🗑️':'trash','💬':'chat','📅':'cal','🗓️':'cal','👏':'clap','👑':'crown','🧠':'brain','📨':'mail','📊':'chart','📈':'trend','⚙️':'gear','💪':'muscle','💡':'bulb','🏁':'flag','🏅':'medal','🎖️':'medal','🥇':'medal','🥈':'medal','🥉':'medal','🏠':'home','👤':'user','👥':'users','👨‍👩‍👧‍👦':'family','🛟':'buoy','❓':'q','📄':'doc','📜':'doc','👋':'wave','🌱':'seed','🧩':'puzzle','❌':'x','📋':'list','🔔':'bell','📤':'share','🎤':'mic','🎙️':'mic','⚡':'bolt','💰':'cash','🚀':'rocket','🌐':'globe','🐢':'turtle','🎨':'palette','🔊':'speaker','⚠️':'warn','🛠️':'tools','📲':'phone','✈️':'plane','ℹ️':'info'};
+const JE={'🔎':'search','🔍':'search','🤝':'users','🫀':'heart','🩺':'steth','🔬':'flask','💻':'laptop','🏛️':'column','🏛':'column','🌿':'leaf','⚽':'ball','▶️':'play','▶':'play','🔠':'aa','⭐':'star','🌟':'star','🎉':'party','🎯':'target','🔁':'review','🔄':'review','💎':'coin','🎧':'listen','🗂️':'cards','🔥':'fire','🎁':'gift','⏱️':'timer','🕒':'timer','📚':'books','🔒':'lock','🔓':'unlock','✍️':'pen','✏️':'pen','📝':'pen','🔀':'shuffle','🏆':'trophy','🛡️':'shield','🎓':'grad','📖':'book','📘':'book','📗':'book','✨':'sparkle','✅':'check','🗑️':'trash','💬':'chat','📅':'cal','🗓️':'cal','👏':'clap','👑':'crown','🧠':'brain','📨':'mail','📊':'chart','📈':'trend','⚙️':'gear','💪':'muscle','💡':'bulb','🏁':'flag','🏅':'medal','🎖️':'medal','🥇':'medal','🥈':'medal','🥉':'medal','🏠':'home','👤':'user','👥':'users','👨‍👩‍👧‍👦':'family','🛟':'buoy','❓':'q','📄':'doc','📜':'doc','👋':'wave','🌱':'seed','🧩':'puzzle','❌':'x','📋':'list','🔔':'bell','📤':'share','🎤':'mic','🎙️':'mic','⚡':'bolt','💰':'cash','🚀':'rocket','🌐':'globe','🐢':'turtle','🎨':'palette','🔊':'speaker','⚠️':'warn','🛠️':'tools','📲':'phone','✈️':'plane','ℹ️':'info'};
 
 /* swap keyboard emoji for Lafzo icons everywhere the page shows text */
 let STMORE=0;document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('stmore'))STMORE=e.target.open?1:0},true);
@@ -5397,7 +5399,7 @@ const FX=(()=>{
       sound(o.big?'big':'ok');buzz(o.big?[18,40,18]:14);
       flash(el,'win',700);if(o.pulse)flash(o.pulse,'pulse-ok',500);
       const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null;
-      confetti(r?r.left+r.width/2:innerWidth/2,r?r.top+Math.min(r.height/2,60):innerHeight*.4,o.big?70:26);
+      if(o.big)confetti(r?r.left+r.width/2:innerWidth/2,r?r.top+Math.min(r.height/2,60):innerHeight*.4,70);
       if(o.msg)toast(o.msg,'ok')},
     bad(el,msg,o){o=o||{};
       sound('bad');buzz([40,30,40]);
@@ -5528,7 +5530,7 @@ function lTest(m){
   const c=counts(),all=c.k+c.l,PL=testPool(),pool=PL.length,TW=testWords(),dn=dueWords().length;
   const last=S.log.quizzes.slice(-3).reverse(),qs=S.log.quizzes,avg=qs.length?Math.round(qs.reduce((a,q)=>a+q.ok/q.n,0)/qs.length*100):0;
   const best=(S.best&&S.best.blitz)||0,cn=Object.keys(S.conf||{}).length;
-  const mode=(act,ic,t,d,col,extra)=>`<button class="tmode" data-act="${act}" style="--mc:${col}"><span class="tm-ic">${ic}</span><span class="tm-t"><b>${t}</b><small>${d}</small></span>${extra?`<span class="tm-x">${extra}</span>`:''}</button>`;
+  const mode=(act,ic,t,d,col,extra)=>`<button class="tmode" data-act="${act}" style="--mc:var(--accent)"><span class="tm-ic">${ic}</span><span class="tm-t"><b>${t}</b><small>${d}</small></span>${extra?`<span class="tm-x">${extra}</span>`:''}</button>`;
   m.innerHTML=`<div class="tstats"><div><b><bdi>${c.l}</bdi></b><small>أتعلمها</small></div><div><b><bdi>${c.k}</bdi></b><small>أعرفها</small></div><div><b><bdi>${qs.length}</bdi></b><small>اختبار</small></div><div><b><bdi>${avg}%</bdi></b><small>متوسط الدقة</small></div></div>
   <h2 class="tsec">اختر تمرينًا</h2>
   <div class="tmodes">
@@ -5965,7 +5967,7 @@ const offerLeft=()=>{const ms=Math.max(0,(S.offer||0)-Date.now()),h=Math.floor(m
 /* soft upsell at happy moments: queued, shown on the next home visit, at most once every 3 days */
 function joyQ(why){if(isPro()||Date.now()-(S.upAt||0)<3*DAYMS)return;S.upQ=why;save(true)}
 function joyShow(){if(!S.upQ||isPro()){S.upQ=0;return}const w=S.upQ;S.upQ=0;S.upAt=Date.now();save(true);
-  setTimeout(()=>openSheet('🎉 '+w,`<p class="hintp">أنت تتقدّم بسرعة! مع Premium تُكمل بالحماس نفسه بلا حدود يومية، والقاموس كاملًا، ودروع لسلسلتك.</p>
+  setTimeout(()=>openSheet('🎉 '+w,`<p class="hintp">مع Premium: دروس بلا حد يومي، والقاموس كاملًا، ودروع لسلسلتك.</p>
    <div class="stack" style="margin-top:12px">${!S.trial?'<button class="btn primary" data-act="trial">🎁 جرّب Premium مجانًا ٧ أيام</button>':'<button class="btn primary" data-act="paywall">⭐ اعرض الخطط</button>'}<button class="btn" data-act="sheetx">ليس الآن</button></div>`),700)}
 /* streak shields: Premium gets 2 a month, anyone can buy one for gems; used automatically on a missed day */
 const SHCOST=15;
@@ -6048,7 +6050,7 @@ function lday(){const d=dayKey();if(!S.lday||S.lday.d!==d)S.lday={d,ids:[],extra
 function lessonGate(id){if(isPro())return true;const L=lday();if(L.ids.includes(id))return true;
   if(L.ids.length<FREE.lessons+L.extra){L.ids.push(id);save(true);return true}return false}
 function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost,dn=dueWords().length;
-  openSheet('🔥 أنت متحمس اليوم!',`<p class="hintp">أنهيت <bdi>${L.ids.length}</bdi> دروس اليوم، رائع! أكمل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 أكمل الآن: جرّب Premium مجانًا ٧ أيام</button>':''}
+  openSheet('🔥 أنهيت دروسك المجانية اليوم',`<p class="hintp">أنهيت <bdi>${L.ids.length}</bdi> دروس اليوم. أكمل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 أكمل الآن: جرّب Premium مجانًا ٧ أيام</button>':''}
    <div class="stack" style="margin-top:12px">
     <button class="btn${S.trial?' primary':''}" data-act="gemopen" data-i="${i}" ${ok?'':'disabled'}>💎 افتح هذا الدرس بـ <bdi>${FREE.gemCost}</bdi> عملات (معك <bdi>${g}</bdi>)</button>
     <button class="btn" data-act="limrev">🔁 راجع كلماتك مجانًا${dn?` (<bdi>${dn}</bdi> مستحقة)`:''}</button>
@@ -6662,7 +6664,7 @@ const LVO=['A1','A2','B1','B2','C1'];
 const lvIdx=l=>LVO.indexOf(l.lv.replace('+',''));
 const clean=s=>String(s).replace(/[.,!?;:]/g,'');
 
-const TOPICS=[['body','جسم الإنسان','🫀'],['med','الطب','🩺'],['sci','العلوم','🔬'],['tech','الاختراعات والتقنية','💻'],['hist','التاريخ','🏛️'],['biz','الأعمال والاقتصاد','📈'],['nat','الطبيعة والحيوان','🌿'],['mind','علم النفس والمجتمع','🧠'],['lit','الأدب','📖'],['story','قصص قصيرة','📚'],['life','الحياة اليومية','🏠'],['sport','الرياضة','⚽'],['other','دروس أخرى','✨']];
+const TOPICS=[['body','جسم الإنسان','🫀'],['med','الطب','🩺'],['sci','العلوم','🔬'],['tech','الاختراعات والتقنية','💻'],['hist','التاريخ','🏛️'],['biz','الأعمال والاقتصاد','📈'],['nat','الطبيعة والحيوان','🌿'],['mind','علم النفس والمجتمع','🧠'],['lit','الأدب','📖'],['story','قصص قصيرة','📚'],['life','الحياة اليومية','🏠'],['sport','الرياضة','⚽'],['other','دروس أخرى','📄']];
 const TOPIC_OF={1:'nat',2:'life',3:'life',4:'life',5:'life',6:'life',7:'life',8:'life',9:'life',10:'life',11:'life',12:'life',13:'life',14:'life',15:'life',16:'story',17:'life',18:'body',19:'sci',20:'tech',21:'body',22:'body',23:'tech',24:'med',25:'lit',26:'body',27:'hist',28:'tech',29:'hist',30:'body',31:'body',32:'hist',33:'nat',34:'hist',35:'lit',36:'tech',37:'med',38:'hist',39:'biz',40:'med',41:'lit',42:'tech',43:'body',44:'sci',45:'tech',46:'biz',47:'lit',48:'life',49:'life',50:'mind',51:'hist',52:'med',53:'life',54:'life',55:'med',56:'life',57:'life',58:'life',59:'life',60:'life',61:'life',62:'life',63:'body',64:'mind',65:'nat',66:'biz',67:'tech',68:'hist',69:'biz',70:'nat',71:'biz',72:'hist',73:'mind',74:'tech',75:'hist',76:'tech',77:'mind',78:'hist',79:'nat',80:'life',81:'life',82:'story',83:'story',84:'med',85:'life',86:'life',87:'life',88:'sci',89:'story',90:'hist',91:'life',92:'nat',93:'biz',94:'hist',95:'story',96:'story',97:'story',98:'story',99:'story',100:'story',101:'hist',102:'story',103:'story',104:'story',105:'sci',106:'nat',107:'body',108:'tech',109:'body',110:'med',111:'tech',112:'hist',113:'sci',114:'hist',115:'nat',116:'nat',117:'body',118:'hist',119:'nat',120:'tech',121:'sci',122:'sci',123:'hist',124:'sci',125:'tech',126:'body',127:'hist',128:'sci',129:'hist',130:'hist',131:'med',132:'hist',133:'mind',134:'biz',135:'hist',136:'mind',137:'sci',138:'mind',139:'biz',140:'nat',141:'sci',142:'hist',143:'nat',144:'nat',145:'nat',146:'hist',147:'hist',148:'tech',149:'hist',150:'sci',151:'nat',152:'hist',153:'nat',154:'nat',155:'hist',156:'nat',157:'nat',158:'med',159:'hist',160:'hist',161:'mind',162:'nat',163:'hist',164:'body',165:'nat',166:'sci',167:'nat',168:'nat',169:'nat',170:'hist',171:'tech',172:'sci',173:'mind',174:'sci',175:'hist',176:'tech',177:'sport',178:'body',179:'tech',180:'med',181:'hist',182:'sci',183:'hist',184:'biz',185:'tech',186:'hist',187:'tech',188:'med',189:'hist',190:'hist',191:'sport',192:'tech',193:'hist',194:'hist',195:'hist',196:'sci',197:'hist',198:'tech',199:'med',200:'hist',201:'hist',202:'tech',203:'sport',204:'nat',205:'sci',206:'tech',207:'tech',208:'hist',209:'tech',210:'hist',211:'nat',212:'tech',213:'body',214:'tech',215:'body',216:'mind',217:'nat',218:'sci',219:'life',220:'life',221:'mind',222:'tech',223:'med',224:'life',225:'hist',226:'hist',227:'hist',228:'hist',229:'hist',230:'hist',231:'hist',232:'biz',233:'biz',234:'mind',235:'mind',236:'mind',237:'mind',238:'mind',239:'hist',240:'mind',241:'hist',242:'mind',243:'mind',244:'mind',245:'sci',246:'hist',247:'mind',248:'biz',249:'mind',250:'mind'};
 const topicOf=l=>TOPICS.some(t=>t[0]===l.topic)?l.topic:(TOPIC_OF[l.id]||(l.ai?'other':'life'));
 
