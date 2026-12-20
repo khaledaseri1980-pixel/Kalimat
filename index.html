@@ -563,6 +563,7 @@ body:has(.onb) .nav{display:none}
 .setrow .st{display:grid;gap:2px}.setrow small{color:var(--mute);font-size:.85rem}
 .set-sec h2{font-size:1.05rem;font-weight:600;color:var(--mute);margin-bottom:4px}
 .wmsg{min-height:1.5em;margin:4px 0 2px;font-size:.88rem;font-weight:600;color:var(--bad);line-height:1.5}
+.wsents summary{cursor:pointer;font-weight:600;padding:6px 0}.wsent{display:block;width:100%;text-align:start;padding:8px 10px;margin:6px 0;border-radius:12px;background:var(--card2,rgba(0,0,0,.04));border:0;color:inherit;font:inherit}.wsent span{display:block;font-family:var(--en);text-align:left}.wsent small{display:block;opacity:.75;margin-top:2px}
 .toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 72px);left:50%;transform:translate(-50%,-14px);z-index:1000;max-width:min(92vw,460px);padding:10px 16px;border-radius:14px;font-size:.95rem;font-weight:600;line-height:1.5;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;box-shadow:var(--shadow);background:var(--surface);color:var(--fg);border:1px solid var(--line)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .wlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
@@ -1901,7 +1902,7 @@ function lTest(m){
    ${mode('fcopen','🗂️','البطاقات','اقلب البطاقة وقيّم نفسك: عرفتها أم لا','#f59e0b',pool?`<bdi>${pool}</bdi> بطاقة`:'')}
    ${mode('tquiz','🎯','اختبار الكلمات','أسئلة اختيار من متعدد أو إملاء','#16a34a','')}
    ${mode('blitz','⏱️','تحدّي الدقيقة','اكتب أكبر عدد من الكلمات في ٦٠ ثانية','#2563eb',best?`أفضل: <bdi>${best}</bdi>`:'')}
-   ${mode('conf','🔀','الكلمات المتشابهة','make و do، say و tell، وغيرها','#7c3aed',cn?`<bdi>${cn}</bdi>/<bdi>${CONF.length}</bdi>`:'')}
+   ${mode('conf','🔀','الكلمات المتشابهة','make و do، speak و talk، وغيرها','#7c3aed',cn?`<bdi>${cn}</bdi>/<bdi>${CONF.length}</bdi>`:'')}
    ${mode('ordopen','🧩','رتّب الجملة','رتّب كلمات جمل دروسك','#0891b2',isPro()?'':'<bdi>'+gLeft('o')+'</bdi> اليوم')}
    ${mode('huntopen','🔎','صيد الأخطاء','اكتشف الكلمة الخاطئة في الجملة','#dc2626',isPro()?'':'<bdi>'+gLeft('h')+'</bdi> اليوم')}
    ${mode('botpick','🎯','تحدّي المنافس','اختر نوع التحدي والصعوبة وتنافس فورًا','#ea580c','')}
@@ -2981,13 +2982,18 @@ function answer(i){
   $('#qnext').innerHTML=`<button class="btn primary" data-act="qnext">${Q.i+1>=Q.list.length?'النتيجة':'التالي'} <kbd>Enter</kbd></button>`;
 }
 
+/* every lesson sentence that uses a word (any of its forms), built once on first use */
+let WIX=null;
+function sentsWith(w){if(!WIX){WIX={};LESSONS.forEach((l,li)=>{if(l.mine)return;l.s.forEach((x,si)=>{const seen=new Set();x[0].split(/\s+/).forEach(t=>{const k=lemma(t);if(!k||seen.has(k))return;seen.add(k);(WIX[k]=WIX[k]||[]).push([li,si])})})})}return WIX[w]||[]}
+function wSentsHTML(w){const L=sentsWith(w);if(!L.length)return '';const sh=L.slice(0,30);
+  return `<details class="wsents"><summary>جمل من الدروس فيها هذه الكلمة (<bdi>${L.length}</bdi>)</summary>${sh.map(([li,si])=>{const x=LESSONS[li].s[si];return `<button class="wsent" data-act="speak" data-w="${esc(x[0])}"><span dir="ltr">${esc(x[0]).replace(new RegExp('\\b('+w.replace(/[^a-z']/g,'')+'[a-z]*)','i'),'<b>$1</b>')}</span><small>${esc(x[1])} · <bdi dir="ltr">${LBL[LESSONS[li].id]}</bdi></small></button>`}).join('')}${L.length>sh.length?`<p class="hintp">وغيرها <bdi>${L.length-sh.length}</bdi> جملة.</p>`:''}</details>`}
 function wordSheet(w){
   const d=DICT[w],k=S.boxes[w];
   openSheet(w,`<div style="display:grid;gap:12px;padding-bottom:6px">
    <div style="display:flex;align-items:center;gap:10px"><button class="speak" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><span class="pron" style="font-weight:500">${esc(d[1])}</span>${d[2]?`<span class="tag">${esc(d[2])}</span>`:''}</div>
    <div style="font-size:1.5rem;font-weight:600">${esc(d[0])}</div>
    ${S.srs&&S.srs[w]?`<p class="hintp" style="margin:0">🔁 المراجعة القادمة: ${srsNext(w)}</p>`:''}
-   ${verbHTML(w)}${noteHTML(w)}${grpSheetHTML(w)}
+   ${verbHTML(w)}${noteHTML(w)}${grpSheetHTML(w)}${wSentsHTML(w)}
    <button class="btn ${k==='know'?'learn':'know'}" data-act="move" data-w="${esc(w)}">انقلها إلى «${k==='know'?'أتعلمها':'أعرفها'}»</button>
    <button class="btn" data-act="unbox" data-w="${esc(w)}" style="margin-top:0">🗑️ احذفها من «${k==='know'?'أعرفها':'أتعلمها'}»</button>
    ${S.mydict&&S.mydict[w]&&!WSRC[w]?`<button class="btn danger" data-act="delword" data-w="${esc(w)}" style="margin-top:0">احذف الكلمة</button>`:''}</div>`);
@@ -3002,7 +3008,7 @@ function pickSheet(w,raw){
    ${raw&&raw!==w?`<p class="hintp" style="margin:0">في الجملة: <b dir="ltr" style="font-family:var(--en)">${esc(raw)}</b> ← أصلها <b dir="ltr" style="font-family:var(--en)">${esc(w)}</b></p>`:''}
    <div style="font-size:1.5rem;font-weight:600">${d[0]}</div>
    ${k?`<p class="hintp" style="margin:0">${k==='know'?'✅ في «أعرفها»':'📚 في «أتعلمها»'}${S.srs&&S.srs[w]?' · 🔁 المراجعة القادمة: '+srsNext(w):''}</p>`:''}
-   ${verbHTML(w)}${noteHTML(w)}${grpSheetHTML(w)}
+   ${verbHTML(w)}${noteHTML(w)}${grpSheetHTML(w)}${wSentsHTML(w)}
    <div class="boxrow"><button class="btn learn" data-act="setbox" data-w="${esc(w)}" data-k="learn" ${k==='learn'?'style="outline:2px solid var(--warn)"':''}>أتعلمها${k==='learn'?' ✓':''}</button>
    <button class="btn know" data-act="setbox" data-w="${esc(w)}" data-k="know" ${k==='know'?'style="outline:2px solid var(--accent)"':''}>أعرفها${k==='know'?' ✓':''}</button></div>${k?`<button class="btn" data-act="unbox" data-w="${esc(w)}">🗑️ احذفها من «${k==='know'?'أعرفها':'أتعلمها'}»</button>`:''}</div>`);
 }
@@ -3744,6 +3750,54 @@ const CONF=[
  {id:'remember',t:'remember / remind',r:'<b>remember</b> = تتذكر أنت.<br><b>remind</b> = تُذكّر شخصًا آخر: remind me.',
   q:[['Please ___ me to call my mother.','remind',['remember','remind']],['I can\'t ___ his name.','remember',['remember','remind']],['This song ___ me of my childhood.','reminds',['remembers','reminds']],['Did you ___ to lock the door?','remember',['remember','remind']]]}
 ];
+/* more practice for the original pairs (6 each) and more pairs Arabic speakers commonly mix up */
+const CONFX={
+ makedo:[['I ___ a mistake on the test.','made',['made','did']],['Can you ___ me a favor?','do',['make','do']]],
+ saytell:[['He ___ us a funny story.','told',['said','told']],['She ___ goodbye and left.','said',['said','told']]],
+ borrow:[['Can you ___ me your car tomorrow?','lend',['borrow','lend']],['I need to ___ some money from the bank.','borrow',['borrow','lend']]],
+ bring:[['Don\'t forget to ___ your passport to the airport.','take',['bring','take']],['Next time you visit us, ___ your sister.','bring',['bring','take']]],
+ see:[['Did you ___ the match last night?','watch',['see','look','watch']],['___! There is a bird on the window.','Look',['See','Look','Watch']]],
+ hear:[['I ___ someone at the door.','hear',['hear','listen']],['You never ___ to my advice.','listen',['hear','listen']]],
+ lose:[['I ___ my wallet at the mall.','lost',['lost','missed']],['You ___ a great party last night.','missed',['lost','missed']]],
+ rob:[['Someone ___ my bike from the garden.','stole',['robbed','stole']],['They tried to ___ a store downtown.','rob',['rob','steal']]],
+ job:[['I start ___ at eight o\'clock.','work',['job','work']],['He lost his ___ last month.','job',['job','work']]],
+ fun:[['We had a lot of ___ at the beach.','fun',['fun','funny']],['Why are you laughing? What is so ___?','funny',['fun','funny']]],
+ since:[['I haven\'t seen him ___ last summer.','since',['since','for']],['They stayed in Dubai ___ a week.','for',['since','for']]],
+ remember:[['Can you ___ me about the meeting tomorrow?','remind',['remember','remind']],['I ___ my first day at school.','remember',['remember','remind']]]
+};
+CONF.forEach(c=>{if(CONFX[c.id])c.q.push(...CONFX[c.id])});
+CONF.push(
+ {id:'speak',t:'speak / talk',r:'<b>talk</b> = تتحدث مع شخص في حوار عادي: talk to a friend, talk about the weather.<br><b>speak</b> = أكثر رسمية، ومع اللغات: speak English, speak to the manager.',
+  q:[['Do you ___ English?','speak',['speak','talk']],['We ___ on the phone every night.','talk',['speak','talk']],['Can I ___ to the manager, please?','speak',['speak','talk']],['Let\'s ___ about your plans.','talk',['speak','talk']],['She ___ three languages.','speaks',['speaks','talks']],['My friends and I ___ for hours.','talked',['spoke','talked']]]},
+ {id:'learn',t:'learn / teach',r:'<b>learn</b> = تتعلّم أنت: I learn English.<br><b>teach</b> = تُعلّم غيرك: She teaches me English.',
+  q:[['My father ___ me how to swim.','taught',['learned','taught']],['I want to ___ how to drive.','learn',['learn','teach']],['She ___ math at a high school.','teaches',['learns','teaches']],['Children ___ quickly.','learn',['learn','teach']],['Can you ___ me this game?','teach',['learn','teach']],['I ___ a lot from my mistakes.','learned',['learned','taught']]]},
+ {id:'win',t:'win / earn',r:'<b>win</b> = تفوز في مباراة أو مسابقة أو بجائزة.<br><b>earn</b> = تكسب مالًا مقابل عملك.',
+  q:[['How much do you ___ a month?','earn',['win','earn']],['Our team will ___ the cup.','win',['win','earn']],['She ___ a prize in the contest.','won',['won','earned']],['He works hard to ___ money for his family.','earn',['win','earn']],['Who ___ the game yesterday?','won',['won','earned']],['You can ___ extra money on weekends.','earn',['win','earn']]]},
+ {id:'inonat',t:'in / on / at (للوقت)',r:'<b>at</b> + ساعة محددة: at 5 o\'clock, at night.<br><b>on</b> + يوم أو تاريخ: on Monday, on May 3rd.<br><b>in</b> + شهر أو سنة أو فترة من اليوم: in July, in 2020, in the morning.',
+  q:[['The class starts ___ 8 o\'clock.','at',['in','on','at']],['I was born ___ 1995.','in',['in','on','at']],['See you ___ Friday.','on',['in','on','at']],['I drink coffee ___ the morning.','in',['in','on','at']],['We travel ___ July.','in',['in','on','at']],['The shop is closed ___ night.','at',['in','on','at']]]},
+ {id:'muchmany',t:'much / many',r:'<b>many</b> + أشياء تُعدّ (جمع): many books, many people.<br><b>much</b> + أشياء لا تُعدّ: much water, much time.',
+  q:[['How ___ brothers do you have?','many',['much','many']],['I don\'t have ___ time.','much',['much','many']],['There are ___ cars in the street.','many',['much','many']],['How ___ water do you drink?','much',['much','many']],['She didn\'t eat ___ food.','much',['much','many']],['___ students passed the exam.','Many',['Much','Many']]]},
+ {id:'fewlittle',t:'a few / a little',r:'<b>a few</b> + أشياء تُعدّ: a few days, a few friends.<br><b>a little</b> + أشياء لا تُعدّ: a little sugar, a little money.',
+  q:[['I need ___ minutes.','a few',['a few','a little']],['Add ___ salt to the soup.','a little',['a few','a little']],['She has ___ friends in Jeddah.','a few',['a few','a little']],['I speak ___ English.','a little',['a few','a little']],['We stayed there for ___ days.','a few',['a few','a little']],['There is ___ milk in the fridge.','a little',['a few','a little']]]},
+ {id:'toovery',t:'too / very',r:'<b>very</b> = جدًا، وصف عادي: very hot, very nice.<br><b>too</b> = أكثر من اللازم، وفيه مشكلة: too hot to drink.',
+  q:[['This tea is ___ hot to drink.','too',['too','very']],['The movie was ___ good.','very',['too','very']],['I can\'t buy it. It\'s ___ expensive.','too',['too','very']],['She is ___ kind to everyone.','very',['too','very']],['He is ___ young to drive.','too',['too','very']],['Thank you ___ much.','very',['too','very']]]},
+ {id:'other',t:'other / another',r:'<b>another</b> = واحد آخر (مفرد): another cup, another day.<br><b>other</b> + جمع، أو بعد the: other people, the other door.',
+  q:[['Can I have ___ cup of tea?','another',['other','another']],['Some ___ students were late.','other',['other','another']],['Let\'s meet ___ day.','another',['other','another']],['Where is the ___ shoe?','other',['other','another']],['I don\'t like this shirt. Show me ___ one.','another',['other','another']],['He respects ___ people.','other',['other','another']]]},
+ {id:'eding',t:'bored / boring (-ed / -ing)',r:'<b>-ed</b> = شعورك أنت: I am bored, I am interested.<br><b>-ing</b> = صفة الشيء الذي يسبب الشعور: The movie is boring, The book is interesting.',
+  q:[['The lesson was very ___.','boring',['bored','boring']],['I am ___ in history.','interested',['interested','interesting']],['She was ___ by the news.','surprised',['surprised','surprising']],['This game is really ___!','exciting',['excited','exciting']],['We were ___ after the long trip.','tired',['tired','tiring']],['The results were ___.','surprising',['surprised','surprising']]]},
+ {id:'its',t:'its / it\'s',r:'<b>it\'s</b> = it is أو it has: it\'s cold.<br><b>its</b> = ملكية (له/لها لغير العاقل): The cat drank its milk.',
+  q:[['___ raining outside.','It\'s',['Its','It\'s']],['The dog wagged ___ tail.','its',['its','it\'s']],['___ been a long day.','It\'s',['Its','It\'s']],['The company changed ___ name.','its',['its','it\'s']],['I think ___ too late.','it\'s',['its','it\'s']],['Every city has ___ own story.','its',['its','it\'s']]]},
+ {id:'than',t:'than / then',r:'<b>than</b> = للمقارنة: bigger than, better than.<br><b>then</b> = ثم، أو في ذلك الوقت: First eat, then sleep.',
+  q:[['My brother is taller ___ me.','than',['than','then']],['We had lunch and ___ went home.','then',['than','then']],['This phone is cheaper ___ that one.','than',['than','then']],['I lived in Riyadh ___.','then',['than','then']],['She is older ___ her sister.','than',['than','then']],['Finish your homework, ___ you can play.','then',['than','then']]]},
+ {id:'hope',t:'hope / wish',r:'<b>hope</b> = تتمنى شيئًا ممكنًا: I hope you pass.<br><b>wish</b> = تتمنى شيئًا غير واقعي أو صعب: I wish I could fly.',
+  q:[['I ___ you feel better soon.','hope',['hope','wish']],['I ___ I were taller.','wish',['hope','wish']],['We ___ it doesn\'t rain tomorrow.','hope',['hope','wish']],['She ___ she had more free time.','wishes',['hopes','wishes']],['I ___ to see you again.','hope',['hope','wish']],['I ___ I could speak five languages.','wish',['hope','wish']]]},
+ {id:'already',t:'already / yet',r:'<b>already</b> = حدث مبكرًا أو قبل المتوقع: I have already eaten.<br><b>yet</b> = في النفي والسؤال، حتى الآن: I haven\'t eaten yet. Have you finished yet?',
+  q:[['I have ___ finished my homework.','already',['already','yet']],['Has the bus arrived ___?','yet',['already','yet']],['She hasn\'t called me ___.','yet',['already','yet']],['They have ___ left.','already',['already','yet']],['I haven\'t decided ___.','yet',['already','yet']],['We have ___ seen this movie.','already',['already','yet']]]},
+ {id:'turnon',t:'open / turn on',r:'<b>turn on / turn off</b> = للأجهزة والأنوار: turn on the light, turn off the TV.<br><b>open / close</b> = للأبواب والنوافذ والكتب: open the door, close the window.',
+  q:[['Please ___ the light. It\'s dark.','turn on',['open','turn on']],['Can you ___ the window? It\'s hot.','open',['open','turn on']],['Don\'t forget to ___ the TV.','turn off',['close','turn off']],['___ your books to page ten.','Open',['Open','Turn on']],['I ___ the air conditioner.','turned on',['opened','turned on']],['___ the door, please.','Close',['Close','Turn off']]]},
+ {id:'during',t:'during / while',r:'<b>during</b> + اسم: during the meeting, during the summer.<br><b>while</b> + جملة فيها فعل: while I was sleeping.',
+  q:[['I fell asleep ___ the movie.','during',['during','while']],['She called ___ I was driving.','while',['during','while']],['Don\'t talk ___ the exam.','during',['during','while']],['He read a book ___ he was waiting.','while',['during','while']],['It rained a lot ___ the night.','during',['during','while']],['I listen to music ___ I cook.','while',['during','while']]]}
+);
 let CF=null;
 
 function startConf(id){
