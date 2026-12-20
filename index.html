@@ -404,7 +404,7 @@ u.gap{text-decoration:none;border-bottom:2px solid var(--accent);padding:0 6px;c
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcard{background:linear-gradient(160deg,#2a1a0b,#3b2410);border-color:#7c2d12;color:#fed7aa}:root:not([data-theme=light]) .pc-dates div{background:#00000033}:root:not([data-theme=light]) .pc-bar{background:#7c2d12}}
 .offchip{align-self:center;font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:99px;background:#fef3c7;color:#92400e;white-space:nowrap}
 .sth{margin:18px 4px 8px;font-size:1rem}
-.acctabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px;padding-bottom:2px;scrollbar-width:none}.acctabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;font-size:.88rem;color:var(--mute);cursor:pointer;position:relative}.acctabs button[aria-selected=true]{background:#16a34a;border-color:#16a34a;color:#fff}
+.acctabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding-bottom:2px;scrollbar-width:none}.acctabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;font-size:.88rem;color:var(--mute);cursor:pointer;position:relative}.acctabs button[aria-selected=true]{background:#16a34a;border-color:#16a34a;color:#fff}
 .prochip{border:0;cursor:pointer;font-family:var(--en);font-size:1rem!important;font-weight:900;min-width:38px;background:#d97706;color:#fff;border-radius:99px;padding:6px 10px;font-weight:700;font-size:.8rem;white-space:nowrap}
 .gemhero{display:grid;justify-items:center;padding:6px 0 10px}.gemhero b{font:800 2.6rem var(--en);color:#b37a00}.gemhero b::before{content:'';display:inline-block;width:.8em;height:.8em;margin-inline-end:.15em;vertical-align:-.05em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23f2b705' stroke='%238a5a00' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='%238a5a00' stroke-width='3'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='46' font-weight='900' fill='%237a4c00' font-family='Georgia'%3EL%3C/text%3E%3C/svg%3E") center/contain no-repeat}.gemhero span{color:var(--mute)}
 .gemhow{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.gemhow li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface2,var(--surface));border:1px solid var(--line);font-size:.9rem}.gemhow b{white-space:nowrap;color:#0e7490}.prolist b{color:var(--accent)}
@@ -689,6 +689,8 @@ body:has(.onb) .nav{display:none}
 body.kbd .lhead,body.kbd .toolbar,body.kbd .helprow .tg,body.kbd .band,body.kbd .hint{display:none}
 body.kbd .helprow{margin-top:4px;min-height:0;justify-content:flex-end}
 body.kbd .stage{min-height:0}body.kbd .sentence{min-height:0;padding-top:2.4rem}
+.pill>span{white-space:nowrap}
+.coach{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft,#e7f6ec);color:var(--fg);font-size:.95rem;line-height:1.6}
 body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
 /* phones: the sentence sits right under the title, the tools move below it, so the keyboard never covers it */
 @media (max-width:640px){
@@ -1640,7 +1642,7 @@ const DEF={boxes:{},srs:{},groups:[],added:{},rev:{},boxSort:{by:'story',dir:1},
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S=Object.assign(S,p);S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{})}}catch(e){}
 function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();checkXP();misCheck()}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ();if(S.set&&S.set.remind)remState()}
-function applyTheme(){const r=document.documentElement;if(S.set.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme)}
+function applyTheme(){const r=document.documentElement;r.style.fontSize=({m:'112.5%',l:'125%'})[S.set.fsz]||'';if(S.set.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme)}
 applyTheme();
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -2546,7 +2548,7 @@ function rSettings(m){
    ${`<div class="seg">${[4,6,8].map(n=>`<button data-act="cards" data-v="${n}" aria-pressed="${(S.set.cardsMax||8)===n}">${n}</button>`).join('')}</div>`}</section>
   <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الدروس في اليوم</div>
    ${numSeg('lgoal',[1,2,3,5],LG(),1,20)}</section>
-  <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}</section>
+  <section class="set-sec"><h2><i>🎨</i>المظهر</h2>${themeSeg()}<div class="lab">حجم الخط</div><div class="seg">${[['','عادي'],['m','كبير'],['l','أكبر']].map(([v,t])=>`<button data-act="fsz" data-v="${v}" aria-pressed="${(S.set.fsz||'')===v}">${t}</button>`).join('')}</div></section>
   ${remHTML()}
   <section class="set-sec"><button class="btn offbtn" data-act="offaud">${S.offAud?'حدّث أصوات الدروس':'نزّل أصوات الدروس'}</button></section></div>`;
 }
@@ -2601,6 +2603,7 @@ function rLesson(m){
    <button class="icon" data-act="pron" aria-label="تمرين النطق" title="تمرين النطق" ${MIC?'':'hidden'}>${I.mic}</button>
    <button class="icon" data-act="settings" aria-label="الإعدادات">${I.set}</button></div>
   <div class="helprow"><div class="tg"><button class="tgl" data-act="toggle" data-k="bubble" aria-pressed="true" title="إظهار معنى الكلمة فوقها أثناء الكتابة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><span>المعنى</span></button><button class="tgl" data-act="toggle" data-k="trans" aria-pressed="true" title="إظهار ترجمة الجملة تحتها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8.5 4v2M6 6c0 4 3 7 6 8M11 6c-1 4-4 7-7 8M14 20l3.5-8 3.5 8M15.2 17h4.6"/></svg><span>الترجمة</span></button><button class="tgl" data-act="toggle" data-k="sound" aria-pressed="true" title="صوت النجاح والخطأ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>الصوت</span></button><button class="tgl" data-act="toggle" data-k="dict" aria-pressed="false" title="استمع للجملة واكتبها دون أن تراها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>إملاء</span></button><button class="tgl" data-act="toggle" data-k="slow" aria-pressed="false" title="نطق أبطأ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg><span>بطيء</span></button></div><div id="nextrow"></div></div>
+  ${!LDN()&&!L.si&&!L.keys?`<p class="coach" id="coach">${matchMedia('(pointer:coarse)').matches?'اضغط على الجملة، ثم ':''}اكتبها كما تراها. كل حرف صحيح يتلوّن، والخطأ يظهر لك فورًا.</p>`:''}
   <div class="stage" id="stage"><div class="sentence" id="sentence"><span class="bubble" id="bubble" hidden></span><span id="stext"></span></div>
    <div class="trans" id="trans"></div><div id="fin"></div><div class="hint" id="hint"></div></div>
   <div class="pill"><span id="count"></span><span class="a" id="acc"></span><span id="dgoal"></span></div>`;
@@ -4362,6 +4365,7 @@ function act(a,el){
     if(k==='sound'||k==='fx'){syncFx();if(k==='sound'&&S.set.sound){FX.unlock();FX.sound('ok')}}
     if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else if(V==='settings')render();
     if(V==='lesson'){applyHelp();if(k==='dict'&&S.set.dict&&!T.done)say(T.target);if(!sheetOpen)focusInp()}break}
+  case 'fsz':S.set.fsz=el.dataset.v||'';save();applyTheme();render();break;
   case 'theme':S.set.theme=el.dataset.v;save();applyTheme();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();break;
   case 'reset':if(!rstArmed){rstArmed=true;el.textContent='اضغط مرة أخرى لتأكيد المسح';}else{S=JSON.parse(JSON.stringify(DEF));save();ACC.usDel();applyTheme();rstArmed=false;go('home')}break;
   case 'play':say(T.target);focusInp();break;
@@ -4540,6 +4544,7 @@ const SURE={frdel:a=>['تزيل '+(a.dataset.n||'هذا الصديق')+' من أ
  delacc:()=>['يُحذف حسابك وكل بياناتك نهائيًا. هل أنت متأكد؟','حذف الحساب']};
 function sure(msg,yes,fn){const d=document.createElement('div');d.className='cfm-bg';d.innerHTML=`<div class="cfm" role="alertdialog" aria-modal="true"><p>${esc(msg)}</p><div><button class="btn" data-c="0">إلغاء</button><button class="btn cdanger" data-c="1">${esc(yes)}</button></div></div>`;
  d.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-c]');if(e.target===d||b){d.remove();if(b&&b.dataset.c==='1')fn()}});document.body.appendChild(d);setTimeout(()=>d.querySelector('[data-c="0"]').focus(),30)}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='inp'){const c=document.getElementById('coach');if(c)c.remove()}},true);
 document.addEventListener('pointerover',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');const r=$('#chrd')||$('#heatrd');if(g&&V==='stats'&&r)r.textContent=g.dataset.t});
 document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');const r=$('#chrd')||$('#heatrd');if(g&&V==='stats'&&r)r.textContent=g.dataset.t});
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.ch .bar');const r=$('#chrd')||$('#heatrd');if(g&&V==='stats'&&r)r.textContent=g.dataset.t});
