@@ -4681,7 +4681,7 @@ function act(a,el){
   case 'quizweek':startQuiz({ws:weekKnown(),n:20,type:'mix',src:'week'});break;
   case 'mistquiz':{const W=mistWords();if(!W.length)break;
     if(!isPro()){if(S.mistQ===dayKey()){paywall('تدرّبت على أخطائك اليوم. مع Premium تتدرّب عليها بلا حد، وتعيد كتابة الجمل التي أخطأت فيها.');break}S.mistQ=dayKey();save(true)}
-    startQuiz({src:'mist',ws:W.slice(0,isPro()?20:10),n:Math.min(W.length,isPro()?20:10),type:'mix'});break}
+    startQuiz({src:'mist',ws:W.slice(0,isPro()?20:10),n:Math.min(W.length,isPro()?20:10),type:'type'});break}
   case 'mistlist':{const W=mistWords(),SS=(S.mistS||[]).filter(x=>LESSONS.some(l=>l.id===x.id));
     const wl=W.length?`<div class="sortchips">${W.slice(0,60).map(w=>`<button data-act="chip" data-w="${esc(w)}" dir="ltr">${esc(w)} <small>×${S.mist[w].n}</small></button>`).join('')}</div>`:'<p class="hintp">لا توجد كلمات.</p>';
     const sl=!SS.length?'<p class="hintp">لا توجد جمل.</p>':isPro()?SS.slice(0,30).map(x=>{const i=LESSONS.findIndex(l=>l.id===x.id),l=LESSONS[i],t=l&&l.s[x.si];return t?`<button class="wrow mistrow" data-act="mistsent" data-i="${i}" data-s="${x.si}"><span dir="ltr">${esc(t[0])}</span><small>${esc(l.ar)} · اكتبها من جديد ‹</small></button>`:''}).join(''):'<div class="empty emp2 prolock"><span>⭐</span><b>إعادة كتابة الجمل في Premium</b><p>تعود للجملة التي أخطأت فيها وتكتبها من جديد.</p><button class="btn primary" data-act="paywall">اعرض الخطط</button></div>';
