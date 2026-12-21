@@ -2235,24 +2235,46 @@ const BADGES=[
  ['s1','✍️','أول جملة','اكتب أول جملة',x=>x.sents>=1],
  ['s100','📝','100 جملة','اكتب 100 جملة',x=>x.sents>=100],
  ['s500','📚','500 جملة','اكتب 500 جملة',x=>x.sents>=500],
+ ['s1k','📚','1000 جملة','اكتب 1000 جملة',x=>x.sents>=1000],
+ ['s2k','📚','2500 جملة','اكتب 2500 جملة',x=>x.sents>=2500],
  ['l1','🎉','أول درس','أنهِ أول درس',x=>x.done>=1],
- ['a1','🌿','أنهيت A1','أنهِ كل دروس المستوى A1',x=>x.a1],
  ['l10','🏆','10 دروس','أنهِ 10 دروس',x=>x.done>=10],
+ ['l25','🏆','25 درسًا','أنهِ 25 درسًا',x=>x.done>=25],
+ ['l50','🏆','50 درسًا','أنهِ 50 درسًا',x=>x.done>=50],
+ ['l100','🏆','100 درس','أنهِ 100 درس',x=>x.done>=100],
+ ['lall','🎓','كل الدروس','أنهِ جميع دروس لفظو',x=>x.done>=x.total],
+ ['a1','🌿','أنهيت A1','أنهِ كل دروس المستوى A1',x=>x.a1],
+ ['a2','🌿','أنهيت A2','أنهِ كل دروس المستوى A2',x=>x.lv.A2],
+ ['b1','🌿','أنهيت B1','أنهِ كل دروس المستوى B1',x=>x.lv.B1],
+ ['b2','🌿','أنهيت B2','أنهِ كل دروس المستوى B2',x=>x.lv.B2],
+ ['c1','🌿','أنهيت C1','أنهِ كل دروس المستوى C1',x=>x.lv.C1],
  ['st3','🔥','3 أيام متتالية','تعلّم 3 أيام متتالية',x=>x.streak>=3],
  ['st7','📅','أسبوع كامل','تعلّم 7 أيام متتالية',x=>x.streak>=7],
+ ['st14','🔥','أسبوعان','تعلّم 14 يومًا متتاليًا',x=>x.streak>=14],
  ['st30','🏆','شهر كامل','تعلّم 30 يومًا متتاليًا',x=>x.streak>=30],
+ ['st60','🔥','شهران','تعلّم 60 يومًا متتاليًا',x=>x.streak>=60],
+ ['st100','🔥','100 يوم','تعلّم 100 يوم متتالٍ',x=>x.streak>=100],
  ['g7','🎯','الهدف 7 مرات','حقق الهدف اليومي في 7 أيام',x=>x.goals>=7],
+ ['g30','🎯','الهدف 30 مرة','حقق الهدف اليومي في 30 يومًا',x=>x.goals>=30],
+ ['g100','🎯','الهدف 100 مرة','حقق الهدف اليومي في 100 يوم',x=>x.goals>=100],
  ['k25','📖','25 كلمة','ضع 25 كلمة في «أعرفها»',x=>x.known>=25],
  ['k100','🎓','100 كلمة','ضع 100 كلمة في «أعرفها»',x=>x.known>=100],
+ ['k250','📖','250 كلمة','ضع 250 كلمة في «أعرفها»',x=>x.known>=250],
+ ['k500','🎓','500 كلمة','ضع 500 كلمة في «أعرفها»',x=>x.known>=500],
+ ['k1k','🎓','1000 كلمة','ضع 1000 كلمة في «أعرفها»',x=>x.known>=1000],
  ['q1','✅','اختبار كامل','أجب صحيحًا على كل أسئلة اختبار من 5 أسئلة أو أكثر',x=>x.perfect],
+ ['q10','✅','10 اختبارات كاملة','أجب صحيحًا على كل الأسئلة في 10 اختبارات',x=>x.perfectN>=10],
  ['wk1','🗓️','تحديات أسبوع','أنجز تحديات أسبوع كامل',x=>x.weeks>=1],
  ['wk4','🛡️','4 أسابيع','أنجز تحديات 4 أسابيع',x=>x.weeks>=4],
- ['xp5','⭐','المستوى 5','اجمع نقاطًا تكفي للمستوى 5',x=>x.lvl>=5]];
+ ['wk12','🛡️','12 أسبوعًا','أنجز تحديات 12 أسبوعًا',x=>x.weeks>=12],
+ ['xp5','⭐','المستوى 5','اجمع نقاطًا تكفي للمستوى 5',x=>x.lvl>=5],
+ ['xp10','⭐','المستوى 10','اجمع نقاطًا تكفي للمستوى 10',x=>x.lvl>=10],
+ ['xp20','⭐','المستوى 20','اجمع نقاطًا تكفي للمستوى 20',x=>x.lvl>=20]];
 function badgeFacts(){
   const v=Object.values(S.log.days),done=LESSONS.filter(l=>S.done[l.id]);
-  return{sents:v.reduce((a,d)=>a+(d.sents||0),0),done:done.length,a1:LESSONS.filter(l=>l.lv.startsWith('A1')).every(l=>S.done[l.id]),
+  return{sents:v.reduce((a,d)=>a+(d.sents||0),0),done:done.filter(l=>!l.mine&&!l.ai).length,a1:LESSONS.filter(l=>l.lv.startsWith('A1')).every(l=>S.done[l.id]),
     streak:streak(),goals:v.filter(d=>(d.les||0)>=LG()).length,known:counts().k,
-    perfect:S.log.quizzes.some(q=>q.n>=5&&q.ok===q.n),ai:done.some(l=>l.ai),weeks:Object.keys(S.weekly||{}).length,lvl:(()=>{try{return xpLevel(xpTotal()).n}catch(e){return 0}})()};
+    perfect:S.log.quizzes.some(q=>q.n>=5&&q.ok===q.n),perfectN:S.log.quizzes.filter(q=>q.n>=5&&q.ok===q.n).length,total:LESSONS.filter(l=>!l.mine&&!l.ai).length,lv:Object.fromEntries(['A2','B1','B2','C1'].map(k=>{const L=LESSONS.filter(l=>l.lv.startsWith(k));return[k,L.length>0&&L.every(l=>S.done[l.id])]})),ai:done.some(l=>l.ai),weeks:Object.keys(S.weekly||{}).length,lvl:(()=>{try{return xpLevel(xpTotal()).n}catch(e){return 0}})()};
 }
 function checkBadges(silent){
   if(!S.badges)S.badges={};
