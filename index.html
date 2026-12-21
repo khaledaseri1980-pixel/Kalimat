@@ -2819,7 +2819,7 @@ function rLesson(m){
    <button class="chip" data-act="full">النص كاملًا ${I.book}</button>
    <button class="chip" data-act="why" aria-label="قاعدة الجملة">القاعدة</button>
    <button class="icon play" data-act="play" aria-label="استمع للجملة">${I.play}</button>
-   <button class="icon" data-act="pron" aria-label="تمرين النطق" title="تمرين النطق" ${MIC?'':'hidden'}>${I.mic}</button>
+   
    <button class="icon" data-act="settings" aria-label="الإعدادات">${I.set}</button></div>
   <div class="helprow"><div class="tg"><button class="tgl" data-act="toggle" data-k="bubble" aria-pressed="true" title="إظهار معنى الكلمة فوقها أثناء الكتابة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><span>المعنى</span></button><button class="tgl" data-act="toggle" data-k="trans" aria-pressed="true" title="إظهار ترجمة الجملة تحتها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8.5 4v2M6 6c0 4 3 7 6 8M11 6c-1 4-4 7-7 8M14 20l3.5-8 3.5 8M15.2 17h4.6"/></svg><span>الترجمة</span></button><button class="tgl" data-act="toggle" data-k="sound" aria-pressed="true" title="صوت النجاح والخطأ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>الصوت</span></button><button class="tgl" data-act="toggle" data-k="dict" aria-pressed="false" title="استمع للجملة واكتبها دون أن تراها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>إملاء</span></button><button class="tgl" data-act="toggle" data-k="slow" aria-pressed="false" title="نطق أبطأ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg><span>بطيء</span></button></div><div id="nextrow"></div></div>
   ${!LDN()&&!L.si&&!L.keys?`<p class="coach" id="coach">${matchMedia('(pointer:coarse)').matches?'اضغط على الجملة، ثم ':''}اكتبها كما تراها. كل حرف صحيح يتلوّن، والخطأ يظهر لك فورًا.</p>`:''}
@@ -3771,7 +3771,7 @@ function weekSum(off){
 }
 function weekHTML(){
   const a=weekSum(0),b=weekSum(1);
-  const rows=[['days','أيام نشطة'],['sents','جمل كتبتها'],['acc','دقة الكتابة','%'],['min','دقائق الكتابة'],['lessons','دروس أنجزتها'],['sorted','كلمات فرزتها'],['known','كلمات أصبحت في «أعرفها»'],['quiz','إجابات الاختبارات'],['ex','تمارين الدروس'],['pron','محاولات النطق']];
+  const rows=[['days','أيام نشطة'],['sents','جمل كتبتها'],['acc','دقة الكتابة','%'],['min','دقائق الكتابة'],['lessons','دروس أنجزتها'],['sorted','كلمات فرزتها'],['known','كلمات أصبحت في «أعرفها»'],['quiz','إجابات الاختبارات'],['ex','تمارين الدروس']];
   const fmt=(v,u)=>v===null?'—':v+(u||'');
   const delta=(x,y)=>{if(x===null||y===null||x===y)return '<i class="dl eq">—</i>';return x>y?'<i class="dl up">▲</i>':'<i class="dl dn">▼</i>'};
   const better=rows.filter(([k])=>a[k]!==null&&b[k]!==null&&a[k]>b[k]).length,worse=rows.filter(([k])=>a[k]!==null&&b[k]!==null&&a[k]<b[k]).length;
@@ -3824,7 +3824,7 @@ document.addEventListener('keydown',e=>{
 if(window.claude&&window.claude.use){
   window.claude.use('dictation').then(d=>{MIC=d||null;if(!MIC)return;
     try{MIC.onPartial(({text})=>prText(text,false));MIC.onFinal(({text})=>prText(text,true));MIC.onState(({state})=>prState(state))}catch(e){}
-    $$('[data-act="pron"]').forEach(b=>b.hidden=false)}).catch(()=>{});
+    }).catch(()=>{});
 }
 
 let genMode='claude',pasteLv='auto',pasteTxt='';
@@ -4506,7 +4506,7 @@ function checkXP(){
   if(L1.n>S.lvl){S.lvl=L1.n;joyQ('وصلت رتبة '+L1.title);setTimeout(()=>FX.good(null,{big:true,msg:'⭐ وصلت إلى المستوى '+L1.n+': '+L1.title}),2600)}
 }
 function xpChip(){const x=xpLevel(xpTotal());return `<button class="xpchip" data-act="nav" data-v="stats" aria-label="مستوى الخبرة ${x.n}"><b>⭐ <bdi>${x.n}</bdi></b><span>${x.title}</span><i class="xpb"><i style="width:${x.p*100}%"></i></i></button>`}
-function xpHow(){const it=[['✍️','جملة تكتبها',2],['📘','درس تنهيه',20],['🗂️','كلمة تفرزها',1],['✅','إجابة اختبار',1],['🧩','سؤال تمرين',2],['🎙️','محاولة نطق',2],['⏱️','تحدّي الدقيقة',5],['🔀','تمرين كلمات متشابهة',5],['🏅','إنجاز جديد',25],['🎯','تحديات أسبوع كاملة',100]];
+function xpHow(){const it=[['✍️','جملة تكتبها',2],['📘','درس تنهيه',20],['🗂️','كلمة تفرزها',1],['✅','إجابة اختبار',1],['🧩','سؤال تمرين',2],['⏱️','تحدّي الدقيقة',5],['🔀','تمرين كلمات متشابهة',5],['🏅','إنجاز جديد',25],['🎯','تحديات أسبوع كاملة',100]];
   return `<ul class="xphow">${it.map(([i,t,n])=>`<li><span class="xi">${i}</span><span class="xt">${t}</span><b dir="ltr">+${n}</b></li>`).join('')}</ul>`}
 function xpHTML(){const x=xpLevel(xpTotal());
   return `<section class="card2 sec"><h3>⭐ مستوى الخبرة</h3>
@@ -4542,7 +4542,7 @@ const WCH=[
 const LWCH=[[w=>Math.floor(w.lsec/60),30,'استمع 30 دقيقة هذا الأسبوع','🎧'],[w=>Math.floor(w.lsec/60),45,'استمع 45 دقيقة هذا الأسبوع','🎧'],[w=>w.listen,1,'اسمع نصًا كاملًا حتى نهايته','📻']];
 function weekChallenges(){
   const ws=weekStart(),seed=Math.floor(+ws/(7*864e5));let s=seed*9301+49297;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
-  const pool=WCH.filter(c=>!(c[2].includes('نطق')&&!MIC));const pick=[];
+  const pool=WCH.filter(c=>!c[2].includes('نطق'));const pick=[];
   while(pick.length<3&&pool.length){const i=Math.floor(rnd()*pool.length);const c=pool.splice(i,1)[0];if(c[2].startsWith('أنهِ درسًا في')&&pick.some(x=>x[2].startsWith('أنهِ درسًا في')))continue;pick.push(c)}
   if(LSN.length)pick.push(LWCH[Math.floor(rnd()*LWCH.length)]);
   const w=weekData();return pick.map(([f,n,t,ic])=>({t,ic,n,v:Math.min(n,f(w))}));
@@ -4788,7 +4788,7 @@ function act(a,el){
   case 'extile':exTile(+el.dataset.k,false);break;
   case 'exback':exTile(+el.dataset.k,true);break;
   case 'exnext':EX.i++;render();break;
-  case 'pron':prSheet();break;
+  
   case 'mic':prMic();break;
   case 'listen':openListen(+el.dataset.i);break;
   case 'listenclose':{stopRead();const f=LS&&LS.from,li=LS&&LS.src.li;if(f==='lesson'&&L&&L.li===li)go('lesson');else if(f==='results'||f==='cards')go('home');else go(f&&TOP.includes(f)?f:'home');break}
