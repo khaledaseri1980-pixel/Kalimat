@@ -1272,7 +1272,10 @@ function gSeen(){const D=S.deco||{},s=S.gseen=S.gseen||{};let ch=false;Object.ke
 /* friend's garden: a compact public copy of the garden */
 let GFRV=false;
 function gPack(){const D=S.deco||{},O=S.own||{};return JSON.stringify({t:S.tree&&isPro()?S.tree:'green',d:Object.keys(D).filter(k=>D[k]&&k!=='sky').join(','),s:D.sky||'',f:S.fruit||'',l:[+O['deco.fount']||0,+O['deco.vis']||0],k:counts().k,st:treeStage()}).slice(0,400)}
-function gWith(g,fn){const sv=[S.deco,S.own,S.fruit];try{const D={};(g.d||'').split(',').filter(Boolean).forEach(k=>D[k]=1);if(g.s)D.sky=g.s;S.deco=D;S.own={'deco.fount':(g.l||[])[0]||1,'deco.vis':(g.l||[])[1]||1};S.fruit=g.f||'';GV={t:g.t||'green',st:+g.st||0,k:+g.k||0};return fn()}finally{GV=null;[S.deco,S.own,S.fruit]=sv}}
+/* a friend's garden comes from another device: keep only known names and sane numbers before drawing it */
+function gClean(g){g=g&&typeof g==='object'?g:{};const nm=v=>typeof v==='string'&&/^[a-z]{1,12}$/.test(v)&&!(v in Object.prototype)?v:'',ci=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.floor(+v)||0));
+  return{t:Object.prototype.hasOwnProperty.call(TREES,g.t)?g.t:'green',d:String(g.d||'').split(',').map(nm).filter(Boolean).slice(0,40).join(','),s:nm(g.s),f:Object.prototype.hasOwnProperty.call(FRU,g.f)?g.f:'',l:[ci((g.l||[])[0],1,5),ci((g.l||[])[1],1,5)],st:ci(g.st,0,5),k:ci(g.k,0,100000)}}
+function gWith(g,fn){g=gClean(g);const sv=[S.deco,S.own,S.fruit];try{const D={};(g.d||'').split(',').filter(Boolean).forEach(k=>D[k]=1);if(g.s)D.sky=g.s;S.deco=D;S.own={'deco.fount':(g.l||[])[0]||1,'deco.vis':(g.l||[])[1]||1};S.fruit=g.f||'';GV={t:g.t||'green',st:+g.st||0,k:+g.k||0};return fn()}finally{GV=null;[S.deco,S.own,S.fruit]=sv}}
 async function frGarden(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)return;let p=f.p||{};try{if(!f.fake)p=await ACC.pubGet(uid)||p}catch(e){}
   let g=null;try{g=p.gd?JSON.parse(p.gd):null}catch(e){}if(!g&&f.fake)g={t:'green',d:'house,swing,fount,bed,bfly',l:[3,2],st:p.tr||3,k:120};
   if(!g)return openSheet('🌳 حديقة '+f.name,'<p class="hintp">تظهر حديقة صديقك بعد أن يفتح أحدث نسخة من التطبيق.</p>');
@@ -1356,8 +1359,8 @@ function chDraw(){const c=CH;if(!c||c.done)return;if(c.live&&c.t==='bz')chProgQ(
   if(c.bot&&c.t!=='bz'&&c.bq!==c.i)botArm(c);
   const top=c.live?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> / <bdi>${c.q.length}</bdi></small>`}<span>${esc(c.by)}<b id="chos">${c.os||0}</b><small id="choq">${c.t==='bz'?'':c.od?'أنهى':'سؤال '+((c.oq||0)+1)}</small></span></div>`:c.bot?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> / <bdi>${c.q.length}</bdi></small>`}<span>المنافس<b id="chbs">${c.bs}</b></span></div>`:c.t==='bz'?`<div class="bhead"><span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span><span class="bscore">✓ <b>${c.s}</b></span></div>`:`<p class="hintp">${c.t==='or'?'جملة':'سؤال'} <bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></p>`;
   if(c.t==='mc'){B.innerHTML=`${top}<h2 dir="ltr" style="text-align:center;font-family:var(--en)">${esc(q.w)}</h2>
-  <div class="tmodes">${q.c.map((t,k)=>`<button class="tmode" data-act="chans" data-k="${k}"><span class="tm-t"><b>${esc(t)}</b></span></button>`).join('')}</div>`;return}
-  if(c.t==='sp'||c.t==='bz'){const w=String(q.w);B.innerHTML=`${top}<div class="bmean">${esc(q.m)}</div><div class="bhint" id="chh" dir="ltr">${w[0]} ${'_ '.repeat(w.length-1).trim()}</div>
+  <div class="tmodes">${(q.c||[]).map((t,k)=>`<button class="tmode" data-act="chans" data-k="${k}"><span class="tm-t"><b>${esc(t)}</b></span></button>`).join('')}</div>`;return}
+  if(c.t==='sp'||c.t==='bz'){const w=String(q.w);B.innerHTML=`${top}<div class="bmean">${esc(q.m)}</div><div class="bhint" id="chh" dir="ltr">${esc(w[0]||'')} ${'_ '.repeat(w.length-1).trim()}</div>
    <input id="chin" maxlength="200" class="qin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة">
    ${c.t==='sp'?'<button class="btn primary block" data-act="chsp" style="margin-top:10px">تحقق</button>':'<button class="btn block" data-act="chskip" style="margin-top:10px">تخطَّ</button>'}`;
    const i=$('#chin');setTimeout(()=>{try{i.focus()}catch(e){}},50);
@@ -1535,7 +1538,7 @@ function admUsers(m){if(ADM.sel)return admUser(m);const U=ADM.U||[],q=ADM.q.toLo
   ${L.map(u=>`<div class="admli"><input type="checkbox" class="admck" data-u="${esc(u.id)}" ${(ADM.pick||new Set()).has(u.id)?'checked':''} onchange="ADM.pick=ADM.pick||new Set();this.checked?ADM.pick.add(this.dataset.u):ADM.pick.delete(this.dataset.u);admUsers($('#admb'))"><button class="frcard" data-act="admsel" data-u="${esc(u.id)}"><span class="fr-av">${esc((u.name||'?')[0])}</span><span class="fr-t"><b>${esc(u.name||'—')}${u.pro||(u.pu||0)>Date.now()?' ⭐':''}</b><small dir="ltr">${esc(u.email||'')}${u.u?' · @'+esc(u.u):''}</small></span><span class="fr-s"><small>${ago(u.last)}</small></span></button></div>`).join('')}`}
 function admUser(m){const u=(ADM.U||[]).find(x=>x.id===ADM.sel)||{id:ADM.sel},row=(k,v)=>`<div class="arow"><span>${k}</span><b>${v}</b></div>`;
   m.innerHTML=`<button class="btn sm" data-act="admback">→ رجوع</button><div class="frprof"><span class="fr-av big">${esc((u.name||'?')[0])}</span><h2>${esc(u.name||'—')}</h2><small dir="ltr">${esc(u.email||'')}</small><small dir="ltr" style="font-size:10px">${esc(u.id)}</small></div>
-  ${row('آخر نشاط',ago(u.last))}${row('أول دخول',u.first?new Date(u.first).toLocaleDateString('ar'):'—')}${row('الدروس',u.lessons||0)}${row('الكلمات',u.words||0)}${row('السلسلة',u.streak||0)}${row('العملات',u.gems||0)}${row('المنصة',u.plat||'—')}
+  ${row('آخر نشاط',ago(u.last))}${row('أول دخول',u.first?new Date(u.first).toLocaleDateString('ar'):'—')}${row('الدروس',u.lessons||0)}${row('الكلمات',u.words||0)}${row('السلسلة',u.streak||0)}${row('العملات',u.gems||0)}${row('المنصة',esc(u.plat||'—'))}
   ${row('الاشتراك',u.pro?'⭐ مشترك':(u.pu||0)>Date.now()?'🎁 Premium حتى '+new Date(u.pu).toLocaleDateString('ar'):'مجاني')}
   <div class="lab">🎁 منح</div><div class="admg"><input id="agpd" type="number" min="0" placeholder="أيام"><input id="aggm" type="number" min="0" placeholder="عملات"><input id="agsh" type="number" min="0" placeholder="دروع"></div>
   <textarea id="agmsg" maxlength="300" rows="3" placeholder="📨 رسالة خاصة تظهر له داخل التطبيق (اختياري)" style="width:100%;margin-top:6px;padding:10px;border-radius:12px"></textarea>
@@ -5048,10 +5051,13 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   async function unameFind(u){const d=await FS().doc('unames/'+u).get();return d.exists?d.data().uid:null}
   async function pubName(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?d.data().name:null}
   async function chCreate(o){const id=user.uid+'_'+o.to+'_'+Math.floor(Date.now()/6e4);await FS().doc('challenges/'+id).set(Object.assign({by:user.uid,name:(user.displayName||'صديقك').split(' ')[0].slice(0,20),s1:-1,s2:-1,st:'pending',t:Date.now()},o));return id}
-  const chQ=async(f)=>{const q=await FS().collection('challenges').where(f,'==',user.uid).limit(30).get();return q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['n','s1','s2','t'])))};
+  const chQ=async(f)=>{const q=await FS().collection('challenges').where(f,'==',user.uid).limit(30).get();return q.docs.map(d=>chNum(d))};
   const chInbox=()=>chQ('to'),chMine=()=>chQ('by');
   const chAccept=id=>FS().doc('challenges/'+id).update({st:'accepted',go:Date.now()+4000});
-  const chNum=d=>Object.assign({id:d.id},numz(d.data(),['n','s1','s2','t','go','p1','q1','p2','q2']));
+  /* challenge questions are written by the other player: keep only the expected shape and short strings */
+  const chS=(v,n)=>typeof v==='string'?v.slice(0,n):typeof v==='number'&&isFinite(v)?String(v):'';
+  const chQs=q=>(Array.isArray(q)?q:[]).slice(0,50).map(x=>{x=x&&typeof x==='object'?x:{};const o={};if(['mc','sp','bz','or'].includes(x.k))o.k=x.k;if('w' in x)o.w=chS(x.w,40);if('m' in x)o.m=chS(x.m,120);if('e' in x)o.e=chS(x.e,300);if(Array.isArray(x.c))o.c=x.c.slice(0,6).map(t=>chS(t,80));if('a' in x)o.a=typeof x.a==='number'?Math.max(0,Math.min(5,Math.floor(x.a)||0)):chS(x.a,300);return o});
+  const chNum=d=>{const o=Object.assign({id:d.id},numz(d.data(),['n','s1','s2','t','go','p1','q1','p2','q2']));o.q=chQs(o.q);['name','toName','by','to','st'].forEach(k=>{if(k in o)o[k]=chS(o[k],k==='by'||k==='to'?40:20)});return o};
   const chWatch=(id,cb)=>FS().doc('challenges/'+id).onSnapshot(d=>cb(d.exists?chNum(d):null),()=>{});
   const chLive=cb=>FS().collection('challenges').where('to','==',user.uid).where('st','==','pending').limit(10).onSnapshot(q=>cb(q.docs.map(chNum)),()=>{});
   const chProg=(id,mine,s,i)=>FS().doc('challenges/'+id).update(mine?{p1:s,q1:i}:{p2:s,q2:i});

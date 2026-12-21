@@ -116,7 +116,7 @@ service cloud.firestore {
 
     match /lbc/{k} {
       allow read: if signedIn();
-      allow create: if signedIn() && notBanned()
+      allow create: if signedIn() && notBanned() && k.matches('^[A-Za-z0-9_-]{1,40}$')
         && request.resource.data.keys().hasOnly(['n'])
         && request.resource.data.n == 1;
       allow update: if signedIn() && notBanned()
@@ -329,6 +329,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['by','name','to','toName','q','n','s1','s2','st','t'])
         && request.resource.data.by == request.auth.uid
         && request.resource.data.to != request.auth.uid
+        && request.resource.data.to is string && request.resource.data.to.size() <= 40
+        && optStr(request.resource.data, 'name', 20) && optStr(request.resource.data, 'toName', 20)
         && (id == request.auth.uid + '_' + request.resource.data.to + '_' + string(chMin())
           || id == request.auth.uid + '_' + request.resource.data.to + '_' + string(chMin() - 1))
         && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 50
