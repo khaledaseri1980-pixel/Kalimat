@@ -216,7 +216,7 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .numin.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
 .addw{margin-top:14px}.addw h3{color:var(--accent)}
 .addrow{display:flex;gap:8px;align-items:center}.addrow .gin{flex:1;text-align:left;font-family:var(--en)}.addrow .speak{flex:none;margin-top:10px}
-.addinfo{min-height:1.6em;margin-top:8px}.addm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.addm b{font-size:1.2rem}.addm span{color:var(--mute);font-size:.9rem}
+.wrow.mistrow{display:flex;flex-direction:column;align-items:stretch;gap:4px}.wrow.mistrow>span{text-align:left}.wrow.mistrow>small{text-align:right}.addinfo{min-height:1.6em;margin-top:8px}.addm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.addm b{font-size:1.2rem}.addm span{color:var(--mute);font-size:.9rem}
 .addhd{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.addhd::-webkit-details-marker{display:none}.addw[open]>.addhd{margin-bottom:14px}.addw:not([open]) .addhd p{display:none}.addw:not([open]){padding-block:12px}.addhd h3{margin:0;color:inherit;font-size:1.02rem}.addhd p{margin:2px 0 0;color:var(--mute);font-size:.8rem}
 .addic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;font-weight:700;color:var(--accent);background:var(--accent-soft)}
 .addbox{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
@@ -911,13 +911,13 @@ button:active:not(:disabled){transform:scale(.965)}
 
 <script src="data/d-449d0ed068.js"></script>
 <script>
-const GM=()=>{const d=dayKey();if(!S.gm||S.gm.d!==d)S.gm={d,o:0,h:0};return S.gm};
-const GLIM={o:10,h:5};
+const GM=()=>{const d=dayKey();if(!S.gm||S.gm.d!==d)S.gm={d,o:0,h:0,m:0};if(!S.gm.m)S.gm.m=0;return S.gm};
+const GLIM={o:10,h:5,m:3};
 function gSents(lid){const L=LESSONS.filter(l=>lid?l.id==lid:S.done[l.id]);const P=(L.length?L:LESSONS.slice(0,2)).flatMap(l=>l.s.map((s,i)=>({en:s[0],ar:s[1],id:l.id,si:i})));return P}
 const gPick=a=>a[Math.floor(Math.random()*a.length)];
 const gShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gNorm=w=>w.toLowerCase().replace(/[^a-z']/g,'');
-function gLimit(k){if(isPro())return false;if(GM()[k]>=GLIM[k]){closeSheet();paywall(k==='o'?'رتّب الجملة: '+GLIM.o+' جمل يوميًا مجانًا':'صيد الأخطاء: '+GLIM.h+' جمل يوميًا مجانًا');return true}return false}
+function gLimit(k){if(isPro())return false;if(GM()[k]>=GLIM[k]){closeSheet();paywall(k==='m'?'مراجعة أخطاء الجمل: '+GLIM.m+' جمل يوميًا مجانًا':k==='o'?'رتّب الجملة: '+GLIM.o+' جمل يوميًا مجانًا':'صيد الأخطاء: '+GLIM.h+' جمل يوميًا مجانًا');return true}return false}
 function gLeft(k){return isPro()?'∞':Math.max(0,GLIM[k]-GM()[k])}
 let GO=null,GOL='';
 let GON=0,GOK=0;const GOMAX=10;
@@ -2522,7 +2522,7 @@ function grpTab(){
 function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<div><div class="lab">المجموعات</div><div class="sortchips">${G.map(g=>`<button data-act="gtog" data-v="${g.id}" data-w="${esc(w)}" aria-pressed="${g.w.includes(w)}">${g.w.includes(w)?'✓ ':''}${esc(g.n)}</button>`).join('')}</div></div>`}
 
 
-const FREE={lessons:3,groups:4,proGroups:10,gemCost:15};
+const FREE={lessons:2,groups:4,proGroups:10,gemCost:15};
 /* only shows the owner tools; the real permission check is in the Firestore rules */
 const ADMINH='7d4a49e9';
 const isAdm=()=>!!(ACC.user&&audH(ACC.user.email||'')===ADMINH&&ACC.user.emailVerified);
@@ -2539,7 +2539,7 @@ function misHTML(){const L=misState(),dn=L.filter(m=>m.ok).length;
    <p class="hintp" style="margin:6px 0 0">${dn===3?'🎉 أنجزت كل مهام اليوم!':'أنجز الثلاث واكسب 💎 2 إضافية · تتجدد كل يوم'}</p></section>`}
 function mistHTML(){const W=mistWords(),SS=(S.mistS||[]).filter(x=>LESSONS.some(l=>l.id===x.id));if(!W.length&&!SS.length)return '';
   return `<section class="card2 sec"><h3>❌ أخطائي</h3><p class="hintp"><bdi>${W.length}</bdi> كلمة و<bdi>${SS.length}</bdi> جملة أخطأت فيها. تختفي الكلمة بعد إجابتين صحيحتين متتاليتين.</p>
-   <div class="stack" style="margin-top:8px"><button class="btn primary" data-act="mistquiz" ${W.length?'':'disabled'}>🎯 تدرّب على كلمات أخطائك</button><button class="btn" data-act="mistlist">📋 عرض الأخطاء${isPro()?'':' · الجمل ⭐'}</button></div></section>`}
+   <div class="stack" style="margin-top:8px"><button class="btn primary" data-act="mistquiz" ${W.length?'':'disabled'}>🎯 تدرّب على كلمات أخطائك</button><button class="btn" data-act="mistlist">📋 عرض الأخطاء</button></div></section>`}
 const TRIALD=7,DAYMS=864e5;
 const trialLeft=()=>S.trial?Math.max(0,Math.ceil((S.trial+TRIALD*DAYMS-Date.now())/DAYMS)):0;
 /* the owner can view the app as a free, Premium or family user: owner-only behaviour switches off while S.devAs is set */
@@ -2636,7 +2636,7 @@ function lday(){const d=dayKey();if(!S.lday||S.lday.d!==d)S.lday={d,ids:[],extra
 function lessonGate(id){if(isPro())return true;const L=lday();if(L.ids.includes(id))return true;
   if(L.ids.length<FREE.lessons+L.extra){L.ids.push(id);save(true);return true}return false}
 function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost,dn=dueWords().length;
-  openSheet('🔥 أنهيت دروسك المجانية اليوم',`<p class="hintp">أنهيت <bdi>${L.ids.length}</bdi> دروس اليوم. أكمل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 أكمل الآن: جرّب Premium مجانًا 7 أيام</button>':''}
+  openSheet('🔥 أنهيت دروسك المجانية اليوم',`<p class="hintp">فتحت ${L.ids.length===1?'درسًا واحدًا':L.ids.length===2?'درسين':'<bdi>'+L.ids.length+'</bdi> دروس'} اليوم. أكمل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 أكمل الآن: جرّب Premium مجانًا 7 أيام</button>':''}
    <div class="stack" style="margin-top:12px">
     <button class="btn${S.trial?' primary':''}" data-act="gemopen" data-i="${i}" ${ok?'':'disabled'}>💎 افتح هذا الدرس بـ <bdi>${FREE.gemCost}</bdi> عملات (معك <bdi>${g}</bdi>)</button>
     <button class="btn" data-act="limrev">🔁 راجع كلماتك مجانًا${dn?` (<bdi>${dn}</bdi> حان موعدها)`:''}</button>
@@ -2653,7 +2653,7 @@ const plRef=(k,fam)=>PLANS[fam][0][1]*({m:1,q:3,y:12})[k];
 const plTag=(k,fam,fin)=>{const r=plRef(k,fam),v=Math.round((1-fin/r)*100);return v>0?`<i>وفّر <bdi>${v}</bdi>٪</i>`+(k==='m'?`<s><bdi>${r}</bdi> ريال</s>`:`<em class="plcmp"><bdi>${r}</bdi> ريال بالدفع الشهري</em>`):''};
 const plMo=(k,p)=>k==='m'?'':`<small class="plmo">≈ <bdi>${Math.round(p/(k==='q'?3:12))}</bdi> ريال للشهر</small>`;
 const plBtn=()=>{const p=PLANS[PLFAM].find(x=>x[0]===PLSEL);return 'اشترك الآن · '+plPrice(p[1],p[0])+' ريال '+p[2]};
-const CMP=[['الدروس يوميًا','3','بلا حد'],['القاموس','A1–A2','كاملًا'],['مجموعات الكلمات أسبوعيًا','4','10'],['تمارين الجمل يوميًا',(GLIM.o+GLIM.h)+' جملة','بلا حد'],['مراجعة أخطاء الجمل','—','✓'],['النطق البريطاني','—','✓'],['دروع السلسلة','بالعملات','2 كل شهر']];
+const CMP=[['الدروس يوميًا',FREE.lessons,'بلا حد'],['القاموس','A1–A2','كاملًا'],['مجموعات الكلمات أسبوعيًا','4','10'],['تمارين الجمل يوميًا',(GLIM.o+GLIM.h)+' جملة','بلا حد'],['مراجعة أخطاء الجمل يوميًا',GLIM.m+' جمل','بلا حد'],['كلمات التحدي الواحد','حتى 10','حتى 50'],['أنواع الأشجار','1',Object.keys(TREES).length],['النطق البريطاني','—','✓'],['دروع السلسلة','بالعملات','2 كل شهر']];
 function payBody(why){const P=PLANS[PLFAM];return `${why?`<div class="note">${why}</div>`:''}
   ${offerOn()?`<div class="offerbar">🎁 خصم حتى 40٪ على أول اشتراك · ينتهي خلال <b dir="ltr">${offerLeft()}</b></div>`:''}
   ${trialLeft()?`<div class="offerbar">⭐ أنت في التجربة المجانية · باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'}</div>`:''}
@@ -2857,10 +2857,13 @@ function prefAud(i){if(!navigator.onLine||!('serviceWorker' in navigator))return
 /* where the lesson was opened from, so closing it returns to the same place */
 let LFROM=null;
 function lessonBack(){const f=LFROM,li=L&&L.li;if(!f){go('home');return}if(f.lt)learnTab=f.lt;go(f.v);requestAnimationFrame(()=>{const e=li!=null&&document.querySelector('[data-act="open"][data-i="'+li+'"]');if(e)e.scrollIntoView({block:'center'});else scrollTo(0,f.y||0)})}
-function openLesson(i,si){setTimeout(()=>{try{prefAud(i)}catch(e){}},1500);if(LESSONS[i]&&(CFG.lock||[]).includes(LESSONS[i].id)&&!ownerMode()){FX.good(null,{msg:'🔒 هذا الدرس قيد التحديث مؤقتًا'});return}{const l0=LESSONS[i];if(l0&&!l0.mine&&!l0.ai&&!lessonGate(l0.id)){limitSheet(i);return}}whydLoad().catch(()=>{});
-  {const l0=LESSONS[i],k=lvIdx(l0);if(!l0.mine&&!l0.ai&&!lvOpen(k)){lockMsg(k);return}}
+/* one: rewrite a single sentence from the mistakes list, then return to the list */
+function mistBack(){lessonBack();const b=document.createElement('button');b.dataset.act='mistlist';act('mistlist',b)}
+function openLesson(i,si,one){setTimeout(()=>{try{prefAud(i)}catch(e){}},1500);if(LESSONS[i]&&(CFG.lock||[]).includes(LESSONS[i].id)&&!ownerMode()){FX.good(null,{msg:'🔒 هذا الدرس قيد التحديث مؤقتًا'});return}whydLoad().catch(()=>{});
+  {const l0=LESSONS[i],k=lvIdx(l0);if(!l0.mine&&!l0.ai&&!lvOpen(k)){lockMsg(k);return}
+   if(!one&&!l0.mine&&!l0.ai&&!lessonGate(l0.id)){limitSheet(i);return}}
   if(TOP.includes(V))LFROM={v:V,y:scrollY,lt:learnTab};
-  L={li:i,si:si||0,keys:0,wrong:0,cards:[],ci:0,k:0,l:0,msg:'',ty:{}};for(let j=0;j<(si||0);j++)L.ty[j]=1;
+  L={li:i,si:si||0,keys:0,wrong:0,cards:[],ci:0,k:0,l:0,msg:'',ty:{},one:!!one};for(let j=0;j<(si||0);j++)L.ty[j]=1;
   go('lesson');
 }
 function sentenceHTML(text){
@@ -2881,7 +2884,7 @@ function rLesson(m){
    <div class="ltitle"><span class="en">${LBL[les.id]} · ${les.en}</span><span>${les.ar}</span>${les.src?`<small class="lsrc">📖 ${esc(les.src)}</small>`:""}</div><span style="width:44px"></span></header>
   ${band(L.si/les.s.length)}
   <div class="toolbar">
-   <button class="icon" data-act="sents" aria-label="قائمة الجمل">${I.list}</button>
+   ${L.one?'':`<button class="icon" data-act="sents" aria-label="قائمة الجمل">${I.list}</button>`}
    <button class="chip" data-act="full">النص كاملًا ${I.book}</button>
    <button class="chip" data-act="why" aria-label="قاعدة الجملة">القاعدة</button>
    <button class="icon play" data-act="play" aria-label="استمع للجملة">${I.play}</button>
@@ -2897,7 +2900,7 @@ function rLesson(m){
 }
 function loadSentence(){
   const les=LESSONS[L.li],s=les.s[L.si];
-  S.last={li:L.li,si:L.si,id:les.id};save();
+  if(!L.one){S.last={li:L.li,si:L.si,id:les.id};save()}
   T.target=s[0].replace(/[“”«»]/g,'"').replace(/[‘’ʼ`´]/g,"'").replace(/\s*[—–]\s*/g,' - ').replace(/…/g,'...').replace(/\s+/g,' ').trim();T.typed='';T.pin=null;T.done=false;T.err=0;T.k0=L.keys;T.w0=L.wrong;T.t0=Date.now();
   const inp=$('#inp');inp.value='';{const wm=$('#wmsg');if(wm)wm.textContent=''}
   $('#nextrow').innerHTML=nextBtn(false,L.si>=les.s.length-1);
@@ -2969,7 +2972,8 @@ function sentenceDone(){
   const les=LESSONS[L.li];(L.ty=L.ty||{})[L.si]=1;L.si++;setBand(L.si/les.s.length);stats();
   bump('sents');bump('keys',L.keys-T.k0);bump('wrong',L.wrong-T.w0);bump('ms',Math.min(Date.now()-T.t0,90000));save();stats();
   if(S.set.speak)say(T.target);
-  const last=L.si>=les.s.length;
+  if(L.one&&!isPro())GM().m++;
+  const last=!L.one&&L.si>=les.s.length;
   $('#bubble').hidden=true;
   $('#nextrow').innerHTML=nextBtn(true,last);
   if(last){
@@ -2981,6 +2985,7 @@ function sentenceDone(){
   FX.good(last&&$('#fin .fin')?$('#fin .fin'):$('#sentence'),{big:last||hit,pulse:$('#count'),msg:hit?'حققت هدف اليوم! 🎯':(last?'أنهيت الدرس! 🎉':(perfect?'جملة بلا أخطاء ✨':''))});
 }
 function nextBtn(on,last){
+  if(L.one)return `<button class="btn ${on?'primary ':''}sm" data-act="nextSent">${on?'عد إلى أخطائي':'تخطّي'} <kbd>Enter</kbd></button>`;
   const d=T.done?L.si-1:L.si;
   return `${d>0?'<button class="btn sm" data-act="prevSent">السابق</button> ':''}<button class="btn ${on?'primary ':''}sm" data-act="nextSent">${last?'فرز الكلمات':(on?'التالي':'تخطّي')} <kbd>Enter</kbd></button>`;
 }
@@ -2991,6 +2996,7 @@ function prevSent(){
 }
 function skipSent(){
   if(V!=='lesson')return;
+  if(L.one){mistBack();return}
   if(T.done){nextSent();return}
   L.si++;
   if(L.si>=LESSONS[L.li].s.length)finishLesson();else{setBand(L.si/LESSONS[L.li].s.length);loadSentence()}
@@ -3006,6 +3012,7 @@ function onEnter(){
 }
 
 function nextSent(){
+  if(V==='lesson'&&L.one){mistBack();return}
   if(!T.done||V!=='lesson')return;
   if(L.si>=LESSONS[L.li].s.length)finishLesson();else loadSentence();
 }
@@ -4674,13 +4681,13 @@ function act(a,el){
   case 'quiz':startQuiz();break;
   case 'quizweek':startQuiz({ws:weekKnown(),n:20,type:'mix',src:'week'});break;
   case 'mistquiz':{const W=mistWords();if(!W.length)break;
-    if(!isPro()){if(S.mistQ===dayKey()){paywall('تدرّبت على أخطائك اليوم. مع Premium تتدرّب عليها بلا حد، وتعيد كتابة الجمل التي أخطأت فيها.');break}S.mistQ=dayKey();save(true)}
+    if(!isPro()){if(S.mistQ===dayKey()){paywall('تدرّبت على أخطائك اليوم. مع Premium تتدرّب عليها بلا حد، وتعيد كتابة كل الجمل التي أخطأت فيها.');break}S.mistQ=dayKey();save(true)}
     startQuiz({src:'mist',ws:W.slice(0,isPro()?20:10),n:Math.min(W.length,isPro()?20:10),type:'type'});break}
   case 'mistlist':{const W=mistWords(),SS=(S.mistS||[]).filter(x=>LESSONS.some(l=>l.id===x.id));
     const wl=W.length?`<div class="sortchips">${W.slice(0,60).map(w=>`<button data-act="chip" data-w="${esc(w)}" dir="ltr">${esc(w)} <small>×${S.mist[w].n}</small></button>`).join('')}</div>`:'<p class="hintp">لا توجد كلمات.</p>';
-    const sl=!SS.length?'<p class="hintp">لا توجد جمل.</p>':isPro()?SS.slice(0,30).map(x=>{const i=LESSONS.findIndex(l=>l.id===x.id),l=LESSONS[i],t=l&&l.s[x.si];return t?`<button class="wrow mistrow" data-act="mistsent" data-i="${i}" data-s="${x.si}"><span dir="ltr">${esc(t[0])}</span><small>${esc(l.ar)} · اكتبها من جديد ‹</small></button>`:''}).join(''):'<div class="empty emp2 prolock"><span>⭐</span><b>إعادة كتابة الجمل في Premium</b><p>تعود للجملة التي أخطأت فيها وتكتبها من جديد.</p><button class="btn primary" data-act="paywall">اعرض الخطط</button></div>';
+    const sl=!SS.length?'<p class="hintp">لا توجد جمل.</p>':(isPro()?'':`<p class="hintp">المتبقي اليوم: <bdi>${gLeft('m')}</bdi> من <bdi>${GLIM.m}</bdi></p>`)+SS.slice(0,30).map(x=>{const i=LESSONS.findIndex(l=>l.id===x.id),l=LESSONS[i],t=l&&l.s[x.si];return t?`<button class="wrow mistrow" data-act="mistsent" data-i="${i}" data-s="${x.si}"><span dir="ltr">${esc(t[0])}</span><small>${esc(l.ar)} · اكتبها من جديد ‹</small></button>`:''}).join('');
     openSheet('❌ أخطائي',`<div class="lab">الكلمات (<bdi>${W.length}</bdi>)</div>${wl}<div class="lab">الجمل (<bdi>${SS.length}</bdi>)</div>${sl}`);break}
-  case 'mistsent':closeSheet();openLesson(+el.dataset.i,+el.dataset.s);break;
+  case 'mistsent':if(gLimit('m'))break;closeSheet();openLesson(+el.dataset.i,+el.dataset.s,true);break;
   case 'quizdue':startQuiz({src:'due',n:10,due:true,type:'mix'});break;
   case 'ttype':testType=el.dataset.v;render();break;
   case 'goal':S.set.goal=+el.dataset.v;save();render();break;
