@@ -2548,7 +2548,7 @@ function joyShow(){if(!S.upQ||isPro()){S.upQ=0;return}const w=S.upQ;S.upQ=0;S.up
   setTimeout(()=>openSheet('🎉 '+w,`<p class="hintp">مع Premium: دروس بلا حد يومي، والقاموس كاملًا، ودروع لسلسلتك.</p>
    <div class="stack" style="margin-top:12px">${!S.trial?'<button class="btn primary" data-act="trial">🎁 جرّب Premium مجانًا 7 أيام</button>':'<button class="btn primary" data-act="paywall">⭐ اعرض الخطط</button>'}<button class="btn" data-act="sheetx">ليس الآن</button></div>`),700)}
 /* streak shields: Premium gets 2 a month, anyone can buy one for gems; used automatically on a missed day */
-const SHCOST=15;
+const SHCOST=25;
 function shieldTick(){const mk=dayKey().slice(0,7);if(isPro()&&S.shMon!==mk){S.shMon=mk;S.shields=(S.shields||0)+2;save(true)}
   const y=new Date();y.setDate(y.getDate()-1);const yk=dayKey(y),y2=new Date(y);y2.setDate(y2.getDate()-1);
   S.fzx=S.fzx||[];if(S.fzx.includes(yk)||active(S.log.days[yk])||!(S.shields>0))return;
@@ -2564,7 +2564,7 @@ const gemChip=()=>`<button class="gemchip" id="gemc" data-act="shop" aria-label=
 const gPc=(i,c)=>/^(deco|sky|fruit)$/.test(i.g||'')&&isPro()?Math.ceil(c*.7):c;
 const SHOP=[
  {k:'xb',ic:'⚡',n:'نقاط مضاعفة',d:'15 دقيقة، مرتين في اليوم',c:20},
- {k:'sh',ic:'🛡️',n:'درع السلسلة',d:'يحفظ سلسلتك إذا غبت يومًا',c:15},
+ {k:'sh',ic:'🛡️',n:'درع السلسلة',d:'يحفظ سلسلتك إذا غبت يومًا',c:25},
  {g:'fruit',k:'orange',ic:'🍊',n:'برتقال',d:'',c:25},{g:'fruit',k:'lemon',ic:'🍋',n:'ليمون',d:'',c:25},{g:'fruit',k:'cherry',ic:'🍒',n:'كرز',d:'',c:25},{g:'fruit',k:'plum',ic:'🫐',n:'برقوق',d:'',c:25},
  {g:'deco',k:'house',ic:'🏠',n:'بيت عصافير',d:'بيت صغير للعصافير في حديقتك',c:30},{g:'deco',k:'bench',ic:'🪑',n:'مقعد خشبي',d:'مكان يجلس فيه زوار حديقتك',c:45},{g:'deco',k:'post',ic:'💡',n:'عمود إنارة',d:'يضيء الحديقة في الليل',c:35},{g:'deco',k:'bed',ic:'🌷',n:'أحواض زهور',d:'زهور ملوّنة حول الشجرة',c:30},{g:'deco',k:'bfly',ic:'🦋',n:'فراشات',d:'تطير حول الشجرة في النهار',c:30},{g:'deco',k:'swing',ic:'🎠',n:'أرجوحة',d:'أرجوحة في حديقتك',c:35},{g:'deco',k:'lamp',ic:'🏮',n:'فانوس',d:'فانوس صغير يضيء ليلًا',c:30},{g:'deco',k:'fount',ic:'⛲',n:'نافورة',d:'',c:40,cs:[40,60,80,110,150]},{g:'deco',k:'vis',ic:'👥',n:'زوار',d:'',c:50,cs:[50,70,90,120,160]},
  {g:'sky',k:'sunset',ic:'🌅',n:'غروب',d:'سماء برتقالية دافئة',c:35},{g:'sky',k:'night',ic:'🌙',n:'ليل',d:'سماء بالنجوم والقمر',c:35},
