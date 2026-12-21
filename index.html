@@ -1757,8 +1757,23 @@ const lemma=w=>{const n=norm(w);if(FORMS[n])return FORMS[n];if(typeof DICT==='un
 
 const SBX=(()=>{try{return localStorage.getItem('lf.sbx')==='1'}catch(e){return false}})(),KEY=SBX?'icanstart.sbx':'icanstart.v1';
 const DEF={boxes:{},srs:{},groups:[],added:{},rev:{},boxSort:{by:'story',dir:1},streak:{},done:{},threshold:2,log:{days:{},quizzes:[]},set:{ignoreCase:true,trans:true,bubble:true,speak:false,theme:'system',cardsMax:8,auto:true,sound:true,fx:true,goal:10,dict:false,slow:false}};
-let S=JSON.parse(JSON.stringify(DEF));
-try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S=Object.assign(S,p);S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{})}}catch(e){}
+try{[DICT,OX,GEN,FORMS].forEach(o=>{if(o)Object.setPrototypeOf(o,null)})}catch(e){}
+let S=JSON.parse(JSON.stringify(DEF));const O0=v=>v&&typeof v==='object'&&!Array.isArray(v);
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S=Object.assign(S,p);S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},O0(p.log)?p.log:{})}}catch(e){}
+try{fixS()}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+/* stored data is never trusted: wrong types (from tampering or an old bug) are reset instead of breaking the app */
+function fixS(){const O=v=>v&&typeof v==='object'&&!Array.isArray(v),N=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
+  ['boxes','srs','added','rev','streak','done','set','boxSort','log','notes','mydict','own','deco','conf','badges','weekly','mist'].forEach(k=>{if(k in S&&!O(S[k]))S[k]=JSON.parse(JSON.stringify(DEF[k]||{}))});
+  ['groups','custom','friends'].forEach(k=>{if(k in S&&!Array.isArray(S[k]))S[k]=[]});
+  if(!O(S.log.days))S.log.days={};if(!Array.isArray(S.log.quizzes))S.log.quizzes=[];
+  S.gems=Math.max(0,Math.min(1e6,N(S.gems,0)));S.shields=Math.max(0,Math.min(3,N(S.shields,0)));S.threshold=[1,2,3].includes(S.threshold)?S.threshold:2;
+  for(const k of Object.keys(S.boxes))if(S.boxes[k]!=='learn'&&S.boxes[k]!=='know')delete S.boxes[k];
+  if(S.mydict)for(const k of Object.keys(S.mydict))if(!Array.isArray(S.mydict[k])||typeof S.mydict[k][0]!=='string')delete S.mydict[k];
+  S.groups=S.groups.filter(g=>O(g)&&typeof g.n==='string'&&Array.isArray(g.w));
+  if(typeof S.uname!=='string'&&S.uname!=null)S.uname=null;
+  if(S.uname&&!/^[\p{L}\p{N}_]{3,20}$/u.test(S.uname))S.uname=null;
+}
+
 function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();checkXP();misCheck()}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet&&window.ACCQ)window.ACCQ();if(S.set&&S.set.remind)remState()}
 function applyTheme(){const r=document.documentElement;r.style.fontSize=({m:'112.5%',l:'125%'})[S.set.fsz]||'';if(S.set.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme)}
 applyTheme();
@@ -2265,6 +2280,7 @@ function addHTML(){
 }
 /* closest words: dictionary words that start with what was typed, then Claude's suggestions */
 
+function localSug(k){if(!k||k.length<2)return [];return Object.keys(DICT).filter(w=>w!==k&&w.startsWith(k)&&/^[a-z' -]+$/.test(w)&&DICT[w][2]!=='اسم علم').sort((a,b)=>a.length-b.length||a.localeCompare(b)).slice(0,6)}
 const chip=(w,cls)=>{const b=document.createElement('button');b.type='button';b.dir='ltr';b.className=cls||'sg';b.dataset.act='addpick';b.dataset.w=w;b.textContent=w;return b};
 function addPaint(){
   const box=$('#addinfo'),mi=$('#addm'),sg=$('#addsug');if(!box)return;
@@ -3156,7 +3172,7 @@ function sentsWith(w){if(!WIX){WIX={};LESSONS.forEach((l,li)=>{if(l.mine)return;
 function wSentsHTML(w){const L=sentsWith(w);if(!L.length)return '';const sh=L.slice(0,30);
   return `<details class="wsents"><summary>جمل من الدروس فيها هذه الكلمة (<bdi>${L.length}</bdi>)</summary>${sh.map(([li,si])=>{const x=LESSONS[li].s[si];return `<button class="wsent" data-act="speak" data-w="${esc(x[0])}"><span dir="ltr">${esc(x[0]).replace(new RegExp('\\b('+w.replace(/[^a-z']/g,'')+'[a-z]*)','i'),'<b>$1</b>')}</span><small>${esc(x[1])} · <bdi dir="ltr">${LBL[LESSONS[li].id]}</bdi></small></button>`}).join('')}${L.length>sh.length?`<p class="hintp">وغيرها <bdi>${L.length-sh.length}</bdi> جملة.</p>`:''}</details>`}
 function wordSheet(w){
-  const d=DICT[w],k=S.boxes[w];
+  if(!DICT[w])return;const d=DICT[w],k=S.boxes[w];
   openSheet(w,`<div style="display:grid;gap:12px;padding-bottom:6px">
    <div style="display:flex;align-items:center;gap:10px"><button class="speak" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><span class="pron" style="font-weight:500">${esc(d[1])}</span>${d[2]?`<span class="tag">${esc(d[2])}</span>`:''}</div>
    <div style="font-size:1.5rem;font-weight:600">${esc(d[0])}</div>
@@ -4891,7 +4907,7 @@ const ACC=(()=>{
   const hasData=o=>!!o&&(Object.keys(o.done||{}).length>0||Object.keys(o.boxes||{}).length>0||Object.keys((o.log||{}).days||{}).length>0);
   function load(o){
     const p=JSON.parse(JSON.stringify(o));S=Object.assign(JSON.parse(JSON.stringify(DEF)),p);
-    S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},p.log||{});
+    S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},O0(p.log)?p.log:{});try{fixS()}catch(e){}
     integrateCustom();checkBadges(true);save(true);applyTheme();
   }
   async function push(){
