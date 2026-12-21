@@ -16,3 +16,4 @@ jobs:
       - run: python tools/push_remind.py
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          DIAG: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}

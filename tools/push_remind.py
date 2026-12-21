@@ -12,7 +12,7 @@ cred = service_account.Credentials.from_service_account_info(sa, scopes=[
 cred.refresh(Request())
 H = {'Authorization': 'Bearer ' + cred.token}
 DB = f'https://firestore.googleapis.com/v1/projects/{PID}/databases/(default)/documents'
-now = datetime.datetime.utcnow()
+now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 hour = int(os.environ.get('HOUR', now.hour))
 
 def val(f):
@@ -46,4 +46,7 @@ for row in r.json():
     elif s.status_code in (404, 400) and ('UNREGISTERED' in s.text or 'INVALID_ARGUMENT' in s.text):
         requests.delete('https://firestore.googleapis.com/v1/' + d['name'], headers=H, timeout=30); gone += 1
     else: print('fcm error', s.status_code, s.text[:200], file=sys.stderr)
+if os.environ.get('DIAG'):
+    a = requests.post(DB + ':runQuery', headers=H, json={'structuredQuery': {'from': [{'collectionId': 'push'}]}}, timeout=60).json()
+    print('all hours:', sorted(int(x['document']['fields']['h'].get('integerValue', -1)) for x in a if x.get('document')))
 print(f'hour {hour}: sent {sent}, studied {skip}, removed {gone}')
