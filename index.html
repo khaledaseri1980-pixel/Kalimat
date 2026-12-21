@@ -4573,7 +4573,7 @@ function rLb(m){
   else{
     const top=rows[0].xp||1,myI=rows.findIndex(r=>r.id===me);if(myI>=0)wx=Math.max(wx,rows[myI].xp);
     const pod=[1,0,2].filter(i=>rows[i]).map(i=>{const r=rows[i];return `<div ${lbTap(r,i+1)} class="pd p${i+1}${r.id===me?' me':''}"><div class="pav${r.pro===1?' gav':''}">${i===0?'<span class="crown">'+CROWN+'</span>':''}${lbAv(r.name)}<em>${i+1}</em></div><b class="pnm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}</b><span class="pxp"><bdi>${r.xp}</bdi> نقطة</span><div class="pst"><span>${podMedal(i)}</span></div></div>`}).join('');
-    const N=rows.length,lbZone=(i,n)=>{const z=lbZ(i,n);return z==='dn'&&!(S.league||0)?'':z},zl={up:'منطقة الصعود',dn:'منطقة الهبوط'};let pz='-';const rest=rows.slice(3).map((r,j)=>{const z=lbZone(j+3,N),h=z!==pz?`<li class="lbzl ${z||'st'}">${z?zl[z]:'منطقة البقاء'}</li>`:'';pz=z;return h+`<li ${lbTap(r,j+4)} class="${r.id===me?'me ':''}${r.pro===1?'gpro ':''}z-${z||'st'}"><span class="rk"><bdi>${j+4}</bdi></span><span class="av${r.pro===1?' gav':''}">${lbAv(r.name)}</span><span class="nm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}<i class="lbbar"><i style="width:${Math.round(r.xp/top*100)}%"></i></i></span><b><bdi>${r.xp}</bdi></b></li>`}).join('');
+    const N=rows.length,zl={up:'منطقة الصعود',dn:'منطقة الهبوط'};let pz='-';const rest=rows.slice(3).map((r,j)=>{const z=lbZone(j+3,N),h=z!==pz?`<li class="lbzl ${z||'st'}">${z?zl[z]:'منطقة البقاء'}</li>`:'';pz=z;return h+`<li ${lbTap(r,j+4)} class="${r.id===me?'me ':''}${r.pro===1?'gpro ':''}z-${z||'st'}"><span class="rk"><bdi>${j+4}</bdi></span><span class="av${r.pro===1?' gav':''}">${lbAv(r.name)}</span><span class="nm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}<i class="lbbar"><i style="width:${Math.round(r.xp/top*100)}%"></i></i></span><b><bdi>${r.xp}</bdi></b></li>`}).join('');
     const gap=myI>0?rows[myI-1].xp-rows[myI].xp+1:0;
     const mz=myI>=0?lbZone(myI,N):'',lgTop=(S.league||0)===LGS.length-1,mzs=mz==='up'?(lgTop?'أنت في منطقة الفوز':'أنت في منطقة الصعود'):mz==='dn'?'أنت في منطقة الهبوط':'أنت في منطقة البقاء';
     const msg=myI===0?mzs+' · أنت المتصدر':myI>0?`${mzs} · تحتاج <b><bdi>${gap}</bdi></b> نقطة لتتجاوز ${esc(rows[myI-1].name||'متعلّم')}`:'اجمع النقاط لتظهر في القائمة';
@@ -4701,6 +4701,8 @@ const LGS=[[lgCut('b',['#ffd2ab','#c9783f','#8a481c','#5a2a0d'],6,-Math.PI/2),'�
 const lbK=(w=weekKey())=>w+(S.league?'_'+S.league:'');
 const LBG=30,lbGK=(w)=>{const b=lbK(w),g=(S.lbGs||{})[b];return g==null?b:b+'_g'+g};
 const lbXP=()=>{const b=S.lbBase;return Math.max(0,weekXP()-(b&&b.w===weekKey()?b.x:0))};
+/* nobody drops out of the bronze league, so it has no drop zone */
+const lbZone=(i,n)=>{const z=lbZ(i,n);return z==='dn'&&!(S.league||0)?'':z};
 const lbZ=(i,n)=>{const k=Math.floor(n/3);return n<8?(i<Math.max(1,k)?'up':''):i<k?'up':i>=n-k?'dn':''};
 function weekData(){
   const t0=+weekStart(),t1=t0+7*864e5,r={sents:0,quiz:0,ex:0,pron:0,blitz:0,conf:0,sorted:0,lsec:0,listen:0,days:0};
