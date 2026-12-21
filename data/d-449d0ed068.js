@@ -141,15 +141,15 @@ const LESSONS=[
   ["Daniel arrived at work ten minutes late.","وصل دانيال إلى العمل متأخرًا عشر دقائق."],
   ["Luckily, his manager was still there.","لحسن الحظ كان مديره ما زال هناك."]
  ]},
-{id:13,ar:"تجميع يوم السبت",en:"Saturday Assembly",lv:'B2',focus:["wooden", "furniture", "package", "panel", "screw", "detailed", "instruction", "assemble"],s:[
+{id:13,ar:"تركيب رف يوم السبت",en:"Saturday Assembly",lv:'B2',focus:["wooden", "furniture", "package", "panel", "screw", "detailed", "instruction", "assemble"],s:[
   ["Last Saturday, Daniel bought a wooden bookshelf.","يوم السبت الماضي اشترى دانيال رف كتب خشبيًا."],
   ["It came from a large furniture store.", "كان من متجر أثاث كبير."],
-  ["The package included several panels and screws.","احتوى الطرد على عدة ألواح ومسامير."],
+  ["The package included several panels and screws.","احتوى الطرد على عدة ألواح وبراغٍ."],
   ["A booklet had detailed instructions inside it.","وكان فيه كتيّب بتعليمات مفصّلة."],
   ["First, he spread every part across the floor.","في البداية نشر كل القطع على الأرض."],
   ["Then he began assembling the main frame.","ثم بدأ بتركيب الهيكل الرئيسي."],
   ["His sister read the instructions aloud slowly.","وقرأت أخته التعليمات بصوت عالٍ وببطء."],
-  ["Together they identified each part and screw.","معًا تعرّفا على كل قطعة ومسمار."],
+  ["Together they identified each part and screw.","معًا تعرّفا على كل قطعة وبرغي."],
   ["It took them nearly two hours.","واستغرق الأمر منهما قرابة ساعتين."]
  ]},
 {id:14,ar:"يوم الانتقال",en:"The Moving Day",lv:'A2',focus:["truck", "shortly", "worker", "carry", "cupboard", "explore", "fence", "order"],s:[
@@ -255,8 +255,8 @@ const LESSONS=[
   ["Surprisingly, nearby bacteria had been destroyed.","والمدهش أن البكتيريا القريبة كانت قد تدمّرت."],
   ["Soon he realized the mold produced a substance.","وسرعان ما أدرك أن العفن يفرز مادة."],
   ["This substance was capable of killing germs.","وكانت هذه المادة قادرة على قتل الجراثيم."],
-  ["Despite its potential, few people used it.","ورغم إمكاناته، لم يستخدمه إلا قليلون."],
-  ["It was mass produced much later.","ولم يُنتج بكميات كبيرة إلا بعد ذلك بكثير."],
+  ["Despite its potential, few people used it.","ورغم إمكاناتها، لم يستخدمها إلا قليلون."],
+  ["It was mass produced much later.","ولم تُنتج بكميات كبيرة إلا بعد ذلك بكثير."],
   ["A clean dish would have changed history.","لو كان الطبق نظيفًا لتغيّر التاريخ."]
  ]},
  {id:25,ar:"الصيف الذي صنع وحشًا",en:"The Summer That Created a Monster",lv:'B2',focus:["volcano", "erupt", "ash", "trapped", "constant", "competition", "ghost", "novel"],s:[
@@ -931,12 +931,12 @@ const LESSONS=[
   ["That ward was run by doctors, the other by midwives.", "كان ذلك الجناح يديره أطباء، والآخر تديره قابلات."],
   ["The doctors often came straight from examining dead bodies.", "كان الأطباء يأتون غالبًا مباشرة من فحص الجثث."],
   ["Ignaz Semmelweis suspected that something invisible traveled on their hands.", "اشتبه إغناتس زيملفايس في أن شيئًا غير مرئي ينتقل على أيديهم."],
-  ["He insisted they wash in chlorinated lime before every examination.", "أصرّ أن يغتسلوا بماء الجير المكلور قبل كل فحص."],
+  ["He insisted they wash in chlorinated lime before every examination.", "وأصرّ على أن يغسلوا أيديهم بماء الجير المكلور قبل كل فحص."],
   ["Within months, the death rate fell dramatically.", "وفي غضون أشهر، انخفض معدل الوفيات انخفاضًا كبيرًا."],
   ["Yet colleagues found the implication of their own guilt intolerable.", "لكن زملاءه لم يحتملوا ما يعنيه ذلك: أنهم هم السبب."],
   ["He was dismissed, and his ideas were largely ignored.", "فُصل من عمله، وتجاهل الناس أفكاره إلى حد كبير."],
   ["Twenty years later, germ theory proved him right, too late.", "بعد عشرين عامًا، أثبتت نظرية الجراثيم أنه كان محقًا، بعد فوات الأوان."]]},
- {id:85,ar:"ورقة على الثلاجة",en:"Notes on the Fridge",lv:'A1',focus:["note", "fridge", "milk", "empty", "sorry", "buy", "cake"],s:[
+ {id:85,ar:"أوراق على الثلاجة",en:"Notes on the Fridge",lv:'A1',focus:["note", "fridge", "milk", "empty", "sorry", "buy", "cake"],s:[
   ["Note one: Who drank my milk?", "الورقة الأولى: من شرب حليبي؟"],
   ["Note two: Not me. Ask the cat.", "الورقة الثانية: ليس أنا. اسأل القطة."],
   ["Note three: The cat cannot open fridges.", "الورقة الثالثة: القطة لا تستطيع فتح الثلاجات."],
@@ -1827,7 +1827,7 @@ const LESSONS=[
   ["These tall animals sleep very little.", "وهذه الحيوانات الطويلة تنام قليلًا جدًا."],
   ["Often they sleep standing up.", "وكثيرًا ما تنام واقفة."],
   ["No two giraffes have the same spots.", "ولا توجد زرافتان لهما البقع نفسها."]]},
-{id:166,ar:"ندفة الثلج",en:"Snowflakes",lv:'A1',focus:["snow", "snowflake", "cloud", "ice", "shape", "side", "white", "clear", "quiet", "cold"],s:[
+{id:166,ar:"ندف الثلج",en:"Snowflakes",lv:'A1',focus:["snow", "snowflake", "cloud", "ice", "shape", "side", "white", "clear", "quiet", "cold"],s:[
   ["Snow falls from cold clouds.", "يسقط الثلج من الغيوم الباردة."],
   ["Every snowflake is made of ice.", "كل ندفة ثلج مصنوعة من الجليد."],
   ["Most snowflakes have six sides.", "ولمعظم ندف الثلج ستة جوانب."],
