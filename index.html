@@ -791,7 +791,7 @@ button:active:not(:disabled){transform:scale(.965)}
 .cmp td:first-child,.cmp th:first-child{text-align:start;padding-inline-start:12px;color:var(--mute)}.cmp th{font-size:.8rem;background:var(--surface2)}
 .cmp td:last-child,.cmp th:last-child{background:var(--accent-soft);color:var(--accent)}
 .famseg{display:grid!important;grid-template-columns:1fr 1fr!important;margin-top:12px}
-.pricebox>button:has(i){padding-top:20px}.pricebox s{color:var(--mute);font-size:.85rem;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.pricebox>button:has(i){padding-top:20px}.pricebox .plcmp{display:block;color:var(--mute);font-size:.78rem;font-style:normal}.pricebox s{color:var(--mute);font-size:.85rem;text-decoration-color:var(--bad);text-decoration-thickness:2px}
 .offerbar{margin-top:6px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#f59e0b22,#ef444422);border:1px solid #f59e0b66;font-size:.88rem;text-align:center}
 .promo{display:flex;justify-content:space-between;align-items:center;width:100%;margin:10px 0 0;padding:12px 16px;border-radius:16px;color:#fff;font-weight:700;background:#d97706;box-shadow:none}
 .risk{display:block;margin:10px 0 0;padding:12px 14px;border-radius:16px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.risk.ok{background:#eff6ff;color:#1e3a8a;border-color:#bfdbfe}.risk b{display:block}.risk small{display:block;margin-top:4px;line-height:1.6}.rk-b{display:flex;gap:6px;margin-top:8px}:root[data-theme="dark"] .risk{background:#450a0a;color:#fecaca;border-color:#7f1d1d}:root[data-theme="dark"] .risk.ok{background:#172554;color:#bfdbfe;border-color:#1e3a8a}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .risk{background:#450a0a;color:#fecaca;border-color:#7f1d1d}:root:not([data-theme="light"]) .risk.ok{background:#172554;color:#bfdbfe;border-color:#1e3a8a}}.promo.pt{background:#4f46e5;box-shadow:none}.promo small{font-weight:500;opacity:.95}
@@ -2613,7 +2613,7 @@ const PLANS={one:[['m',21,'شهريًا',''],['q',59,'3 أشهر','وفّر 6٪'
 const OFFP={m:20,q:30,y:40};
 const plPrice=(p,k)=>offerOn()?Math.round(p*(100-OFFP[k])/100):p;
 const plRef=(k,fam)=>PLANS[fam][0][1]*({m:1,q:3,y:12})[k];
-const plTag=(k,fam,fin)=>{const r=plRef(k,fam),v=Math.round((1-fin/r)*100);return v>0?`<i>وفّر <bdi>${v}</bdi>٪</i><s><bdi>${r}</bdi> ريال</s>`:''};
+const plTag=(k,fam,fin)=>{const r=plRef(k,fam),v=Math.round((1-fin/r)*100);return v>0?`<i>وفّر <bdi>${v}</bdi>٪</i>`+(k==='m'?`<s><bdi>${r}</bdi> ريال</s>`:`<em class="plcmp"><bdi>${r}</bdi> ريال بالدفع الشهري</em>`):''};
 const plMo=(k,p)=>k==='m'?'':`<small class="plmo">≈ <bdi>${Math.round(p/(k==='q'?3:12))}</bdi> ريال للشهر</small>`;
 const plBtn=()=>{const p=PLANS[PLFAM].find(x=>x[0]===PLSEL);return 'اشترك الآن · '+plPrice(p[1],p[0])+' ريال '+p[2]};
 const CMP=[['الدروس يوميًا','3','بلا حد'],['القاموس','A1–A2','كاملًا'],['مجموعات الكلمات أسبوعيًا','5','20'],['تمارين الجمل يوميًا','محدودة','بلا حد'],['مراجعة أخطاء الجمل','—','✓'],['النطق البريطاني','—','✓'],['دروع السلسلة','بالعملات','2 كل شهر']];
