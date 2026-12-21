@@ -2024,7 +2024,7 @@ function rFc(m){
 }
 function fcAns(ok){if(!FC||FC.i>=FC.q.length)return;
   const w=FC.q[FC.i],was=S.boxes[w];S.rev[w]=dayKey();if(!FC.seen[w])srsGrade(w,ok);
-  if(ok){if(!FC.seen[w]){FC.ok++;if(was==='learn'){S.streak[w]=(S.streak[w]||0)+1;if(S.streak[w]>=3){S.boxes[w]='know';S.added[w]=Date.now();delete S.streak[w];FC.promoted.push(w)}}}}
+  if(ok){if(!FC.seen[w]){FC.ok++;if(was==='learn'){S.streak[w]=(S.streak[w]||0)+1;if(S.streak[w]>=3&&S.set.promo!==false){S.boxes[w]='know';S.added[w]=Date.now();delete S.streak[w];FC.promoted.push(w)}}}}
   else{if(!FC.seen[w]){FC.no++;S.streak[w]=0;if(was==='know'){S.boxes[w]='learn';S.added[w]=Date.now();FC.demoted.push(w)}}FC.q.push(w)}
   FC.seen[w]=1;FC.i++;FC.flip=false;FC.said=0;bump('quiz');save();render();
 }
@@ -2625,7 +2625,7 @@ function numSeg(act,presets,cur,min,max){
   return `<div class="seg numseg" style="grid-template-columns:repeat(${presets.length},1fr) 1.3fr">${presets.map(n=>`<button data-act="${act}" data-v="${n}" aria-pressed="${cur===n}">${n}</button>`).join('')}
    <input type="number" inputmode="numeric" class="numin${custom?' on':''}" data-num="${act}" min="${min}" max="${max}" placeholder="عدد آخر" value="${custom?cur:''}" aria-label="عدد آخر"></div>`;
 }
-const SWI={ignoreCase:['🔠','#5e5ce6','تجاهل حالة الأحرف','i تُقبل مكان I'],bubble:['💬','#0a84ff','معنى الكلمة','يظهر فوق الكلمة أثناء الكتابة'],trans:['🌐','#30b0c7','ترجمة الجملة','تظهر تحت الجملة'],autoplay:['▶️','#34c759','النطق التلقائي','تُنطق الجملة عند ظهورها'],speak:['🔁','#32ade6','النطق بعد الكتابة','تُنطق الجملة بعد إكمالها'],dict:['🎧','#af52de','وضع الإملاء','استمع واكتب دون رؤية الجملة'],slow:['🐢','#ff9f0a','نطق أبطأ','سرعة أقل للمبتدئين'],sound:['🔔','#ff3b30','أصوات التنبيه','صوت للصواب والخطأ'],fx:['✨','#ff2d55','الحركة والاهتزاز','مؤثرات بصرية واهتزاز'],auto:['⚙️','#8e8e93','ضبط المستوى تلقائيًا','بعد كل درس']};
+const SWI={promo:['✅','#16a34a','انقل الكلمة إلى «أعرفها» تلقائيًا','بعد 3 إجابات صحيحة في الاختبارات والبطاقات. أوقفه لتنقلها بنفسك'],ignoreCase:['🔠','#5e5ce6','تجاهل حالة الأحرف','i تُقبل مكان I'],bubble:['💬','#0a84ff','معنى الكلمة','يظهر فوق الكلمة أثناء الكتابة'],trans:['🌐','#30b0c7','ترجمة الجملة','تظهر تحت الجملة'],autoplay:['▶️','#34c759','النطق التلقائي','تُنطق الجملة عند ظهورها'],speak:['🔁','#32ade6','النطق بعد الكتابة','تُنطق الجملة بعد إكمالها'],dict:['🎧','#af52de','وضع الإملاء','استمع واكتب دون رؤية الجملة'],slow:['🐢','#ff9f0a','نطق أبطأ','سرعة أقل للمبتدئين'],sound:['🔔','#ff3b30','أصوات التنبيه','صوت للصواب والخطأ'],fx:['✨','#ff2d55','الحركة والاهتزاز','مؤثرات بصرية واهتزاز'],auto:['⚙️','#8e8e93','ضبط المستوى تلقائيًا','بعد كل درس']};
 function swRow(k,t,on,act){const m=SWI[k];return `<button class="sw" role="switch" aria-checked="${on}" data-act="${act}" data-k="${k}">${m?`<em class="sico" style="background:${m[1]}">${m[0]}</em><span class="stx"><b>${m[2]}</b><small>${m[3]}</small></span>`:`<span class="stx"><b>${t}</b></span>`}<i></i></button>`}
 function swhOn(k,t){return swRow(k,t,S.set[k]!==false,'toggleOn')}
 function swh(k,t){return swRow(k,t,!!S.set[k],'toggle')}
@@ -2677,7 +2677,7 @@ function rSettings(m){
    ${S.set.auto?`<p class="hintp">مستوى الكلمات الآن: <b>${['','سهل','متوسط','صعب'][S.threshold]||'متوسط'}</b>. أوقف الضبط التلقائي إن أردت اختياره بنفسك.</p>`:`<div class="lab">مستوى الكلمات في البطاقات</div>
    <div class="seg">${[[1,'سهل'],[2,'متوسط'],[3,'صعب']].map(([v,t])=>`<button data-act="level" data-v="${v}" aria-pressed="${S.threshold===v}">${t}</button>`).join('')}</div>
    <p class="hintp">كلما ارتفع المستوى قلّت الكلمات البسيطة التي تظهر في البطاقات.</p>`}
-   <div class="lab">أقصى عدد للبطاقات بعد كل درس</div>
+   ${swhOn('promo','')}<div class="lab">أقصى عدد للبطاقات بعد كل درس</div>
    ${`<div class="seg">${[4,6,8].map(n=>`<button data-act="cards" data-v="${n}" aria-pressed="${(S.set.cardsMax||8)===n}">${n}</button>`).join('')}</div>`}</section>
   <section class="set-sec"><h2><i>🔥</i>الهدف اليومي</h2><div class="lab" style="margin-top:8px">عدد الدروس في اليوم</div>
    ${numSeg('lgoal',[1,2,3,5],LG(),1,20)}</section>
@@ -2968,7 +2968,7 @@ function applyGrade(q,ok,was){
   if(ok){
     Q.ok++;
     if(was==='learn'){S.streak[q.w]=(S.streak[q.w]||0)+1;
-      if(S.streak[q.w]>=3){S.boxes[q.w]='know';S.added[q.w]=Date.now();delete S.streak[q.w];Q.promoted.push(q.w)}}
+      if(S.streak[q.w]>=3&&S.set.promo!==false){S.boxes[q.w]='know';S.added[q.w]=Date.now();delete S.streak[q.w];Q.promoted.push(q.w)}}
   }else{
     S.streak[q.w]=0;
     if(was==='know'){S.boxes[q.w]='learn';S.added[q.w]=Date.now();Q.demoted.push(q.w)}
@@ -3010,7 +3010,7 @@ function rQuiz(m){
     ${nextRevHTML(Q.list.map(q=>q.w))}${Q.promoted.length?`<div class="note">انتقلت هذه الكلمات إلى «أعرفها» بعد 3 إجابات صحيحة: ${names(Q.promoted)}</div>`:''}
     ${Q.demoted.length?`<div class="note">انتقلت هذه الكلمات إلى «أتعلمها» بعد الخطأ فيها: ${names(Q.demoted)}</div>`:''}
     ${(()=>{const W=Q.list.filter(q=>q.res===false);return W.length?`<div class="qwrong"><b>راجع هذه الكلمات</b>${W.map(q=>`<button class="qwr" data-act="speak" data-w="${esc(q.w)}"><span dir="ltr">${esc(q.w)}</span><small>${esc(DICT[q.w][0])}</small></button>`).join('')}</div>`:''})()}
-    ${!Q.promoted.length&&!Q.demoted.length?'<div class="note">أي كلمة من «أتعلمها» تجيب عنها صحيحًا 3 مرات تنتقل تلقائيًا إلى «أعرفها».</div>':''}
+    ${!Q.promoted.length&&!Q.demoted.length&&S.set.promo!==false?'<div class="note">أي كلمة من «أتعلمها» تجيب عنها صحيحًا 3 مرات تنتقل تلقائيًا إلى «أعرفها».</div>':''}
     <div class="stack">${Q.list.some(q=>q.res===false)?'<button class="btn primary" data-act="qretry">أعد الأسئلة الخاطئة</button>':''}<button class="btn${Q.list.some(q=>q.res===false)?'':' primary'}" data-act="quizclose">اختبار آخر</button><button class="btn" data-act="boxes" data-t="learn">كلماتي</button><button class="btn" data-act="home">الرئيسية</button></div></section>`;return}
   const q=Q.list[Q.i],d=DICT[q.w];
   m.innerHTML=`${head('اختبار الكلمات')}
@@ -3059,7 +3059,7 @@ function answer(i){
     else if(j===i)b.classList.add('wrong')});
   const bi=$$('#opts .opt')[i],promo=ok&&Q.promoted[Q.promoted.length-1]===q.w;
   q.res=ok;
-  const qm=ok?(promo?'ممتاز! «'+ltr(q.w)+'» انتقلت إلى «أعرفها»':'إجابة صحيحة'+(was==='learn'&&S.streak[q.w]?' · <bdi>'+S.streak[q.w]+'</bdi> من 3 للانتقال إلى «أعرفها»':'')):(was==='know'?'رجعت «'+ltr(q.w)+'» إلى «أتعلمها» لتراجعها':'');
+  const qm=ok?(promo?'ممتاز! «'+ltr(q.w)+'» انتقلت إلى «أعرفها»':'إجابة صحيحة'+(was==='learn'&&S.streak[q.w]&&S.set.promo!==false?' · <bdi>'+S.streak[q.w]+'</bdi> من 3 للانتقال إلى «أعرفها»':'')):(was==='know'?'رجعت «'+ltr(q.w)+'» إلى «أتعلمها» لتراجعها':'');
   if(ok)FX.good(bi,{big:promo});else FX.bad(bi);
   $('#qnext').innerHTML=(qm?`<p class="qmsg ${ok?'ok':'bad'}">${qm}</p>`:'')+`<button class="btn primary" data-act="qnext">${Q.i+1>=Q.list.length?'النتيجة':'التالي'} <kbd>Enter</kbd></button>`;
 }
