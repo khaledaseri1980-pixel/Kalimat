@@ -844,6 +844,12 @@ button:active:not(:disabled){transform:scale(.965)}
 .tscene .lfl{transform-box:fill-box;transform-origin:0 50%;animation:lfl 2.6s ease-in-out infinite}
 .tscene .tfr{transform-box:fill-box;transform-origin:0 0;animation:tcl 4.6s ease-in-out infinite}
 .treehero .tcl{animation:tcl 5.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+.treehero.th-cherry:not(.wilt){background:linear-gradient(160deg,#fdf2f8,#fce7f3);color:#831843;box-shadow:0 6px 20px #db277722}.th-cherry .th-st i{background:#db277733}.th-cherry .th-st i.on{background:#db2777}.th-cherry .th-bar i{background:linear-gradient(90deg,#f472b6,#db2777)}
+.treehero.th-autumn:not(.wilt){background:linear-gradient(160deg,#fff7ed,#ffedd5);color:#7c2d12;box-shadow:0 6px 20px #ea580c22}.th-autumn .th-st i{background:#ea580c33}.th-autumn .th-st i.on{background:#ea580c}.th-autumn .th-bar i{background:linear-gradient(90deg,#fb923c,#ea580c)}
+.treehero.th-palm:not(.wilt){background:linear-gradient(160deg,#fefce8,#ecfccb);color:#3f6212;box-shadow:0 6px 20px #65a30d22}.th-palm .th-st i{background:#65a30d33}.th-palm .th-st i.on{background:#65a30d}.th-palm .th-bar i{background:linear-gradient(90deg,#a3e635,#65a30d)}
+:root[data-theme="dark"] .treehero.th-cherry:not(.wilt){background:linear-gradient(160deg,#500724,#2a0614);color:#fce7f3}:root[data-theme="dark"] .treehero.th-autumn:not(.wilt){background:linear-gradient(160deg,#431407,#1c0a03);color:#ffedd5}:root[data-theme="dark"] .treehero.th-palm:not(.wilt){background:linear-gradient(160deg,#1a2e05,#0f1a03);color:#ecfccb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .treehero.th-cherry:not(.wilt){background:linear-gradient(160deg,#500724,#2a0614);color:#fce7f3}:root:not([data-theme="light"]) .treehero.th-autumn:not(.wilt){background:linear-gradient(160deg,#431407,#1c0a03);color:#ffedd5}:root:not([data-theme="light"]) .treehero.th-palm:not(.wilt){background:linear-gradient(160deg,#1a2e05,#0f1a03);color:#ecfccb}}
+.tpk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tpk button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:16px;border:2px solid var(--line,#e5e5e5);background:var(--surface);color:inherit;font:inherit}.tpk button[aria-pressed="true"]{border-color:var(--accent)}.tpk .treesvg{width:96px;height:96px}.tpk small{opacity:.7}
 .tscene .gring{transform-box:fill-box;transform-origin:center;animation:grg 2.6s ease-out infinite}
 .tscene .mote{animation:gmt 7s ease-in-out infinite}
 .tscene .ffly{animation:gff 4s ease-in-out infinite}
@@ -979,14 +985,18 @@ const tMix=(a,b,k)=>{const x=h=>h.length===4?'#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]:h
 const f1=n=>Math.round(n*10)/10;
 /* trunk height, trunk width, branch depth, main limbs, spread, limb length, leaf-cluster size */
 const TSP=[null,null,{h:20,w:1.5,d:1,n:3,sp:.5,len:12,cr:7.5},{h:24,w:2.8,d:2,n:3,sp:.62,len:15,cr:9},{h:27,w:4.1,d:2,n:4,sp:.7,len:19,cr:10.5},{h:29,w:5.2,d:3,n:4,sp:.74,len:19,cr:10.5}];
+/* each broad-leaf kind has its own build: cherry spreads wide and low, autumn grows a taller, rounder crown */
+const TSHP={green:{h:1,sp:1,len:1,cr:1},cherry:{h:.9,sp:1.22,len:1.1,cr:.92},autumn:{h:1.05,sp:.88,len:.96,cr:1.06}};
+const TSD={green:[0,0,45,52,59,77],cherry:[0,0,12,20,33,41],autumn:[0,0,64,71,85,92]};
+const curT=()=>GV?GV.t:(S.tree&&isPro()?S.tree:'green');
 const TCACHE={};
 function tBlob(x,y,r,R){/* a leafy cluster: a ring of soft bumps */const n=7+Math.floor(R()*3),P=[];
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2+R()*.4,rr=r*(.82+R()*.26);P.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr*.9])}
   let d=`M${f1(P[0][0])} ${f1(P[0][1])}`;for(let i=1;i<=n;i++){const q=P[i%n],b=r*(.42+R()*.2);d+=`A${f1(b)} ${f1(b)} 0 0 1 ${f1(q[0])} ${f1(q[1])}`}return d+'Z'}
 function tLimb(x0,y0,x1,y1,w0,w1,bend){/* a tapered, slightly bent branch */const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,cx=(x0+x1)/2+nx*bend,cy=(y0+y1)/2+ny*bend;
   return `M${f1(x0+nx*w0)} ${f1(y0+ny*w0)}Q${f1(cx+nx*(w0+w1)/2)} ${f1(cy+ny*(w0+w1)/2)} ${f1(x1+nx*w1)} ${f1(y1+ny*w1)}L${f1(x1-nx*w1)} ${f1(y1-ny*w1)}Q${f1(cx-nx*(w0+w1)/2)} ${f1(cy-ny*(w0+w1)/2)} ${f1(x0-nx*w0)} ${f1(y0-ny*w0)}Z`}
-function tBuild(st){/* geometry of a broad-leaf tree at stage st (2..5) */if(TCACHE['g'+st])return TCACHE['g'+st];
-  const p=TSP[st],R=tRng(31+st*7),limbs=[],tips=[],top=[60+(st>3?-1:.5),97-p.h];
+function tBuild(st,tt){/* geometry of a broad-leaf tree at stage st (2..5) */tt=TSHP[tt]?tt:'green';const ck='g'+tt+st;if(TCACHE[ck])return TCACHE[ck];
+  const q0=TSP[st],m=TSHP[tt],p={h:q0.h*m.h,w:q0.w,d:q0.d,n:q0.n,sp:q0.sp*m.sp,len:q0.len*m.len,cr:q0.cr*m.cr},R=tRng((TSD[tt]||TSD.green)[st]||31+st*7),limbs=[],tips=[],top=[60+(st>3?-1:.5),97-p.h];
   const grow=(x,y,a,len,w,d)=>{const x1=x+Math.cos(a)*len,y1=y+Math.sin(a)*len,w1=Math.max(.35,w*.62);limbs.push([x,y,x1,y1,w,w1,(R()-.5)*len*.18,d]);
     if(d<=1){tips.push([x1,y1,.85+R()*.35]);if(d===1&&R()<.6)tips.push([(x+x1)/2+(R()-.5)*3,(y+y1)/2-2,.65+R()*.2]);return}
     const k=2+(R()<.35?1:0);for(let i=0;i<k;i++){const da=(i-(k-1)/2)*(.55+R()*.25)+(R()-.5)*.2;grow(x1,y1,a+da,len*(.66+R()*.12),w1,d-1)}};
@@ -997,16 +1007,47 @@ function tBuild(st){/* geometry of a broad-leaf tree at stage st (2..5) */if(TCA
   const core=[];const nc=st===2?1:st===3?3:5;for(let i=0;i<nc;i++){const a=i/nc*Math.PI*2+.4;core.push([cx+Math.cos(a)*Rr*.32,cy+Math.sin(a)*(maxY-minY)*.18+2,(st===2?1:1.15)+R()*.2])}
   const L=limbs.filter(l=>l[7]===p.d).sort((a,b)=>a[2]-b[2]),lo=L[0],hi=L[L.length-1];
   const g={st,p,limbs,tips,core,top,cx,cy,R:Rr,minY,maxY,minX,maxX,L:[f1(lo[0]+(lo[2]-lo[0])*.62),f1(lo[1]+(lo[3]-lo[1])*.62)],Rh:[f1(hi[0]+(hi[2]-hi[0])*.7),f1(hi[1]+(hi[3]-hi[1])*.7)],seed:R};
-  return TCACHE['g'+st]=g}
+  return TCACHE[ck]=g}
 const isPalm=()=>GV?GV.t==='palm':S.tree==='palm'&&isPro();
 function treeGeo(st){if(st<2)return {H:0,W:0,R:6,top:90,cy:88,cx:60,pm:false,L:[52,90],Rh:[68,90]};
-  if(isPalm()){const H=[0,0,26,36,44,50][st],top=97-H,s=[0,0,.7,.85,1,1.1][st];return {H,W:[0,0,1.6,2.4,3.2,3.8][st],R:30*s,top,cy:top,cx:64,pm:true,L:[f1(64-26*s),f1(top+12*s)],Rh:[f1(64+24*s),f1(top+12*s)]}}
-  const g=tBuild(st);return {H:g.p.h,W:g.p.w,R:g.R,top:g.minY,cy:g.cy,cx:g.cx,pm:false,L:g.L,Rh:g.Rh}}
+  if(isPalm()){const P=palmGeo(st);return {H:P.H,W:P.W,R:28*P.s,top:P.ty-6*P.s,cy:P.ty,cx:P.tx,pm:true,L:[f1(P.tx-20*P.s),f1(P.ty+9*P.s)],Rh:[f1(P.tx+19*P.s),f1(P.ty+9*P.s)]}}
+  const g=tBuild(st,curT());return {H:g.p.h,W:g.p.w,R:g.R,top:g.minY,cy:g.cy,cx:g.cx,pm:false,L:g.L,Rh:g.Rh}}
+/* ---------- date palm ----------
+   A young palm (stage 2) is a clump of fronds with no trunk; from stage 3 a ringed trunk lifts the crown,
+   fronds arch out and the outer ones droop; from stage 4 bunches of dates hang under the crown. */
+function palmGeo(st){const H=[0,0,4,26,40,50][st],s=[0,0,.9,.95,1.05,1.15][st],lean=[0,0,0,1,2.5,3.5][st];return {H,W:[0,0,1.8,2.4,3,3.4][st],s,tx:60+lean,ty:97-H}}
+function palmFrond(tx,ty,a,L,droop,c,lc,sk,w,k,up){const r=a*Math.PI/180,ex=tx+Math.cos(r)*L,ey=ty+Math.sin(r)*L*(up?.95:.62)+droop*L,mx=tx+Math.cos(r)*L*.48,my=ty+Math.sin(r)*L*.5-L*.18;
+  let lf='';const n=11;for(let q=1;q<n;q++){const t=q/n,u=1-t,px=u*u*tx+2*u*t*mx+t*t*ex,py=u*u*ty+2*u*t*my+t*t*ey,dx=2*u*(mx-tx)+2*t*(ex-mx),dy=2*u*(my-ty)+2*t*(ey-my),dl=Math.hypot(dx,dy)||1,tx1=dx/dl,ty1=dy/dl,ll=L*.17*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.08)),.7);
+    for(const sg of [-1,1]){const vx=tx1*.45-ty1*sg,vy=ty1*.45+tx1*sg+.55,vl=Math.hypot(vx,vy);lf+=`M${f1(px)} ${f1(py)}l${f1(vx/vl*ll)} ${f1(vy/vl*ll)}`}}
+  return `<g class="tfr" style="animation-delay:-${f1(k*.6)}s"><path d="${lf}" stroke="${lc}" stroke-width="${f1(w*.38)}" stroke-linecap="round"/><path d="M${f1(tx)} ${f1(ty)}Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}" stroke="${c}" stroke-width="${f1(w)}" fill="none" stroke-linecap="round"/><path d="M${f1(tx)} ${f1(ty)}Q${f1(mx)} ${f1(my-.5)} ${f1(ex)} ${f1(ey)}" stroke="${sk}" stroke-width=".35" fill="none" opacity=".7"/></g>`}
+function palmBody(st,C){const P=palmGeo(st),s=P.s,tx=P.tx,ty=P.ty;let g='';
+  /* trunk with the stubs of old fronds, wider at the foot */
+  if(st>=3){const W=P.W;g+=`<path d="M57 98q-3 1.4 -6 1M63 98q3 1.4 6 .8M60 98.4q0 1.6 -1 2.6" stroke="${C.bark2}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+    g+=`<path d="M${f1(60-W*1.35)} 98Q${f1(59-W*.5)} ${f1(97-P.H*.5)} ${f1(tx-W*.7)} ${f1(ty+2)}L${f1(tx+W*.7)} ${f1(ty+2)}Q${f1(61.5+W*.6)} ${f1(97-P.H*.5)} ${f1(60+W*1.35)} 98z" fill="url(#${C.tid}b)"/>`;
+    let rings='';for(let y=96;y>ty+3;y-=2.6){const t=(97-y)/P.H,x=60+(tx-60)*t*t,w=P.W*(1.25-t*.55);rings+=`M${f1(x-w)} ${f1(y)}l${f1(w*.9)} -1.3l${f1(w*1.1)} 1.3`}
+    g+=`<path d="${rings}" stroke="${C.bark2}" stroke-width=".5" fill="none" opacity=".75"/><path d="M${f1(tx-P.W*.8)} ${f1(ty+5)}q${f1(P.W*.8)} 1.6 ${f1(P.W*1.6)} 0" stroke="${tMix(C.bark1,'#3b2a14',.3)}" stroke-width="2.2" fill="none" opacity=".55"/>`}
+  else g+=`<ellipse cx="60" cy="97" rx="11" ry="2.6" fill="#5c3a1e"/><path d="M57.6 97.6q.6 -3.4 2.4 -5h1.2q1.8 1.6 2.4 5z" fill="${C.bark1}"/>`;
+  /* fronds: back (upright, darker) first, then the side and drooping ones in front */
+  const young=st===2,n=[0,0,7,8,10,11][st],F=[];
+  for(let i=0;i<n;i++){const t=i/(n-1),a=young?-150+t*120:-178+t*176,side=Math.abs(Math.cos(a*Math.PI/180));F.push({a,L:(young?24-side*4:27+side*6)*s,dr:young?side*.22:.08+side*side*(st>=4?.5:.36),back:side<.55,k:i,up:young})}
+  if(st>=4)[[170,.85],[10,.85]].forEach(([a,dr],q)=>F.push({a,L:24*s,dr,back:false,k:n+q}));
+  const fy=young?95:ty;
+  F.filter(f=>f.back).forEach(f=>g+=palmFrond(tx,fy,f.a,f.L,f.dr,C.deep,C.dk,C.md,1.9*s,f.k,f.up));
+  /* dates: green-gold at stage 4, ripe brown at 5; more bunches as you learn more words */
+  if(st>=4&&!C.wilt){const nb=Math.min(4,(st===5?3:2)+Math.floor(C.kk/80)),ripe=st===5,cols=ripe?['#7c2d12','#92400e','#a3471b']:['#d97706','#f59e0b','#eab308'];
+    for(let b=0;b<nb;b++){const sd=b%2?1:-1,ox=sd*(4.2+Math.floor(b/2)*3.4)*s,bx=tx+ox,by=ty+5.5*s;let d='';
+      for(let q=0;q<16;q++){const row=Math.floor(Math.sqrt(q*2)),x=bx+((q%5)-2)*1.25*s*(1-row*.12),y=by+2*s+row*1.6*s;d+=`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(.85*s)}" ry="${f1(1.15*s)}" fill="${cols[q%3]}"/>`}
+      g+=`<path d="M${f1(tx+sd*1.2)} ${f1(ty+1.5)}Q${f1(bx)} ${f1(ty+1)} ${f1(bx)} ${f1(by+1.4*s)}" stroke="#c2853a" stroke-width="${f1(.7*s)}" fill="none"/>${d}`}}
+  F.filter(f=>!f.back).sort((a,b)=>a.dr-b.dr).forEach(f=>g+=palmFrond(tx,fy,f.a,f.L,f.dr,f.k%2?C.dk:C.md,f.k%2?C.md:C.lt,C.sunk,1.9*s,f.k,f.up));
+  g+=`<ellipse cx="${f1(tx)}" cy="${f1(fy+.4)}" rx="${f1(2.2*s)}" ry="${f1(1.6*s)}" fill="${C.deep}"/>`;
+  return g}
 function treeSVG(scene){const tt=GV?GV.t:(S.tree&&isPro()?S.tree:'green');let st=treeStage(),T=TREES[TREES[tt]?tt:'green'],wilt=treeAway()>=3,palm=tt==='palm',kk=GV?GV.k:counts().k;
-  T=S.fruit&&FRU[S.fruit]?T.slice(0,3).concat(FRU[S.fruit]):T;
+  T=tt==='green'&&S.fruit&&FRU[S.fruit]?T.slice(0,3).concat(FRU[S.fruit]):T;
   const key=[scene?1:0,st,tt,wilt?1:0,Math.min(60,Math.floor(kk/6)),T[3]].join('|');if(TCACHE[key])return TCACHE[key];
-  const tid='tg'+(scene?'s':'h'),dk=wilt?'#77734f':T[1],lt=wilt?'#bdb78e':T[2],md=tMix(dk,lt,.45),deep=tMix(dk,'#04210f',.55),sunk=tMix(lt,'#fff8d6',.5);
-  const bark1=wilt?'#8a7a64':'#8b5a2b',bark2=wilt?'#5f5444':'#4a2a12';
+  const tid='tg'+(scene?'s':'h')+tt+(wilt?'w':'')+(GV?'v':''),dk=wilt?'#77734f':T[1],lt=wilt?'#bdb78e':T[2],md=tMix(dk,lt,.45),deep=tMix(dk,'#04210f',.55),sunk=tMix(lt,'#fff8d6',.5);
+  const BK={green:['#8b5a2b','#4a2a12'],palm:['#9a6b3f','#5a3a1c'],cherry:['#7a3f30','#3a1a14'],autumn:['#6f5a4a','#33261c']}[tt]||['#8b5a2b','#4a2a12'],bark1=wilt?'#8a7a64':BK[0],bark2=wilt?'#5f5444':BK[1];
+  /* seedlings are green whatever the kind; the kind shows from the sapling on */
+  const sdk=wilt?dk:palm?'#3f7d1f':'#2f8f3a',slt=wilt?lt:palm?'#7cb342':'#6cc46f',smd=tMix(sdk,slt,.45);
   const defs=`<defs><linearGradient id="${tid}b" x1="0" x2="1"><stop offset="0" stop-color="${tMix(bark1,'#fff',.18)}"/><stop offset=".45" stop-color="${bark1}"/><stop offset="1" stop-color="${bark2}"/></linearGradient>
    <radialGradient id="${tid}c" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="${sunk}"/><stop offset=".45" stop-color="${lt}"/><stop offset="1" stop-color="${md}"/></radialGradient>
    <radialGradient id="${tid}f" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="${T[3]}"/><stop offset="1" stop-color="${tMix(T[3],'#000',.3)}"/></radialGradient>
@@ -1014,51 +1055,62 @@ function treeSVG(scene){const tt=GV?GV.t:(S.tree&&isPro()?S.tree:'green');let st
   const pot=`<ellipse cx="62" cy="115" rx="30" ry="3.6" fill="#00000024"/><path d="M39 100h42l-4.5 13.5q-.4 1.5 -2 1.5h-29q-1.6 0 -2 -1.5z" fill="url(#${tid}p)"/><path d="M43 103h34" stroke="#ffffff30" stroke-width="1"/><rect x="36" y="95.5" width="48" height="6" rx="3" fill="#d4693a"/><rect x="36" y="95.5" width="48" height="2" rx="1" fill="#fff" opacity=".3"/><ellipse cx="60" cy="97" rx="21" ry="2.2" fill="#4a2f1a"/><ellipse cx="57" cy="96.6" rx="8" ry=".8" fill="#6b4426"/>`;
   const leafP=(x,y,a,s,c)=>`<path transform="translate(${f1(x)} ${f1(y)}) rotate(${Math.round(a)}) scale(${f1(s)})" d="M0 0q2.6 -2.4 6 0q-3.4 2.4 -6 0z" fill="${c}"/>`;
   let g='';
-  if(st===0){g+=`<ellipse cx="60" cy="97" rx="11" ry="3.2" fill="#5c3a1e"/><ellipse cx="58" cy="96" rx="7" ry="1.6" fill="#7a4e2a"/><ellipse cx="62" cy="94.6" rx="3.2" ry="2.2" fill="#a0672f" transform="rotate(-18 62 94.6)"/><path d="M62 93q.4 -4 3 -5.6" stroke="${md}" stroke-width="1.3" fill="none" stroke-linecap="round"/>${leafP(64.6,87.6,-40,.75,lt)}<circle cx="55" cy="96.6" r=".7" fill="#8a5a33"/><circle cx="66.5" cy="97" r=".5" fill="#8a5a33"/>`}
-  else if(st===1){g+=`<ellipse cx="60" cy="97" rx="12" ry="3" fill="#5c3a1e"/><ellipse cx="58" cy="96.2" rx="7.5" ry="1.4" fill="#7a4e2a"/><path d="M60 97q-1.4 -9 .6 -19" stroke="${md}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M60.2 86q-.8 -1 -1 -2" stroke="${md}" stroke-width=".8" fill="none"/>`
-    +leafP(59.6,88,200,1.35,dk)+leafP(60.4,87,-20,1.45,lt)+leafP(60.6,78.4,-70,1.25,lt)+leafP(60.6,79,-120,.9,md)+`<path d="M61 78.6q2 -2 4.4 -4.2" stroke="#ffffff55" stroke-width=".35" fill="none"/>`}
-  else if(palm){const G=treeGeo(st),s=[0,0,.7,.85,1,1.1][st],tx=G.cx,ty=G.top;
-    g+=`<path d="M57 98q-3 1.4 -6 1M63 98q3 1.4 6 .8M60 98.4q0 1.6 -1 2.6" stroke="${bark2}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
-    g+=`<path d="M${60-G.W*1.3} 98Q${58-G.W*.4} ${97-G.H*.55} ${tx-G.W*.45} ${ty}L${tx+G.W*.45} ${ty}Q${62+G.W*.9} ${97-G.H*.5} ${60+G.W*1.3} 98z" fill="url(#${tid}b)"/>`;
-    for(let q=1;q<G.H/4.2;q++){const t=q*4.2/G.H,x=60+(tx-60)*t*t+ (1-t)*0,w=G.W*(1.25-t*.8);g+=`<path d="M${f1(x-w)} ${f1(98-q*4.2)}q${f1(w)} 1.4 ${f1(w*2)} 0" stroke="${bark2}" stroke-width=".55" fill="none" opacity=".7"/>`}
-    const nf=[0,0,5,7,9,10][st],fr=[];for(let i=0;i<nf;i++){const a=-Math.PI*(.06+.88*i/(nf-1)),L=(22+((i*7)%5)*2)*s,ex=tx+Math.cos(a)*L,ey=ty+Math.sin(a)*L*.55+L*.38,mx=tx+Math.cos(a)*L*.55,my=ty+Math.sin(a)*L*.5-3*s;fr.push([a,L,ex,ey,mx,my,i])}
-    fr.sort((a,b)=>Math.sin(b[0])-Math.sin(a[0]));
-    fr.forEach(([a,L,ex,ey,mx,my,i])=>{const c=i%2?dk:md;let lf='';for(let k=1;k<9;k++){const t=k/9,px=(1-t)*(1-t)*tx+2*(1-t)*t*mx+t*t*ex,py=(1-t)*(1-t)*ty+2*(1-t)*t*my+t*t*ey,ll=(5.5-t*3.6)*s;lf+=`M${f1(px)} ${f1(py)}l${f1(-ll*.5)} ${f1(ll)}M${f1(px)} ${f1(py)}l${f1(ll*.5)} ${f1(ll)}`}
-      g+=`<g class="tfr" style="animation-delay:-${i*.7}s"><path d="M${tx} ${ty}Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}" stroke="${c}" stroke-width="${f1(2.6*s)}" fill="none" stroke-linecap="round"/><path d="${lf}" stroke="${i%2?md:lt}" stroke-width="${f1(1.25*s)}" stroke-linecap="round"/><path d="M${tx} ${ty}Q${f1(mx)} ${f1(my-.6)} ${f1(ex)} ${f1(ey)}" stroke="${sunk}" stroke-width=".45" fill="none" opacity=".8"/></g>`});
-    if(st>=4&&!wilt){[[-2.4,3],[1.6,3.4],[-.2,5.2],[2.6,5.6],[-2.2,6]].slice(0,st===5?5:3).forEach(([x,y])=>g+=`<circle cx="${f1(tx+x)}" cy="${f1(ty+y)}" r="1.7" fill="url(#${tid}f)"/>`)}
-  }else{const G=tBuild(st),p=G.p,Rn=tRng(97+st);
+  if(st===0){g+=`<ellipse cx="60" cy="97" rx="11" ry="3.2" fill="#5c3a1e"/><ellipse cx="58" cy="96" rx="7" ry="1.6" fill="#7a4e2a"/><ellipse cx="62" cy="94.6" rx="3.2" ry="2.2" fill="#a0672f" transform="rotate(-18 62 94.6)"/><path d="M62 93q.4 -4 3 -5.6" stroke="${smd}" stroke-width="1.3" fill="none" stroke-linecap="round"/>${palm?`<path d="M64.6 87.6q2 -2.4 2.6 -5" stroke="${slt}" stroke-width="1" fill="none" stroke-linecap="round"/>`:leafP(64.6,87.6,-40,.75,slt)}<circle cx="55" cy="96.6" r=".7" fill="#8a5a33"/><circle cx="66.5" cy="97" r=".5" fill="#8a5a33"/>`}
+  else if(st===1&&palm){/* a date-palm offshoot: a few long, folded blades from the soil */
+    g+=`<ellipse cx="60" cy="97" rx="12" ry="3" fill="#5c3a1e"/><ellipse cx="58" cy="96.2" rx="7.5" ry="1.4" fill="#7a4e2a"/><path d="M58.6 97.4q.4 -3 1.4 -4.4l1.4 0q1 1.4 1.4 4.4z" fill="${bark1}"/>`;
+    [[-112,18,sdk],[-70,20,slt],[-92,24,smd],[-135,13,slt],[-48,14,sdk]].forEach(([a,L,c])=>{const r=a*Math.PI/180,ex=60.6+Math.cos(r)*L,ey=94+Math.sin(r)*L,cx=60.6+Math.cos(r)*L*.5,cy=94+Math.sin(r)*L*.6-2;g+=`<path d="M60.6 94Q${f1(cx)} ${f1(cy)} ${f1(ex)} ${f1(ey+L*.12)}" stroke="${c}" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M60.6 94Q${f1(cx)} ${f1(cy-.4)} ${f1(ex)} ${f1(ey+L*.12)}" stroke="#ffffff44" stroke-width=".3" fill="none"/>`})}
+  else if(st===1){g+=`<ellipse cx="60" cy="97" rx="12" ry="3" fill="#5c3a1e"/><ellipse cx="58" cy="96.2" rx="7.5" ry="1.4" fill="#7a4e2a"/><path d="M60 97q-1.4 -9 .6 -19" stroke="${smd}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M60.2 86q-.8 -1 -1 -2" stroke="${smd}" stroke-width=".8" fill="none"/>`
+    +leafP(59.6,88,200,1.35,sdk)+leafP(60.4,87,-20,1.45,slt)+leafP(60.6,78.4,-70,1.25,slt)+leafP(60.6,79,-120,.9,smd)+`<path d="M61 78.6q2 -2 4.4 -4.2" stroke="#ffffff55" stroke-width=".35" fill="none"/>`}
+  else if(palm){g+=palmBody(st,{dk,lt,md,deep,sunk,bark1,bark2,tid,wilt,kk})}
+  else{const G=tBuild(st,tt),p=G.p,Rn=tRng(97+st);
     /* roots and trunk */
     const w=p.w;g+=`<path d="M${60-w*.8} 96.6q${-w*1.2} 1.2 ${-w*2.8} 2.4M${60+w*.7} 96.6q${w*1.3} 1.4 ${w*3} 2.2M${60-w*.2} 97.4q-.6 1.6 -1.4 2.8" stroke="${bark2}" stroke-width="${f1(Math.max(.8,w*.42))}" fill="none" stroke-linecap="round"/>`;
     const tw=w*.78;g+=`<path d="M${f1(60-w*1.25)} 98Q${f1(60-w*.55)} ${f1(97-p.h*.25)} ${f1(G.top[0]-tw)} ${f1(G.top[1])}L${f1(G.top[0]+tw)} ${f1(G.top[1])}Q${f1(60+w*.6)} ${f1(97-p.h*.3)} ${f1(60+w*1.25)} 98z" fill="url(#${tid}b)"/>`;
     const limbs=G.limbs.map(([x0,y0,x1,y1,w0,w1,b])=>tLimb(x0,y0,x1,y1,w0,w1,b)).join('');g+=`<path d="${limbs}" fill="url(#${tid}b)"/>`;
     if(st>=3)g+=`<path d="M${f1(60-w*.35)} 95q.8 -${f1(p.h*.3)} -.2 -${f1(p.h*.6)}M${f1(60+w*.3)} 93q-.6 -${f1(p.h*.25)} .3 -${f1(p.h*.45)}" stroke="${bark2}" stroke-width=".45" fill="none" opacity=".55"/><path d="M${f1(60-w*.75)} 96q.4 -${f1(p.h*.3)} ${f1(w*.2)} -${f1(p.h*.55)}" stroke="#fff" stroke-width=".5" fill="none" opacity=".18"/>`;
+    if(tt==='cherry'&&st>=3){let ln='';for(let q=0;q<5;q++){const y=95-q*p.h*.15;ln+=`M${f1(60-w*.7)} ${f1(y)}h${f1(w*.5)}M${f1(60+w*.1)} ${f1(y-1.2)}h${f1(w*.5)}`}g+=`<path d="${ln}" stroke="#e9c4b4" stroke-width=".35" opacity=".55"/>`}
     if(st===2)g+=`<path d="M${60+w+4} 98.4V${f1(G.top[1]+4)}" stroke="#b08850" stroke-width="1.1" stroke-linecap="round"/><path d="M${60+w*.4} ${f1(97-p.h*.45)}h${f1(w*.6+4)}" stroke="#d9c28a" stroke-width=".7"/>`;
     /* crown: dark back layer, lit body, highlights, then loose leaves */
     const B=[...G.core.map(([x,y,s])=>[x,y,p.cr*s,1]),...G.tips.map(([x,y,s])=>[x,y,p.cr*s,0])].sort((a,b)=>a[1]-b[1]);
     const grp=[[],[],[]],gi=x=>x<G.cx-G.R*.28?0:x>G.cx+G.R*.28?2:1;
-    B.forEach(([x,y,r],i)=>{const R1=tRng(1000+st*50+i),d=tBlob(x,y,r,R1);grp[gi(x)].push(`<path d="${d}" fill="${deep}" transform="translate(${f1(r*.16)} ${f1(r*.26)})"/>`)});
-    B.forEach(([x,y,r],i)=>{const R1=tRng(1000+st*50+i),d=tBlob(x,y,r,R1);grp[gi(x)].push(`<path d="${d}" fill="url(#${tid}c)"/>`)});
+    /* autumn: every cluster takes its own warm colour, so the crown reads as many leaves turning, not one orange ball */
+    const AP=tt==='autumn'&&!wilt?[['#9f1d1d','#ef4444'],['#b4400c','#fb923c'],['#a16207','#facc15'],['#9a3412','#f59e0b']]:null,apk=i=>(i*7+3)%4;
+    if(AP)g+=`<defs>${AP.map(([a,b],k)=>`<radialGradient id="${tid}a${k}" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="${tMix(b,'#fff3c4',.45)}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${tMix(a,b,.4)}"/></radialGradient>`).join('')}</defs>`;
+    B.forEach(([x,y,r],i)=>{const R1=tRng(1000+st*50+i),d=tBlob(x,y,r,R1);grp[gi(x)].push(`<path d="${d}" fill="${AP?tMix(AP[apk(i)][0],'#1c0a03',.45):deep}" transform="translate(${f1(r*.16)} ${f1(r*.26)})"/>`)});
+    B.forEach(([x,y,r],i)=>{const R1=tRng(1000+st*50+i),d=tBlob(x,y,r,R1);grp[gi(x)].push(`<path d="${d}" fill="url(#${tid}${AP?'a'+apk(i):'c'})"/>`)});
     B.forEach(([x,y,r,c],i)=>{if(c&&st>2)return;const R1=tRng(2000+st*50+i);grp[gi(x)].push(`<path d="${tBlob(x-r*.26,y-r*.3,r*.5,R1)}" fill="${sunk}" opacity="${wilt?.12:.3}"/>`)});
     /* a soft line of shade under the crown gives it volume */
     g+=`<g class="tcan">`;grp.forEach((a,i)=>g+=`<g class="tcl" style="animation-delay:-${i*1.3}s;animation-duration:${5+i*.9}s">${a.join('')}</g>`);
     const nl=(st===2?6:st===3?12:20)+Math.min(30,Math.floor(kk/6));let lv='';
-    for(let q=0;q<nl;q++){const b=B[Math.floor(Rn()*B.length)],a=Rn()*Math.PI*2,x=b[0]+Math.cos(a)*b[2]*.92,y=b[1]+Math.sin(a)*b[2]*.85,c=[dk,md,lt,sunk][Math.floor(Rn()*4)];
-      lv+=q%5===0&&!wilt?`<g class="lfl" style="animation-delay:-${f1(Rn()*3)}s">${leafP(x,y,a*57.3+Rn()*40-20,.5+Rn()*.45,c)}</g>`:leafP(x,y,a*57.3+Rn()*40-20,.5+Rn()*.45,c)}
+    const flw=(x,y,r,c)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(r)})">${[0,1,2,3,4].map(k=>`<ellipse cx="0" cy="-1" rx=".62" ry="1" fill="${c}" transform="rotate(${k*72})"/>`).join('')}<circle r=".42" fill="#fde68a"/></g>`;
+    const AL=AP?['#dc2626','#ea580c','#f59e0b','#facc15','#b91c1c']:null;
+    for(let q=0;q<nl;q++){const b=B[Math.floor(Rn()*B.length)],a=Rn()*Math.PI*2,x=b[0]+Math.cos(a)*b[2]*.92,y=b[1]+Math.sin(a)*b[2]*.85,c=AL?AL[Math.floor(Rn()*5)]:[dk,md,lt,sunk][Math.floor(Rn()*4)],rot=a*57.3+Rn()*40-20,sz=.5+Rn()*.45;
+      if(tt==='cherry'&&!wilt){lv+=flw(x,y,.7+Rn()*.5,[ '#fff','#fce7f3','#f9a8d4','#fbcfe8'][Math.floor(Rn()*4)]);continue}
+      lv+=q%5===0&&!wilt?`<g class="lfl" style="animation-delay:-${f1(Rn()*3)}s">${leafP(x,y,rot,sz,c)}</g>`:leafP(x,y,rot,sz,c)}
     g+=lv;
-    /* blossoms at stage 5, fruit from stage 4 */
-    if(st===5&&!wilt){for(let q=0;q<10;q++){const b=B[(q*5)%B.length],a=q*2.3,x=b[0]+Math.cos(a)*b[2]*.55,y=b[1]+Math.sin(a)*b[2]*.5;g+=`<g transform="translate(${f1(x)} ${f1(y)})"><circle r="1.15" fill="#fff" opacity=".95"/><circle r=".45" fill="#fcd34d"/></g>`}}
-    const nf=wilt||st<4?0:Math.min(10,(st===5?5:1)+Math.floor(kk/25));
-    for(let q=0;q<nf;q++){const b=B[(q*3+1)%B.length],a=.4+q*1.7,x=b[0]+Math.cos(a)*b[2]*.6,y=b[1]+Math.abs(Math.sin(a))*b[2]*.55+1;
-      g+=`<g transform="translate(${f1(x)} ${f1(y)})"><path d="M0 -1.6q.3 -1.2 1.2 -1.8" stroke="#5b3a1a" stroke-width=".4" fill="none"/><circle r="1.9" fill="url(#${tid}f)"/></g>`}
+    /* what each kind carries when grown: apples with a few blossoms, cherry pairs, acorns */
+    if(tt==='green'){if(st===5&&!wilt){for(let q=0;q<6;q++){const b=B[(q*5)%B.length],a=q*2.3,x=b[0]+Math.cos(a)*b[2]*.55,y=b[1]+Math.sin(a)*b[2]*.5;g+=`<g transform="translate(${f1(x)} ${f1(y)})"><circle r="1.1" fill="#fff" opacity=".95"/><circle r=".42" fill="#fcd34d"/></g>`}}
+      const nf=wilt||st<4?0:Math.min(10,(st===5?5:2)+Math.floor(kk/25));
+      for(let q=0;q<nf;q++){const b=B[(q*3+1)%B.length],a=.4+q*1.7,x=b[0]+Math.cos(a)*b[2]*.6,y=b[1]+Math.abs(Math.sin(a))*b[2]*.55+1;
+        g+=`<g transform="translate(${f1(x)} ${f1(y)})"><path d="M0 -1.6q.3 -1.2 1.2 -1.8" stroke="#5b3a1a" stroke-width=".4" fill="none"/>${leafP(.6,-2.6,-30,.45,md)}<circle r="1.9" fill="url(#${tid}f)"/></g>`}}
+    else if(tt==='cherry'){const nf=wilt||st<4?0:Math.min(9,(st===5?4:2)+Math.floor(kk/40));
+      for(let q=0;q<nf;q++){const b=B[(q*3+2)%B.length],a=.7+q*1.9,x=b[0]+Math.cos(a)*b[2]*.55,y=b[1]+Math.abs(Math.sin(a))*b[2]*.6+1.5;
+        g+=`<g transform="translate(${f1(x)} ${f1(y)})"><path d="M0 -4q-1.6 1.6 -1.8 4.2M0 -4q1.4 1.8 1.6 4.4" stroke="#4d7c0f" stroke-width=".35" fill="none"/><circle cx="-1.8" cy="1" r="1.35" fill="url(#${tid}f)"/><circle cx="1.6" cy="1.3" r="1.35" fill="url(#${tid}f)"/></g>`}}
+    else if(tt==='autumn'){const nf=wilt||st<4?0:Math.min(8,(st===5?4:2)+Math.floor(kk/40));
+      for(let q=0;q<nf;q++){const b=B[(q*3+1)%B.length],a=.5+q*1.8,x=b[0]+Math.cos(a)*b[2]*.55,y=b[1]+Math.abs(Math.sin(a))*b[2]*.55+1.5;
+        g+=`<g transform="translate(${f1(x)} ${f1(y)})"><ellipse cy="1" rx="1.15" ry="1.6" fill="#92400e"/><ellipse cx="-.35" cy=".6" rx=".35" ry=".7" fill="#fff" opacity=".25"/><path d="M-1.45 -.2q1.45 -1.6 2.9 0z" fill="#57391f"/><path d="M0 -.9v-.9" stroke="#57391f" stroke-width=".35"/></g>`}}
     g+='</g>'}
   const out=scene?defs+g:`<svg viewBox="0 0 120 120" class="treesvg${wilt?' wilt':''}">${defs}${pot}<g class="tsway">${g}</g></svg>`;return TCACHE[key]=out}
 const FRU={orange:'#f97316',lemon:'#facc15',cherry:'#be123c',plum:'#7c3aed'};
-const TSN=['بذرة','برعم','شتلة','شجيرة','شجرة','شجرة مثمرة'],TSK=[3,15,40,80,150];
+const TSNK={green:['بذرة','برعم','شتلة','شجيرة','شجرة','شجرة مثمرة'],palm:['نواة','فسيلة','نخلة صغيرة','نخلة فتية','نخلة','نخلة مثمرة'],cherry:['بذرة','برعم','شتلة','شجيرة مزهرة','شجرة كرز','شجرة كرز مثمرة'],autumn:['بذرة','برعم','شتلة','شجيرة','شجرة','شجرة مكتملة']};
+const TSN=new Proxy([],{get:(o,k)=>{const L=TSNK[curT()]||TSNK.green;return typeof L[k]==='function'?L[k].bind(L):L[k]}}),TSK=[3,15,40,80,150];
+const TGROW={green:['','ظهرت أول أوراقها','أصبح لها جذع وأغصان','تفرّعت أغصانها وكثرت أوراقها','اكتمل تاجها وبدأت تثمر تفاحًا','أزهرت وامتلأت بالتفاح'],palm:['','خرجت أول خوصاتها','صار لها سعف أخضر','ارتفع جذعها','صار لها تاج كامل وبدأت تطلع عذوق التمر','نضج التمر في عذوقها'],cherry:['','ظهرت أول أوراقها','أصبح لها جذع وأغصان','تفتّحت أزهارها الوردية','امتلأت بالأزهار وظهر أول الكرز','أزهرت وامتلأت بالكرز'],autumn:['','ظهرت أول أوراقها','أصبح لها جذع وأغصان','بدأت أوراقها تتلوّن','اكتسى تاجها بألوان الخريف','اكتملت وامتلأت بالبلّوط']};
+const TLEAF={green:'وكل كلمة تعرفها تضيف أوراقًا وتفاحًا',palm:'وكل كلمة تعرفها تزيد عذوق التمر',cherry:'وكل كلمة تعرفها تضيف أزهارًا وكرزًا',autumn:'وكل كلمة تعرفها تضيف أوراقًا ملوّنة'};
 function treeHTML(){treeGrowCheck();const st=treeStage(),k=LDN(),nx=TSK[st],pv=st?TSK[st-1]:0,wilt=treeAway()>=3,sn=streak(),pc=nx?Math.min(100,(k-pv)/(nx-pv)*100):100;
-  return `<section class="treehero${wilt?' wilt':''}" data-act="treeopen"><div class="th-top"><div class="th-t"><small>شجرتك</small><b>${TSN[st]}</b><span>${wilt?'ذبلت لغيابك 🥀 تعلّم اليوم لتعود خضراء':st===5?'وصلت لأعلى مرحلة':'كل درس تنهيه يكبّرها، وكل كلمة تعرفها تضيف أوراقًا'}</span></div>${treeSVG()}</div>
+  return `<section class="treehero th-${curT()}${wilt?' wilt':''}" data-act="treeopen"><div class="th-top"><div class="th-t"><small>${curT()==='palm'?'نخلتك':'شجرتك'}</small><b>${TSN[st]}</b><span>${wilt?'ذبلت لغيابك 🥀 تعلّم اليوم لتعود خضراء':st===5?'وصلت لأعلى مرحلة':'كل درس تنهيه يكبّرها، '+(TLEAF[curT()]||TLEAF.green)}</span></div>${treeSVG()}</div>
   <div class="th-st">${TSN.map((n,i)=>`<i class="${i<=st?'on':''}" title="${n}"></i>`).join('')}</div>
   <div class="th-bar"><i style="width:${pc}%"></i></div>
-  <div class="th-f"><span>${nx?`<bdi>${nx-k}</bdi> ${dWord(nx-k)} للمرحلة التالية: ${TSN[st+1]}`:`<bdi>${k}</bdi> درسًا أنهيتها`}</span><span>🔥 <bdi>${sn}</bdi></span></div>
+  <div class="th-f"><span>${nx?`<bdi>${nx-k}</bdi> ${dWord(nx-k)} للمرحلة التالية: ${TSN[st+1]}`:`<bdi>${k}</bdi> درسًا أنهيتها`}</span><span>${sn?'سلسلتك '+dN(sn):''}</span></div>
   <div class="th-b"><button data-act="treeshare">📤 شارك</button><button data-act="treepick">🎨 النوع</button><button data-act="chhome">👥 أصدقائي${invB()}</button></div></section>`}
 /* ---------- garden scene ----------
    viewBox 200x150. A round plot of land (a small diorama) sits on a meadow; light comes from the upper left,
@@ -1148,7 +1200,15 @@ function treeScene(){const st=treeStage(),wilt=treeAway()>=3,D=S.deco||{},K=gSky
   const stones=[[100,140,4.4,1.5],[99,134,3.8,1.25],[101,128.5,3.3,1.05],[99.6,123.6,2.8,.9]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y+.4}" rx="${a}" ry="${b}" fill="#00000022"/><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${wilt?'#cfc9b8':'#e9e3d3'}"/><ellipse cx="${x-a*.25}" cy="${y-b*.3}" rx="${a*.5}" ry="${b*.35}" fill="#fff" opacity=".35"/>`).join('');
   const motes=st===5&&!wilt&&!night?[0,1,2,3,4].map(i=>`<circle class="mote" style="animation-delay:-${i*1.4}s" cx="${f1(gM(G.cx,0)[0]+(i-2)*12)}" cy="${f1(gM(0,G.cy)[1]+(i%2)*8)}" r=".7" fill="#fff6c8"/>`).join(''):'';
   const fflies=night?[0,1,2,3,4,5].map(i=>`<circle class="ffly" style="animation-delay:-${i*.9}s" cx="${[30,62,140,170,86,118][i]}" cy="${[104,96,98,110,90,108][i]}" r=".8" fill="#fef08a"/>`).join(''):'';
-  const fall=wilt?[0,1,2].map(i=>`<ellipse class="petal" style="animation-delay:-${i*1.3}s" cx="${84+i*14}" cy="60" rx="1.6" ry=".9" fill="#a16207"/>`).join(''):'';
+  const tk=curT(),cx0=gM(G.cx,0)[0],cy0=gM(0,G.cy)[1];
+  /* each kind has its own small motion: dry leaves when wilted, pink petals for the cherry, turning leaves for autumn */
+  const fall=wilt?[0,1,2].map(i=>`<ellipse class="petal" style="animation-delay:-${i*1.3}s" cx="${84+i*14}" cy="60" rx="1.6" ry=".9" fill="#a16207"/>`).join('')
+    :st>=3&&tk==='cherry'?[0,1,2,3,4].map(i=>`<ellipse class="petal" style="animation-delay:-${f1(i*1.4)}s" cx="${f1(cx0-18+i*9)}" cy="${f1(cy0+4+(i%2)*6)}" rx="1.1" ry=".7" fill="${i%2?'#f9a8d4':'#fce7f3'}"/>`).join('')
+    :st>=3&&tk==='autumn'?[0,1,2,3].map(i=>`<path class="petal" style="animation-delay:-${f1(i*1.7)}s" d="M${f1(cx0-15+i*10)} ${f1(cy0+6+(i%2)*5)}q1.3 -1.2 2.8 0q-1.5 1.2 -2.8 0z" fill="${['#dc2626','#f59e0b','#ea580c','#facc15'][i]}"/>`).join(''):'';
+  /* ground under the tree: sand ring for the palm, fallen leaves for autumn, petals for the cherry */
+  const gnd=wilt||st<2?'':tk==='palm'?`<ellipse cx="100.6" cy="${PY+.6}" rx="15" ry="3.4" fill="#e9d6a6" opacity=".85"/><ellipse cx="98" cy="${PY}" rx="7" ry="1.2" fill="#f5e7c4" opacity=".8"/>`
+    :tk==='autumn'&&st>=3?Array.from({length:14},(_,i)=>{const x=100+Math.cos(i*2.4)*(10+(i*7)%16),y=PY+Math.sin(i*2.4)*3.4;return `<path d="M${f1(x)} ${f1(y)}q1 -.9 2.1 0q-1.1 .9 -2.1 0z" fill="${['#dc2626','#f59e0b','#ea580c','#facc15','#b45309'][i%5]}" opacity=".9"/>`}).join('')
+    :tk==='cherry'&&st>=3?Array.from({length:12},(_,i)=>{const x=100+Math.cos(i*2.1)*(9+(i*5)%15),y=PY+Math.sin(i*2.1)*3.2;return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx=".9" ry=".5" fill="${i%2?'#f9a8d4':'#fce7f3'}"/>`}).join(''):'';
   const crownW=st<2?10:G.R*GK,shadow=`<ellipse cx="${100+crownW*.28}" cy="${PY+1}" rx="${f1(crownW*.95)}" ry="${f1(Math.max(3,crownW*.17))}" fill="#0b2a14" opacity="${night?.3:.2}"/><ellipse cx="100.6" cy="${PY-.2}" rx="${f1(st<2?6:G.W*GK*1.8+2)}" ry="1.4" fill="#0b2a14" opacity=".3"/>`;
   const fv=lvOf('fount'),bfN=wilt?0:Math.min(5,(st>=2?1:0)+Math.floor(sn/5)+(D.bfly?3:0)),bed=D.bed?bedSVG():'';
   const sunEl=night?`<circle cx="34" cy="24" r="12" fill="url(#gsun)"/><circle cx="34" cy="24" r="7" fill="#f4f1e6"/><circle cx="37.4" cy="21.6" r="6.2" fill="${K[0]}"/>`+[[20,14],[56,30],[92,10],[128,22],[110,40],[150,12],[176,34],[190,16],[70,46]].map(([x,y],i)=>`<circle class="twk" style="animation-delay:-${i*.5}s" cx="${x}" cy="${y}" r="${i%3?.55:.85}" fill="#fff"/>`).join('')
@@ -1172,7 +1232,7 @@ function treeScene(){const st=treeStage(),wilt=treeAway()>=3,D=S.deco||{},K=gSky
   <ellipse cx="${PX}" cy="${PY}" rx="${PR}" ry="${PRY}" fill="url(#gtop)"/><path d="M${PX-PR+3} ${PY-3}Q${PX} ${PY-PRY-4} ${PX+PR-3} ${PY-3}" stroke="#fff" stroke-width=".7" fill="none" opacity=".3"/>
   ${peb}${tuft}${stones}${fl}
   ${D.post?postSVG(night):''}${D.house?houseSVG():''}${D.bed?bedSVG(1):''}${visitSVG(lvOf('vis'),1)}
-  ${shadow}
+  ${shadow}${gnd}
   <g transform="translate(${GB[0]} ${GB[1]}) scale(${GK}) translate(-60 -97)" data-act="gtap" data-k="tree" class="ttap"><g class="tsway">${treeSVG(1)}${decoHang(D,st)}</g></g>
   ${motes}${fall}${fv?fountSVG(fv):''}${D.bench?benchSVG():''}${bed}${birdLife(D,st,BRD)}${bflySVG(bfN,!!D.bed)}${visitSVG(lvOf('vis'))}${fflies}<g id="gfx"></g></svg>`}
 function treePoke(){const sv=document.querySelector('.tscene');if(!sv||sv.classList.contains('poke'))return;sv.classList.add('poke');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
@@ -1216,7 +1276,7 @@ function gUp(k){const ix=SHOP.findIndex(i=>i.k===k);if(ix<0)return;const before=
 function gHide(k){const D=S.deco=S.deco||{};D[k]=0;save(true);treeOpen(k)}
 /* celebrate when the tree reaches a new stage */
 function treeGrowCheck(){const st=treeStage();if(S.tst===undefined){S.tst=st;return}if(st>S.tst){S.tst=st;save(true);setTimeout(treeGrow,900)}else if(st<S.tst)S.tst=st}
-function treeGrow(){const st=treeStage();openSheet('🎉 شجرتك كبرت',`<div class="ggrow grow">${treeScene()}<div class="grays"></div><div class="gconf">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%6)*.15}s;--c:${['#f472b6','#facc15','#22c55e','#60a5fa','#fb923c'][i%5]}"></i>`).join('')}</div></div><h2 style="text-align:center;margin:10px 0 2px">أصبحت ${TSN[st]}</h2><p class="hintp" style="text-align:center">${['','ظهرت أول أوراقها','أصبح لها جذع وأغصان','تفرّعت أغصانها وكثرت أوراقها','أصبحت تاجًا كاملًا وبدأت تثمر','أزهرت وامتلأت بالثمار'][st]||''}</p><button class="btn primary block" data-act="treeopen">شاهد حديقتك</button>`);try{FX.good(null,{big:true,msg:'🌳 أصبحت شجرتك '+TSN[st]})}catch(e){}}
+function treeGrow(){const st=treeStage();openSheet('🎉 شجرتك كبرت',`<div class="ggrow grow">${treeScene()}<div class="grays"></div><div class="gconf">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%6)*.15}s;--c:${['#f472b6','#facc15','#22c55e','#60a5fa','#fb923c'][i%5]}"></i>`).join('')}</div></div><h2 style="text-align:center;margin:10px 0 2px">أصبحت ${TSN[st]}</h2><p class="hintp" style="text-align:center">${(TGROW[curT()]||TGROW.green)[st]||''}</p><button class="btn primary block" data-act="treeopen">شاهد حديقتك</button>`);try{FX.good(null,{big:true,msg:'🌳 أصبحت شجرتك '+TSN[st]})}catch(e){}}
 const lvOf=k=>(S.deco||{})[k]?Math.max(1,+((S.own||{})['deco.'+k])||1):0;
 function treeOpen(sel){GFRV=false;const st=treeStage(),k=LDN(),wilt=treeAway()>=3,nx=TSK[st],pv=st?TSK[st-1]:0,pc=nx?Math.min(100,(k-pv)/(nx-pv)*100):100;
   openSheet('🌳 حديقتك',`<div class="gwrap">${treeScene()}</div><div id="gpop" class="gpop"><span class="gtx"><small>اضغط على الشجرة أو أي شيء في حديقتك</small></span></div>
@@ -1226,7 +1286,8 @@ function treeOpen(sel){GFRV=false;const st=treeStage(),k=LDN(),wilt=treeAway()>=
   <div class="lab">زينة الحديقة <small>معك 💎 <bdi>${S.gems||0}</bdi></small></div>${gItems()}
   <div class="th-b"><button data-act="treeshare">📤 شارك</button><button data-act="treepick">🎨 النوع</button><button data-act="shop">🛍️ المتجر</button></div>`);
   if(sel)gInfo(sel);setTimeout(gSeen,1500)}
-function treePick(){openSheet('🎨 نوع الشجرة',`<div class="lseg lseg2">${Object.keys(TREES).map(k=>`<button data-act="treeset" data-v="${k}" aria-pressed="${(S.tree||'green')===k}">${TREES[k][0]}${k!=='green'&&!isPro()?' 🔒':''}</button>`).join('')}</div><p class="hintp">الأنواع الإضافية لمشتركي ⭐ Premium</p>`)}
+const TPD={green:'تفاح وأزهار بيضاء',palm:'سعف وعذوق تمر',cherry:'أزهار وردية وكرز',autumn:'أوراق ملوّنة وبلّوط'};
+function treePick(){const st=Math.max(4,treeStage()),cur=curT();openSheet('🎨 نوع الشجرة',`<div class="tpk">${Object.keys(TREES).map(k=>{GV={t:k,st,k:120};const sv=treeSVG();GV=null;return `<button data-act="treeset" data-v="${k}" aria-pressed="${cur===k}">${sv}<b>${TREES[k][0]}${k!=='green'&&!isPro()?' 🔒':''}</b><small>${TPD[k]}</small></button>`}).join('')}</div><p class="hintp">تظهر هنا كما ستبدو حين تكبر. الأنواع الإضافية لمشتركي ⭐ Premium</p>`)}
 /* a still frame of the garden: animated groups are placed at their first position */
 function gStill(svg){return svg.replace(/<circle class="flash"[^>]*\/>/g,'').replace(/<g><animateMotion[^>]*?(?:values="([-\d.]+),([-\d.]+)[^"]*"|path="M([-\d.]+) ([-\d.]+)[^"]*")[^>]*\/>/g,(m,a,b,c,d)=>`<g transform="translate(${a||c} ${b||d})">`).replace(/<animate(Motion|Transform)?\b[^>]*\/>/g,'').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" ')}
 function treeShare(){const c=document.createElement('canvas');c.width=1080;c.height=1080;const x=c.getContext('2d');x.fillStyle='#ecfdf5';x.fillRect(0,0,1080,1080);
@@ -2387,7 +2448,7 @@ function shopSheet(){const O=S.own||{},g=S.gems||0;
     return `<div class="shopi"><span class="sic">${shopIco(i)}</span><span><b>${i.n}</b>${i.cs?`<small>${(+O[i.g+'.'+i.k]||0)?'المستوى '+(+O[i.g+'.'+i.k])+' من ٥':'٥ مستويات، كل مستوى يضيف أكثر'}</small>`:''}${i.d||i.k==='sh'?`<small>${i.d}${i.k==='sh'?' · لديك <bdi>'+(S.shields||0)+'</bdi>':''}</small>`:''}</span>${b}</div>`};
   const sec=(t,f)=>`<div class="lab">${t}</div>`+SHOP.map((i,ix)=>f(i)?row(i,ix):'').join('');
   openSheet('المتجر',`<div class="gemhero"><b><bdi>${g}</bdi></b><span>عملة معك</span></div>
-  ${sec('للتعلّم',i=>!i.g)}${sec('ثمار الشجرة',i=>i.g==='fruit')}${sec(isPro()?'حديقتك · خصم المشتركين ٣٠٪':'حديقتك',i=>i.g==='deco')}${sec('السماء',i=>i.g==='sky')}${sec('إطار صورتك',i=>i.g==='frame')}<p class="hintp">يرى أصدقاؤك الإطار حول صورتك.</p>
+  ${sec('للتعلّم',i=>!i.g)}${sec('ثمار الشجرة الكلاسيكية',i=>i.g==='fruit')}${sec(isPro()?'حديقتك · خصم المشتركين ٣٠٪':'حديقتك',i=>i.g==='deco')}${sec('السماء',i=>i.g==='sky')}${sec('إطار صورتك',i=>i.g==='frame')}<p class="hintp">يرى أصدقاؤك الإطار حول صورتك.</p>
   <button class="btn block" data-act="gems" style="margin-top:10px">كيف أجمع العملات؟</button>`)}
 function shopBuy(ix){const i=SHOP[ix];if(!i||i.win)return;if(i.cs){S.own=S.own||{};const key=i.g+'.'+i.k,l=+S.own[key]||0;if(l>=5||(S.gems||0)<gPc(i,i.cs[l]))return;S.gems-=gPc(i,i.cs[l]);S.own[key]=l+1;shopUse(ix,1);save(true);FX.good(null,{msg:i.n+': المستوى '+(l+1)});return shopSheet()}if((S.gems||0)<gPc(i,i.c))return;
   if(i.k==='xb'){if(xbLeft()||xbToday()>=2)return;S.xb=Date.now()+15*6e4;S.xbd={d:dayKey(),n:xbToday()+1}}
