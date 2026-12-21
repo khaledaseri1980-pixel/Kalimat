@@ -2280,7 +2280,16 @@ function addHTML(){
 }
 /* closest words: dictionary words that start with what was typed, then Claude's suggestions */
 
-function localSug(k){if(!k||k.length<2)return [];return Object.keys(DICT).filter(w=>w!==k&&w.startsWith(k)&&/^[a-z' -]+$/.test(w)&&DICT[w][2]!=='اسم علم').sort((a,b)=>a.length-b.length||a.localeCompare(b)).slice(0,6)}
+function localAr(q){
+  q=arNorm(q);if(q.length<2)return [];
+  const out=[];
+  for(const w in DICT){const d=DICT[w];if(!/^[a-z' -]+$/.test(w)||d[2]==='اسم علم')continue;
+    const parts=arNorm(d[0]).split(/[\/،,()]+/).map(x=>x.replace(/^(ال|ي|ت)/,'').trim()).filter(Boolean),full=arNorm(d[0]);
+    const qq=q.replace(/^ال/,'');
+    let sc=parts.some(x=>x===qq)?0:parts.some(x=>x.startsWith(qq))?1:full.includes(q)?2:-1;
+    if(sc>=0)out.push([sc,w.length,w])}
+  return out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2]);
+}function localSug(k){if(!k||k.length<2)return [];return Object.keys(DICT).filter(w=>w!==k&&w.startsWith(k)&&/^[a-z' -]+$/.test(w)&&DICT[w][2]!=='اسم علم').sort((a,b)=>a.length-b.length||a.localeCompare(b)).slice(0,6)}
 const chip=(w,cls)=>{const b=document.createElement('button');b.type='button';b.dir='ltr';b.className=cls||'sg';b.dataset.act='addpick';b.dataset.w=w;b.textContent=w;return b};
 function addPaint(){
   const box=$('#addinfo'),mi=$('#addm'),sg=$('#addsug');if(!box)return;
