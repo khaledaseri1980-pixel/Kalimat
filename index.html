@@ -2757,6 +2757,7 @@ function rSettings(m){
   ${aboutHTML()}
   <section class="set-sec dz"><h2><i>🛡️</i>بياناتك</h2><p class="hintp">${ACC.cloud?'المسح يشمل النسخة المحفوظة في حسابك أيضًا.':'تقدمك وإحصائياتك محفوظة في هذا المتصفح فقط.'}</p><button class="btn danger" data-act="reset" id="rst">مسح تقدمي</button>${ACC.user?'<button class="btn danger" data-act="delacc" id="dela" style="width:100%">🗑️ حذف حسابي نهائيًا</button>':''}</section>`;return}
   m.innerHTML=`<header class="top" style="display:flex;align-items:center;gap:8px"><button class="icon" data-act="setp" data-v="acc" aria-label="رجوع إلى الحساب">→</button><h1 class="pg">الإعدادات</h1></header><div class="ios">
+  <section class="set-sec"><h2><i>🔊</i>الصوت</h2><p class="hintp">الصوت الذي تُنطق به الجمل والكلمات في كل التطبيق.</p><div class="lab">لهجة النطق</div>${accentSeg()}${voiceSeg()}</section>
   <section class="set-sec"><h2><i>🗂️</i>الكلمات والبطاقات</h2>${swh('auto','ضبط مستوى الكلمات تلقائيًا بعد كل درس')}
    ${S.set.auto?`<p class="hintp">مستوى الكلمات الآن: <b>${['','سهل','متوسط','صعب'][S.threshold]||'متوسط'}</b>. أوقف الضبط التلقائي إن أردت اختياره بنفسك.</p>`:`<div class="lab">مستوى الكلمات في البطاقات</div>
    <div class="seg">${[[1,'سهل'],[2,'متوسط'],[3,'صعب']].map(([v,t])=>`<button data-act="level" data-v="${v}" aria-pressed="${S.threshold===v}">${t}</button>`).join('')}</div>
