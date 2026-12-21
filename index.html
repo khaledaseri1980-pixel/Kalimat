@@ -170,7 +170,7 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .nx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);text-align:start}
 .nx:hover{border-color:var(--accent)}.nx .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--surface2);font-size:1.3rem;font-style:normal}
 .nx span{display:grid;gap:2px}.nx b{font-size:1rem}.nx small{color:var(--mute);font-size:.85rem}.nx .ch{font-style:normal;font-size:1.6rem;color:var(--mute)}
-.nx.rec{border-color:var(--accent);background:var(--accent-soft)}.nx.rec .ic{background:var(--accent);color:#fff}.nx.rec .ic .ji{--c:#fff!important}
+.nx.rec{border-color:var(--accent);background:var(--accent-soft)}.nx.rec .ic{background:var(--accent);color:#fff}.nx.rec .ic .ji{--c:#fff!important;background:none!important;border:0!important;box-shadow:none!important}.nx.rec .ic .ji svg{stroke:#fff!important;filter:none!important}
 .nx em{font-style:normal;font-size:.7rem;font-weight:700;padding:1px 8px;margin-inline-start:6px;border-radius:99px;background:var(--accent);color:#fff;vertical-align:2px}
 .nxfoot{display:grid;gap:8px;margin-top:18px;padding-bottom:70px}
 .nxnext{display:grid;gap:0;min-height:58px}.nxnext small{font-size:.8rem;opacity:.85;font-weight:400}
@@ -594,14 +594,15 @@ body:has(.onb) .nav{display:none}
 @keyframes winbg{0%{background:var(--accent-soft)}100%{background:transparent}}
 @keyframes oopsbg{0%{background:var(--bad-soft)}100%{background:transparent}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}35%{transform:translateX(-2px)}70%{transform:translateX(1.5px)}}
 @keyframes pop{40%{transform:scale(1.05)}}
 .sentence.win{animation:winbg .7s ease-out;border-radius:14px}
-.sentence.oops{animation:shake .3s,oopsbg .5s ease-out;border-radius:14px}
+.sentence.oops{animation:nudge .22s ease-out,oopsbg .5s ease-out;border-radius:14px}
 .opt.win{animation:pop .35s}
 .opt.oops{animation:shake .38s}
 .pulse-ok,.pulse-bad{display:inline-block}
 .pulse-ok{animation:bump .45s;color:var(--accent)}
-.pulse-bad{animation:shake .4s}
+.pulse-bad{animation:nudge .22s ease-out;color:var(--bad)}
 .opt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -1859,7 +1860,7 @@ const FX=(()=>{
       if(o.big)confetti(r?r.left+r.width/2:innerWidth/2,r?r.top+Math.min(r.height/2,60):innerHeight*.4,70);
       if(o.msg)toast(o.msg,'ok')},
     bad(el,msg,o){o=o||{};
-      sound('bad');buzz([40,30,40]);
+      sound('bad');buzz(10);
       flash(el,'oops',450);if(o.pulse)flash(o.pulse,'pulse-bad',450);
       if(msg)toast(msg,'bad')},
     warn(msg){toast(msg,'warn')},
@@ -2628,21 +2629,18 @@ async function giftGo(uid,gm,sh){const f=(S.friends||[]).find(x=>x.uid===uid),W=
   try{if(!f.fake){if(!ACC.user)return FX.good(null,{msg:'سجّل الدخول أولًا'});await ACC.giftSend(uid,gm,sh)}
     if(gm){S.gems-=gm;W.gm+=gm}if(sh){S.shields--;W.sh++}save(true);closeSheet();FX.good(null,{big:true,msg:'🎁 وصلت هديتك لـ'+f.name})}catch(e){FX.good(null,{msg:'تعذّر الإرسال، حاول لاحقًا'})}}
 function gemsSheet(){openSheet('💎 العملات',`<div class="gemhero"><b><bdi>${S.gems||0}</bdi></b><span>عملة</span></div>
-  <p class="hintp">بالعملات تفتح درسًا إضافيًا بعد دروسك المجانية اليومية. كل درس إضافي بـ <b><bdi>${FREE.gemCost}</bdi></b> عملات.</p>
+  <p class="hintp">بالعملات تفتح درسًا إضافيًا بعد دروسك المجانية اليومية. كل درس إضافي بـ <b><bdi>${FREE.gemCost}</bdi></b> عملة.</p>
   <div class="shbuy"><span>🛡️ دروع السلسلة: <b><bdi>${S.shields||0}</bdi></b><small>تحمي سلسلتك تلقائيًا إذا فاتك يوم${isPro()?' · Premium يعطيك 2 كل شهر':''}</small></span><button class="btn sm" data-act="buyshield" ${(S.gems||0)>=SHCOST?'':'disabled'}>اشترِ بـ 💎 <bdi>${SHCOST}</bdi></button></div>
   <button class="btn primary block" data-act="shop" style="margin:10px 0">🛍️ افتح المتجر</button><div class="lab">كيف تجمعها؟</div><ul class="gemhow">${Object.values(GEMR).map(([n,t])=>`<li><span>${t}</span><b>💎 <bdi>${n}</bdi></b></li>`).join('')}</ul>
   ${isPro()?'<p class="hintp">⭐ أنت مشترك في Premium: دروسك بلا حد.</p>':'<button class="btn" data-act="paywall" style="width:100%;margin-top:10px">⭐ أو اشترك في Premium بلا حدود</button>'}`)}
 function lday(){const d=dayKey();if(!S.lday||S.lday.d!==d)S.lday={d,ids:[],extra:0};return S.lday}
 function lessonGate(id){if(isPro())return true;const L=lday();if(L.ids.includes(id))return true;
   if(L.ids.length<FREE.lessons+L.extra){L.ids.push(id);save(true);return true}return false}
-function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost,dn=dueWords().length;
-  openSheet('🔥 أنهيت دروسك المجانية اليوم',`<p class="hintp">فتحت ${L.ids.length===1?'درسًا واحدًا':L.ids.length===2?'درسين':'<bdi>'+L.ids.length+'</bdi> دروس'} اليوم. أكمل بلا حدود مع Premium، أو اختر واحدًا من هذه:</p>${!S.trial?'<button class="btn primary" data-act="trial" style="width:100%;margin-top:10px">🎁 أكمل الآن: جرّب Premium مجانًا 7 أيام</button>':''}
-   <div class="stack" style="margin-top:12px">
-    <button class="btn${S.trial?' primary':''}" data-act="gemopen" data-i="${i}" ${ok?'':'disabled'}>💎 افتح هذا الدرس بـ <bdi>${FREE.gemCost}</bdi> عملات (معك <bdi>${g}</bdi>)</button>
-    <button class="btn" data-act="limrev">🔁 راجع كلماتك مجانًا${dn?` (<bdi>${dn}</bdi> حان موعدها)`:''}</button>
-    <button class="btn" data-act="limfc">🃏 البطاقات والاختبارات</button>
-    <button class="btn" data-act="paywall">⭐ Lafzo Premium: دروس بلا حد</button></div>
-   ${ok?'':`<p class="hintp" style="margin-top:10px">تحتاج <bdi>${FREE.gemCost-g}</bdi> عملات أخرى. <button class="linkb" data-act="gems">كيف أجمعها؟</button></p>`}`)}
+function limitSheet(i){const L=lday(),g=S.gems||0,ok=g>=FREE.gemCost;
+  openSheet('🔥 أنهيت دروسك المجانية اليوم',`<p class="hintp">فتحت ${L.ids.length===1?'درسًا واحدًا':L.ids.length===2?'درسين':'<bdi>'+L.ids.length+'</bdi> دروس'} اليوم. تعود دروسك المجانية غدًا، أو أكمل الآن:</p>
+   <button class="btn primary" data-act="${S.trial?'paywall':'trial'}" style="width:100%;margin-top:12px">${S.trial?'اشترك في Premium: دروس بلا حد':'جرّب Premium مجانًا 7 أيام'}</button>
+   <button class="btn" data-act="gemopen" data-i="${i}" ${ok?'':'disabled'} style="width:100%;margin-top:10px"><span>افتح هذا الدرس بـ <bdi>${FREE.gemCost}</bdi> عملة (معك <bdi>${g}</bdi>)</span></button>
+   ${ok?'':`<p class="hintp" style="margin-top:10px">ينقصك ${(n=>n===1?'عملة واحدة':n===2?'عملتان':'<bdi>'+n+'</bdi> '+(n<=10?'عملات':'عملة'))(FREE.gemCost-g)}. <button class="linkb" data-act="gems">كيف أجمعها؟</button></p>`}`)}
 function gweek(){const w=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5+3)/7|0;if(!S.gweek||S.gweek.w!==w)S.gweek={w,n:0};return S.gweek}
 function gday(){const d=dayKey();if(!S.gday||S.gday.d!==d)S.gday={d,n:0};return S.gday}
 /* paywall: payment is not connected yet */
@@ -4587,8 +4585,6 @@ function act(a,el){
   case 'paywall':paywall();break;
   case 'prosoon':FX.warn('الاشتراك يتوفر قريبًا');break;
   case 'gemopen':{const i=+el.dataset.i,l=LESSONS[i];if((S.gems||0)<FREE.gemCost)break;S.gems-=FREE.gemCost;const L=lday();L.extra++;L.ids.push(l.id);save(true);closeSheet();FX.good(null,{msg:'💎 فتحت درسًا إضافيًا'});openLesson(i);break}
-  case 'limrev':closeSheet();if(dueWords().length)startQuiz({src:'due',n:10,due:true,type:'mix'});else{learnTab='boxes';boxTab='learn';go('learn')}break;
-  case 'limfc':closeSheet();learnTab='test';go('learn');break;
   case 'devpro':S.pro=S.pro?0:1;save(true);render();FX.good(null,{msg:S.pro?'⭐ فُعّل Premium (تجربة)':'أُلغي Premium'});break;
   case 'invite':{if(!ACC.user){ACC.signIn();break}const u=location.origin+location.pathname+'?ref='+ACC.user.uid,t='أتعلّم الإنجليزية مع Lafzo 📚 سجّل من رابطي لنحصل معًا على 3 أيام Premium مجانًا:';
     if(navigator.share)navigator.share({title:'Lafzo',text:t,url:u}).catch(()=>{});else navigator.clipboard.writeText(t+' '+u).then(()=>FX.good(null,{msg:'نُسخ رابط الدعوة'})).catch(()=>{});break}
