@@ -388,3 +388,9 @@ service cloud.firestore {
 ## Lesson data file
 Lesson sentences (LESSONS) and the dictionary (DICT, OX, GEN, FORMS) live in `data/d-<hash>.js`, not in index.html.
 After editing that file run `python3 tools/data_hash.py` (renames it and updates index.html and sw.js), then bump VERSION.
+
+
+## سياسة حماية الصفحة
+- بعد أي تعديل في index.html شغّل `node tools/csp.js` قبل الفحص والنشر، وإلا ستمنع السياسة سكربت الصفحة ولن يفتح التطبيق. `node tools/csp.js --check` للتأكد.
+- لا تستخدم onclick وما يشبهه داخل HTML؛ استخدم data-act أو data-on.
+- مكتبات Firebase في vendor بنسخة 11.10.0 (النسخ 12 وما بعدها أكبر بنحو 65٪ في ملف قاعدة البيانات).
