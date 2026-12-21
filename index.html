@@ -1753,11 +1753,11 @@ const AUDP=new Set();function audPre(t){const n=audN(t);t=AUDS.get(n);if(!t)retu
 /* recorded voice (Michael / George) for built-in lesson sentences; resolves false when it can't play */
 function playRec(t,rate){const n=audN(t);t=AUDS.get(n)||(AUDW&&AUDW.has(n)&&!n.includes(' ')?n:null);if(!t)return null;
   /* always settles: on end, on error, when another sound replaces it, or after a watchdog if the network stalls */
-  return new Promise(res=>{let st=0,wd=0;const ok=v=>{if(st)return;st=1;clearTimeout(wd);res(v)};wd=setTimeout(()=>{ok(false);try{a.pause()}catch(e){}},15000);let a;
-    try{if(AEL){AEL.pause();if(AEL._fin)AEL._fin(false)}try{speechSynthesis.cancel()}catch(e){}
+  return new Promise(res=>{let st=0,wd=0;const ok=v=>{if(st)return;st=1;clearTimeout(wd);res(v)};wd=setTimeout(()=>{ok(false);try{a.pause()}catch(e){}},15000);let a;const no=e=>{if(!e||e.name!=='NotSupportedError')ok(false)}; /* a missing file is handled by onerror, which tries another voice */
+    try{if(AEL){AEL.pause();if(AEL._fin)AEL._fin(true)}try{speechSynthesis.cancel()}catch(e){}
     a=AEL=new Audio('audio/'+AVD()+'/'+audH(t)+'.mp3');a._fin=ok;a.playbackRate=Math.max(.5,Math.min(2,rate/.95));
     a.onplaying=()=>{clearTimeout(wd);wd=setTimeout(()=>ok(true),(isFinite(a.duration)?a.duration/a.playbackRate:20)*1000+4000)};
-    a.onended=()=>ok(true);a.onerror=()=>{const m=a.src.match(/\/(usf|gbf|gb)\//);if(m){a.src=a.src.replace('/'+m[1]+'/',m[1]==='gbf'?'/gb/':'/us/');a.play().catch(()=>ok(false))}else ok(false)};a.play().catch(()=>ok(false))}catch(e){ok(false)}})}
+    a.onended=()=>ok(true);a.onerror=()=>{const m=a.src.match(/\/(usf|gbf|gb)\//);if(m){a.src=a.src.replace('/'+m[1]+'/',m[1]==='gbf'?'/gb/':'/us/');a.play().catch(no)}else ok(false)};a.play().catch(no)}catch(e){ok(false)}})}
 const LNUM={},LBL={};(()=>{const c={};LESSONS.forEach(l=>{const k=l.lv.replace('+','');c[k]=(c[k]||0)+1;LNUM[l.id]=c[k];LBL[l.id]=k+'-'+c[k]})})();
 const norm=w=>w.toLowerCase().replace(/[^a-z']/g,'');
 const lemma=w=>{const n=norm(w);if(FORMS[n])return FORMS[n];if(typeof DICT==='undefined'||DICT[n]||n.length<4)return n;
@@ -2069,6 +2069,7 @@ function VOICE(){try{const l=LANG().toLowerCase(),vs=speechSynthesis.getVoices()
 function accGB(){return S.set.accent==='gb'&&isPro()}
 const AVD=()=>(accGB()?'gb':'us')+(S.set.voice==='f'?'f':'');
 function voiceSeg(){const f=S.set.voice==='f';return `<div class="seg seg2" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-act="voice" data-v="m" aria-pressed="${!f}">صوت رجل</button><button data-act="voice" data-v="f" aria-pressed="${f}">صوت امرأة</button></div>`}
+function voiceTry(){say(accGB()?'Hello, this is British English.':'Hello, this is American English.')}
 function accentSeg(){const a=accGB()?'gb':'us';return `<div class="seg seg2" style="grid-template-columns:1fr 1fr">${[['us','🇺🇸 أمريكية'],['gb','🇬🇧 بريطانية'+(isPro()?'':' · Premium')]].map(([v,t])=>`<button data-act="accent" data-v="${v}" aria-pressed="${a===v}">${t}</button>`).join('')}</div>`}
 function say(t,rate){
   const r=rate||(S.set.slow?.75:.95);
@@ -4719,8 +4720,8 @@ function act(a,el){
   case 'confopt':confOpt(+el.dataset.i);break;
   case 'confnext':CF.i++;render();break;
   case 'confback':CF=null;render();break;
-  case 'voice':S.set.voice=el.dataset.v;save();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();break;
-  case 'accent':if(el.dataset.v==='gb'&&!isPro()){paywall('النطق البريطاني متاح للمشتركين');break}S.set.accent=el.dataset.v;save();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();say(el.dataset.v==='gb'?'Hello, this is British English.':'Hello, this is American English.');break;
+  case 'voice':S.set.voice=el.dataset.v;save();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();voiceTry();break;
+  case 'accent':if(el.dataset.v==='gb'&&!isPro()){paywall('النطق البريطاني متاح للمشتركين');break}S.set.accent=el.dataset.v;save();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();voiceTry();break;
   case 'lf':LF=el.dataset.v;$('#llist').innerHTML=lessonsListHTML();$$('[data-act="lf"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===LF));break;
   case 'lg':S.set.lgroup=el.dataset.v;save(true);render();break;
   case 'tptoggle':openTp[el.dataset.v]=!openTp[el.dataset.v];$('#llist').innerHTML=lessonsListHTML();break;
