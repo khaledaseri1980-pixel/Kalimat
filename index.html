@@ -920,6 +920,10 @@ html:not(.nomo) #qnext>*{animation:qup .32s cubic-bezier(.22,.8,.3,1)}@keyframes
 .tmode .tm-ic{width:48px;height:48px;border-radius:14px;background:var(--tc)!important;border:0;box-shadow:none;display:grid;place-items:center}
 .tmode .tm-ic .ji.ji{width:30px;height:30px;background:none!important;border:0!important;box-shadow:none!important}.tmode .tm-ic .ji.ji svg{width:100%;height:100%;stroke:#fff!important;stroke-width:4}
 .lbtr .ji.ji{width:30px;height:30px;background:none!important}.lbtr .ji.ji svg{width:100%;height:100%;stroke:#fff!important}
+.toast.top{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translate(-50%,-14px);width:max-content;box-shadow:0 8px 22px #0003}.toast.top.show{transform:translate(-50%,0)}
+.lbmine{transition:opacity .25s,transform .25s}.lbmine.away{opacity:0;transform:translateY(14px);pointer-events:none}
+.gdone{line-height:0;color:var(--accent)}.gdone svg{width:30px;height:30px}.lgrule:has(>span:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.set-sec .seg button[aria-pressed="true"]:not(.segon){background:var(--accent)!important;color:var(--accent-ink)!important;box-shadow:none}
 /* missions and the settings bar carry no icons */
 .misr>div{padding-inline-start:0}
 /* league emblems */
@@ -1310,8 +1314,8 @@ const GDECO=()=>SHOP.filter(i=>i.g==='deco');
 function gInfo(k){const box=$('#gpop');if(!box||GFRV)return;const D=S.deco||{},O=S.own||{},i=SHOP.find(x=>x.k===k&&x.g==='deco');if(!i)return;
   const own=!!O['deco.'+k],on=!!D[k],lv=i.cs?(+O['deco.'+k]||0):0,[n,d]=GINFO[k]||[i.n,''],g=S.gems||0,cost=gPc(i,i.cs?i.cs[lv]:i.c);
   const dots=i.cs&&own?`<span class="glv">${[1,2,3,4,5].map(x=>`<i class="${x<=lv?'on':''}"></i>`).join('')}</span>`:'';
-  let btn='';if(!own)btn=`<button class="btn sm primary" data-act="gbuy" data-k="${k}" ${g>=cost?'':'disabled'}>اشترِ 💎 <bdi>${cost}</bdi></button>`;
-  else{if(i.cs&&lv<5)btn+=`<button class="btn sm primary" data-act="gup" data-k="${k}" ${g>=cost?'':'disabled'}>طوّر 💎 <bdi>${cost}</bdi></button>`;btn+=on?`<button class="btn sm" data-act="ghide" data-k="${k}">إخفاء</button>`:`<button class="btn sm primary" data-act="gshow" data-k="${k}">أظهره</button>`}
+  let btn='';if(!own)btn=`<button class="btn sm primary" data-act="gbuy" data-k="${k}" ${g>=cost?'':'disabled'}>اشترِ <bdi>${cost}</bdi> ${coinW(cost)}</button>`;
+  else{if(i.cs&&lv<5)btn+=`<button class="btn sm primary" data-act="gup" data-k="${k}" ${g>=cost?'':'disabled'}>طوّر <bdi>${cost}</bdi> ${coinW(cost)}</button>`;btn+=on?`<button class="btn sm" data-act="ghide" data-k="${k}">إخفاء</button>`:`<button class="btn sm primary" data-act="gshow" data-k="${k}">أظهره</button>`}
   box.innerHTML=`<span class="gic">${shopIco(i)}</span><span class="gtx"><b>${n}</b>${dots}<small>${!own?'غير مملوك · معك <bdi>'+g+'</bdi> عملة':on?d:'مملوك ومخفي'}</small></span><div>${btn}</div>`;
   document.querySelectorAll('.gitems button').forEach(b=>b.classList.toggle('sel',b.dataset.k===k))}
 function gTap(k,el){if(k==='tree')treePoke();else{let w=el.querySelector(':scope>.gin');if(!w){w=document.createElementNS('http://www.w3.org/2000/svg','g');w.setAttribute('class','gin');while(el.firstChild)w.appendChild(el.firstChild);el.appendChild(w)}w.classList.remove('hit');void w.getBBox();w.classList.add('hit');setTimeout(()=>w.classList.remove('hit'),600)}
@@ -1882,7 +1886,7 @@ const FX=(()=>{
   function toast(msg,kind){
     const t=$('#toast');if(!t||!msg)return;
     t.textContent=msg;t.className='toast show '+(kind||'');
-    clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),kind==='bad'?1900:2200);
+    clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),kind==='bad'?1900:kind==='ok top'?3400:2200);
   }
   function confetti(x,y,n,pal){
     if(!S.set.fx||reduce())return;
@@ -1915,7 +1919,7 @@ const FX=(()=>{
       flash(el,'win',700);if(o.pulse)flash(o.pulse,'pulse-ok',500);
       const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null;
       if(o.big)confetti(r?r.left+r.width/2:innerWidth/2,r?r.top+Math.min(r.height/2,60):innerHeight*.4,70);
-      if(o.msg)toast(o.msg,'ok')},
+      if(o.msg)toast(o.msg,o.top?'ok top':'ok')},
     bad(el,msg,o){o=o||{};
       sound('bad');buzz(10);
       flash(el,'oops',450);if(o.pulse)flash(o.pulse,'pulse-bad',450);
@@ -2109,7 +2113,7 @@ function rHome(m){
    ${!S.placed&&!doneN?'<button class="hplace" data-act="place">لا تعرف مستواك؟ اختبار تحديد المستوى (30 سؤالًا)</button>':''}
   </section>
   <div style="margin-top:14px">${treeHTML()}</div>
-  ${(()=>{const g=LG(),dn=t.les||0,pc=Math.min(1,dn/g);return `<section class="card2 sec todayc"><div class="gring" style="--p:${pc*360}deg"><b><bdi>${dn}</bdi></b><small>من <bdi>${g}</bdi> ${g===1?'درس':g===2?'درسين':'دروس'}</small></div><div class="tc-r"><h3>هدف اليوم${pc>=1?' تحقّق':''}</h3><div class="tc-n"><span>✍️ <bdi>${t.sents}</bdi> جملة</span><span>🗂️ <bdi>${t.sorted}</bdi> كلمة</span><span>🔥 <bdi>${st}</bdi> ${st===1?'يوم':'أيام'}</span></div>${shieldHTML()}</div></section>`})()}
+  ${(()=>{const g=LG(),dn=t.les||0,pc=Math.min(1,dn/g);return `<section class="card2 sec todayc"><div class="gring" style="--p:${pc*360}deg">${dn>=g?`<b class="gdone">${I.check}</b><small>${dn>2?'<bdi>'+dn+'</bdi> ':''}${dWord(dn)} اليوم</small>`:`<b><bdi>${dn}</bdi></b><small>من <bdi>${g}</bdi> ${g===1?'درس':g===2?'درسين':'دروس'}</small>`}</div><div class="tc-r"><h3>هدف اليوم${pc>=1?' تحقّق':''}</h3><div class="tc-n"><span>✍️ <bdi>${t.sents}</bdi> جملة</span><span>🗂️ <bdi>${t.sorted}</bdi> كلمة</span><span>🔥 <bdi>${st}</bdi> ${st===1?'يوم':'أيام'}</span></div>${shieldHTML()}</div></section>`})()}
   ${misHTML()}${mistHTML()}
   ${lvExamCard()}
   ${weeklyHTML()}
@@ -2437,7 +2441,7 @@ function checkBadges(silent){
   const f=badgeFacts(),fresh=BADGES.filter(b=>!S.badges[b[0]]&&b[4](f));
   if(!fresh.length)return;
   fresh.forEach(b=>{S.badges[b[0]]=Date.now();setTimeout(()=>gemAdd('badge','b_'+b[0]),0)});save(true);
-  if(!silent)setTimeout(()=>{FX.good(null,{big:true,msg:'🏅 إنجاز جديد: '+fresh[0][2]+(fresh.length>1?' (+'+(fresh.length-1)+')':'')})},2300);
+  if(!silent){rwAdd(0,'إنجاز جديد «'+fresh[0][2]+'»'+(fresh.length>1?' (+'+(fresh.length-1)+')':''));setTimeout(()=>FX.good(null,{big:true}),1900)}
 }
 function badgesHTML(){
   const b=S.badges||{},n=BADGES.filter(x=>b[x[0]]).length;
@@ -2686,8 +2690,8 @@ function misState(){const t=today(),les=LESSONS.filter(l=>S.done[l.id]&&dayKey(n
   return misToday().map(m=>({...m,v:Math.min(m.n,m.f(a)),ok:m.f(a)>=m.n}))}
 function misCheck(){const k=dayKey(),L=misState();L.forEach(m=>{if(m.ok)gemAdd('mission','m_'+k+'_'+m.id)});if(L.every(m=>m.ok))gemAdd('mission3','m3_'+k)}
 function misHTML(){const L=misState(),dn=L.filter(m=>m.ok).length;
-  return `<section class="card2 sec mis"><h3>🎯 مهام اليوم <small dir="ltr">${dn}/3</small></h3>${L.map(m=>`<div class="misr${m.ok?' ok':''}"><div><b>${(m.t==='أنهِ {n} درس'?(m.n===1?'أنهِ درسًا':m.n===2?'أنهِ درسين':m.t.replace('{n}','<bdi>'+m.n+'</bdi>')):m.t==='العب تحدّي الدقيقة {n} مرة'&&m.n===1?'العب تحدّي الدقيقة':m.t.replace('{n}','<bdi>'+m.n+'</bdi>'))}</b><i class="xpb"><i style="width:${m.v/m.n*100}%"></i></i></div><small>${m.ok?'تمّت':`<span dir="ltr">${m.v}/${m.n}</span>`} · 💎1</small></div>`).join('')}
-   <p class="hintp" style="margin:6px 0 0">${dn===3?'🎉 أنجزت كل مهام اليوم!':'أنجز الثلاث واكسب 💎 2 إضافية · تتجدد كل يوم'}</p></section>`}
+  return `<section class="card2 sec mis"><h3>🎯 مهام اليوم <small dir="ltr">${dn}/3</small></h3>${L.map(m=>`<div class="misr${m.ok?' ok':''}"><div><b>${(m.t==='أنهِ {n} درس'?(m.n===1?'أنهِ درسًا':m.n===2?'أنهِ درسين':m.t.replace('{n}','<bdi>'+m.n+'</bdi>')):m.t==='العب تحدّي الدقيقة {n} مرة'&&m.n===1?'العب تحدّي الدقيقة':m.t.replace('{n}','<bdi>'+m.n+'</bdi>'))}</b><i class="xpb"><i style="width:${m.v/m.n*100}%"></i></i></div><small>${m.ok?'تمّت':`<span dir="ltr">${m.v}/${m.n}</span>`} · عملة</small></div>`).join('')}
+   <p class="hintp" style="margin:6px 0 0">${dn===3?'🎉 أنجزت كل مهام اليوم!':'أنجز الثلاث واكسب عملتين إضافيتين · تتجدد كل يوم'}</p></section>`}
 function mistHTML(){const W=mistWords(),SS=(S.mistS||[]).filter(x=>LESSONS.some(l=>l.id===x.id));if(!W.length&&!SS.length)return '';
   return `<section class="card2 sec"><h3>❌ أخطائي</h3><p class="hintp"><bdi>${W.length}</bdi> كلمة و<bdi>${SS.length}</bdi> جملة أخطأت فيها. تختفي الكلمة بعد إجابتين صحيحتين متتاليتين.</p>
    <div class="stack" style="margin-top:8px"><button class="btn primary" data-act="mistquiz" ${W.length?'':'disabled'}>🎯 تدرّب على كلمات أخطائك</button><button class="btn" data-act="mistlist">📋 عرض الأخطاء</button></div></section>`}
@@ -2716,8 +2720,11 @@ function shieldTick(){const mk=dayKey().slice(0,7);if(isPro()&&S.shMon!==mk){S.s
   S.fzx.push(yk);S.shields--;save(true);setTimeout(()=>FX.good(null,{msg:'🛡️ درعك حمى سلسلتك أمس'}),1500)}
 
 const GEMR={lesson:[2,'درس تنهيه بدقة 95٪ أو أكثر (أول مرة)'],goal:[1,'تحقيق هدفك اليومي'],streak:[5,'كل 7 أيام متتالية'],quiz:[1,'اختبار كامل الدرجة من 10 أسئلة أو أكثر (مرة يوميًا)'],exam:[10,'اجتياز الاختبار النهائي لمستوى'],badge:[3,'فتح وسام جديد'],mission:[1,'كل مهمة يومية تنجزها'],mission3:[2,'إنجاز مهام اليوم الثلاث'],win1:[15,'المركز الأول في التحدي الأسبوعي'],win2:[10,'المركز الثاني في التحدي الأسبوعي'],win3:[5,'المركز الثالث في التحدي الأسبوعي']};
+const coinW=n=>n>=3&&n<=10?'عملات':'عملة';
+/* rewards that arrive together become one message at the top, clear of the buttons */
+let RW=null;function rwAdd(n,t){if(!RW){RW={n:0,t:[]};setTimeout(()=>{const r=RW,L=r.t,x=L.slice(0,2).join('، ')+(L.length>2?'، وغيرها':'');RW=null;const c=r.n?(r.n===1?'+عملة':r.n===2?'+عملتان':'+'+r.n+' '+coinW(r.n)):'';FX.good(null,{top:1,msg:c&&x?c+': '+x:c||x})},1900)}RW.n+=n;if(t&&!RW.t.includes(t))RW.t.push(t)}
 function gemAdd(k,key){const r=GEMR[k];if(!r)return;S.gemGot=S.gemGot||{};if(key){if(S.gemGot[key])return;S.gemGot[key]=1}
-  S.gems=(S.gems||0)+r[0];save(true);setTimeout(()=>FX.good(null,{msg:'💎 +'+r[0]+' '+(r[0]===1?'عملة':r[0]===2?'عملتان':'عملات')+': '+r[1]}),1800);const g=$('#gemc');if(g)g.innerHTML=gemChipIn();coinFly(r[0],1800)}
+  S.gems=(S.gems||0)+r[0];save(true);rwAdd(r[0],k==='badge'?'':r[1].replace(/ \(.*\)$/,''));const g=$('#gemc');if(g)g.innerHTML=gemChipIn();coinFly(r[0],1800)}
 const gemChipIn=()=>`<i class="ji" aria-hidden="true">${COINSVG}</i> <bdi>${S.gems||0}</bdi>`;
 const gemChip=()=>`<button class="gemchip" id="gemc" data-act="shop" aria-label="عملاتك">${gemChipIn()}</button>`;
 const gPc=(i,c)=>/^(deco|sky|fruit)$/.test(i.g||'')&&isPro()?Math.ceil(c*.7):c;
@@ -2749,12 +2756,12 @@ function shopIco(i){const W=b=>`<svg viewBox="0 0 40 40" width="36" height="36" 
   return W(`<circle cx="20" cy="20" r="14" fill="none" stroke="${FRM[i.k]}" stroke-width="4"${i.k==='fire'?' style="filter:drop-shadow(0 0 3px #f97316)"':''}/><circle cx="20" cy="20" r="10" fill="#e5e7eb"/><circle cx="20" cy="17" r="3.5" fill="#9ca3af"/><path d="M13 27q7 -7 14 0" fill="#9ca3af"/>`)}
 function shopOn(i){const D=S.deco||{};return i.g==='fruit'?S.fruit===i.k:i.g==='frame'?S.frame===i.k:i.g==='sky'?D.sky===i.k:!!D[i.k]}
 function shopSheet(){const O=S.own||{},g=S.gems||0;
-  const row=(i,ix)=>{let b;if(i.k==='xb'){const l=xbLeft();b=l?`<button class="btn sm" disabled>⚡ <bdi>${Math.ceil(l/6e4)}</bdi> د</button>`:`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c&&xbToday()<2?'':'disabled'}>💎 <bdi>${i.c}</bdi></button>`}
-    else if(i.k==='sh')b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c&&(S.shields||0)<3?'':'disabled'}>💎 <bdi>${i.c}</bdi></button>`;
-    else if(i.cs){const l=+O[i.g+'.'+i.k]||0,nx=gPc(i,i.cs[l]);b=(l?`<button class="btn sm ${shopOn(i)?'primary':''}" data-act="shopuse" data-i="${ix}">${shopOn(i)?'ظاهر':'أظهره'}</button>`:'')+(l<5?`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=nx?'':'disabled'}>${l?'طوّر ':''}💎 <bdi>${nx}</bdi></button>`:'')}
+  const row=(i,ix)=>{let b;if(i.k==='xb'){const l=xbLeft();b=l?`<button class="btn sm" disabled>⚡ <bdi>${Math.ceil(l/6e4)}</bdi> د</button>`:`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c&&xbToday()<2?'':'disabled'}><bdi>${i.c}</bdi> ${coinW(i.c)}</button>`}
+    else if(i.k==='sh')b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=i.c&&(S.shields||0)<3?'':'disabled'}><bdi>${i.c}</bdi> ${coinW(i.c)}</button>`;
+    else if(i.cs){const l=+O[i.g+'.'+i.k]||0,nx=gPc(i,i.cs[l]);b=(l?`<button class="btn sm ${shopOn(i)?'primary':''}" data-act="shopuse" data-i="${ix}">${shopOn(i)?'ظاهر':'أظهره'}</button>`:'')+(l<5?`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=nx?'':'disabled'}>${l?'طوّر ':''}<bdi>${nx}</bdi> ${coinW(nx)}</button>`:'')}
     else if(O[i.g+'.'+i.k])b=`<button class="btn sm ${shopOn(i)?'primary':''}" data-act="shopuse" data-i="${ix}">${shopOn(i)?'مستخدم':'استخدمه'}</button>`;
     else if(i.win)b=`<small>🔒 فز بالدوري الماسي</small>`;
-    else b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=gPc(i,i.c)?'':'disabled'}>💎 <bdi>${gPc(i,i.c)}</bdi></button>`;
+    else b=`<button class="btn sm" data-act="shopbuy" data-i="${ix}" ${g>=gPc(i,i.c)?'':'disabled'}><bdi>${gPc(i,i.c)}</bdi> ${coinW(gPc(i,i.c))}</button>`;
     return `<div class="shopi"><span class="sic">${shopIco(i)}</span><span><b>${i.n}</b>${i.cs?`<small>${(+O[i.g+'.'+i.k]||0)?'المستوى '+(+O[i.g+'.'+i.k])+' من 5':'5 مستويات، كل مستوى يضيف أكثر'}</small>`:''}${i.d||i.k==='sh'?`<small>${i.d}${i.k==='sh'?' · لديك <bdi>'+(S.shields||0)+'</bdi>':''}</small>`:''}</span>${b}</div>`};
   const sec=(t,f)=>`<div class="lab">${t}</div>`+SHOP.map((i,ix)=>f(i)?row(i,ix):'').join('');
   openSheet('المتجر',`<div class="gemhero"><b><bdi>${g}</bdi></b><span>عملة معك</span></div>
@@ -2771,7 +2778,7 @@ function shopUse(ix,on){const i=SHOP[ix],D=S.deco=S.deco||{};const t=on||!shopOn
 const GFW=30;function gftW(){const w=weekKey();if(!S.gfw||S.gfw.w!==w)S.gfw={w,gm:0,sh:0};return S.gfw}
 function giftSheet(uid){const f=(S.friends||[]).find(x=>x.uid===uid);if(!f)return;const W=gftW(),left=GFW-W.gm;
   openSheet('🎁 أهدِ '+f.name,`<p class="hintp">تُخصم من رصيدك وتصله داخل التطبيق. يمكنك أن تهدي في الأسبوع <bdi>${GFW}</bdi> عملة ودرعًا واحدًا.</p>
-  <div class="lseg">${[5,10,20].map(n=>`<button data-act="giftgo" data-u="${uid}" data-g="${n}" ${n<=left&&(S.gems||0)>=n?'':'disabled'}>💎 <bdi>${n}</bdi></button>`).join('')}</div>
+  <div class="lseg">${[5,10,20].map(n=>`<button data-act="giftgo" data-u="${uid}" data-g="${n}" ${n<=left&&(S.gems||0)>=n?'':'disabled'}><bdi>${n}</bdi> ${coinW(n)}</button>`).join('')}</div>
   <button class="btn block" data-act="giftgo" data-u="${uid}" data-s="1" style="margin-top:10px" ${W.sh<1&&(S.shields||0)>0?'':'disabled'}>🛡️ أهده درع</button>
   <p class="hintp">المتبقي لك هذا الأسبوع: <bdi>${left}</bdi> عملة · <bdi>${1-W.sh}</bdi> درع</p>`)}
 async function giftGo(uid,gm,sh){const f=(S.friends||[]).find(x=>x.uid===uid),W=gftW();if(!f)return;
@@ -2780,8 +2787,8 @@ async function giftGo(uid,gm,sh){const f=(S.friends||[]).find(x=>x.uid===uid),W=
     if(gm){S.gems-=gm;W.gm+=gm}if(sh){S.shields--;W.sh++}save(true);closeSheet();FX.good(null,{big:true,msg:'🎁 وصلت هديتك لـ'+f.name})}catch(e){FX.good(null,{msg:'تعذّر الإرسال، حاول لاحقًا'})}}
 function gemsSheet(){openSheet('💎 العملات',`<div class="gemhero"><b><bdi>${S.gems||0}</bdi></b><span>عملة</span></div>
   <p class="hintp">بالعملات تفتح درسًا إضافيًا بعد دروسك المجانية اليومية. كل درس إضافي بـ <b><bdi>${FREE.gemCost}</bdi></b> عملة.</p>
-  <div class="shbuy"><span>🛡️ دروع السلسلة: <b><bdi>${S.shields||0}</bdi></b><small>تحمي سلسلتك تلقائيًا إذا فاتك يوم${isPro()?' · Premium يعطيك 2 كل شهر':''}</small></span><button class="btn sm" data-act="buyshield" ${(S.gems||0)>=SHCOST?'':'disabled'}>اشترِ بـ 💎 <bdi>${SHCOST}</bdi></button></div>
-  <button class="btn primary block" data-act="shop" style="margin:10px 0">🛍️ افتح المتجر</button><div class="lab">كيف تجمعها؟</div><ul class="gemhow">${Object.values(GEMR).map(([n,t])=>`<li><span>${t}</span><b>💎 <bdi>${n}</bdi></b></li>`).join('')}</ul>
+  <div class="shbuy"><span>🛡️ دروع السلسلة: <b><bdi>${S.shields||0}</bdi></b><small>تحمي سلسلتك تلقائيًا إذا فاتك يوم${isPro()?' · Premium يعطيك 2 كل شهر':''}</small></span><button class="btn sm" data-act="buyshield" ${(S.gems||0)>=SHCOST?'':'disabled'}>اشترِ بـ <bdi>${SHCOST}</bdi> ${coinW(SHCOST)}</button></div>
+  <button class="btn primary block" data-act="shop" style="margin:10px 0">🛍️ افتح المتجر</button><div class="lab">كيف تجمعها؟</div><ul class="gemhow">${Object.values(GEMR).map(([n,t])=>`<li><span>${t}</span><b><bdi>${n}</bdi> ${coinW(n)}</b></li>`).join('')}</ul>
   ${isPro()?'<p class="hintp">⭐ أنت مشترك في Premium: دروسك بلا حد.</p>':'<button class="btn" data-act="paywall" style="width:100%;margin-top:10px">⭐ أو اشترك في Premium بلا حدود</button>'}`)}
 function lday(){const d=dayKey();if(!S.lday||S.lday.d!==d)S.lday={d,ids:[],extra:0};return S.lday}
 function lessonGate(id){if(isPro())return true;const L=lday();if(L.ids.includes(id))return true;
@@ -4011,8 +4018,8 @@ function riskHTML(){const n=streak();if(n<2||active(today())||new Date().getHour
   return `<div class="risk"><b>سلسلتك (${dN(n)}) ستنقطع إن لم تدرس اليوم</b><small>ليس لديك درع يحميها. ادرس درسًا قصيرًا، أو اشترِ درعًا بـ <bdi>${SHCOST}</bdi> عملة.</small><span class="rk-b"><button class="btn sm primary" data-act="open" data-i="${resumePoint().li}" data-s="${resumePoint().si}">ادرس الآن</button><button class="btn sm" data-act="shop">اشترِ درعًا</button></span></div>`}
 function shieldHTML(){
   const s=streakInfo();
-  if(s.used){const d=new Date(s.used+'T12:00');return `<small class="shield used" title="يحمي السلسلة من يوم فائت واحد كل أسبوع">🛡️ حمت سلسلتك يوم ${WL[d.getDay()]}</small>`}
-  return `<small class="shield" title="إذا فاتك يوم واحد لا تنقطع سلسلتك، مرة كل أسبوع">🛡️ الحماية جاهزة</small>`;
+  if(s.used){const d=new Date(s.used+'T12:00');return `<small class="shield used" title="يحمي السلسلة من يوم فائت واحد كل أسبوع">🛡️ الحماية حفظت سلسلتك يوم ${WL[d.getDay()]}</small>`}
+  return `<small class="shield" title="إذا فاتك يوم واحد لا تنقطع سلسلتك، مرة كل أسبوع">🛡️ حماية السلسلة جاهزة</small>`;
 }
 
 document.addEventListener('keydown',e=>{
@@ -4554,7 +4561,7 @@ function rLb(m){
   else{
     const top=rows[0].xp||1,myI=rows.findIndex(r=>r.id===me);if(myI>=0)wx=Math.max(wx,rows[myI].xp);
     const pod=[1,0,2].filter(i=>rows[i]).map(i=>{const r=rows[i];return `<div class="pd p${i+1}${r.id===me?' me':''}"><div class="pav${r.pro===1?' gav':''}">${i===0?'<span class="crown">'+CROWN+'</span>':''}${lbAv(r.name)}<em>${i+1}</em></div><b class="pnm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':''}</b><span class="pxp"><bdi>${r.xp}</bdi> نقطة</span><div class="pst"><span>${podMedal(i)}</span></div></div>`}).join('');
-    const N=rows.length,zl={up:'منطقة الصعود',dn:'منطقة الهبوط'};let pz='-';const rest=rows.slice(3).map((r,j)=>{const z=lbZone(j+3,N),h=z!==pz?`<li class="lbzl ${z||'st'}">${z?zl[z]:'منطقة البقاء'}</li>`:'';pz=z;return h+`<li class="${r.id===me?'me ':''}${r.pro===1?'gpro ':''}z-${z||'st'}"><span class="rk"><bdi>${j+4}</bdi></span><span class="av${r.pro===1?' gav':''}">${lbAv(r.name)}</span><span class="nm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':`<button class="lbrep" data-act="lbrep" data-v="${esc(r.id)}" data-n="${esc(r.name||'')}" aria-label="إبلاغ عن الاسم" title="إبلاغ عن اسم مسيء">⚑</button>`}<i class="lbbar"><i style="width:${Math.round(r.xp/top*100)}%"></i></i></span><b><bdi>${r.xp}</bdi></b></li>`}).join('');
+    const N=rows.length,lbZone=(i,n)=>{const z=lbZ(i,n);return z==='dn'&&!(S.league||0)?'':z},zl={up:'منطقة الصعود',dn:'منطقة الهبوط'};let pz='-';const rest=rows.slice(3).map((r,j)=>{const z=lbZone(j+3,N),h=z!==pz?`<li class="lbzl ${z||'st'}">${z?zl[z]:'منطقة البقاء'}</li>`:'';pz=z;return h+`<li class="${r.id===me?'me ':''}${r.pro===1?'gpro ':''}z-${z||'st'}"><span class="rk"><bdi>${j+4}</bdi></span><span class="av${r.pro===1?' gav':''}">${lbAv(r.name)}</span><span class="nm">${esc(r.name||'متعلّم')}${r.id===me?' (أنت)':`<button class="lbrep" data-act="lbrep" data-v="${esc(r.id)}" data-n="${esc(r.name||'')}" aria-label="إبلاغ عن الاسم" title="إبلاغ عن اسم مسيء">⚑</button>`}<i class="lbbar"><i style="width:${Math.round(r.xp/top*100)}%"></i></i></span><b><bdi>${r.xp}</bdi></b></li>`}).join('');
     const gap=myI>0?rows[myI-1].xp-rows[myI].xp+1:0;
     const mz=myI>=0?lbZone(myI,N):'',lgTop=(S.league||0)===LGS.length-1,mzs=mz==='up'?(lgTop?'أنت في منطقة الفوز':'أنت في منطقة الصعود'):mz==='dn'?'أنت في منطقة الهبوط':'أنت في منطقة البقاء';
     const msg=myI===0?mzs+' · أنت المتصدر':myI>0?`${mzs} · تحتاج <b><bdi>${gap}</bdi></b> نقطة لتتجاوز ${esc(rows[myI-1].name||'متعلّم')}`:'اجمع النقاط لتظهر في القائمة';
@@ -4565,10 +4572,14 @@ function rLb(m){
   m.innerHTML=`${head}<section class="lbhero">${lgHTML()}<p>ينتهي الأسبوع بعد</p><div class="lbcd">${lbCount()}</div></section>${body}
    <details class="tv lbhow"><summary>كيف أجمع النقاط؟</summary>${xpHow()}</details>
    <div style="text-align:center;margin:8px 0 24px"><button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div>`;
+  lbBar();
 }
+/* the sticky "your rank" bar steps aside while it would cover the podium */
+function lbBar(){const b=$('.lbmine'),p=$('.lbstage');if(b&&p)b.classList.toggle('away',b.getBoundingClientRect().top<p.getBoundingClientRect().bottom)}
+addEventListener('scroll',lbBar,{passive:true});addEventListener('resize',lbBar,{passive:true});
 /* weekly prize: once per week, read last week's top 3 (3 docs) */
 function lgHTML(){const lg=S.league||0,L=LGS[lg],msg=S.lgMsg==='diam'?'فزت بالدوري الماسي، وأصبح لديك إطار «بطل الماسي» في المتجر':S.lgMsg==='up'?'🎉 صعدت إلى الدوري '+L[1]+'!':S.lgMsg==='down'?'نزلت إلى الدوري '+L[1]+'، يمكنك العودة هذا الأسبوع 💪':'';S.lgMsg=0;
-  return `<div class="lgrow">${LGS.map((x,i)=>`<span class="lgb${i===lg?' on':''}${i>lg?' lk':''}" style="--lc:${x[2]}"><i>${x[0]}</i><small>${x[1]}</small></span>`).join('')}</div><b class="lgname">الدوري ${L[1]}</b>${msg?`<div class="lgmsg">${msg}</div>`:''}<div class="lgrule"><span class="up"><b>10</b>${lg<LGS.length-1?'يصعدون':'أبطال الماسي'}</span><span><b>10</b>يبقون</span><span class="dn"><b>10</b>${lg>0?'ينزلون':'يبقون'}</span></div><small class="lghint">كل مجموعة 30 لاعبًا من نفس دوريك${lg===LGS.length-1?' · أول 3 يكسبون العملات وإطار البطل':' · أول 3 يكسبون العملات'}</small>`}
+  return `<div class="lgrow">${LGS.map((x,i)=>`<span class="lgb${i===lg?' on':''}${i>lg?' lk':''}" style="--lc:${x[2]}"><i>${x[0]}</i><small>${x[1]}</small></span>`).join('')}</div><b class="lgname">الدوري ${L[1]}</b>${msg?`<div class="lgmsg">${msg}</div>`:''}<div class="lgrule"><span class="up"><b>10</b>${lg<LGS.length-1?'يصعدون':'أبطال الماسي'}</span><span><b>${lg?10:20}</b>يبقون</span>${lg?'<span class="dn"><b>10</b>ينزلون</span>':''}</div><small class="lghint">كل مجموعة 30 لاعبًا من نفس دوريك${lg===LGS.length-1?' · أول 3 يكسبون العملات وإطار البطل':' · أول 3 يكسبون العملات'}</small>`}
 function wsumData(){const w=weekData(),t0=+weekStart();let best=null,bn=0;
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];const n=(v&&v.sents)||0;if(n>bn){bn=n;best=d}}
   return{w,best,bn,xp:weekXP(),st:streak()}}
@@ -4624,7 +4635,7 @@ function dashDraw(){const b=$('#sbody');if(!b||!DASH)return;const {U,st}=DASH,no
 function lbPrize(){const p=new Date(weekStart());p.setDate(p.getDate()-7);const pk=dayKey(p);S.gemGot=S.gemGot||{};
   if(!ACC.user||S.lbChk===pk||!(S.lbSent&&S.lbSent.w===pk))return;S.lbChk=pk;save(true);
   const lg=S.league||0;
-  ACC.lbTopW(lbGK(pk),LBG).then(ids=>{const r=ids.indexOf(ACC.user.uid),z=r>=0?lbZone(r,ids.length):'dn';if(r>=0&&r<3)gemAdd('win'+(r+1),'w_'+pk);if(r>=0&&r<3&&lg===LGS.length-1){S.own=S.own||{};if(!S.own['frame.diam']){S.own['frame.diam']=1;S.lgMsg='diam';save(true)}}
+  ACC.lbTopW(lbGK(pk),LBG).then(ids=>{const r=ids.indexOf(ACC.user.uid),z=r>=0?lbZ(r,ids.length):'dn';if(r>=0&&r<3)gemAdd('win'+(r+1),'w_'+pk);if(r>=0&&r<3&&lg===LGS.length-1){S.own=S.own||{};if(!S.own['frame.diam']){S.own['frame.diam']=1;S.lgMsg='diam';save(true)}}
     let nl=lg;if(z==='up'&&lg<LGS.length-1)nl=lg+1;else if(z==='dn'&&lg>0&&ids.length>=8)nl=lg-1;
     if(nl!==lg){S.league=nl;S.lgMsg=nl>lg?'up':'down';save(true);LB=null;if(V==='lb')render()}}).catch(()=>{S.lbChk=0})}
 async function lbRefresh(){
@@ -4678,7 +4689,7 @@ const LGS=[[lgCut('b',['#ffd2ab','#c9783f','#8a481c','#5a2a0d'],6,-Math.PI/2),'�
 const lbK=(w=weekKey())=>w+(S.league?'_'+S.league:'');
 const LBG=30,lbGK=(w)=>{const b=lbK(w),g=(S.lbGs||{})[b];return g==null?b:b+'_g'+g};
 const lbXP=()=>{const b=S.lbBase;return Math.max(0,weekXP()-(b&&b.w===weekKey()?b.x:0))};
-const lbZone=(i,n)=>{const k=Math.floor(n/3);return n<8?(i<Math.max(1,k)?'up':''):i<k?'up':i>=n-k?'dn':''};
+const lbZ=(i,n)=>{const k=Math.floor(n/3);return n<8?(i<Math.max(1,k)?'up':''):i<k?'up':i>=n-k?'dn':''};
 function weekData(){
   const t0=+weekStart(),t1=t0+7*864e5,r={sents:0,quiz:0,ex:0,pron:0,blitz:0,conf:0,sorted:0,lsec:0,listen:0,days:0};
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const v=S.log.days[dayKey(d)];if(!v)continue;for(const k in r)if(k!=='days')r[k]+=v[k]||0;if(active(v))r.days++}
