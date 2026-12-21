@@ -974,12 +974,12 @@ html:not(.nomo) #qnext>*{animation:qup .32s cubic-bezier(.22,.8,.3,1)}@keyframes
 .sheet-b .th-b button{background:var(--surface);border:1px solid var(--line);color:var(--fg)}.dl.eq{color:var(--mute)}
 :is(.th-t,.msgi,.shopi,.fr-t,.frprof,.recs,.pc-top,.pc-dates,.tpk,.wsent,.tabs.t5 button,.gring) small,.pc-note,.plmo,.fcrow bdi,.frcmp.hd b,kbd,.dvgh{opacity:.92}
 .nx em,.nx.rec .ic{color:var(--accent-ink)}.nx.rec .ic .ji.ji svg{stroke:var(--accent-ink)!important}#opts .opt:disabled:not(.right):not(.wrong){opacity:.8}
-.fr-av{background:linear-gradient(135deg,#15803d,#0f766e)}.frcmp b.win{color:var(--okc)}.gph{opacity:1;color:var(--mute)}.boxes .box{opacity:1}.frdel{color:var(--bad)}.btn:is(.know,.learn) kbd{opacity:1}
+.fr-av{background:linear-gradient(135deg,#15803d,#0f766e)}.frcmp b.win{color:var(--okc)}.gph{opacity:1;color:var(--mute);width:100%}.boxes .box{opacity:1}.frdel{color:var(--bad)}.btn:is(.know,.learn) kbd{opacity:1}
 /* locked things keep full-strength text; the lock and the muted colour say it */
 .lvc.lock,.lvxrow.lock,.xpranks li:not(.cur):not(.done),.tstages div,.phr.dim,.lss.done,.hitem{opacity:1}:is(.lvc.lock,.lvxrow.lock) :is(b,small),.xpranks li:not(.cur):not(.done) b{color:var(--mute)}.tstages div:not(.on){color:color-mix(in srgb,var(--mute) 60%,var(--fg))}.lvc.lock .lvc-b{color:#fff;background:#59645e}
 .badge .bi{opacity:.75}.gitems button.off>svg,.gitems button.lock>svg{opacity:.8}
 .lgb.lk i{background:#ffffffb3}.lgb.lk .lgi{opacity:1}
-.xpranks li{gap:10px}:root[data-theme="dark"] .gitems button.lock>svg{filter:grayscale(1) brightness(1.9)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .gitems button.lock>svg{filter:grayscale(1) brightness(1.9)}}
+.xpranks li{gap:12px}.xpranks .ri{width:auto;flex:none}:root[data-theme="dark"] .gitems button.lock>svg{filter:grayscale(1) brightness(1.9)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .gitems button.lock>svg{filter:grayscale(1) brightness(1.9)}}
 /* the chosen tab stands out in dark mode too */
 :root[data-theme="dark"] :is(.tabs button[aria-selected="true"],.lseg button[aria-pressed="true"]):not(.segon){background:color-mix(in srgb,var(--fg) 20%,var(--surface));color:var(--fg)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.tabs button[aria-selected="true"],.lseg button[aria-pressed="true"]):not(.segon){background:color-mix(in srgb,var(--fg) 20%,var(--surface));color:var(--fg)}}
@@ -1007,15 +1007,15 @@ let GO=null,GOL='';
 let GON=0,GOK=0;const GOMAX=10;
 let GOE=[];function ordNew(){if(GO&&GO.done){GON++;if(!GO.err)GOK++;else GOE.push(GO.q)}if(GON>=GOMAX){GO=null;ordDraw();return}if(gLimit('o')){if(GON){GO=null;ordDraw()}return}let P=gSents(GOL).filter(x=>x.en.split(' ').length>=3);const q=gPick(P),T=q.en.split(' ');let sh=gShuf(T.map((t,i)=>({t,i})));if(sh.every((x,i)=>x.i===i))sh=sh.reverse();GO={q,T,sh,got:[],t0:Date.now(),err:0,done:0};if(V!=='ord')go('ord');else ordDraw()}
 function rOrd(m){m.innerHTML=`<header class="lhead"><button class="icon" data-act="ltabgo" data-t="test" aria-label="إغلاق">${I.x}</button><div class="ltitle"><span>رتّب الجملة</span></div><span id="ocnt" style="min-width:44px"></span></header><div id="obody" class="hitem cur"></div>`;ordDraw()}
-function ordDraw(){const B=$('#obody');if(!B)return;const o=GO;$('#ocnt').innerHTML=`<bdi>${Math.min(GON+(o?1:0),GOMAX)}</bdi> / <bdi>${GOMAX}</bdi>`;
+function ordDraw(){const B=$('#obody');if(!B)return;const o=GO;$('#ocnt').innerHTML=`<bdi>${Math.min(GON+(o?1:0),GOMAX)}</bdi> من <bdi>${GOMAX}</bdi>`;
   if(!o){B.innerHTML=`<section class="res" style="text-align:center"><h2>رتّبت <bdi>${GON}</bdi> ${GON===1?'جملة':GON===2?'جملتين':GON<=10?'جمل':'جملة'}</h2><p class="hintp">بدون أخطاء: <bdi>${GOK}</bdi></p>${GOE.length?`<div class="qwrong"><b>جمل أخطأت في ترتيبها</b>${GOE.map(q=>`<button class="qwr" data-act="speak" data-w="${esc(q.en)}" style="flex-direction:column;align-items:stretch"><span dir="ltr" style="text-align:left">${esc(q.en)}</span><small>${esc(q.ar)}</small></button>`).join('')}</div>`:''}<button class="btn primary block" data-act="ordagain">جولة جديدة</button></section>`;return}
   const fin=o.done;
   const lessons=LESSONS.filter(l=>S.done[l.id]);
   B.innerHTML=`<p class="hintp">${esc(o.q.ar)}</p>
-  <div class="gline" dir="ltr">${o.got.map(i=>`<span class="gw ok">${esc(o.T[i])}</span>`).join(' ')||'<span class="gph">اضغط الكلمات بالترتيب…</span>'}</div>
+  <div class="gline" dir="ltr">${o.got.map(i=>`<span class="gw ok">${esc(o.T[i])}</span>`).join(' ')||'<span class="gph" dir="rtl">اضغط الكلمات بالترتيب…</span>'}</div>
   <div class="gpool" dir="ltr">${o.sh.map((x,k)=>o.got.includes(x.i)?'':`<button class="gw" data-act="ordtap" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>
   ${fin?`<div class="note">✅ أحسنت! ${o.err?'':'بدون أخطاء'}</div><button class="btn primary block" data-act="ordnext">${GON+1>=GOMAX?'النتيجة':'التالي ←'}</button>`:''}
-  <p class="hintp" style="text-align:center;margin-top:10px">المتبقي اليوم: <bdi>${gLeft('o')}</bdi></p>
+  ${isPro()?'':`<p class="hintp" style="text-align:center;margin-top:10px">المتبقي اليوم: <bdi>${gLeft('o')}</bdi></p>`}
   ${isPro()&&lessons.length?`<div class="lab">اختر الدرس</div><select class="gsel" data-act="ordles"><option value="">كل الدروس المنتهية</option>${lessons.map(l=>`<option value="${l.id}" ${GOL==l.id?'selected':''}>${esc(LBL[l.id]||'')} · ${esc(l.ar)}</option>`).join('')}</select>`:(!isPro()?'<p class="hintp" style="text-align:center">⭐ Premium: بلا حدود + اختيار الدرس</p>':'')}`}
 function ordTap(el){const o=GO,k=+el.dataset.k,x=o.sh[k],need=o.got.length;
   if(gNorm(x.t)===gNorm(o.T[need])&&x.t===o.T[need]||x.i===need){o.got.push(x.i===need?x.i:need);
@@ -1046,7 +1046,7 @@ function huntItem(g,cur){const h=g.h,a=g.ans;
   return `<div class="hitem${cur?' cur':''}"><div class="gpool" dir="ltr">${h.W.map((t,i)=>`<button class="gw ${a!==null?(i===h.i?'ok':i===a?'bad':''):''}" data-act="hunttap" data-i="${i}" ${a!==null||!cur?'disabled':''}>${esc(t)}</button>`).join('')}</div>
   ${a!==null?`<div class="note">${a===h.i?'صحيح.':'الخطأ كان في <b dir="ltr">'+esc(h.W[h.i])+'</b>'}<br>الصواب: <b dir="ltr">${esc(h.fix)}</b> — ${esc(h.why)}<br><span dir="ltr">${esc(g.q.en)}</span></div>`:''}</div>`}
 function huntDraw(){const b=$('#hbody');if(!b)return;const g=GH,n=GHL.length+(g?1:0);
-  $('#hcnt').innerHTML=`<bdi>${Math.min(n,GHN)}</bdi> / <bdi>${GHN}</bdi>`;
+  $('#hcnt').innerHTML=`<bdi>${Math.min(n,GHN)}</bdi> من <bdi>${GHN}</bdi>`;
   if(!g){const ok=GHL.filter(x=>x.ans===x.h.i).length;const W=GHL.filter(x=>x.ans!==x.h.i);b.innerHTML=`<section class="res" style="text-align:center"><h2>أصبت <bdi>${ok}</bdi> من <bdi>${GHL.length}</bdi></h2>${W.length?`<div class="qwrong"><b>الأخطاء التي فاتتك</b>${W.map(x=>`<div class="qwr" style="flex-direction:column;align-items:stretch;text-align:start"><span dir="ltr" style="text-align:left">${esc(x.q.en)}</span><small><b dir="ltr">${esc(x.h.W[x.h.i])}</b> ← <b dir="ltr">${esc(x.h.fix)}</b>: ${esc(x.h.why)}</small></div>`).join('')}</div><button class="btn primary block" data-act="huntretry">أعد الجمل الخاطئة</button>`:''}<button class="btn ${W.length?'':'primary '}block" data-act="huntagain" style="margin-top:8px">جولة جديدة</button></section>`;return}
   b.innerHTML=`${huntItem(g,1)}${g.ans!==null?'<button class="btn primary block" data-act="huntnext">'+(GHL.length+1>=GHN?'النتيجة':'التالي ←')+'</button>':''}<p class="hintp" style="text-align:center;margin-top:10px">${isPro()?'':'المتبقي اليوم: <bdi>'+gLeft('h')+'</bdi>'}</p>`;
   window.scrollTo(0,0)}
@@ -1383,7 +1383,7 @@ function treeOpen(sel){GFRV=false;const st=treeStage(),k=LDN(),wilt=treeAway()>=
   <div class="ghead"><b>${TSN[st]}${wilt?' ذابلة 🥀':''}</b><span>${wilt?'غبت '+treeAway()+' أيام. تعلّم اليوم لتعود الحياة لشجرتك':nx?'<bdi>'+(nx-k)+'</bdi> '+dWord(nx-k)+' للوصول إلى «'+TSN[st+1]+'»':'شجرتك مثمرة بالكامل 🎉'}</span><div class="th-bar"><i style="width:${pc}%"></i></div></div>
   <div class="tstages">${TSN.map((n,i)=>`<div class="${i<=st?'on':''}${i===st?' cur':''}"><b>${n}</b><small>${i?'<bdi>'+TSK[i-1]+'</bdi> درس':'البداية'}</small></div>`).join('')}</div>
   <p class="hintp" style="text-align:center">🍃 أوراق من <bdi>${counts().k}</bdi> كلمة تعرفها · 🐦 عصافير من سلسلة <bdi>${streak()}</bdi> أيام</p>
-  <div class="lab">زينة الحديقة <small>معك 💎 <bdi>${S.gems||0}</bdi></small></div>${gItems()}
+  <div class="lab">زينة الحديقة <small>معك <bdi>${S.gems||0}</bdi> ${coinW(S.gems||0)}</small></div>${gItems()}
   <div class="th-b"><button data-act="treeshare">📤 شارك</button><button data-act="treepick">🎨 النوع</button><button data-act="shop">🛍️ المتجر</button></div>`);
   if(sel)gInfo(sel);setTimeout(gSeen,1500)}
 const TPD={green:'تفاح وأزهار بيضاء',palm:'سعف وعذوق تمر',cherry:'أزهار وردية وكرز',autumn:'أوراق ملوّنة وبلّوط'};
@@ -1444,7 +1444,7 @@ function chPlay(id){const c=CHL[id],t=chType(c.q);clearTimeout(CH&&CH.bt);clearI
   if(t==='or')CH.o=null;chDraw()}
 function chDraw(){const c=CH;if(!c||c.done)return;if(c.live&&c.t==='bz')chProgQ(c);if(c.i>=c.q.length)return chEnd();const q=c.q[c.i],B=$('#sbody');if(!B)return;
   if(c.bot&&c.t!=='bz'&&c.bq!==c.i)botArm(c);
-  const top=c.live?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> / <bdi>${c.q.length}</bdi></small>`}<span>${esc(c.by)}<b id="chos">${c.os||0}</b><small id="choq">${c.t==='bz'?'':c.od?'أنهى':'سؤال '+((c.oq||0)+1)}</small></span></div>`:c.bot?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> / <bdi>${c.q.length}</bdi></small>`}<span>المنافس<b id="chbs">${c.bs}</b></span></div>`:c.t==='bz'?`<div class="bhead"><span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span><span class="bscore">✓ <b>${c.s}</b></span></div>`:`<p class="hintp">${c.t==='or'?'جملة':'سؤال'} <bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></p>`;
+  const top=c.live?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></small>`}<span>${esc(c.by)}<b id="chos">${c.os||0}</b><small id="choq">${c.t==='bz'?'':c.od?'أنهى':'سؤال '+((c.oq||0)+1)}</small></span></div>`:c.bot?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></small>`}<span>المنافس<b id="chbs">${c.bs}</b></span></div>`:c.t==='bz'?`<div class="bhead"><span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span><span class="bscore">✓ <b>${c.s}</b></span></div>`:`<p class="hintp">${c.t==='or'?'جملة':'سؤال'} <bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></p>`;
   if(c.t==='mc'){B.innerHTML=`${top}<h2 dir="ltr" style="text-align:center;font-family:var(--en)">${esc(q.w)}</h2>
   <div class="tmodes">${(q.c||[]).map((t,k)=>`<button class="tmode" data-act="chans" data-k="${k}"><span class="tm-t"><b>${esc(t)}</b></span></button>`).join('')}</div>`;return}
   if(c.t==='sp'||c.t==='bz'){const w=String(q.w);B.innerHTML=`${top}<div class="bmean">${esc(q.m)}</div><div class="bhint" id="chh" dir="ltr">${esc(w[0]||'')} ${'_ '.repeat(w.length-1).trim()}</div>
@@ -1455,7 +1455,7 @@ function chDraw(){const c=CH;if(!c||c.done)return;if(c.live&&c.t==='bz')chProgQ(
      const full=v.length>=w.length;i.classList.toggle('bad',!!v&&(full||!w.startsWith(v)));if(c.t==='bz')$('#chh').innerHTML=full?[...v].map((x,k)=>`<span class="${x===w[k]?'bok':'bx'}">${esc(x)}</span>`).join(' '):esc(w[0]+' '+'_ '.repeat(w.length-1).trim())});
    i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();c.t==='sp'?chSp():chSkip()}});return}
   if(!c.o){const T=String(q.e).split(' ');let sh=gShuf(T.map((t,i)=>({t,i})));if(sh.length>1&&sh.every((x,i)=>x.i===i))sh=sh.reverse();c.o={T,sh,got:[],err:0}}const o=c.o,fin=o.got.length===o.T.length;
-  B.innerHTML=`${top}<p class="hintp">${esc(q.a||'')}</p><div class="gline" dir="ltr">${o.got.map(i=>`<span class="gw ok">${esc(o.T[i])}</span>`).join(' ')||'<span class="gph">اضغط الكلمات بالترتيب…</span>'}</div>
+  B.innerHTML=`${top}<p class="hintp">${esc(q.a||'')}</p><div class="gline" dir="ltr">${o.got.map(i=>`<span class="gw ok">${esc(o.T[i])}</span>`).join(' ')||'<span class="gph" dir="rtl">اضغط الكلمات بالترتيب…</span>'}</div>
   <div class="gpool" dir="ltr">${o.sh.map((x,k)=>o.got.includes(x.i)?'':`<button class="gw" data-act="chord" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>
   ${fin&&(c.bot||c.live)?'':fin?`<div class="note">${o.err?'رتّبتها بأخطاء ('+o.err+')':'✅ بدون أخطاء'}</div><button class="btn primary block" data-act="chnext">${c.i+1>=c.q.length?'النتيجة':'التالي ←'}</button>`:''}`}
 const BOTL={e:['سهل',[.65,.75],[10,14],1],m:['متوسط',[.8,.88],[15,20],2],h:['صعب',[.92,.97],[23,29],3],x:['بطل',[.97,1],[28,35],5]};let BOTK='m';
@@ -2465,7 +2465,7 @@ function checkBadges(silent){
   const f=badgeFacts(),fresh=BADGES.filter(b=>!S.badges[b[0]]&&b[4](f));
   if(!fresh.length)return;
   fresh.forEach(b=>{S.badges[b[0]]=Date.now();setTimeout(()=>gemAdd('badge','b_'+b[0]),0)});save(true);
-  if(!silent){rwAdd(0,'إنجاز جديد «'+fresh[0][2]+'»'+(fresh.length>1?' (+'+(fresh.length-1)+')':''));setTimeout(()=>FX.good(null,{big:true}),1900)}
+  if(!silent){rwAdd(0,'إنجاز جديد «'+fresh[0][2]+'»'+(fresh.length>1?(fresh.length===2?' وإنجاز آخر':fresh.length===3?' وإنجازان آخران':' و'+(fresh.length-1)+' '+(fresh.length-1<=10?'إنجازات أخرى':'إنجازًا آخر')):''));setTimeout(()=>FX.good(null,{big:true}),1900)}
 }
 function badgesHTML(){
   const b=S.badges||{},n=BADGES.filter(x=>b[x[0]]).length;
@@ -3358,14 +3358,14 @@ function rQuiz(m){
   const q=Q.list[Q.i],d=DICT[q.w];
   m.innerHTML=`${head('اختبار الكلمات')}
    ${band(Q.i/Q.list.length)}
-   <div class="qhead"><span class="qtag">${I.spark} المعنى</span><span style="color:var(--mute)"><bdi>${Q.i+1}</bdi> / <bdi>${Q.list.length}</bdi></span></div>
+   <div class="qhead"><span class="qtag">${I.spark} المعنى</span><span style="color:var(--mute)"><bdi>${Q.i+1}</bdi> من <bdi>${Q.list.length}</bdi></span></div>
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px"><div class="qword">${esc(q.w)}</div><button class="speak" data-act="speak" data-w="${esc(q.w)}" aria-label="استمع" style="width:48px;height:48px">${I.vol}</button></div>
    <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><span class="pron" style="font-weight:500">${d[1]}</span><span class="pos" style="font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--surface2);color:var(--mute)">${d[2]}</span></div>
    <p class="qask">ما معناها؟</p>
    <div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="answer" data-i="${i}"><span>${o}</span><span class="k">${i+1}</span></button>`).join('')}</div>
    <div style="margin-top:16px;min-height:52px" id="qnext"></div>`;
   if(q.type!=='mean'){
-    const tag=`<div class="qhead"><span class="qtag">${I.spark} ${q.type==='rev'?'الكلمة من معناها':'إملاء'}</span><span style="color:var(--mute)"><bdi>${Q.i+1}</bdi> / <bdi>${Q.list.length}</bdi></span></div>`;
+    const tag=`<div class="qhead"><span class="qtag">${I.spark} ${q.type==='rev'?'الكلمة من معناها':'إملاء'}</span><span style="color:var(--mute)"><bdi>${Q.i+1}</bdi> من <bdi>${Q.list.length}</bdi></span></div>`;
     const nx='<div style="margin-top:16px;min-height:52px" id="qnext"></div>';
     if(q.type==='rev')m.innerHTML=`${head('اختبار الكلمات')}${band(Q.i/Q.list.length)}${tag}
      <div class="qword" style="direction:rtl;text-align:start;font-family:var(--ui);font-size:clamp(2rem,9vw,2.8rem);margin-top:20px">${esc(d[0])}</div>
@@ -3669,7 +3669,7 @@ function rEx(m){
      <div id="exfb" class="hintp"></div>`;
   }
   m.innerHTML=`${head}${band(EX.i/EX.items.length)}
-   <div class="qhead"><span class="qtag">✏️ ${tag}</span><span style="color:var(--mute)"><bdi>${EX.i+1}</bdi> / <bdi>${EX.items.length}</bdi></span></div>
+   <div class="qhead"><span class="qtag">✏️ ${tag}</span><span style="color:var(--mute)"><bdi>${EX.i+1}</bdi> من <bdi>${EX.items.length}</bdi></span></div>
    <div style="margin-top:18px">${body}</div><div style="margin-top:16px;min-height:52px" id="qnext"></div>`;
 }
 function exNextBtn(){$('#qnext').innerHTML=`<button class="btn primary" data-act="exnext">${EX.i+1>=EX.items.length?'النتيجة':'التالي'} <kbd>Enter</kbd></button>`}
@@ -4235,7 +4235,7 @@ function rConf(m){
   const q=CF.list[CF.i];
   const sent=esc(q.s).replace('___',`<span class="blank" id="blank">${q.picked!==null?esc(q.ans):'_____'}</span>`);
   m.innerHTML=`${head(one?one.t:'تمرين مختلط')}${band(CF.i/CF.list.length)}
-   <div class="qhead"><span class="qtag">🔀 اختر الكلمة المناسبة</span><span style="color:var(--mute)"><bdi>${CF.i+1}</bdi> / <bdi>${CF.list.length}</bdi></span></div>
+   <div class="qhead"><span class="qtag">🔀 اختر الكلمة المناسبة</span><span style="color:var(--mute)"><bdi>${CF.i+1}</bdi> من <bdi>${CF.list.length}</bdi></span></div>
    <div class="exs" dir="ltr" style="margin-top:20px">${sent}</div>
    <div class="opts" id="opts" style="margin-top:16px">${q.opts.map((o,i)=>`<button class="opt" data-act="confopt" data-i="${i}"><span dir="ltr" style="font-family:var(--en)">${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>
    <div id="cfrule"></div><div style="margin-top:16px;min-height:52px" id="qnext"></div>`;
@@ -4573,7 +4573,7 @@ function lbHTML(){
   }
   const gap=rows&&!LB.err&&rows.length&&myI>0?rows[myI-1].xp-rows[myI].xp+1:0;
   return `<section class="lbx" id="lbsec">${hd(`ينتهي الأسبوع بعد ${lbLeft()}`)}
-   <div class="lbme"><div><span>ترتيبك</span><b>${myI>=0?'#<bdi>'+(myI+1)+'</bdi>':'—'}</b></div><div><span>نقاطك</span><b><bdi>${wx}</bdi></b></div><div><span>منطقتك</span><b>${myI<0?'—':{up:'صعود',dn:'هبوط'}[lbZone(myI,rows.length)]||'بقاء'}</b></div></div>
+   <div class="lbme"><div><span>المركز</span><b>${myI>=0?'<bdi>'+(myI+1)+'</bdi>':'—'}</b></div><div><span>نقاطك</span><b><bdi>${wx}</bdi></b></div><div><span>منطقتك</span><b>${myI<0?'—':{up:'صعود',dn:'هبوط'}[lbZone(myI,rows.length)]||'بقاء'}</b></div></div>
    <div class="lbbody">${body}<button class="linkb" data-act="lbleave">الخروج من المنافسة</button></div></section>`;
 }
 function lbCount(){const e=weekStart();e.setDate(e.getDate()+7);const ms=Math.max(0,e-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4);
@@ -4607,7 +4607,9 @@ function rLb(m){
   lbBar();
 }
 /* the sticky "your rank" bar steps aside while it would cover the podium */
-function lbBar(){const b=$('.lbmine'),p=$('.lbstage');if(b&&p)b.classList.toggle('away',b.getBoundingClientRect().top<p.getBoundingClientRect().bottom)}
+function lbBar(){const b=$('.lbmine'),p=$('.lbstage');if(!b||!p)return;const B=b.getBoundingClientRect(),me=$('.lb li.me'),M=me&&me.getBoundingClientRect();
+  /* also hidden while your own row is on screen: it already says the same thing */
+  b.classList.toggle('away',B.top<p.getBoundingClientRect().bottom||!!(M&&M.top>60&&M.bottom<=innerHeight-70))}
 addEventListener('scroll',lbBar,{passive:true});addEventListener('resize',lbBar,{passive:true});
 /* weekly prize: once per week, read last week's top 3 (3 docs) */
 function lgHTML(){const lg=S.league||0,L=LGS[lg],msg=S.lgMsg==='diam'?'فزت بالدوري الماسي، وأصبح لديك إطار «بطل الماسي» في المتجر':S.lgMsg==='up'?'🎉 صعدت إلى الدوري '+L[1]+'!':S.lgMsg==='down'?'نزلت إلى الدوري '+L[1]+'، يمكنك العودة هذا الأسبوع 💪':'';S.lgMsg=0;
