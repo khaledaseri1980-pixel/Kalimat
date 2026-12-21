@@ -1,11 +1,11 @@
-# usage: python3 tools/gen_voice.py usf|gbf LISTFILE KEY [KEY...]  (KEY is a list name in LISTFILE, e.g. sA1 or words.1)
+# usage: python3 tools/gen_voice.py us|gb|usf|gbf LISTFILE KEY [KEY...]  (KEY is a list name in LISTFILE, e.g. sA1 or words.1)
 import json,sys,os,subprocess,soundfile as sf
 from kokoro_onnx import Kokoro
 def h(t):
   x=5381
   for c in t: x=((x*33)^ord(c))&0xffffffff
   return format(x,'08x')
-V={'usf':('af_heart','en-us'),'gbf':('bf_emma','en-gb')}
+V={'usf':('af_heart','en-us'),'gbf':('bf_emma','en-gb'),'us':('am_michael','en-us'),'gb':('bm_george','en-gb')}
 d=sys.argv[1];v,lang=V[d];L=json.load(open(sys.argv[2]))
 T=[]
 for k in sys.argv[3:]:
