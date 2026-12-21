@@ -1,5 +1,5 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-21.114';
+const VERSION='2026-12-21.115';
 const CACHE = 'lafzo-' + VERSION;
 /* lesson data file: its name changes only when its content changes, so it is kept across app updates */
 const DATA = 'data/d-ee8cb554de.js', DC = 'lafzo-data';
@@ -31,7 +31,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (/\/(audio\/(us|gb)|icons|vendor|data)\//.test(url.pathname)) {
+  if (/\/(audio\/(us|gb)f?|icons|vendor|data)\//.test(url.pathname)) {
     e.respondWith(caches.match(req, {ignoreSearch: true}).then(r => r || fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(/\/audio\//.test(url.pathname) ? AUD : /\/data\//.test(url.pathname) ? DC : CACHE).then(c => c.put(req, copy)); }
       return res;
