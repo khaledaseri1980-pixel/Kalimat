@@ -2304,9 +2304,9 @@ try{ADD.cache=JSON.parse(localStorage.getItem('icanstart.wcache')||'{}')}catch(e
 function addHTML(){
   const op=ADDOPEN||ADD.w||!Object.values(S.boxes).some(v=>v==='learn');
   return `<details class="card2 addw"${op?' open':''}><summary class="addhd"><span class="addic" aria-hidden="true">＋</span><div><h3>أضف كلمتك الخاصة</h3><p>اكتبها بالإنجليزية أو العربية، ونقترح المعنى تلقائيًا.</p></div></summary>
-   <div class="addbox"><div class="addrow"><input id="addw" class="gin" dir="auto" placeholder="English word أو كلمة عربية" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" value="${esc(ADD.w)}">
+   <div class="addbox"><div class="addrow"><input id="addw" class="gin" dir="auto" placeholder="English word أو كلمة عربية" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" value="${esc(ADD.w)}">
    <button class="speak" data-act="addsay" aria-label="استمع">${I.vol}</button></div>
-   <input id="addm" class="gin" placeholder="المعنى بالعربية" maxlength="60"></div>
+   <input id="addm" class="gin" placeholder="المعنى بالعربية" maxlength="20"></div>
    <div id="addsug" class="addsug" dir="ltr" aria-label="اقتراحات"></div>
    <div id="addinfo" class="addinfo" aria-live="polite"></div>
    <button class="btn primary" data-act="addword" style="margin-top:12px;width:100%">أضف إلى «أتعلمها»</button></details>`;
@@ -4826,7 +4826,7 @@ function sure(msg,yes,fn){const d=document.createElement('div');d.className='cfm
 const KBA={'ض':'q','ص':'w','ث':'e','ق':'r','ف':'t','غ':'y','ع':'u','ه':'i','خ':'o','ح':'p','ج':'[','د':']','ش':'a','س':'s','ي':'d','ب':'f','ل':'g','ا':'h','ت':'j','ن':'k','م':'l','ك':';','ط':"'",'ئ':'z','ء':'x','ؤ':'c','ر':'v','ى':'n','ة':'m','و':',','ز':'.','ظ':'/','ذ':'`','أ':'h','إ':'y','آ':'n','،':'k','؛':'p','؟':'?','ـ':'j'};
 let KBT=0;
 /* some phone keyboards ignore maxlength while composing: cut the extra text here */
-document.addEventListener('input',e=>{const t=e.target,m=t&&t.maxLength;if(m>0&&t.value&&t.value.length>m)t.value=t.value.slice(0,m)},true);
+document.addEventListener('input',e=>{const t=e.target,m=t&&t.maxLength;if(m>0&&t.value&&t.value.length>m&&!/^delete/.test(e.inputType||''))t.value=t.value.slice(0,m)},true);
 document.addEventListener('input',e=>{const t=e.target;if(!t||!(t.id==='inp'||(t.classList&&t.classList.contains('qin')&&t.tagName==='INPUT'&&t.getAttribute('dir')==='ltr')||t.id==='lxin'))return;
   const v=t.value;if(!/[\u0600-\u06FF]/.test(v))return;
   const w=v.replace(/لا/g,'b').replace(/[\u0600-\u06FF]/g,c=>KBA[c]||'').replace(/[\[\];',.\/`]/g,c=>t.id==='inp'?c:'');
