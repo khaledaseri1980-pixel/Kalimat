@@ -1919,7 +1919,7 @@ function rHome(m){
   const rp=resumePoint(),ni=rp.li,nl=LESSONS[ni],doneN=LESSONS.filter(l=>S.done[l.id]).length,allDone=doneN===LESSONS.length;
   const t=today(),st=streak(),c=counts();
   m.innerHTML=`
-  <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div><div class="hchips">${netBadge()}${isPro()?'<button class="prochip" data-act="proinfo" aria-label="Premium">P</button>':''}${gemChip()}${xpChip()}</div></header>${offerOn()&&!isPro()?`<button class="promo" data-act="paywall">🎁 خصم ٣٠٪ على أول اشتراك<small>ينتهي خلال <b dir="ltr">${offerLeft()}</b> ‹</small></button>`:trialLeft()&&!S.pro?`<button class="promo pt" data-act="paywall">⭐ تجربة Premium<small>باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'} ‹</small></button>`:''}
+  <header class="top"><div class="brand"><b class="logo" dir="ltr">Lafzo</b><span class="sub">تعلّم الإنجليزية</span></div><div class="hchips">${netBadge()}${isPro()?'<button class="prochip" data-act="proinfo" aria-label="Premium">P</button>':''}${gemChip()}${xpChip()}</div></header>${offerOn()&&!isPro()?`<button class="promo" data-act="paywall">🎁 خصم حتى ٤٠٪ على أول اشتراك<small>ينتهي خلال <b dir="ltr">${offerLeft()}</b> ‹</small></button>`:trialLeft()&&!S.pro?`<button class="promo pt" data-act="paywall">⭐ تجربة Premium<small>باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'} ‹</small></button>`:''}
   ${band(doneN/LESSONS.length)}
   ${riskHTML()}${msgHome()}${mboxHTML()}${wbHTML()}${bcHTML()}${invHTML()}
   <section class="hero2">
@@ -2498,21 +2498,22 @@ function gweek(){const w=Math.floor((Date.now()-new Date().getTimezoneOffset()*6
 function gday(){const d=dayKey();if(!S.gday||S.gday.d!==d)S.gday={d,n:0};return S.gday}
 /* paywall: payment is not connected yet */
 const PLANS={one:[['m',21,'شهريًا',''],['q',59,'٣ أشهر','وفّر ٦٪'],['y',229,'سنويًا','وفّر ٩٪']],fam:[['m',49,'شهريًا',''],['q',129,'٣ أشهر','وفّر ١٢٪'],['y',399,'سنويًا','وفّر ٣٢٪']]};let PLSEL='y',PLFAM='one';
-const plPrice=p=>offerOn()?Math.round(p*0.7):p;
+const OFFP={m:20,q:30,y:40};
+const plPrice=(p,k)=>offerOn()?Math.round(p*(100-OFFP[k])/100):p;
 const plRef=(k,fam)=>PLANS[fam][0][1]*({m:1,q:3,y:12})[k];
 const plTag=(k,fam,fin)=>{const r=plRef(k,fam),v=Math.round((1-fin/r)*100);return v>0?`<i>وفّر <bdi>${v}</bdi>٪</i><s><bdi>${r}</bdi> ريال</s>`:''};
 const plMo=(k,p)=>k==='m'?'':`<small class="plmo">≈ <bdi>${Math.round(p/(k==='q'?3:12))}</bdi> ريال للشهر</small>`;
-const plBtn=()=>{const p=PLANS[PLFAM].find(x=>x[0]===PLSEL);return 'اشترك الآن · '+plPrice(p[1])+' ريال '+p[2]};
+const plBtn=()=>{const p=PLANS[PLFAM].find(x=>x[0]===PLSEL);return 'اشترك الآن · '+plPrice(p[1],p[0])+' ريال '+p[2]};
 const CMP=[['الدروس يوميًا','٣','بلا حد'],['القاموس','A1–A2','كاملًا'],['مجموعات الكلمات أسبوعيًا','٥','٢٠'],['تمارين الجمل يوميًا','محدودة','بلا حد'],['مراجعة أخطاء الجمل','—','✓'],['دروع السلسلة','بالعملات','٢ كل شهر']];
 function payBody(why){const P=PLANS[PLFAM];return `${why?`<div class="note">${why}</div>`:''}
-  ${offerOn()?`<div class="offerbar">🎁 خصم ٣٠٪ على أول اشتراك · ينتهي خلال <b dir="ltr">${offerLeft()}</b></div>`:''}
+  ${offerOn()?`<div class="offerbar">🎁 خصم حتى ٤٠٪ على أول اشتراك · ينتهي خلال <b dir="ltr">${offerLeft()}</b></div>`:''}
   ${trialLeft()?`<div class="offerbar">⭐ أنت في التجربة المجانية · باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'}</div>`:''}
   <table class="cmp"><thead><tr><th></th><th>مجاني</th><th>⭐ Premium</th></tr></thead><tbody>${CMP.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</tbody></table>
   <div class="seg famseg"><button data-act="plfam" data-v="one" aria-pressed="${PLFAM==='one'}">👤 فردي</button><button data-act="plfam" data-v="fam" aria-pressed="${PLFAM==='fam'}">👨‍👩‍👧‍👦 عائلي (حتى ٤)</button></div>
-  <div class="pricebox">${P.map(([k,p,t,sv])=>`<button class="${PLSEL===k?'best':''}" data-act="plan" data-v="${k}" aria-pressed="${PLSEL===k}">${plTag(k,PLFAM,plPrice(p))}<b><bdi>${plPrice(p)}</bdi> ريال</b><span>${t}</span>${plMo(k,plPrice(p))}</button>`).join('')}</div>
+  <div class="pricebox">${P.map(([k,p,t,sv])=>`<button class="${PLSEL===k?'best':''}" data-act="plan" data-v="${k}" aria-pressed="${PLSEL===k}">${plTag(k,PLFAM,plPrice(p,k))}<b><bdi>${plPrice(p,k)}</bdi> ريال</b><span>${t}</span>${plMo(k,plPrice(p,k))}</button>`).join('')}</div>
   <button class="btn primary" data-act="prosoon" id="plbtn" style="width:100%;margin-top:12px">${plBtn()}</button>
   ${!S.trial&&!S.pro?'<button class="btn" data-act="trial" style="width:100%;margin-top:8px">🎁 أو جرّب Premium مجانًا ٧ أيام</button><p class="hintp paynote">تحتاج طريقة دفع، ولا يُخصم شيء خلال ٧ أيام، ثم يتحول لاشتراك مدفوع ما لم تلغه قبلها.</p>':''}
-  <p class="hintp paynote">يتجدد الاشتراك تلقائيًا بنفس السعر في نهاية كل مدة ما لم تلغه قبل موعد التجديد بـ ٢٤ ساعة على الأقل من إعدادات Google Play. ${offerOn()?'خصم ٣٠٪ لأول مدة فقط، ثم يتجدد بالسعر العادي. ':''}الإلغاء متاح في أي وقت. <button class="linkb" data-act="terms">الشروط</button> · <button class="linkb" data-act="privacy">الخصوصية</button><br>الدفع يتوفر قريبًا.</p>`}
+  <p class="hintp paynote">يتجدد الاشتراك تلقائيًا بنفس السعر في نهاية كل مدة ما لم تلغه قبل موعد التجديد بـ ٢٤ ساعة على الأقل من إعدادات Google Play. ${offerOn()?'الخصم لأول مدة فقط (٢٠٪ للشهري، ٣٠٪ لثلاثة أشهر، ٤٠٪ للسنوي)، ثم يتجدد بالسعر العادي. ':''}الإلغاء متاح في أي وقت. <button class="linkb" data-act="terms">الشروط</button> · <button class="linkb" data-act="privacy">الخصوصية</button><br>الدفع يتوفر قريبًا.</p>`}
 /* free trial goes through the store: a payment method is required, and it renews into the chosen plan unless cancelled */
 function trialSheet(){const P=PLANS[PLFAM],p=P.find(x=>x[0]===PLSEL)||P[0],end=new Date(Date.now()+7*864e5).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long'});
   openSheet('🎁 جرّب Premium مجانًا ٧ أيام',`<div class="trsteps"><div><b>اليوم</b><span>تبدأ التجربة، كل مزايا Premium مفتوحة</span></div><div><b>اليوم ٥</b><span>نذكّرك قبل انتهاء التجربة</span></div><div><b>${end}</b><span>يبدأ الاشتراك: <bdi>${p[1]}</bdi> ريال ${p[2]}</span></div></div>
