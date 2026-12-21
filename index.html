@@ -906,7 +906,7 @@ button:active:not(:disabled){transform:scale(.965)}
   <div id="host"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </div>
-<textarea id="inp" aria-label="اكتب الجملة هنا" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" tabindex="-1"></textarea>
+<textarea id="inp" maxlength="400" aria-label="اكتب الجملة هنا" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" tabindex="-1"></textarea>
 
 <script src="data/d-449d0ed068.js"></script>
 <script>
@@ -1316,8 +1316,8 @@ function chBuild(n,fb){const A=Object.keys(DICT);return chWords(n,fb).map(w=>{co
 function chNeedLogin(){if(ACC.user)return false;openSheet('🤝 الأصدقاء','<p class="hintp">سجّل الدخول لتضيف أصدقاءك وتتحداهم وتتابع تقدّمهم.</p><button class="btn primary block" data-act="accin">سجّل الدخول بحساب Google</button><button class="btn block" data-act="botpick" style="margin-top:8px">🎯 تحدَّ منافسًا بدون حساب</button>');return true}
 async function chHome(){if(chNeedLogin())return;const F=S.friends||[];
   const addB=`<div class="frbox"><div class="lab">أضف صديقًا باسم المستخدم</div>
-  <div style="display:flex;gap:6px"><input id="frin" dir="auto" placeholder="@username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px"><button class="btn primary" data-act="fradd">إضافة</button></div>
-  <div class="lab">اسم المستخدم الخاص بك</div>${S.uname?`<div class="dashrow"><b dir="ltr">@${esc(S.uname)}</b><span><button class="btn" data-act="frcode">نسخ</button> <button class="btn" data-act="frshare">📤 رابط</button> <button class="btn" data-act="unedit">تعديل</button></span></div>`:`<p class="hintp">اختر اسم مستخدم ليضيفك أصدقاؤك (حروف عربية أو إنجليزية وأرقام و _، من 3 إلى 20)</p><div style="display:flex;gap:6px"><input id="unin" dir="auto" placeholder="username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px"><button class="btn primary" data-act="unset">حفظ</button></div>`}</div>`;
+  <div style="display:flex;gap:6px"><input id="frin" maxlength="21" dir="auto" placeholder="@username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px"><button class="btn primary" data-act="fradd">إضافة</button></div>
+  <div class="lab">اسم المستخدم الخاص بك</div>${S.uname?`<div class="dashrow"><b dir="ltr">@${esc(S.uname)}</b><span><button class="btn" data-act="frcode">نسخ</button> <button class="btn" data-act="frshare">📤 رابط</button> <button class="btn" data-act="unedit">تعديل</button></span></div>`:`<p class="hintp">اختر اسم مستخدم ليضيفك أصدقاؤك (حروف عربية أو إنجليزية وأرقام و _، من 3 إلى 20)</p><div style="display:flex;gap:6px"><input id="unin" maxlength="21" dir="auto" placeholder="username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px"><button class="btn primary" data-act="unset">حفظ</button></div>`}</div>`;
   const lst=`<div id="frrank">${frRankHTML()}</div><div class="lab">أصدقاؤك${F.length?' <bdi>'+F.length+'</bdi>':''}</div><div id="frlist">${frListHTML()}</div>`;
   openSheet('👥 أصدقائي',`<button class="btn block" data-act="botpick" style="margin-bottom:10px">🎯 تحدَّ منافسًا · اختر الصعوبة</button><div id="frreq"></div>
   ${F.length?`<div id="chinv"><p class="hintp">جارٍ تحميل التحديات…</p></div>${lst}<details class="frmore"><summary>أضف صديقًا · اسم المستخدم الخاص بك</summary>${addB}</details>`:`${addB}${lst}<div id="chinv"></div>`}
@@ -1358,7 +1358,7 @@ function chDraw(){const c=CH;if(!c||c.done)return;if(c.live&&c.t==='bz')chProgQ(
   if(c.t==='mc'){B.innerHTML=`${top}<h2 dir="ltr" style="text-align:center;font-family:var(--en)">${esc(q.w)}</h2>
   <div class="tmodes">${q.c.map((t,k)=>`<button class="tmode" data-act="chans" data-k="${k}"><span class="tm-t"><b>${esc(t)}</b></span></button>`).join('')}</div>`;return}
   if(c.t==='sp'||c.t==='bz'){const w=String(q.w);B.innerHTML=`${top}<div class="bmean">${esc(q.m)}</div><div class="bhint" id="chh" dir="ltr">${w[0]} ${'_ '.repeat(w.length-1).trim()}</div>
-   <input id="chin" class="qin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة">
+   <input id="chin" maxlength="200" class="qin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة">
    ${c.t==='sp'?'<button class="btn primary block" data-act="chsp" style="margin-top:10px">تحقق</button>':'<button class="btn block" data-act="chskip" style="margin-top:10px">تخطَّ</button>'}`;
    const i=$('#chin');setTimeout(()=>{try{i.focus()}catch(e){}},50);
    i.addEventListener('input',()=>{const v=i.value.trim().toLowerCase();if(c.t==='bz'&&v===w){c.s++;FX.sound&&FX.sound('ok');c.i++;chDraw();return}
@@ -1509,7 +1509,7 @@ function msgHome(){const n=msgN();return n?`<button class="bcard msgc" data-act=
 function msgOpen(){const L=(S.msgs||[]).slice().reverse();
   openSheet('📬 صندوق الرسائل',L.length?L.map(m=>`<div class="msgi${m.r?'':' new'}"><small>${new Date(m.t).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'})}</small>${m.pd?`<div>🎁 <b><bdi>${m.pd}</bdi> يوم Premium</b></div>`:''}${m.gm?`<div>💎 <b><bdi>${m.gm}</bdi> عملة</b></div>`:''}${m.sh?`<div>🛡️ <b><bdi>${m.sh}</bdi> درع</b></div>`:''}${m.msg?`<p>${esc(m.msg)}</p>`:''}</div>`).join(''):'<p class="hintp" style="text-align:center">لا توجد رسائل بعد.</p>');
   (S.msgs||[]).forEach(m=>m.r=1);save(true);if(V==='home'||V==='settings')setTimeout(render,50)}
-function codeOpen(){if(!ACC.user){FX.good(null,{msg:'سجّل الدخول أولًا'});return}openSheet('🎟️ استخدام كود',`<input id="cdin" dir="ltr" placeholder="CODE" autocapitalize="characters" style="width:100%;padding:12px;border-radius:12px;font-size:18px;text-align:center;letter-spacing:2px"><button class="btn primary block" data-act="cdgo" style="margin-top:10px">تفعيل</button>`)}
+function codeOpen(){if(!ACC.user){FX.good(null,{msg:'سجّل الدخول أولًا'});return}openSheet('🎟️ استخدام كود',`<input id="cdin" maxlength="20" dir="ltr" placeholder="CODE" autocapitalize="characters" style="width:100%;padding:12px;border-radius:12px;font-size:18px;text-align:center;letter-spacing:2px"><button class="btn primary block" data-act="cdgo" style="margin-top:10px">تفعيل</button>`)}
 async function codeGo(cc){const c=(cc||$('#cdin').value||'').trim().toUpperCase();if(!/^[A-Z0-9_-]{3,20}$/.test(c)){FX.good(null,{msg:'كود غير صحيح'});return}
   try{const f=ACC.fs,r=f.doc('codes/'+c),d=await r.get();if(!d.exists){FX.good(null,{msg:'الكود غير موجود'});return}const k=d.data(),now=Date.now();
     if(!k.on||(k.until&&k.until<now)){FX.good(null,{msg:'الكود منتهي'});return}if(k.max&&k.used>=k.max){if(cc){S.dropDone=cc;save(true);render()}FX.good(null,{msg:cc?'😔 انتهى العرض، فقد سبقك غيرك':'نفدت مرات استخدام الكود'});return}
@@ -1528,29 +1528,29 @@ function admDraw(){const b=$('#sbody');if(!b)return;const T=[['users','👤 ال
 const ago=t=>{if(!t)return '—';const d=Math.floor((Date.now()-t)/D1);return d<=0?'اليوم':d+' يوم'};
 function admUsers(m){if(ADM.sel)return admUser(m);const U=ADM.U||[],q=ADM.q.toLowerCase();
   const L=U.filter(u=>!q||[u.name,u.email,u.u,u.id].some(x=>(x||'').toLowerCase().includes(q))).slice(0,40);
-  m.innerHTML=`<input id="admq" placeholder="🔍 ابحث بالاسم أو البريد أو اسم المستخدم" value="${esc(ADM.q)}" style="width:100%;padding:10px;border-radius:12px" oninput="ADM.q=this.value;clearTimeout(window._aq);window._aq=setTimeout(()=>{admUsers($('#admb'));const i=$('#admq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)">
+  m.innerHTML=`<input id="admq" maxlength="60" placeholder="🔍 ابحث بالاسم أو البريد أو اسم المستخدم" value="${esc(ADM.q)}" style="width:100%;padding:10px;border-radius:12px" oninput="ADM.q=this.value;clearTimeout(window._aq);window._aq=setTimeout(()=>{admUsers($('#admb'));const i=$('#admq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)">
   <p class="hintp"><bdi>${U.length}</bdi> مستخدم · النتائج <bdi>${L.length}</bdi></p>
   <div class="arow"><span>☑️ محدد: <bdi>${(ADM.pick||new Set()).size}</bdi></span><span><button class="btn sm" data-act="admpickall">تحديد النتائج</button> <button class="btn sm" data-act="admpickclr">إلغاء</button></span></div>
-  ${(ADM.pick&&ADM.pick.size)?`<div class="frbox"><b>🎁 منح جماعي لـ <bdi>${ADM.pick.size}</bdi> مستخدم</b><div class="admg"><input id="abpd" type="number" min="0" placeholder="أيام"><input id="abgm" type="number" min="0" placeholder="عملات"><input id="absh" type="number" min="0" placeholder="دروع"></div><textarea id="abmsg" rows="2" placeholder="📨 رسالة (اختياري)" style="width:100%;margin-top:6px;padding:10px;border-radius:12px"></textarea><button class="btn primary block" data-act="admbulk">إرسال للمحددين</button></div>`:''}
+  ${(ADM.pick&&ADM.pick.size)?`<div class="frbox"><b>🎁 منح جماعي لـ <bdi>${ADM.pick.size}</bdi> مستخدم</b><div class="admg"><input id="abpd" type="number" min="0" placeholder="أيام"><input id="abgm" type="number" min="0" placeholder="عملات"><input id="absh" type="number" min="0" placeholder="دروع"></div><textarea id="abmsg" maxlength="300" rows="2" placeholder="📨 رسالة (اختياري)" style="width:100%;margin-top:6px;padding:10px;border-radius:12px"></textarea><button class="btn primary block" data-act="admbulk">إرسال للمحددين</button></div>`:''}
   ${L.map(u=>`<div class="admli"><input type="checkbox" class="admck" data-u="${esc(u.id)}" ${(ADM.pick||new Set()).has(u.id)?'checked':''} onchange="ADM.pick=ADM.pick||new Set();this.checked?ADM.pick.add(this.dataset.u):ADM.pick.delete(this.dataset.u);admUsers($('#admb'))"><button class="frcard" data-act="admsel" data-u="${esc(u.id)}"><span class="fr-av">${esc((u.name||'?')[0])}</span><span class="fr-t"><b>${esc(u.name||'—')}${u.pro||(u.pu||0)>Date.now()?' ⭐':''}</b><small dir="ltr">${esc(u.email||'')}${u.u?' · @'+esc(u.u):''}</small></span><span class="fr-s"><small>${ago(u.last)}</small></span></button></div>`).join('')}`}
 function admUser(m){const u=(ADM.U||[]).find(x=>x.id===ADM.sel)||{id:ADM.sel},row=(k,v)=>`<div class="arow"><span>${k}</span><b>${v}</b></div>`;
   m.innerHTML=`<button class="btn sm" data-act="admback">→ رجوع</button><div class="frprof"><span class="fr-av big">${esc((u.name||'?')[0])}</span><h2>${esc(u.name||'—')}</h2><small dir="ltr">${esc(u.email||'')}</small><small dir="ltr" style="font-size:10px">${esc(u.id)}</small></div>
   ${row('آخر نشاط',ago(u.last))}${row('أول دخول',u.first?new Date(u.first).toLocaleDateString('ar'):'—')}${row('الدروس',u.lessons||0)}${row('الكلمات',u.words||0)}${row('السلسلة',u.streak||0)}${row('العملات',u.gems||0)}${row('المنصة',u.plat||'—')}
   ${row('الاشتراك',u.pro?'⭐ مشترك':(u.pu||0)>Date.now()?'🎁 Premium حتى '+new Date(u.pu).toLocaleDateString('ar'):'مجاني')}
   <div class="lab">🎁 منح</div><div class="admg"><input id="agpd" type="number" min="0" placeholder="أيام"><input id="aggm" type="number" min="0" placeholder="عملات"><input id="agsh" type="number" min="0" placeholder="دروع"></div>
-  <textarea id="agmsg" rows="3" placeholder="📨 رسالة خاصة تظهر له داخل التطبيق (اختياري)" style="width:100%;margin-top:6px;padding:10px;border-radius:12px"></textarea>
+  <textarea id="agmsg" maxlength="300" rows="3" placeholder="📨 رسالة خاصة تظهر له داخل التطبيق (اختياري)" style="width:100%;margin-top:6px;padding:10px;border-radius:12px"></textarea>
   <button class="btn primary block" data-act="admgrant">إرسال</button>
-  <div class="lab">✏️ تعديل الاسم المعروض</div><div style="display:flex;gap:6px"><input id="arn" placeholder="الاسم الجديد" style="flex:1;padding:10px;border-radius:12px"><button class="btn" data-act="admren">حفظ</button></div>
+  <div class="lab">✏️ تعديل الاسم المعروض</div><div style="display:flex;gap:6px"><input id="arn" maxlength="20" placeholder="الاسم الجديد" style="flex:1;padding:10px;border-radius:12px"><button class="btn" data-act="admren">حفظ</button></div>
   <label class="arow"><span>حذف اسم المستخدم (@)</span><button class="btn sm" data-act="admuname">حذف</button></label>
   <div class="lab">🚫 الإشراف</div><div class="stack"><button class="btn" data-act="admban" data-v="1">🚫 حظر</button><button class="btn" data-act="admban" data-v="0">✅ رفع الحظر</button><button class="btn" data-act="admclean">🗑️ حذف تحدياته وطلبات صداقته</button></div>`}
 function admApp(m){const F=CFG.off||{},fl=[['order','🧩 رتّب الجملة'],['hunt','🔎 صيد الأخطاء'],['fr','👥 الأصدقاء'],['ch','⚔️ التحديات'],['blitz','⏱️ تحدّي الدقيقة'],['conf','🔀 المتشابهة'],['fc','🃏 البطاقات']];
-  m.innerHTML=`<div class="lab">📢 إعلان لكل المستخدمين</div><textarea id="acmsg" rows="3" style="width:100%;padding:10px;border-radius:12px">${esc(CFG.msg||'')}</textarea>
-  <div class="lab">🛠️ وضع الصيانة</div><label class="arow"><span>تشغيل الصيانة</span><input type="checkbox" id="acmt" ${CFG.maint?'checked':''}></label><input id="acmm" placeholder="رسالة الصيانة" value="${esc(CFG.maintMsg||'')}" style="width:100%;padding:10px;border-radius:12px">
+  m.innerHTML=`<div class="lab">📢 إعلان لكل المستخدمين</div><textarea id="acmsg" maxlength="500" rows="3" style="width:100%;padding:10px;border-radius:12px">${esc(CFG.msg||'')}</textarea>
+  <div class="lab">🛠️ وضع الصيانة</div><label class="arow"><span>تشغيل الصيانة</span><input type="checkbox" id="acmt" ${CFG.maint?'checked':''}></label><input id="acmm" maxlength="200" placeholder="رسالة الصيانة" value="${esc(CFG.maintMsg||'')}" style="width:100%;padding:10px;border-radius:12px">
   <div class="lab">🎚️ إيقاف ميزات</div>${fl.map(([k,t])=>`<label class="arow"><span>${t}</span><span>${F[k]?'⛔ متوقفة':'✅ تعمل'} <input type="checkbox" class="acoff" data-k="${k}" ${F[k]?'checked':''}></span></label>`).join('')}
-  <div class="lab">🔒 قفل دروس مؤقتًا (أرقام الدروس مفصولة بفاصلة)</div><input id="aclk" dir="ltr" value="${esc((CFG.lock||[]).map(id=>LESSONS.findIndex(l=>l.id===id)+1).filter(x=>x>0).join(','))}" placeholder="3,7,12" style="width:100%;padding:10px;border-radius:12px">
-  <div class="lab">🎉 عرض لكل المستخدمين</div><input id="acpt" placeholder="نص العرض، مثل: خصم 50٪ لمدة 3 أيام" value="${esc((CFG.promo&&CFG.promo.text)||'')}" style="width:100%;padding:10px;border-radius:12px"><input id="acpd" type="number" min="0" placeholder="مدة العرض بالأيام (0 = إيقاف)" style="width:100%;padding:10px;border-radius:12px;margin-top:6px">
+  <div class="lab">🔒 قفل دروس مؤقتًا (أرقام الدروس مفصولة بفاصلة)</div><input id="aclk" maxlength="400" dir="ltr" value="${esc((CFG.lock||[]).map(id=>LESSONS.findIndex(l=>l.id===id)+1).filter(x=>x>0).join(','))}" placeholder="3,7,12" style="width:100%;padding:10px;border-radius:12px">
+  <div class="lab">🎉 عرض لكل المستخدمين</div><input id="acpt" maxlength="80" placeholder="نص العرض، مثل: خصم 50٪ لمدة 3 أيام" value="${esc((CFG.promo&&CFG.promo.text)||'')}" style="width:100%;padding:10px;border-radius:12px"><input id="acpd" type="number" min="0" placeholder="مدة العرض بالأيام (0 = إيقاف)" style="width:100%;padding:10px;border-radius:12px;margin-top:6px">
   <div class="lab">⭐ Premium مجانًا للجميع</div><p class="hintp">${(CFG.freeUntil||0)>Date.now()?'مفعّل حتى '+new Date(CFG.freeUntil).toLocaleString('ar'):'غير مفعّل'}</p><input id="acfr" type="number" min="0" placeholder="عدد الأيام (0 = إيقاف، فارغ = بدون تغيير)" style="width:100%;padding:10px;border-radius:12px">
-  <div class="lab">🎁 هدية Premium في الرئيسية لأول عدد من الأشخاص</div>${CFG.drop&&(CFG.drop.until||0)>Date.now()?`<p class="hintp">مفعّلة: <bdi>${CFG.drop.days}</bdi> يوم لأول <bdi>${CFG.drop.max}</bdi> · الكود <b dir="ltr">${esc(CFG.drop.code)}</b></p><button class="btn block" data-act="admdropoff">⛔ إيقاف الهدية</button>`:`<input id="adt" placeholder="نص الهدية (اختياري)" style="width:100%;padding:10px;border-radius:12px"><div class="admg"><input id="add" type="number" min="1" placeholder="أيام Premium"><input id="adm2" type="number" min="1" placeholder="عدد الأشخاص الأوائل"><input id="adh" type="number" min="1" placeholder="مدة الظهور بالساعات"></div><button class="btn block" data-act="admdrop" style="margin-top:6px">🚀 أطلق الهدية</button>`}
+  <div class="lab">🎁 هدية Premium في الرئيسية لأول عدد من الأشخاص</div>${CFG.drop&&(CFG.drop.until||0)>Date.now()?`<p class="hintp">مفعّلة: <bdi>${CFG.drop.days}</bdi> يوم لأول <bdi>${CFG.drop.max}</bdi> · الكود <b dir="ltr">${esc(CFG.drop.code)}</b></p><button class="btn block" data-act="admdropoff">⛔ إيقاف الهدية</button>`:`<input id="adt" maxlength="60" placeholder="نص الهدية (اختياري)" style="width:100%;padding:10px;border-radius:12px"><div class="admg"><input id="add" type="number" min="1" placeholder="أيام Premium"><input id="adm2" type="number" min="1" placeholder="عدد الأشخاص الأوائل"><input id="adh" type="number" min="1" placeholder="مدة الظهور بالساعات"></div><button class="btn block" data-act="admdrop" style="margin-top:6px">🚀 أطلق الهدية</button>`}
   <button class="btn primary block" data-act="admsave" style="margin-top:12px">💾 حفظ ونشر</button>`}
 async function admSave(){const c=Object.assign({},CFG),now=Date.now(),v=id=>$('#'+id).value.trim();delete c.dropLeft;
   const msg=v('acmsg');if(msg!==(CFG.msg||'')){c.msg=msg;c.msgT=now}c.maint=$('#acmt').checked;c.maintMsg=v('acmm');
@@ -1560,10 +1560,10 @@ async function admSave(){const c=Object.assign({},CFG),now=Date.now(),v=id=>$('#
   const fr=v('acfr');if(fr!=='')c.freeUntil=+fr>0?now+ +fr*D1:0;
   try{await ACC.fs.doc('cfg/app').set(c);CFG=c;localStorage.setItem('lf.cfg',JSON.stringify({t:now,d:c}));FX.good(null,{msg:'✅ نُشرت الإعدادات'});admDraw()}catch(e){FX.good(null,{msg:'تعذّر الحفظ: '+((e&&e.code)||'')})}}
 async function admCodes(m){m.innerHTML=`<div class="lab">➕ كود جديد</div>
-  <input id="akc" dir="ltr" placeholder="CODE مثل EID30" style="width:100%;padding:10px;border-radius:12px;text-transform:uppercase">
+  <input id="akc" maxlength="20" dir="ltr" placeholder="CODE مثل EID30" style="width:100%;padding:10px;border-radius:12px;text-transform:uppercase">
   <select id="akt" class="gsel" onchange="$('#akpl').style.display=this.value==='disc'?'':'none'"><option value="days">🎁 أيام Premium</option><option value="gems">💎 عملات</option><option value="shield">🛡️ دروع</option><option value="disc">💸 خصم ٪ على اشتراك</option></select>
   <div class="admg"><input id="akv" type="number" min="1" placeholder="القيمة (أيام/عدد/نسبة)"><input id="akm" type="number" min="0" placeholder="أقصى استخدام (0 = بلا حد)"><input id="akd" type="number" min="0" placeholder="صالح لعدد أيام (0 = دائم)"></div>
-  <div id="akpl" style="display:none"><select id="akp" class="gsel">${Object.entries(PLN).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select><input id="ako" dir="ltr" placeholder="معرّف العرض في Google Play (Offer ID)" style="width:100%;padding:10px;border-radius:12px;margin-top:6px"><p class="hintp">⚠️ الخصم يُطبَّق فعليًا فقط بعد ربط Google Play Billing وإنشاء عرض بنفس المعرّف في Play Console.</p></div>
+  <div id="akpl" style="display:none"><select id="akp" class="gsel">${Object.entries(PLN).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select><input id="ako" maxlength="60" dir="ltr" placeholder="معرّف العرض في Google Play (Offer ID)" style="width:100%;padding:10px;border-radius:12px;margin-top:6px"><p class="hintp">⚠️ الخصم يُطبَّق فعليًا فقط بعد ربط Google Play Billing وإنشاء عرض بنفس المعرّف في Play Console.</p></div>
   <label class="arow"><span>للمستخدمين الجدد فقط</span><input type="checkbox" id="akn"></label><label class="arow"><span>لغير المشتركين فقط</span><input type="checkbox" id="akf"></label>
   <button class="btn primary block" data-act="admcode">إنشاء الكود</button><div class="lab">الأكواد</div><div id="akl"><p class="hintp">جارٍ التحميل…</p></div>`;
   try{const q=await ACC.fs.collection('codes').get(),L=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.t||0)-(a.t||0));const TN={days:'🎁 أيام',gems:'💎 عملات',shield:'🛡️ دروع',disc:'💸 خصم ٪'};
@@ -2278,7 +2278,7 @@ try{ADD.cache=JSON.parse(localStorage.getItem('icanstart.wcache')||'{}')}catch(e
 function addHTML(){
   const op=ADDOPEN||ADD.w||!Object.values(S.boxes).some(v=>v==='learn');
   return `<details class="card2 addw"${op?' open':''}><summary class="addhd"><span class="addic" aria-hidden="true">＋</span><div><h3>أضف كلمتك الخاصة</h3><p>اكتبها بالإنجليزية أو العربية، ونقترح المعنى تلقائيًا.</p></div></summary>
-   <div class="addbox"><div class="addrow"><input id="addw" class="gin" dir="auto" placeholder="English word أو كلمة عربية" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="${esc(ADD.w)}">
+   <div class="addbox"><div class="addrow"><input id="addw" class="gin" dir="auto" placeholder="English word أو كلمة عربية" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" value="${esc(ADD.w)}">
    <button class="speak" data-act="addsay" aria-label="استمع">${I.vol}</button></div>
    <input id="addm" class="gin" placeholder="المعنى بالعربية" maxlength="60"></div>
    <div id="addsug" class="addsug" dir="ltr" aria-label="اقتراحات"></div>
@@ -2431,7 +2431,7 @@ function dictRows(){
 function dictTab(){
   return `<section class="dhero"><div class="addhd"><span class="addic" aria-hidden="true">📖</span><div><h3>${DSRC==='gen'?'كلمات أخرى':'أهم 5000 كلمة إنجليزية'}</h3><p>${DSRC==='gen'?'كلمات يومية شائعة ليست في القائمة الأساسية: طعام ومنزل وحيوانات وأفعال وصفات.':'أهم 5000 كلمة إنجليزية مصنّفة من A1 إلى C1.'} ابحث وأضف ما تريد تعلّمه.</p></div></div>
    <div class="lseg dsrc" style="margin-bottom:10px"><button data-act="dsrc" data-v="ox" aria-pressed="${DSRC==='ox'}">📘 الأساسية</button><button data-act="dsrc" data-v="gen" aria-pressed="${DSRC==='gen'}">🏠 كلمات أخرى</button></div>
-   <input id="dq" type="search" class="gin" dir="auto" placeholder="ابحث بالإنجليزية أو العربية" value="${esc(DQ)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="بحث في القاموس">
+   <input id="dq" maxlength="40" type="search" class="gin" dir="auto" placeholder="ابحث بالإنجليزية أو العربية" value="${esc(DQ)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="بحث في القاموس">
    <div class="lseg" style="margin-top:10px">${['all','A1','A2','B1','B2','C1'].map(v=>`<button data-act="dlv" data-v="${v}" aria-pressed="${DLV===v}">${v==='all'?'الكل':v}</button>`).join('')}</div></section>
    <div id="dres">${dictRows()}</div>`;
 }
@@ -2682,7 +2682,7 @@ async function famSheet(){if(!isFamOwner())return;openSheet('عائلتك','<p c
    <p class="hintp">من ينضم يبقى في الخطة ولا يمكن حذفه.</p>
    ${left>0?`<div class="lab">أضف باسم المستخدم</div>
    <p class="hintp">اطلب منه اسم المستخدم من صفحة حسابه. تصله الدعوة عند تسجيل دخوله.</p>
-   <div class="row" style="display:flex;gap:6px;margin-top:8px"><input id="famu" dir="auto" placeholder="@username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line)"><button class="btn" data-act="famuser">أرسل</button></div>
+   <div class="row" style="display:flex;gap:6px;margin-top:8px"><input id="famu" maxlength="21" dir="auto" placeholder="@username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line)"><button class="btn" data-act="famuser">أرسل</button></div>
    <div class="lab">أو من أصدقائك</div><button class="btn block" data-act="fampick" style="width:100%">اختر من أصدقائي</button>`:'<p class="note">الخطة مكتملة.</p>'}`}
 /* separate picker: the owner's friends who are not in the family yet */
 async function famPick(){let d=null;try{d=await ACC.famGet(ACC.user.uid)}catch(e){}const M=(d&&d.members)||[],fr=(S.friends||[]).filter(f=>!f.fake&&!M.includes(f.uid)),left=FAMMAX-M.length;
@@ -2768,7 +2768,7 @@ function tkAdmTick(){if(!ACC.user||!S.dev)return;const lt=+localStorage.getItem(
   ACC.tkNewCount(S.tkAdmSeen||0).then(n=>{if(n!==(S.tkAdmN||0)){const more=n>(S.tkAdmN||0);S.tkAdmN=n;save(true);if(more)FX.good(null,{msg:'📨 وصلتك '+n+' رسالة جديدة من المستخدمين'});if(V==='settings')render()}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')try{tkAdmTick()}catch(e){}});
 function adminTk(){if(!isAdm())return;S.tkAdmSeen=Date.now();S.tkAdmN=0;save(true);openSheet('📨 الرسائل الواردة','<p class="hintp">جارٍ التحميل…</p>');
-  ACC.tkAll().then(L=>{const b=$('#sbody');if(!b)return;b.innerHTML=L.length?L.map(t=>`<div class="tk"><div class="tkh"><span class="tkb">${TKT[t.type]||t.type}</span><small>${tkDate(t.ts)}</small></div><small dir="ltr">${esc(t.name)} · ${esc(t.email)}</small><p>${esc(t.text)}</p>${t.reply?`<div class="tkr"><b>ردّك</b><p>${esc(t.reply)}</p></div>`:''}<textarea class="tktx" id="rp_${esc(t.id)}" placeholder="اكتب الرد…">${esc(t.reply||'')}</textarea><button class="btn sm primary" data-act="tkrep" data-v="${esc(t.id)}">${t.reply?'تعديل الرد':'إرسال الرد'}</button></div>`).join(''):'<p class="hintp">لا توجد رسائل.</p>'})
+  ACC.tkAll().then(L=>{const b=$('#sbody');if(!b)return;b.innerHTML=L.length?L.map(t=>`<div class="tk"><div class="tkh"><span class="tkb">${TKT[t.type]||t.type}</span><small>${tkDate(t.ts)}</small></div><small dir="ltr">${esc(t.name)} · ${esc(t.email)}</small><p>${esc(t.text)}</p>${t.reply?`<div class="tkr"><b>ردّك</b><p>${esc(t.reply)}</p></div>`:''}<textarea class="tktx" maxlength="1500" id="rp_${esc(t.id)}" placeholder="اكتب الرد…">${esc(t.reply||'')}</textarea><button class="btn sm primary" data-act="tkrep" data-v="${esc(t.id)}">${t.reply?'تعديل الرد':'إرسال الرد'}</button></div>`).join(''):'<p class="hintp">لا توجد رسائل.</p>'})
   .catch(e=>{const b=$('#sbody');if(b)b.innerHTML='<p class="hintp">تعذّر التحميل: '+esc((e&&e.code)||'خطأ')+'<br>تأكد من إضافة قاعدة tickets في Firestore.</p>'})}
 function rSettings(m){
   rstArmed=false;
@@ -3151,7 +3151,7 @@ function rQuiz(m){
      <div style="display:flex;justify-content:center;margin-top:26px"><button class="speak" data-act="speak" data-w="${esc(q.w)}" aria-label="استمع" style="width:84px;height:84px">${I.vol}</button></div>
      <p class="qask" style="text-align:center">اسمع الكلمة واكتبها بالإنجليزية</p>
      <div style="text-align:center;color:var(--mute)">المعنى: <b style="color:var(--fg)">${esc(d[0])}</b></div>
-     <input id="qin" class="qin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة">
+     <input id="qin" maxlength="200" class="qin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة">
      <div id="qfb" style="min-height:1.6em;margin-top:8px;text-align:center;color:var(--bad)"></div>
      <button class="btn primary" data-act="check" style="margin-top:8px;width:100%">تحقق <kbd>Enter</kbd></button>${nx}`;
      setTimeout(()=>{const i=$('#qin');if(i&&V==='quiz'){try{i.focus({preventScroll:true})}catch(e){}}say(q.w)},150)}
@@ -3214,7 +3214,7 @@ function pickSheet(w,raw){
 }
 
 /* a signed-in user must pick a username before using the app */
-let UNREQ=0;function unReq(){UNREQ=1;openSheet('اختر اسم المستخدم',`<p class="hintp">يضيفك أصدقاؤك بهذا الاسم. من 3 إلى 20: حروف عربية أو إنجليزية وأرقام و _.</p><div style="display:flex;gap:6px"><input id="unin" dir="auto" placeholder="username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line)"><button class="btn primary" data-act="unset">حفظ</button></div>`);const x=$('#host .sheet-h .icon');if(x)x.remove();const i=$('#unin');if(i)i.focus()}
+let UNREQ=0;function unReq(){UNREQ=1;openSheet('اختر اسم المستخدم',`<p class="hintp">يضيفك أصدقاؤك بهذا الاسم. من 3 إلى 20: حروف عربية أو إنجليزية وأرقام و _.</p><div style="display:flex;gap:6px"><input id="unin" maxlength="21" dir="auto" placeholder="username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line)"><button class="btn primary" data-act="unset">حفظ</button></div>`);const x=$('#host .sheet-h .icon');if(x)x.remove();const i=$('#unin');if(i)i.focus()}
 function openSheet(title,body){
   $('#host').innerHTML=`<div class="sheet-bg" data-act="bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
    <div class="sheet-h"><b style="${/^[a-z' ]+$/i.test(title)?'font-family:var(--en)':''}">${esc(title)}</b><button class="icon" data-act="closeSheet" aria-label="إغلاق">${I.x}</button></div>
@@ -3289,7 +3289,7 @@ function lessonsListHTML(){
 function lLessons(m){
   const g=S.set.lgroup==='topic'?'topic':'lv';
   m.innerHTML=genTabs()+placeCardHTML()+`
-   <div class="lsearch"><input id="lq" type="search" class="gin" placeholder="ابحث عن درس أو كلمة (عربي أو إنجليزي)" value="${esc(LQ)}" aria-label="بحث في الدروس"></div>
+   <div class="lsearch"><input id="lq" maxlength="40" type="search" class="gin" placeholder="ابحث عن درس أو كلمة (عربي أو إنجليزي)" value="${esc(LQ)}" aria-label="بحث في الدروس"></div>
    <div class="lfbar"><div class="lseg">${[['all','الكل'],['todo','لم أنجزه'],['done','أنجزته']].map(([v,t])=>`<button data-act="lf" data-v="${v}" aria-pressed="${LF===v}">${t}</button>`).join('')}</div>
     <div class="lseg">${[['lv','المستوى'],['topic','الموضوع']].map(([v,t])=>`<button data-act="lg" data-v="${v}" aria-pressed="${g===v}">${t}</button>`).join('')}</div></div>
    <div id="llist">${lessonsListHTML()}</div>`;
@@ -3762,7 +3762,7 @@ function rBlitz(m){
    <div class="bmean" id="bmean">${esc(d[0])}</div>
    <div style="text-align:center"><span class="tag" id="bpos">${esc(d[2]||'')}</span></div>
    <div class="bhint" id="bhint" dir="ltr">${w[0]} ${'_ '.repeat(w.length-1).trim()}</div>
-   <input id="bin" class="qin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة">
+   <input id="bin" maxlength="200" class="qin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة">
    <button class="btn" id="bskip" data-act="blitzskip" style="margin-top:10px;width:100%">${bSkipLbl()}</button>
    <p class="hintp" id="bprev" style="text-align:center"></p>`;
   const i=$('#bin');setTimeout(()=>{try{i.focus()}catch(e){}},50);
@@ -4190,7 +4190,7 @@ function rLvx(m){
   if(q.kind==='d')body=`<p class="qask" style="margin-top:20px">اسمع الجملة واكتبها</p><div style="text-align:center"><button class="btn" data-act="lxplay">🔊 اسمع مرة أخرى</button></div>${done?`<p class="hintp" style="text-align:center">${esc(q.sub)}</p>`:''}`;
   else if(q.kind==='o'||q.kind==='t')body=`${q.kind==='t'?`<p class="qask" style="margin-top:20px">كوّن الجملة بالإنجليزية</p><div class="qword" dir="rtl" style="font-family:inherit;font-size:1.2rem">${esc(q.prompt)}</div><p class="hintp" style="text-align:center">بعض الكلمات زائدة</p>`:`<p class="qask" style="margin-top:20px">رتّب الكلمات لتكوّن جملة صحيحة</p>${done?`<p class="hintp" style="text-align:center">${esc(q.sub)}</p>`:''}`}<div class="lxans" dir="ltr">${q.pick.map((ix,j)=>`<button class="lxw on" data-act="lxun" data-i="${j}" ${done?'disabled':''}>${esc(q.toks[ix])}</button>`).join('')||'&nbsp;'}</div><div class="lxbank" dir="ltr">${q.ord.map(ix=>q.pick.includes(ix)?'':`<button class="lxw" data-act="lxpk" data-i="${ix}" ${done?'disabled':''}>${esc(q.toks[ix])}</button>`).join('')}</div>`;
   else body=`<div class="qword" style="margin-top:20px">${esc(q.prompt)}</div><p class="qask">ما معناها؟</p><div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt ${done?(o===q.ans?'right':i===q.picked?'wrong':''):''}" data-act="lvxopt" data-i="${i}"><span>${esc(o)}</span><span class="k">${i+1}</span></button>`).join('')}</div>`;
-  const inp=q.kind==='d'?`<input id="lxin" class="lxin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب هنا" value="${esc(q.typed||'')}" ${done?'disabled':''}>`:'';
+  const inp=q.kind==='d'?`<input id="lxin" maxlength="200" class="lxin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب هنا" value="${esc(q.typed||'')}" ${done?'disabled':''}>`:'';
   const chk=!done&&q.kind!=='w'?`<button class="btn primary" data-act="lxchk" style="width:100%;margin-top:10px" ${(q.kind==='o'&&q.pick.length<q.toks.length)||(q.kind==='t'&&q.pick.length<2)?'disabled':''}>تحقّق</button>`:'';
   m.innerHTML=`${head}${band(LX.i/LX.qs.length)}<div class="qhead"><span class="qtag">${LXSEC[q.kind][0]} ${LXSEC[q.kind][1]} · <bdi>${LX.i+1}</bdi> من <bdi>${LX.qs.length}</bdi></span></div>${body}<div class="lxbox">${inp}${chk}${fb}</div>`;
   const ip=$('#lxin');if(ip&&!done){ip.focus();ip.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();lxCheck()}})}
@@ -4222,7 +4222,7 @@ function certCanvas(lv){
 }
 function certView(lv){
   const c=(S.certs||{})[lv];if(!c)return;
-  if(!c.name){openSheet('الاسم على الشهادة',`<p class="hintp">اكتب اسمك كما تريده أن يظهر على الشهادة.</p><input id="certnm" class="gin" style="margin-top:8px" placeholder="اسمك"><button class="btn primary" data-act="certname" data-v="${lv}" style="width:100%;margin-top:10px">احفظ واعرض الشهادة</button>`);return}
+  if(!c.name){openSheet('الاسم على الشهادة',`<p class="hintp">اكتب اسمك كما تريده أن يظهر على الشهادة.</p><input id="certnm" maxlength="40" class="gin" style="margin-top:8px" placeholder="اسمك"><button class="btn primary" data-act="certname" data-v="${lv}" style="width:100%;margin-top:10px">احفظ واعرض الشهادة</button>`);return}
   const url=certCanvas(lv).toDataURL('image/png');
   openSheet('شهادة المستوى '+lv,`<img src="${url}" alt="شهادة المستوى ${lv}" style="width:100%;border-radius:12px;border:1px solid var(--line)"><a class="btn primary" href="${url}" download="Lafzo-${lv}-certificate.png" style="width:100%;margin-top:10px;display:grid;place-items:center;text-decoration:none">⬇️ احفظ الشهادة صورة</a>`);
 }
@@ -4564,7 +4564,7 @@ function act(a,el){
   case 'trialgo':FX.bad(null,'الاشتراك عبر Google Play يتوفر قريبًا');break;
   case 'shop':shopSheet();break;case 'proinfo':proSheet();break;case 'offaud':offAud();break;case 'acctab':ACCTAB=el.dataset.v;render();scrollTo(0,0);break;case 'fam':famSheet();break;case 'famjoin':famJoinGo(el.dataset.u,el.dataset.k);break;case 'fampick':famPick();break;case 'faminv':famInv(el.dataset.u,el);break;
   case 'famlink':{const l=el.dataset.l;(navigator.share?navigator.share({title:'Lafzo',text:'انضم لاشتراكي العائلي في Lafzo',url:l}):navigator.clipboard.writeText(l)).then(()=>FX.good(null,{msg:'جاهز للإرسال'})).catch(()=>{});break}
-  case 'unedit':openSheet('اسم المستخدم',`<p class="hintp">يضيفك أصدقاؤك به. من 3 إلى 20: حروف عربية أو إنجليزية وأرقام و _.</p><div style="display:flex;gap:6px"><input id="unin" dir="auto" value="${esc(S.uname||'')}" placeholder="username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line)"><button class="btn primary" data-act="unset">حفظ</button></div>`);break;
+  case 'unedit':openSheet('اسم المستخدم',`<p class="hintp">يضيفك أصدقاؤك به. من 3 إلى 20: حروف عربية أو إنجليزية وأرقام و _.</p><div style="display:flex;gap:6px"><input id="unin" maxlength="21" dir="auto" value="${esc(S.uname||'')}" placeholder="username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line)"><button class="btn primary" data-act="unset">حفظ</button></div>`);break;
   case 'famuser':{const u=unN((($('#famu')||{}).value||''));if(!UNRE.test(u)){FX.good(null,{msg:'اكتب اسم مستخدم صحيح'});break}ACC.unameFind(u).then(id=>{if(!id||id===ACC.user.uid)return FX.good(null,{msg:'لم نجد هذا المستخدم'});famInv(id)}).catch(()=>{});break}case 'shopbuy':shopBuy(+el.dataset.i);break;case 'shopuse':shopUse(+el.dataset.i);break;case 'gift':giftSheet(el.dataset.u);break;case 'giftgo':giftGo(el.dataset.u,+el.dataset.g||0,+el.dataset.s||0);break;
   case 'buyshield':if((S.gems||0)>=SHCOST){S.gems-=SHCOST;S.shields=(S.shields||0)+1;save(true);FX.good(null,{msg:'🛡️ اشتريت درعًا للسلسلة'});gemsSheet()}else FX.bad(null,'عملاتك لا تكفي');break;
   case 'plan':PLSEL=el.dataset.v;document.querySelectorAll('.pricebox button').forEach(b=>{const on=b.dataset.v===PLSEL;b.classList.toggle('best',on);b.setAttribute('aria-pressed',on)});{const b=$('#plbtn');if(b)b.textContent=plBtn()}break;
@@ -4790,6 +4790,8 @@ function sure(msg,yes,fn){const d=document.createElement('div');d.className='cfm
 /* typed on an Arabic keyboard by mistake: map each key back to its QWERTY letter, in English answer fields only */
 const KBA={'ض':'q','ص':'w','ث':'e','ق':'r','ف':'t','غ':'y','ع':'u','ه':'i','خ':'o','ح':'p','ج':'[','د':']','ش':'a','س':'s','ي':'d','ب':'f','ل':'g','ا':'h','ت':'j','ن':'k','م':'l','ك':';','ط':"'",'ئ':'z','ء':'x','ؤ':'c','ر':'v','ى':'n','ة':'m','و':',','ز':'.','ظ':'/','ذ':'`','أ':'h','إ':'y','آ':'n','،':'k','؛':'p','؟':'?','ـ':'j'};
 let KBT=0;
+/* some phone keyboards ignore maxlength while composing: cut the extra text here */
+document.addEventListener('input',e=>{const t=e.target,m=t&&t.maxLength;if(m>0&&t.value&&t.value.length>m)t.value=t.value.slice(0,m)},true);
 document.addEventListener('input',e=>{const t=e.target;if(!t||!(t.id==='inp'||(t.classList&&t.classList.contains('qin')&&t.tagName==='INPUT'&&t.getAttribute('dir')==='ltr')||t.id==='lxin'))return;
   const v=t.value;if(!/[\u0600-\u06FF]/.test(v))return;
   const w=v.replace(/لا/g,'b').replace(/[\u0600-\u06FF]/g,c=>KBA[c]||'').replace(/[\[\];',.\/`]/g,c=>t.id==='inp'?c:'');
