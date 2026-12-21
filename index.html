@@ -2038,11 +2038,12 @@ const WSRC=(()=>{const m={},foc={};
     (l.focus||[]).forEach(k=>{if(seen[k]!==undefined&&!foc[k])foc[k]={li,o:seen[k]}})});
   for(const k in foc)m[k]=foc[k];return m})();
 let TTS=null;
-const LANG=()=>S.set.accent==='gb'?'en-GB':'en-US';
+const LANG=()=>accGB()?'en-GB':'en-US';
 function VOICE(){try{const l=LANG().toLowerCase(),vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-').toLowerCase()===l)||null}catch(e){return null}}
-const AVD=()=>(S.set.accent==='gb'?'gb':'us')+(S.set.voice==='f'&&isPro()?'f':'');
-function voiceSeg(){const f=S.set.voice==='f'&&isPro();return `<div class="seg seg2" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-act="voice" data-v="m" aria-pressed="${!f}">صوت رجل</button><button data-act="voice" data-v="f" aria-pressed="${f}">صوت امرأة${isPro()?'':' · Premium'}</button></div>`}
-function accentSeg(){const a=S.set.accent==='gb'?'gb':'us';return `<div class="seg seg2" style="grid-template-columns:1fr 1fr">${[['us','🇺🇸 أمريكية'],['gb','🇬🇧 بريطانية']].map(([v,t])=>`<button data-act="accent" data-v="${v}" aria-pressed="${a===v}">${t}</button>`).join('')}</div>`}
+function accGB(){return S.set.accent==='gb'&&isPro()}
+const AVD=()=>(accGB()?'gb':'us')+(S.set.voice==='f'?'f':'');
+function voiceSeg(){const f=S.set.voice==='f';return `<div class="seg seg2" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-act="voice" data-v="m" aria-pressed="${!f}">صوت رجل</button><button data-act="voice" data-v="f" aria-pressed="${f}">صوت امرأة</button></div>`}
+function accentSeg(){const a=accGB()?'gb':'us';return `<div class="seg seg2" style="grid-template-columns:1fr 1fr">${[['us','🇺🇸 أمريكية'],['gb','🇬🇧 بريطانية'+(isPro()?'':' · Premium')]].map(([v,t])=>`<button data-act="accent" data-v="${v}" aria-pressed="${a===v}">${t}</button>`).join('')}</div>`}
 function say(t,rate){
   const r=rate||(S.set.slow?.75:.95);
   const p=playRec(t,r);
@@ -2590,7 +2591,7 @@ const plRef=(k,fam)=>PLANS[fam][0][1]*({m:1,q:3,y:12})[k];
 const plTag=(k,fam,fin)=>{const r=plRef(k,fam),v=Math.round((1-fin/r)*100);return v>0?`<i>وفّر <bdi>${v}</bdi>٪</i><s><bdi>${r}</bdi> ريال</s>`:''};
 const plMo=(k,p)=>k==='m'?'':`<small class="plmo">≈ <bdi>${Math.round(p/(k==='q'?3:12))}</bdi> ريال للشهر</small>`;
 const plBtn=()=>{const p=PLANS[PLFAM].find(x=>x[0]===PLSEL);return 'اشترك الآن · '+plPrice(p[1],p[0])+' ريال '+p[2]};
-const CMP=[['الدروس يوميًا','3','بلا حد'],['القاموس','A1–A2','كاملًا'],['مجموعات الكلمات أسبوعيًا','5','20'],['تمارين الجمل يوميًا','محدودة','بلا حد'],['مراجعة أخطاء الجمل','—','✓'],['دروع السلسلة','بالعملات','2 كل شهر']];
+const CMP=[['الدروس يوميًا','3','بلا حد'],['القاموس','A1–A2','كاملًا'],['مجموعات الكلمات أسبوعيًا','5','20'],['تمارين الجمل يوميًا','محدودة','بلا حد'],['مراجعة أخطاء الجمل','—','✓'],['النطق البريطاني','—','✓'],['دروع السلسلة','بالعملات','2 كل شهر']];
 function payBody(why){const P=PLANS[PLFAM];return `${why?`<div class="note">${why}</div>`:''}
   ${offerOn()?`<div class="offerbar">🎁 خصم حتى 40٪ على أول اشتراك · ينتهي خلال <b dir="ltr">${offerLeft()}</b></div>`:''}
   ${trialLeft()?`<div class="offerbar">⭐ أنت في التجربة المجانية · باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'}</div>`:''}
@@ -2772,7 +2773,7 @@ function rSettings(m){
 }
 /* account page tabs: sections are grouped by their heading */
 let ACCTAB='me';const ACCT=[['me','حسابي'],['fr','الأصدقاء'],['help','الرسائل والمساعدة'],['dev','المطوّر']];
-async function offAud(){if(!navigator.onLine)return FX.good(null,{msg:'تحتاج إلى اتصال للتنزيل'});const ac=S.set.accent==='gb'?'gb':'us',L=[...new Set(LESSONS.flatMap(l=>l.s.map(x=>x[0])))];let n=0,bad=0,stop=false;
+async function offAud(){if(!navigator.onLine)return FX.good(null,{msg:'تحتاج إلى اتصال للتنزيل'});const ac=accGB()?'gb':'us',L=[...new Set(LESSONS.flatMap(l=>l.s.map(x=>x[0])))];let n=0,bad=0,stop=false;
   openSheet('تنزيل الأصوات',`<p class="hintp" id="offp">جارٍ التنزيل…</p><div class="pc-bar"><i id="offb" style="width:0"></i></div><button class="btn block" data-act="closeSheet" style="margin-top:12px">إيقاف</button>`);
   const one=async t=>{if(stop)return;try{const r=await fetch('audio/'+ac+'/'+audH(t)+'.mp3');if(!r.ok)bad++}catch(e){bad++}n++;const p=$('#offp'),b=$('#offb');if(!p){stop=true;return}p.innerHTML=`جارٍ التنزيل…`;b.style.width=(n/L.length*100)+'%'};
   for(let i=0;i<L.length&&!stop;i+=6)await Promise.all(L.slice(i,i+6).map(one));
@@ -3031,7 +3032,7 @@ function rResults(m){
    <h3 class="nxh">ماذا بعد؟</h3>
    <div class="nxlist">
     <button class="nx rec" data-act="exstart" data-i="${L.li}"><i class="ic">✏️</i><span><b>تمارين على الدرس <em>مقترح</em></b><small>ثبّت جمل الدرس بتمارين قصيرة</small></span><i class="ch" aria-hidden="true">‹</i></button>
-    <button class="nx" data-act="listen" data-i="${L.li}"><i class="ic">🎧</i><span><b>استمع للدرس</b><small>اسمع الجمل كاملة بالنطق ${S.set.accent==='gb'?'البريطاني':'الأمريكي'}</small></span><i class="ch" aria-hidden="true">‹</i></button>
+    <button class="nx" data-act="listen" data-i="${L.li}"><i class="ic">🎧</i><span><b>استمع للدرس</b><small>اسمع الجمل كاملة بالنطق ${accGB()?'البريطاني':'الأمريكي'}</small></span><i class="ch" aria-hidden="true">‹</i></button>
     ${c.l?`<button class="nx" data-act="quiz"><i class="ic">${I.spark}</i><span><b>اختبر كلمات «أتعلمها»</b><small><bdi>${c.l}</bdi> ${c.l===1?'كلمة تنتظر':c.l<11?'كلمات تنتظر':'كلمة تنتظر'} المراجعة</small></span><i class="ch" aria-hidden="true">‹</i></button>`:''}</div>
    <div class="nxfoot">
     ${hasNext?`<button class="btn primary nxnext" data-act="open" data-i="${L.li+1}"><span>الدرس التالي</span><small>${LBL[LESSONS[L.li+1].id]} · ${LESSONS[L.li+1].ar}</small></button>`:'<div class="note">أنهيت كل الدروس 🎉</div>'}
@@ -3529,7 +3530,7 @@ function rListenTab(m){
   const cont=LSN.map(t=>({t,p:P[t.id]})).filter(x=>x.p&&x.p.i>0).sort((a,b)=>(b.p.t||0)-(a.p.t||0))[0];
   const heard=LSN.filter(t=>P[t.id]&&P[t.id].done).length;
   m.innerHTML=`<header class="top"><h1 class="pg">الاستماع</h1></header>
-  <p class="hintp">نصوص طويلة للاستماع، منفصلة عن الدروس. اسمعها بالنطق ${S.set.accent==='gb'?'البريطاني':'الأمريكي'}، واضغط على أي كلمة لترى معناها، ثم أجب عن أسئلة الفهم.${LSN.length?' سمعت <bdi>'+heard+'</bdi> من <bdi>'+LSN.length+'</bdi>.':''}${lmin(0)?' استمعت اليوم <bdi>'+lmin(0)+'</bdi> د.':''}</p>
+  <p class="hintp">نصوص طويلة للاستماع، منفصلة عن الدروس. اسمعها بالنطق ${accGB()?'البريطاني':'الأمريكي'}، واضغط على أي كلمة لترى معناها، ثم أجب عن أسئلة الفهم.${LSN.length?' سمعت <bdi>'+heard+'</bdi> من <bdi>'+LSN.length+'</bdi>.':''}${lmin(0)?' استمعت اليوم <bdi>'+lmin(0)+'</bdi> د.':''}</p>
   ${cont?`<section class="card2 sec"><h3>🎧 تابع الاستماع</h3><p class="hintp"><bdi dir="ltr">${esc(cont.t.en)}</bdi> · الجملة <bdi>${cont.p.i+1}</bdi> من <bdi>${cont.t.s.length}</bdi></p><button class="btn primary" data-act="lstrack" data-id="${cont.t.id}" style="margin-top:8px">▶ تابع</button></section>`:''}
   <h2 class="lsh">المستويات</h2>
   <div class="seg lslv">${LVLS.map(v=>{const n=LSN.filter(t=>t.lv===v).length;return `<button data-act="ltf" data-v="${v}" aria-pressed="${LTF===v}"><b>${v}</b><small>${n===1?'نص واحد':n===2?'نصّان':n?n+' نصوص':'قريبًا'}</small>${(k=>k?'<i class="lvnew" aria-label="'+k+' جديد">'+k+'</i>':'')(LSN.filter(t=>t.lv===v&&!P[t.id]).length)}</button>`}).join('')}</div>
@@ -4727,8 +4728,8 @@ function act(a,el){
   case 'confopt':confOpt(+el.dataset.i);break;
   case 'confnext':CF.i++;render();break;
   case 'confback':CF=null;render();break;
-  case 'voice':if(el.dataset.v==='f'&&!isPro()){paywall('الصوت النسائي متاح للمشتركين');break}S.set.voice=el.dataset.v;save();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();break;
-  case 'accent':S.set.accent=el.dataset.v;save();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();say(el.dataset.v==='gb'?'Hello, this is British English.':'Hello, this is American English.');break;
+  case 'voice':S.set.voice=el.dataset.v;save();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();break;
+  case 'accent':if(el.dataset.v==='gb'&&!isPro()){paywall('النطق البريطاني متاح للمشتركين');break}S.set.accent=el.dataset.v;save();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();say(el.dataset.v==='gb'?'Hello, this is British English.':'Hello, this is American English.');break;
   case 'lf':LF=el.dataset.v;$('#llist').innerHTML=lessonsListHTML();$$('[data-act="lf"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===LF));break;
   case 'lg':S.set.lgroup=el.dataset.v;save(true);render();break;
   case 'tptoggle':openTp[el.dataset.v]=!openTp[el.dataset.v];$('#llist').innerHTML=lessonsListHTML();break;
