@@ -3720,7 +3720,7 @@ function blitzTick(){
     if(B.rec)setTimeout(()=>FX.good($('.res'),{big:true,msg:'رقم قياسي جديد! 🏆'}),150)}
 }
 const bw=()=>B.pool[B.k%B.pool.length];
-const bFree=()=>isPro()?3:1,bSkipLbl=()=>B.sk<bFree()?`تخطَّ · مجاني <bdi>${bFree()-B.sk}</bdi>`:'تخطَّ · 💎 <bdi>3</bdi>';
+const bFree=()=>isPro()?3:1,bSkipLbl=()=>B.sk<bFree()?`تخطَّ مجانًا (باقي <bdi>${bFree()-B.sk}</bdi>)`:'تخطَّ مقابل <bdi>3</bdi> عملات (معك <bdi>'+(S.gems||0)+'</bdi>)';
 function blitzSkip(){if(!B||B.over)return;if(B.sk>=bFree()){if((S.gems||0)<3){FX.good(null,{msg:'تحتاج 3 عملات للتخطي'});return}S.gems-=3;save(true)}B.sk++;blitzNext(true);const b=$('#bskip');if(b)b.innerHTML=bSkipLbl()}
 function blitzNext(skip){
   if(skip){B.miss.push(bw());B.prev=bw()}else B.prev='';
