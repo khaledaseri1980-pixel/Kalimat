@@ -63,6 +63,8 @@
 - **قفل المتصفح:** بعد نزول التطبيق في المتجر، من يفتح الموقع في المتصفح (ليس من تطبيق TWA؛ اكشف عبر document.referrer يبدأ بـ android-app:// أو باراميتر في start_url يُحفظ في localStorage) يرى صفحة فيها الشعار وزر «حمّل التطبيق من Google Play» فقط. قبلها بفترة: تنبيه للمستخدمين غير المسجّلين ليسجّلوا الدخول حتى لا يضيع تقدّمهم. لا يُنفّذ قبل نزول التطبيق.
 - **Google Play Billing:** الدفع الحالي «قريبًا». المطلوب: نسخة TWA + Digital Goods API + دالة Firebase تتحقق من الشراء، وإنشاء الاشتراكات (شهري، 3 أشهر، سنوي) في Play Console.
 - **المختبرون:** 12 مختبرًا لمدة 14 يومًا للحساب الشخصي؛ الأفضل 20 إلى 30.
+- **حماية الاشتراك (قبل البيع):** حالة Premium والعملات وأيام الدعوات و`until` في الخطة العائلية تُحفظ حاليًا من جهة المستخدم، فيمكن لشخص خبير التلاعب بها. قبل البيع الفعلي: دالة Firebase تتحقق من الشراء وتكتب الاشتراك في مستند لا يكتبه إلا الخادم (مثل `ent/{uid}`)، والتطبيق يقرأ منه. ونقاط المتصدرين كذلك حدّها 20000 من جهة المستخدم.
+- **App Check:** تأكد أن الإنفاذ (Enforce) مفعّل لـ Firestore في لوحة Firebase.
 
 ## حالة الصوت
 - **جمل الدروس:** مكتملة بالصوتين، ٧٤٤ جملة لكل صوت.
@@ -137,9 +139,19 @@ service cloud.firestore {
     }
 
     match /stats/{doc} {
+      function p2(n) { return (n < 10 ? '0' : '') + string(n); }
+      function dk(t) { return 'd_' + string(t.year()) + '-' + p2(t.month()) + '-' + p2(t.day()); }
+      function stKeys() { return ['users', dk(request.time - duration.value(1, 'd')), dk(request.time), dk(request.time + duration.value(1, 'd'))]; }
+      function stInc(k) { return !(k in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data[k] == resource.data.get(k, 0) + 1; }
       allow read: if isAdmin();
-      allow create: if doc == 'all' && request.resource.data.keys().size() <= 2 && optNum(request.resource.data, 'users');
-      allow update: if doc == 'all' && request.resource.data.diff(resource.data).affectedKeys().size() <= 2 && optNum(request.resource.data, 'users');
+      allow create: if doc == 'all' && request.resource.data.keys().size() <= 2
+        && request.resource.data.keys().hasOnly(stKeys())
+        && request.resource.data.get(stKeys()[0], 1) == 1 && request.resource.data.get(stKeys()[1], 1) == 1
+        && request.resource.data.get(stKeys()[2], 1) == 1 && request.resource.data.get(stKeys()[3], 1) == 1;
+      allow update: if doc == 'all'
+        && request.resource.data.diff(resource.data).affectedKeys().size() <= 2
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(stKeys())
+        && stInc(stKeys()[0]) && stInc(stKeys()[1]) && stInc(stKeys()[2]) && stInc(stKeys()[3]);
     }
 
     match /cfg/{doc} {
@@ -273,13 +285,15 @@ service cloud.firestore {
       allow create: if signedIn() && notBanned()
         && id == request.auth.uid + '_' + request.resource.data.to
         && request.resource.data.keys().hasOnly(['from','fromName','to','t'])
+        && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 20
+        && request.resource.data.to is string && request.resource.data.to.size() <= 40
         && request.resource.data.from == request.auth.uid
         && request.resource.data.to != request.auth.uid;
     }
 
     match /unames/{name} {
       allow get: if signedIn();
-      allow create: if signedIn()
+      allow create: if signedIn() && notBanned()
         && name.matches('^[a-z0-9_ء-ؿف-ي]{3,20}$')
         && request.resource.data.keys().hasOnly(['uid','d'])
         && request.resource.data.d is string
@@ -294,6 +308,8 @@ service cloud.firestore {
       allow create: if signedIn() && notBanned()
         && id == request.auth.uid + '_' + request.resource.data.to
         && request.resource.data.keys().hasOnly(['from','fromName','to','st','t'])
+        && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 20
+        && request.resource.data.to is string && request.resource.data.to.size() <= 40
         && request.resource.data.from == request.auth.uid
         && request.resource.data.to != request.auth.uid
         && request.resource.data.st == 'pending';

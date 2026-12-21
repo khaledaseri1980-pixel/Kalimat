@@ -1,0 +1,14 @@
+Third-party components used by Lafzo
+
+1. Firebase JavaScript SDK 10.14.1 (files in vendor/)
+   Copyright Google LLC
+   License: Apache License 2.0 (vendor/LICENSE-APACHE-2.0.txt)
+
+2. Kokoro-82M text-to-speech model and voices (used offline to generate the files in audio/)
+   Copyright hexgrad
+   License: Apache License 2.0 (vendor/LICENSE-APACHE-2.0.txt)
+
+3. Fonts: IBM Plex Sans Arabic and Space Grotesk, served by Google Fonts
+   License: SIL Open Font License 1.1
+
+All lesson text, translations and app code are original work of the Lafzo owner.
