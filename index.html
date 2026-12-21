@@ -943,7 +943,7 @@ html:not(.nomo) #qnext>*{animation:qup .32s cubic-bezier(.22,.8,.3,1)}@keyframes
 [data-acc] .gring{background:conic-gradient(var(--accent) var(--p),color-mix(in srgb,var(--accent) 16%,transparent) 0)}
 [data-acc] .gitems button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}[data-acc] .gitems button.sel{box-shadow:0 0 0 2px var(--accent)}[data-acc] :is(.gitems button.on small,.frcmp b.win,.pfeat b,.fcnum .btn[aria-pressed=true]){color:var(--accent)}
 [data-acc] :is(.frbox,.frr.me){background:color-mix(in srgb,var(--accent) 9%,transparent)}[data-acc] .fr-av{background:linear-gradient(135deg,var(--h1),var(--h2))}[data-acc] .lscard .pic.noimg{background:linear-gradient(135deg,var(--h1),var(--h2))}[data-acc] :is(.fcrow[aria-pressed=true],.fcrow[aria-pressed=true] .fcrad,.fcnum .btn[aria-pressed=true],.r-obj){border-color:var(--accent)}
-[data-ink=gold] .sentence .c.ok{color:var(--inkg)}[data-ink=green] .sentence .c.ok{color:var(--okc)}
+[data-ink=gold] .sentence .c.ok{color:var(--inkg)}[data-ink=app] .sentence .c.ok{color:var(--accent)}
 .sentence.perf::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;background:linear-gradient(100deg,transparent 38%,#f3cf7266 50%,transparent 62%) 140% 0/260% 100% no-repeat;animation:gswp 1s ease-out both}@keyframes gswp{to{background-position:-60% 0}}
 .gold{position:relative;overflow:hidden;color:#3a2500!important;background:linear-gradient(120deg,#d9992b,#f8dd90,#d9992b)!important}html:not(.nomo) .gold::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffffb0 50%,transparent 65%);transform:translateX(-120%);animation:gshn 1.1s .5s ease-in-out both;pointer-events:none}@keyframes gshn{to{transform:translateX(120%)}}
 .pbadge{display:inline-block;border-radius:99px;padding:1px 12px;font:700 .78rem/1.8 var(--en);vertical-align:middle}
@@ -2022,8 +2022,8 @@ function fcSwipe(){const c=$('.fcard');if(!c||!FC.flip)return;c.insertAdjacentHT
 function fcOut(ok){const c=$('.fcard');if(!c||c.dataset.out)return;if(!mo()){fcAns(ok);return}c.dataset.out=1;c.classList.add('sw');void c.offsetWidth;c.querySelectorAll('.fctag').forEach(t=>t.style.opacity=t.classList.contains(ok?'y':'n')?1:0);
   c.style.transform=`translateX(${ok?125:-125}%) rotate(${ok?14:-14}deg)`;c.style.opacity=0;setTimeout(()=>{if(V!=='fc'||!c.isConnected)return;fcAns(ok);const k=$('.fcard');if(k)k.animate([{transform:'scale(.93) translateY(10px)',opacity:.4},{transform:'none',opacity:1}],{duration:240,easing:EZ})},230)}
 /* Premium look. Everything here is cosmetic and falls back to the normal look when Premium ends */
-const ACCC={green:['الأخضر','#0a7841'],gold:['الذهبي','#87590a'],blue:['الأزرق','#1d5bbd'],violet:['البنفسجي','#6a3dba'],rose:['الوردي','#a82d5e']},INKS=[['gold','ذهبي'],['green','أخضر'],['plain','عادي']];
-const inkOf=()=>INKS.some(x=>x[0]===S.set.ink)?S.set.ink:'gold',accOf=()=>Object.prototype.hasOwnProperty.call(ACCC,S.set.acc||'')?S.set.acc:'green';
+const ACCC={green:['الأخضر','#0a7841'],gold:['الذهبي','#87590a'],blue:['الأزرق','#1d5bbd'],violet:['البنفسجي','#6a3dba'],rose:['الوردي','#a82d5e']},INKS=[['gold','ذهبي'],['app','لون التطبيق'],['plain','عادي']];
+const inkOf=()=>S.set.ink==='green'?'app':INKS.some(x=>x[0]===S.set.ink)?S.set.ink:'gold',accOf=()=>Object.prototype.hasOwnProperty.call(ACCC,S.set.acc||'')?S.set.acc:'green';
 /* the gold frame is not sold: it comes with Premium. Old buyers get their 30 coins back once */
 const frOf=()=>S.frame&&S.frame!=='gold'?S.frame:isPro()?'gold':'';
 function goldBack(){if(!(S.own&&S.own['frame.gold'])&&S.frame!=='gold')return;const b=S.own&&S.own['frame.gold'];if(b){delete S.own['frame.gold'];S.gemGot=S.gemGot||{};if(!S.gemGot.fgold){S.gemGot.fgold=1;S.gems=(S.gems||0)+30}}if(S.frame==='gold')S.frame='';save(true)}
@@ -2799,7 +2799,7 @@ const plRef=(k,fam)=>PLANS[fam][0][1]*({m:1,q:3,y:12})[k];
 const plTag=(k,fam,fin)=>{const r=plRef(k,fam),v=Math.round((1-fin/r)*100);return v>0?`<i>وفّر <bdi>${v}</bdi>٪</i>`+(k==='m'?`<s><bdi>${r}</bdi> ريال</s>`:`<em class="plcmp"><bdi>${r}</bdi> ريال بالدفع الشهري</em>`):''};
 const plMo=(k,p)=>k==='m'?'':`<small class="plmo">≈ <bdi>${Math.round(p/(k==='q'?3:12))}</bdi> ريال للشهر</small>`;
 const plBtn=()=>{const p=PLANS[PLFAM].find(x=>x[0]===PLSEL);return 'اشترك الآن · '+plPrice(p[1],p[0])+' ريال '+p[2]};
-const CMP=[['الدروس يوميًا',FREE.lessons,'بلا حد'],['القاموس','A1–A2','كاملًا'],['مجموعات الكلمات أسبوعيًا','4','10'],['تمارين الجمل يوميًا',(GLIM.o+GLIM.h)+' جملة','بلا حد'],['مراجعة أخطاء الجمل يوميًا',GLIM.m+' جمل','بلا حد'],['كلمات التحدي الواحد','حتى 10','حتى 50'],['أنواع الأشجار','1',Object.keys(TREES).length],['ألوان التطبيق','1',Object.keys(ACCC).length],['لون الكتابة','عادي','ذهبي أو أخضر'],['النطق البريطاني','—','✓'],['دروع السلسلة','بالعملات','2 كل شهر']];
+const CMP=[['الدروس يوميًا',FREE.lessons,'بلا حد'],['القاموس','A1–A2','كاملًا'],['مجموعات الكلمات أسبوعيًا','4','10'],['تمارين الجمل يوميًا',(GLIM.o+GLIM.h)+' جملة','بلا حد'],['مراجعة أخطاء الجمل يوميًا',GLIM.m+' جمل','بلا حد'],['كلمات التحدي الواحد','حتى 10','حتى 50'],['أنواع الأشجار','1',Object.keys(TREES).length],['ألوان التطبيق','1',Object.keys(ACCC).length],['لون الكتابة','عادي','ذهبي أو بلون التطبيق'],['النطق البريطاني','—','✓'],['دروع السلسلة','بالعملات','2 كل شهر']];
 function payBody(why){const P=PLANS[PLFAM];return `${why?`<div class="note">${why}</div>`:''}
   ${offerOn()?`<div class="offerbar">🎁 خصم حتى 40٪ على أول اشتراك · ينتهي خلال <b dir="ltr">${offerLeft()}</b></div>`:''}
   ${trialLeft()?`<div class="offerbar">⭐ أنت في التجربة المجانية · باقي <bdi>${trialLeft()}</bdi> ${trialLeft()===1?'يوم':'أيام'}</div>`:''}
@@ -4806,7 +4806,7 @@ function act(a,el){
     if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else if(V==='settings')render();
     if(V==='lesson'){applyHelp();if(k==='dict'&&S.set.dict&&!T.done)say(T.target);if(!sheetOpen)focusInp()}break}
   case 'fsz':S.set.fsz=el.dataset.v||'';save();applyTheme();render();break;
-  case 'acc':case 'ink':{const a=el.dataset.act,v=el.dataset.v;if(!isPro()){if(v!==(a==='acc'?'green':'plain'))paywall(a==='acc'?'اختيار لون التطبيق للمشتركين':'لون الكتابة الذهبي والأخضر للمشتركين');break}S.set[a]=v;save();render();break}
+  case 'acc':case 'ink':{const a=el.dataset.act,v=el.dataset.v;if(!isPro()){if(v!==(a==='acc'?'green':'plain'))paywall(a==='acc'?'اختيار لون التطبيق للمشتركين':'تغيير لون الكتابة للمشتركين');break}S.set[a]=v;save();render();break}
   case 'theme':S.set.theme=el.dataset.v;save();applyTheme();if($('#sbody'))$('#sbody').innerHTML=settingsHTML();else render();break;
   case 'reset':if(!rstArmed){rstArmed=true;el.textContent='اضغط مرة أخرى لتأكيد المسح';}else{S=JSON.parse(JSON.stringify(DEF));save();ACC.usDel();applyTheme();rstArmed=false;go('home')}break;
   case 'play':say(T.target);focusInp();break;
