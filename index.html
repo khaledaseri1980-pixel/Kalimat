@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
+<meta name="description" content="لفظو تطبيق عربي لتعلّم الإنجليزية بالكتابة: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -60,7 +61,7 @@
   --card:var(--surface);--card2:var(--surface2);--ink:var(--fg);--muted:var(--mute);--soft:var(--accent-soft);
   --bg:#f4f6f1; --surface:#ffffff; --surface2:#eceee7; --line:#d6dbd0;
   --fg:#16201a; --mute:#566359; --dim:#8a958d;
-  --accent:#0d8f4f; --accent-ink:#ffffff; --accent-soft:#d9f0e4;
+  --accent:#0a7841; --accent-ink:#ffffff; --accent-soft:#d9f0e4;
   --warn:#9a6700; --warn-soft:#f7e8c4;
   --bad:#c93a33; --bad-soft:#f8d9d6;
   --shadow:0 1px 2px rgba(20,30,24,.06),0 8px 24px rgba(20,30,24,.06);
@@ -163,7 +164,7 @@ kbd{font:500 .8rem var(--en);padding:1px 7px;border-radius:6px;border:1px solid 
 .lrow .t span{font-size:.88rem;color:var(--mute)}.lck{display:block;width:18px;height:18px;margin:0 auto 2px;color:var(--accent)}.lck svg{width:100%;height:100%}.stars i{font-style:normal;color:var(--line)}
 .lrow .t .en{font-family:var(--en);direction:ltr;text-align:start}
 .tag{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--mute);white-space:nowrap}
-.tag.done{background:var(--accent-soft);color:var(--accent)}
+.tag.done{background:var(--accent-soft);color:#0a6e3c}:root[data-theme=dark] .tag.done{color:var(--accent)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.done{color:var(--accent)}}
 .nxh{font-size:1.05rem;margin:22px 0 10px}
 .nxlist{display:grid;gap:10px}
 .nx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);text-align:start}
@@ -793,8 +794,8 @@ button:active:not(:disabled){transform:scale(.965)}
 .famseg{display:grid!important;grid-template-columns:1fr 1fr!important;margin-top:12px}
 .pricebox>button:has(i){padding-top:20px}.pricebox .plcmp{display:block;color:var(--mute);font-size:.78rem;font-style:normal}.pricebox s{color:var(--mute);font-size:.85rem;text-decoration-color:var(--bad);text-decoration-thickness:2px}
 .offerbar{margin-top:6px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#f59e0b22,#ef444422);border:1px solid #f59e0b66;font-size:.88rem;text-align:center}
-.promo{display:flex;justify-content:space-between;align-items:center;width:100%;margin:10px 0 0;padding:12px 16px;border-radius:16px;color:#fff;font-weight:700;background:#d97706;box-shadow:none}
-.risk{display:block;margin:10px 0 0;padding:12px 14px;border-radius:16px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.risk.ok{background:#eff6ff;color:#1e3a8a;border-color:#bfdbfe}.risk b{display:block}.risk small{display:block;margin-top:4px;line-height:1.6}.rk-b{display:flex;gap:6px;margin-top:8px}:root[data-theme="dark"] .risk{background:#450a0a;color:#fecaca;border-color:#7f1d1d}:root[data-theme="dark"] .risk.ok{background:#172554;color:#bfdbfe;border-color:#1e3a8a}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .risk{background:#450a0a;color:#fecaca;border-color:#7f1d1d}:root:not([data-theme="light"]) .risk.ok{background:#172554;color:#bfdbfe;border-color:#1e3a8a}}.promo.pt{background:#4f46e5;box-shadow:none}.promo small{font-weight:500;opacity:.95}
+.promo{display:flex;justify-content:space-between;align-items:center;width:100%;margin:10px 0 0;padding:12px 16px;border-radius:16px;color:#fff;font-weight:700;background:#b45309;box-shadow:none}
+.risk{display:block;margin:10px 0 0;padding:12px 14px;border-radius:16px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.risk.ok{background:#eff6ff;color:#1e3a8a;border-color:#bfdbfe}.risk b{display:block}.risk small{display:block;margin-top:4px;line-height:1.6}.rk-b{display:flex;gap:6px;margin-top:8px}:root[data-theme="dark"] .risk{background:#450a0a;color:#fecaca;border-color:#7f1d1d}:root[data-theme="dark"] .risk.ok{background:#172554;color:#bfdbfe;border-color:#1e3a8a}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .risk{background:#450a0a;color:#fecaca;border-color:#7f1d1d}:root:not([data-theme="light"]) .risk.ok{background:#172554;color:#bfdbfe;border-color:#1e3a8a}}.promo.pt{background:#4f46e5;box-shadow:none}.promo small{font-weight:600}
 .shbuy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}.shbuy span{display:grid}.shbuy small{color:var(--mute);font-size:.78rem}
 .prost{font-size:.8em}
 .masc{display:block;pointer-events:none;user-select:none}
@@ -1868,7 +1869,7 @@ const FX=(()=>{
 ['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,()=>{if(S.set.sound)FX.unlock()},{passive:true,once:true}));
 function syncFx(){$$('.tgl[data-k]').forEach(b=>b.setAttribute('aria-pressed',S.set[b.dataset.k]?'true':'false'))}
 const counts=()=>{let k=0,l=0;for(const w in S.boxes){S.boxes[w]==='know'?k++:l++}return{k,l}};
-const band=p=>`<div class="band" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p*100)}"><i class="band-fill" style="width:${p*100}%"></i></div>`;
+const band=p=>`<div class="band" role="progressbar" aria-label="التقدّم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p*100)}"><i class="band-fill" style="width:${p*100}%"></i></div>`;
 const setBand=p=>{const f=$('.band-fill');if(f)f.style.width=p*100+'%'};
 
 window.addEventListener('error',e=>{
@@ -2521,8 +2522,9 @@ function grpSheetHTML(w){const G=S.groups||[];if(!G.length)return '';return `<di
 
 
 const FREE={lessons:3,groups:5,proGroups:20,gemCost:15};
-const ADMIN='khaled.aseri1980@gmail.com';
-const isAdm=()=>!!(ACC.user&&ACC.user.email===ADMIN&&ACC.user.emailVerified);
+/* only shows the owner tools; the real permission check is in the Firestore rules */
+const ADMINH='7d4a49e9';
+const isAdm=()=>!!(ACC.user&&audH(ACC.user.email||'')===ADMINH&&ACC.user.emailVerified);
 /* daily missions: 3 a day picked by date; 1 gem each, +2 for all three */
 const MIS=[['sents',a=>a.sents,[10,20,30],'اكتب {n} جملة','✍️'],['lesson',a=>a.les,[1,2],'أنهِ {n} درس','📘'],['quiz',a=>a.quiz||0,[10,20],'أجب على {n} سؤال اختبار','✅'],
  ['sorted',a=>a.sorted||0,[5,10],'افرز {n} كلمات','🗂️'],['ex',a=>a.ex||0,[5,10],'حلّ {n} أسئلة تمرين','🧩'],['rev',a=>a.rev||0,[5,10],'راجع {n} كلمات حان موعد مراجعتها أو من أخطائك','🔁'],['blitz',a=>a.blitz||0,[1],'العب تحدّي الدقيقة {n} مرة','⏱️']];
@@ -2542,7 +2544,9 @@ const trialLeft=()=>S.trial?Math.max(0,Math.ceil((S.trial+TRIALD*DAYMS-Date.now(
 /* the owner can view the app as a free, Premium or family user: owner-only behaviour switches off while S.devAs is set */
 const ownerMode=()=>isAdm()&&!S.devAs;
 const isPro=()=>(!!S.pro&&(isAdm()||S.proReal))||trialLeft()>0||(S.proUntil||0)>Date.now()||(S.famUntil||0)>Date.now()||(CFG.freeUntil||0)>Date.now();
-const offerOn=()=>!S.pro&&S.offer&&Date.now()<S.offer;
+/* the first-subscription offer is shown only once real payment works (Google Play Billing) */
+const PAYLIVE=false;
+const offerOn=()=>PAYLIVE&&!S.pro&&S.offer&&Date.now()<S.offer;
 function offerCheck(){if(S.pro||S.offer)return;if(Object.keys(S.done||{}).length>=3||Object.keys(S.badges||{}).length>=1){S.offer=Date.now()+48*36e5;save(true)}}
 const offerLeft=()=>{const ms=Math.max(0,(S.offer||0)-Date.now()),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return `${h}:${String(m).padStart(2,'0')}`};
 /* soft upsell at happy moments: queued, shown on the next home visit, at most once every 3 days */
@@ -2562,7 +2566,7 @@ function shieldTick(){const mk=dayKey().slice(0,7);if(isPro()&&S.shMon!==mk){S.s
 const GEMR={lesson:[2,'درس تنهيه بدقة 95٪ أو أكثر (أول مرة)'],goal:[1,'تحقيق هدفك اليومي'],streak:[5,'كل 7 أيام متتالية'],quiz:[1,'اختبار كامل الدرجة من 10 أسئلة أو أكثر (مرة يوميًا)'],exam:[10,'اجتياز الاختبار النهائي لمستوى'],badge:[3,'فتح وسام جديد'],mission:[1,'كل مهمة يومية تنجزها'],mission3:[2,'إنجاز مهام اليوم الثلاث'],win1:[15,'المركز الأول في التحدي الأسبوعي'],win2:[10,'المركز الثاني في التحدي الأسبوعي'],win3:[5,'المركز الثالث في التحدي الأسبوعي']};
 function gemAdd(k,key){const r=GEMR[k];if(!r)return;S.gemGot=S.gemGot||{};if(key){if(S.gemGot[key])return;S.gemGot[key]=1}
   S.gems=(S.gems||0)+r[0];save(true);setTimeout(()=>FX.good(null,{msg:'💎 +'+r[0]+' '+(r[0]===1?'عملة':r[0]===2?'عملتان':'عملات')+': '+r[1]}),1800);const g=$('#gemc');if(g)g.innerHTML=gemChipIn()}
-const gemChipIn=()=>`💎 <bdi>${S.gems||0}</bdi>`;
+const gemChipIn=()=>`<i class="ji" aria-hidden="true">${COINSVG}</i> <bdi>${S.gems||0}</bdi>`;
 const gemChip=()=>`<button class="gemchip" id="gemc" data-act="shop" aria-label="عملاتك">${gemChipIn()}</button>`;
 const gPc=(i,c)=>/^(deco|sky|fruit)$/.test(i.g||'')&&isPro()?Math.ceil(c*.7):c;
 const SHOP=[
@@ -4311,7 +4315,7 @@ function aboutHTML(){
    <div class="stack" style="margin-top:10px"><button class="btn sm" data-act="privacy">🔒 سياسة الخصوصية</button><button class="btn sm" data-act="terms">📜 شروط الاستخدام</button><button class="btn sm" data-act="about">عن Lafzo</button></div></section>${(isAdm()&&(S.dev=1))?`<section class="set-sec devsec"><h2><i>🛠️</i>أدوات المطوّر ${tkBadge()}</h2>${S.tkAdmN?'<button class="btn primary" data-act="devtk" style="width:100%;margin-bottom:8px">📨 اقرأ الرسائل الجديدة</button>':''}<p class="hintp">تظهر لك فقط، ولا يراها المستخدمون.</p><div class="dvlist"><div class="dvg"><div class="dvgh">🛡️ الإدارة والمتابعة</div><button class="dvrow" data-act="admopen"><span class="dvi">🛡️</span><span class="dvt"><b>لوحة الإدارة</b><small>المستخدمون، الإعلانات، الأكواد، التحليلات</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="dash"><span class="dvi">📈</span><span class="dvt"><b>لوحة التحكم</b><small>المشتركون، الدخل، الاستمرار، المتوقفون</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devstats"><span class="dvi">📊</span><span class="dvt"><b>إحصائية المستخدمين</b><small>عدد المستخدمين ومرات الفتح</small></span><span class="dvc">‹</span></button></div><div class="dvg"><div class="dvgh">🧪 جرّب كأنك مستخدم</div>${[['','🛠️','كصاحب التطبيق','كل المزايا مفتوحة وأدوات المالك تعمل'],['free','🆓','كمستخدم مجاني','حدود الخطة المجانية، بلا صلاحيات المالك'],['pro','⭐','كمستخدم Premium','مزايا Premium فقط، بلا صلاحيات المالك'],['fam','👨‍👩‍👧','كصاحب خطة عائلية','Premium مع صفحة «عائلتك»، بلا صلاحيات المالك']].map(([v,ic,t,d])=>`<button class="dvrow" data-act="devplan" data-v="${v}"><span class="dvi">${ic}</span><span class="dvt"><b>${t}${(S.devAs||'')===v?' ✓':''}</b><small>${d}</small></span><span class="dvc">‹</span></button>`).join('')}<button class="dvrow" data-act="devall"><span class="dvi">${S.devAll?'🔒':'🔓'}</span><span class="dvt"><b>${S.devAll?'أعد قفل المستويات':'افتح كل المستويات'}</b><small>${S.devAll?'المستويات مفتوحة الآن للتجربة':'تجربة أي مستوى دون اجتياز ما قبله'}</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devnew"><span class="dvi">🆕</span><span class="dvt"><b>جرّب كمستخدم جديد</b><small>نسخة فارغة كأول دخول. بياناتك وحسابك لا تتأثر</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devtrial"><span class="dvi">🎁</span><span class="dvt"><b>${trialLeft()>0?'ألغِ التجربة المجانية':'ابدأ التجربة المجانية'}</b><small>${trialLeft()>0?'التجربة شغّالة، باقٍ '+trialLeft()+' أيام':'تجربة Premium لمدة 7 أيام'}</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devonb"><span class="dvi">👋</span><span class="dvt"><b>واجهة الترحيب</b><small>معاينة شاشات البداية</small></span><span class="dvc">‹</span></button></div><div class="dvg"><div class="dvgh">🧰 بيانات تجريبية</div><button class="dvrow" data-act="devgems"><span class="dvi">💎</span><span class="dvt"><b>أضف 10 عملات</b><small>معك ${S.gems||0} عملة</small></span><span class="dvc">‹</span></button><button class="dvrow" data-act="devfake"><span class="dvi">👥</span><span class="dvt"><b>أضف صديقين وهميين${(S.friends||[]).some(f=>f.fake)?' ✓':''}</b><small>للتجربة فقط · اضغط مرة أخرى لحذفهما</small></span><span class="dvc">‹</span></button></div></div></section>`:''}`;
 }
 let DEVT=0,DEVTT=0;
-const TERMS=`<div class="why"><p>آخر تحديث: 19 ديسمبر 2026</p><p>مرحبًا بك في Lafzo. باستخدامك التطبيق فإنك توافق على هذه الشروط، فاقرأها بعناية.</p><h3 style="margin:14px 0 6px;font-size:1rem">1. الخدمة</h3><p>Lafzo تطبيق تعليمي لتعلّم اللغة الإنجليزية للناطقين بالعربية، يقدّم دروسًا وقاموسًا وتمارين واختبارات. المحتوى للتعلّم الشخصي، ولا يُعد شهادة رسمية معتمدة.</p><h3 style="margin:14px 0 6px;font-size:1rem">2. الحساب</h3><p>أنت مسؤول عن حسابك وعمّا يحدث من خلاله. يجب أن تكون المعلومات التي تقدّمها صحيحة، ويمكنك حذف حسابك في أي وقت من صفحة الحساب.</p><h3 style="margin:14px 0 6px;font-size:1rem">3. الاستخدام المقبول</h3><p>يُمنع استخدام التطبيق لأي غرض غير مشروع، أو محاولة اختراقه أو تعطيله، أو التلاعب بالنقاط والتحديات، أو كتابة محتوى مسيء في الرسائل أو الأسماء. يحق لنا إيقاف أي حساب يخالف ذلك.</p><h3 style="margin:14px 0 6px;font-size:1rem">4. الخطة المجانية وPremium</h3><p>تتوفر خطة مجانية بحدود يومية، واشتراك Premium مدفوع (فردي أو عائلي حتى 4 أشخاص) شهريًا أو لثلاثة أشهر أو سنويًا. تُعرض الأسعار داخل التطبيق قبل الدفع.</p><h3 style="margin:14px 0 6px;font-size:1rem">5. الدفع والتجديد والإلغاء</h3><p>يتم الدفع عبر مزوّد الدفع المعتمد مثل Google Play. يتجدد الاشتراك تلقائيًا في نهاية كل مدة ما لم تلغه قبل موعد التجديد، ويمكنك الإلغاء في أي وقت من إعدادات المتجر. تخضع المبالغ المستردة لسياسات مزوّد الدفع.</p><h3 style="margin:14px 0 6px;font-size:1rem">6. التجربة المجانية والعروض</h3><p>تُمنح التجربة المجانية (7 أيام) مرة واحدة لكل مستخدم وتتطلب إضافة طريقة دفع عبر Google Play. لا يُخصم أي مبلغ خلال التجربة، وفي نهايتها تتحول تلقائيًا إلى اشتراك مدفوع بسعر الخطة التي اخترتها ويتجدد، ما لم تلغها قبل نهاية التجربة بـ 24 ساعة على الأقل. وقد نقدّم عروضًا وخصومات مؤقتة أو أيامًا مجانية عبر دعوة الأصدقاء، ويحق لنا تعديلها أو إيقافها.</p><h3 style="margin:14px 0 6px;font-size:1rem">7. العملات والمكافآت</h3><p>العملات والدروع والنقاط عناصر افتراضية داخل التطبيق بلا قيمة نقدية، ولا يمكن تحويلها أو استبدالها بمال، وقد نعدّل طريقة كسبها أو استخدامها.</p><h3 style="margin:14px 0 6px;font-size:1rem">8. الملكية الفكرية</h3><p>جميع الدروس والقصص والتصاميم والأصوات والشعار والشخصية مملوكة لـ Lafzo، ولا يجوز نسخها أو إعادة نشرها دون إذن.</p><h3 style="margin:14px 0 6px;font-size:1rem">9. إخلاء المسؤولية</h3><p>نبذل جهدنا لتقديم محتوى دقيق وخدمة مستقرة، لكن التطبيق يُقدَّم «كما هو» دون ضمان بخلوّه من الأخطاء أو انقطاع الخدمة.</p><h3 style="margin:14px 0 6px;font-size:1rem">10. التعديلات</h3><p>قد نحدّث هذه الشروط من وقت لآخر، وننشر النسخة المحدّثة هنا مع تاريخها. استمرارك في الاستخدام بعد التحديث يعني موافقتك عليها.</p><h3 style="margin:14px 0 6px;font-size:1rem">11. التواصل</h3><p>لأي استفسار: من «تواصل معنا» في صفحة الحساب، أو عبر البريد <a dir="ltr" href="mailto:khaled.aseri1980@gmail.com">khaled.aseri1980@gmail.com</a></p></div>`;
+const TERMS=`<div class="why"><p>آخر تحديث: 19 ديسمبر 2026</p><p>مرحبًا بك في Lafzo. باستخدامك التطبيق فإنك توافق على هذه الشروط، فاقرأها بعناية.</p><h3 style="margin:14px 0 6px;font-size:1rem">1. الخدمة</h3><p>Lafzo تطبيق تعليمي لتعلّم اللغة الإنجليزية للناطقين بالعربية، يقدّم دروسًا وقاموسًا وتمارين واختبارات. المحتوى للتعلّم الشخصي، ولا يُعد شهادة رسمية معتمدة.</p><h3 style="margin:14px 0 6px;font-size:1rem">2. الحساب</h3><p>أنت مسؤول عن حسابك وعمّا يحدث من خلاله. يجب أن تكون المعلومات التي تقدّمها صحيحة، ويمكنك حذف حسابك في أي وقت من صفحة الحساب.</p><h3 style="margin:14px 0 6px;font-size:1rem">3. الاستخدام المقبول</h3><p>يُمنع استخدام التطبيق لأي غرض غير مشروع، أو محاولة اختراقه أو تعطيله، أو التلاعب بالنقاط والتحديات، أو كتابة محتوى مسيء في الرسائل أو الأسماء. يحق لنا إيقاف أي حساب يخالف ذلك.</p><h3 style="margin:14px 0 6px;font-size:1rem">4. الخطة المجانية وPremium</h3><p>تتوفر خطة مجانية بحدود يومية، واشتراك Premium مدفوع (فردي أو عائلي حتى 4 أشخاص) شهريًا أو لثلاثة أشهر أو سنويًا. تُعرض الأسعار داخل التطبيق قبل الدفع.</p><h3 style="margin:14px 0 6px;font-size:1rem">5. الدفع والتجديد والإلغاء</h3><p>يتم الدفع عبر مزوّد الدفع المعتمد مثل Google Play. يتجدد الاشتراك تلقائيًا في نهاية كل مدة ما لم تلغه قبل موعد التجديد، ويمكنك الإلغاء في أي وقت من إعدادات المتجر. تخضع المبالغ المستردة لسياسات مزوّد الدفع.</p><h3 style="margin:14px 0 6px;font-size:1rem">6. التجربة المجانية والعروض</h3><p>تُمنح التجربة المجانية (7 أيام) مرة واحدة لكل مستخدم وتتطلب إضافة طريقة دفع عبر Google Play. لا يُخصم أي مبلغ خلال التجربة، وفي نهايتها تتحول تلقائيًا إلى اشتراك مدفوع بسعر الخطة التي اخترتها ويتجدد، ما لم تلغها قبل نهاية التجربة بـ 24 ساعة على الأقل. وقد نقدّم عروضًا وخصومات مؤقتة أو أيامًا مجانية عبر دعوة الأصدقاء، ويحق لنا تعديلها أو إيقافها.</p><h3 style="margin:14px 0 6px;font-size:1rem">7. العملات والمكافآت</h3><p>العملات والدروع والنقاط عناصر افتراضية داخل التطبيق بلا قيمة نقدية، ولا يمكن تحويلها أو استبدالها بمال، وقد نعدّل طريقة كسبها أو استخدامها.</p><h3 style="margin:14px 0 6px;font-size:1rem">8. الملكية الفكرية</h3><p>جميع الدروس والقصص والتصاميم والأصوات والشعار والشخصية مملوكة لـ Lafzo، ولا يجوز نسخها أو إعادة نشرها دون إذن.</p><h3 style="margin:14px 0 6px;font-size:1rem">9. إخلاء المسؤولية</h3><p>نبذل جهدنا لتقديم محتوى دقيق وخدمة مستقرة، لكن التطبيق يُقدَّم «كما هو» دون ضمان بخلوّه من الأخطاء أو انقطاع الخدمة.</p><h3 style="margin:14px 0 6px;font-size:1rem">10. التعديلات</h3><p>قد نحدّث هذه الشروط من وقت لآخر، وننشر النسخة المحدّثة هنا مع تاريخها. استمرارك في الاستخدام بعد التحديث يعني موافقتك عليها.</p><h3 style="margin:14px 0 6px;font-size:1rem">11. التواصل</h3><p>لأي استفسار: راسلنا من «الرسائل والمساعدة» في صفحة الحساب داخل التطبيق.</p></div>`;
 const PRIVACY=`<div class="why">
 <p>تاريخ آخر تحديث: 21 ديسمبر 2026</p>
 <p>توضّح هذه السياسة ما يجمعه تطبيق Lafzo (لفظو) لتعلّم اللغة الإنجليزية من بيانات، وسبب جمعها، وأين تُحفظ، وكيف يمكنك التحكم فيها أو حذفها.</p>
@@ -4700,10 +4704,10 @@ function act(a,el){
     ACC.tkSend(TKSEL,t).then(()=>{S.tkAny=1;save(true);FX.good(null,{msg:'وصلتنا رسالتك، سنرد عليك هنا'});SUPL=[{type:TKSEL,text:t,ts:Date.now(),reply:''}].concat(SUPL);const b=$('#sbody');if(b)b.innerHTML=supHTML(SUPL)}).catch(e=>{el.disabled=false;FX.bad(null,e.message==='lim'?'وصلت حد الرسائل اليوم (رسالتان). حاول غدًا':'تعذّر الإرسال، تأكد من الإنترنت')});break}
   case 'tkrep':{const id=el.dataset.v,x=$('#rp_'+id),t=(x&&x.value||'').trim();if(!t)break;el.disabled=true;ACC.tkReply(id,t).then(()=>{FX.good(null,{msg:'تم إرسال الرد'});el.textContent='✓ أُرسل'}).catch(e=>{el.disabled=false;FX.bad(null,'تعذّر: '+((e&&e.code)||''))});break}
   case 'devtk':adminTk();break;
-  case 'delacc':if(el.dataset.armed!=='1'){el.dataset.armed='1';el.textContent='⚠️ اضغط مرة أخرى: سيُحذف حسابك وكل بياناتك نهائيًا';break}
-    el.disabled=true;el.textContent='جارٍ الحذف…';
+  case 'delacc':if(el.dataset.armed!=='1')break;/* armed by the SURE dialog */
+    el.disabled=true;el.textContent='جارٍ الحذف…';try{liveOff()}catch(e){}
     ACC.delData().then(()=>ACC.delAcc()).then(()=>{S=JSON.parse(JSON.stringify(DEF));save(true);try{localStorage.removeItem('lf.us')}catch(e){}applyTheme();FX.good(null,{msg:'تم حذف حسابك وبياناتك'});go('home')})
-    .catch(e=>{el.disabled=false;el.dataset.armed='';el.textContent='🗑️ حذف حسابي نهائيًا';FX.bad(null,'تعذّر الحذف، سجّل الدخول من جديد ثم حاول')});break;
+    .catch(e=>{el.disabled=false;el.dataset.armed='';el.textContent='🗑️ حذف حسابي نهائيًا';FX.bad(null,e&&e.message==='net'?'تعذّر إكمال الحذف. تأكد من الإنترنت ثم حاول مرة أخرى':'تعذّر الحذف، سجّل الدخول من جديد ثم حاول')});break;
   case 'accout':ACC.signOut();break;
   case 'toggleOn':{const k=el.dataset.k;S.set[k]=S.set[k]===false;save();el.setAttribute('aria-checked',S.set[k]!==false);if(V==='lesson'&&!sheetOpen)focusInp();break}
   case 'genmode':{const t=$('#pastetxt');if(t)pasteTxt=t.value;const g=$('#gentopic');if(g)genTopic=g.value;genMode=el.dataset.v;render();break}
@@ -5025,9 +5029,27 @@ const FBV='10.14.1',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   async function delAcc(){if(!fb||!user)return;const u=user,id=u.uid;
     try{await u.delete()}catch(e){if(e&&e.code==='auth/requires-recent-login'){await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());await u.delete()}else throw e}
   }
-  async function delData(){if(!fb||!user)return;const id=user.uid,f=FS();clearTimeout(pushT);pushT=0;doc=null;
-    const ts=await f.collection('tickets').where('uid','==',id).get().catch(()=>null);
-    await Promise.all([f.doc('users/'+id).delete(),f.doc('ustats/'+id).delete(),f.doc('push/'+id).delete(),f.doc('leaderboard/'+lbGK()+'/users/'+id).delete(),...(ts?ts.docs.map(d=>d.ref.delete()):[])].map(p=>p.catch(()=>{})));localStorage.removeItem('lf.us');localStorage.removeItem('lf.pk')}
+  /* deletes every record that carries this user's name or id. Any failure stops here, so the app never says "deleted" while data remains */
+  async function delData(){if(!fb||!user)return;const id=user.uid,f=FS(),keep=doc;if(navigator.onLine===false)throw new Error('net');
+    /* confirm the sign-in first: otherwise the data could go while the account stays */
+    if(Date.now()-new Date((user.metadata&&user.metadata.lastSignInTime)||0).getTime()>4*6e4)await user.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+    clearTimeout(pushT);pushT=0;clearTimeout(pushTm);doc=null;
+    const run=async()=>{
+      const FV=firebase.firestore.FieldValue,bad=[],soft=p=>p.catch(e=>{if(!e||e.code!=='permission-denied')bad.push(e)}),hard=p=>p.catch(e=>{bad.push(e)});
+      const all=(c,k,fn)=>hard(f.collection(c).where(k,'==',id).get({source:'server'}).then(q=>Promise.all(q.docs.map(d=>fn?fn(d):hard(d.ref.delete())))));
+      const un=(()=>{try{return localStorage.getItem('lf.un')||''}catch(e){return ''}})()||(S.uname?unN(S.uname):''),lb=new Set([lbGK()]);
+      Object.entries(S.lbGs||{}).forEach(([k,g])=>{lb.add(k);lb.add(k+'_g'+g)});
+      const fo=S.famOf&&S.famOf!==id?S.famOf:'';
+      await Promise.all([...['users/','ustats/','push/','pub/','refs/','fam/'].map(c=>hard(f.doc(c+id).delete())),...[...lb].map(k=>hard(f.doc('leaderboard/'+k+'/users/'+id).delete())),
+        /* a missing username, family or request answers "permission denied": nothing to delete there */
+        un?soft(f.doc('unames/'+un).delete()):null,fo?soft(f.doc('famReq/'+fo+'_'+id).delete()):null,
+        fo?f.doc('fam/'+fo).update({members:FV.arrayRemove(id),['names.'+id]:FV.delete()}).catch(e=>{if(!e||!/permission-denied|not-found/.test(e.code))bad.push(e)}):null,
+        all('tickets','uid'),all('frq','to'),all('challenges','by'),all('challenges','to'),all('gifts','from'),all('gifts','to'),all('famInv','from'),all('famInv','to'),
+        /* a request the other side rejected stays (it blocks repeats) but loses the name */
+        all('frq','from',d=>hard(d.data().st==='no'?d.ref.update({fromName:''}):d.ref.delete()))]);
+      if(bad.length)throw bad[0]};
+    try{await withTimeout(run(),25000)}catch(e){doc=keep;throw new Error('net')}
+    try{['lf.us','lf.pk','lf.un','lf.pub'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
   async function pubSet(){try{const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20),k=user.uid+n+dayKey();if(localStorage.getItem('lf.pub')===k)return;
     await FS().doc('pub/'+user.uid).set({name:n,u:S.uname||'',xp:Math.min(1e7,xpTotal()),st:streak(),ls:LDN(),wd:counts().k,tr:treeStage(),fr:S.frame||'',gd:gPack(),wk:weekKey(),wx:weekXP(),t:Date.now()});localStorage.setItem('lf.pub',k)}catch(e){}}
   async function pubGet(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?numz(d.data(),['xp','st','ls','wd','tr','wx','t','on']):null}

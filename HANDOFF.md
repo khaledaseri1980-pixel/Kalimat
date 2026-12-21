@@ -63,6 +63,8 @@
 - **قفل المتصفح:** بعد نزول التطبيق في المتجر، من يفتح الموقع في المتصفح (ليس من تطبيق TWA؛ اكشف عبر document.referrer يبدأ بـ android-app:// أو باراميتر في start_url يُحفظ في localStorage) يرى صفحة فيها الشعار وزر «حمّل التطبيق من Google Play» فقط. قبلها بفترة: تنبيه للمستخدمين غير المسجّلين ليسجّلوا الدخول حتى لا يضيع تقدّمهم. لا يُنفّذ قبل نزول التطبيق.
 - **Google Play Billing:** الدفع الحالي «قريبًا». المطلوب: نسخة TWA + Digital Goods API + دالة Firebase تتحقق من الشراء، وإنشاء الاشتراكات (شهري، 3 أشهر، سنوي) في Play Console.
 - **عروض أول اشتراك (تُنشأ في Play Console كعرض للمشترك الجديد):** فردي: شهري 50٪ لأول شهر، 3 أشهر 25٪، سنوي 30٪ لأول سنة. عائلي: شهري 30٪، 3 أشهر 20٪، سنوي 20٪. الأسعار الأساسية: فردي 21/55/169، عائلي 49/129/399.
+- **عند تفعيل الدفع:** اجعل `PAYLIVE=true` في index.html ليظهر عرض أول اشتراك.
+- **بريد الدعم:** أُزيل بريد المالك من الصفحات العامة. Google Play يطلب بريد مطوّر معلنًا، فأنشئ بريدًا مخصصًا للدعم. وإذا أُغلق الموقع في المتصفح فأبقِ طريقة لطلب حذف الحساب من صفحة delete.html.
 - **المختبرون:** 12 مختبرًا لمدة 14 يومًا للحساب الشخصي؛ الأفضل 20 إلى 30.
 - **حماية الاشتراك (قبل البيع):** حالة Premium والعملات وأيام الدعوات و`until` في الخطة العائلية تُحفظ حاليًا من جهة المستخدم، فيمكن لشخص خبير التلاعب بها. قبل البيع الفعلي: دالة Firebase تتحقق من الشراء وتكتب الاشتراك في مستند لا يكتبه إلا الخادم (مثل `ent/{uid}`)، والتطبيق يقرأ منه. ونقاط المتصدرين كذلك حدّها 20000 من جهة المستخدم.
 - **App Check:** تأكد أن الإنفاذ (Enforce) مفعّل لـ Firestore في لوحة Firebase.
@@ -83,13 +85,15 @@
 - **النتيجة المتوقعة:** `errors []`.
 
 ## قواعد Firestore الحالية (ينشرها المستخدم بنفسه)
+ملاحظة: `OWNER_EMAIL` بديل عن بريد المالك، لأن المستودع عام. ضع البريد الحقيقي مكانه عند إعطاء القواعد للنشر.
+
 ```
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
-    function isAdmin() { return signedIn() && request.auth.token.email == 'khaled.aseri1980@gmail.com' && request.auth.token.email_verified == true; }
+    function isAdmin() { return signedIn() && request.auth.token.email == 'OWNER_EMAIL' && request.auth.token.email_verified == true; }
     function notBanned() { return !exists(/databases/$(database)/documents/ban/$(request.auth.uid)); }
     function optNum(d, k) { return !(k in d) || d[k] is number; }
     function optStr(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
@@ -211,10 +215,12 @@ service cloud.firestore {
         && request.resource.data.t is int
         && request.resource.data.by != uid;
       allow read: if signedIn() && resource.data.by == request.auth.uid;
+      allow delete: if isOwner(uid);
     }
 
     match /pub/{uid} {
       allow get: if signedIn();
+      allow delete: if isOwner(uid) || isAdmin();
       allow write: if (isOwner(uid) || isAdmin())
         && request.resource.data.keys().hasOnly(['name','u','xp','st','ls','wd','tr','fr','gd','wk','wx','t','on'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 20
@@ -261,8 +267,15 @@ service cloud.firestore {
           && request.resource.data.members.hasAll(resource.data.members)
           && request.resource.data.members.size() == resource.data.members.size() + 1
           && request.resource.data.members.size() <= 3
+          && request.resource.data.names.diff(resource.data.names).affectedKeys().hasOnly([request.auth.uid]))
+        || (signedIn() && request.auth.uid in resource.data.members
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','names'])
+          && !(request.auth.uid in request.resource.data.members)
+          && request.resource.data.members.size() == resource.data.members.size() - 1
+          && resource.data.members.hasAll(request.resource.data.members)
+          && !(request.auth.uid in request.resource.data.names)
           && request.resource.data.names.diff(resource.data.names).affectedKeys().hasOnly([request.auth.uid]));
-      allow delete: if isAdmin();
+      allow delete: if isAdmin() || isOwner(o);
     }
 
     match /famKey/{id} {
@@ -273,6 +286,7 @@ service cloud.firestore {
 
     match /famReq/{id} {
       allow get: if signedIn() && resource.data.by == request.auth.uid;
+      allow delete: if signedIn() && resource.data.by == request.auth.uid;
       allow create: if signedIn() && notBanned()
         && id == request.resource.data.o + '_' + request.auth.uid
         && request.resource.data.keys().hasOnly(['o','by','k','t'])
@@ -314,9 +328,12 @@ service cloud.firestore {
         && request.resource.data.from == request.auth.uid
         && request.resource.data.to != request.auth.uid
         && request.resource.data.st == 'pending';
-      allow update: if signedIn() && resource.data.to == request.auth.uid
+      allow update: if (signedIn() && resource.data.to == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st'])
-        && request.resource.data.st in ['ok','no'];
+        && request.resource.data.st in ['ok','no'])
+        || (signedIn() && resource.data.from == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fromName'])
+        && request.resource.data.fromName == '');
       allow delete: if isAdmin() || (signedIn() && resource.data.to == request.auth.uid)
         || (signedIn() && resource.data.from == request.auth.uid && resource.data.st != 'no');
     }
