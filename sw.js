@@ -1,5 +1,5 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-22.193';
+const VERSION='2026-12-22.194';
 const CACHE = 'lafzo-' + VERSION;
 /* lesson data file: its name changes only when its content changes, so it is kept across app updates */
 const DATA = 'data/d-b63446f140.js', DC = 'lafzo-data';
@@ -12,8 +12,10 @@ const FILES = [
 self.addEventListener('install', e => {
   e.waitUntil(Promise.all([caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, /^(vendor|icons)\//.test(f) ? {} : {cache: 'reload'})))),
     caches.open(DC).then(c => c.match(DATA).then(r => r || c.add(DATA)))]));
-  self.skipWaiting();
 });
+
+/* a new version takes over only when the open page says it is idle, or once no page is open */
+self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 
 /* remove caches from older versions */
 self.addEventListener('activate', e => {
