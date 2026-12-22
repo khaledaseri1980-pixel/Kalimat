@@ -1,8 +1,8 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-22.187';
+const VERSION='2026-12-22.188';
 const CACHE = 'lafzo-' + VERSION;
 /* lesson data file: its name changes only when its content changes, so it is kept across app updates */
-const DATA = 'data/d-a21931979c.js', DC = 'lafzo-data';
+const DATA = 'data/d-b63446f140.js', DC = 'lafzo-data';
 const FILES = [
   './', 'index.html', 'manifest.json', 'whyd.json', 'audio/words.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
