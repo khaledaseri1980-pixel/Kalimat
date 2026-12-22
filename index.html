@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="لفظو تطبيق عربي لتعلّم الإنجليزية بالكتابة: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bW3tYoVpWdYyi8c6GIUjimgLOQ3j1dUYrlgyfB2LuIs=' 'sha256-ZAdKq0/b73U/r11QpltuOxCGO+bdMERESvZr++xPtPk=' 'sha256-A/6A9lUggLVDgcBYivFnL/vcIoA6TldpHIF8fER1WYY=' 'sha256-+y0VDjlEIN6he3os8WkqSQ2uH0f3H8m9SkmcLHpqZPE=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bW3tYoVpWdYyi8c6GIUjimgLOQ3j1dUYrlgyfB2LuIs=' 'sha256-ZAdKq0/b73U/r11QpltuOxCGO+bdMERESvZr++xPtPk=' 'sha256-k8F14rgzPuRYZ5MMsyZRZV6PZ+QvhLCwnIsTr+i9XMs=' 'sha256-+y0VDjlEIN6he3os8WkqSQ2uH0f3H8m9SkmcLHpqZPE=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('gfcss');if(l)l.media='all'});if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -1974,6 +1974,21 @@ document.addEventListener('mousedown',e=>{
 let V='home',L=null,Q=null,sheetOpen=false,boxTab='learn';
 /* once, after the second finished lesson: invite a guest to sign in */
 function signAskMaybe(){if(S.signAsk!=='due'||ACC.user||SBX)return;S.signAsk=1;save(true);setTimeout(()=>{if(sheetOpen)return;openSheet('احفظ تقدّمك','<p class="hintp">أنهيت درسين. سجّل الدخول ليُحفظ تقدّمك في حسابك.</p><button class="btn primary" data-act="accin" style="width:100%;margin-top:8px">سجّل الدخول بحساب Google</button><button class="btn" data-act="closeSheet" style="width:100%;margin-top:8px">لاحقًا</button>')},700)}
+/* once, on the results of a finished lesson: when to remind tomorrow, then sign-in (the reminder reaches a closed app only when signed in) */
+const REMT=[['09:00','صباحًا','9:00'],['17:00','عصرًا','5:00'],['21:00','مساءً','9:00']];
+const remCan=()=>!SBX&&!window.claude&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&Notification.permission!=='denied'&&!inApp();
+function remAskMaybe(){if(S.remAsk||S.set.remind||!remCan())return;setTimeout(()=>{if(V!=='results'||sheetOpen||S.remAsk)return;S.remAsk=1;save(true);
+  openSheet('متى نذكّرك غدًا؟','<p class="hintp">تنبيه واحد في اليوم، ولا يصلك إذا تعلّمت قبله.</p><div class="seg">'+REMT.map(([v,n,h])=>'<button data-act="rempick" data-v="'+v+'"><b>'+n+'</b><br><small><bdi>'+h+'</bdi></small></button>').join('')+'</div><button class="btn" data-act="closeSheet" style="width:100%">لا، شكرًا</button>')},2800)}
+let REMP='';
+async function remPick(v){
+  REMP=v;  S.set.remTime=v;S.set.remAuto=false;if(!await remEnable(true,true)){closeSheet();return}
+  if(ACC.user){closeSheet();FX.good(null,{msg:'سنذكّرك غدًا'});return}
+  S.signAsk=1;save(true);
+  openSheet('بقيت خطوة واحدة','<p class="hintp">سجّل الدخول ليصلك التذكير والتطبيق مغلق، وليُحفظ تقدّمك في حسابك.</p><button class="btn primary" data-act="accin" style="width:100%;margin-top:8px">سجّل الدخول بحساب Google</button><button class="btn" data-act="closeSheet" style="width:100%;margin-top:8px">لاحقًا</button>')}
+/* links opened inside Telegram, Instagram and similar apps: Google refuses sign-in there and progress stays in that app */
+const inApp=()=>!!(window.TelegramWebview||window.TelegramWebviewProxy)||/; wv\)|Telegram|Instagram|FBAN|FBAV|Snapchat|musical_ly|BytedanceWebview/i.test(navigator.userAgent);
+const inAppBtns=()=>(/Android/i.test(navigator.userAgent)?'<a class="btn primary" href="intent://'+esc(location.host+location.pathname+location.search)+'#Intent;scheme=https;package=com.android.chrome;end" style="display:grid;place-items:center;text-decoration:none">افتح في Chrome</a>':'')+'<button class="btn" data-act="cplink">انسخ الرابط</button>';
+function inAppSheet(){openSheet('افتح لفظو في المتصفح','<p class="hintp">تسجيل الدخول بحساب Google لا يعمل داخل هذا التطبيق. افتح لفظو في متصفحك ثم سجّل الدخول.</p><div class="stack" style="margin-top:8px">'+inAppBtns()+'</div>')}
 function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';if(TOP.includes(v))signAskMaybe();stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
 function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb,hunt:rHunt,ord:rOrd})[V](m);drawNav();uiEnter(m);const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
@@ -2604,16 +2619,26 @@ let DQ='',DLV='all',DN=40,DSRC='ox';
 function dictRows(){
   const q=DQ.trim().toLowerCase(),ar=isAr(q);
   const lockH=t=>`<div class="empty emp2 prolock"><span aria-hidden="true">⭐</span><b>${t}</b><p>القاموس المجاني يشمل كلمات A1 و A2 من القائمة الأساسية.</p><button class="btn primary" data-act="paywall">اكتشف Premium</button></div>`;
-  if(!isPro()&&DSRC==='gen')return lockH('«كلمات أخرى» متاحة في Premium');
+  const rd=!isPro()&&DSRC==='gen';if(rd&&!q)return lockH('ابحث عن كلمة لترى معناها، وتصفّح «كلمات أخرى» مع Premium');
   if(!isPro()&&['B1','B2','C1'].includes(DLV))return lockH('كلمات '+DLV+' متاحة في Premium');
   const SRC=DSRC==='gen'?GEN:OX;let ws=Object.keys(SRC).filter(w=>DICT[w]&&(DLV==='all'||SRC[w]===DLV));
-  const locked=isPro()?0:ws.filter(w=>!['A1','A2'].includes(SRC[w])).length;if(locked)ws=ws.filter(w=>['A1','A2'].includes(SRC[w]));
+  const locked=isPro()||rd?0:ws.filter(w=>!['A1','A2'].includes(SRC[w])).length;if(locked)ws=ws.filter(w=>['A1','A2'].includes(SRC[w]));
   const lq=q&&!ar?lemma(q):'';if(q)ws=ws.filter(w=>ar?DICT[w][0].includes(q):w.startsWith(q)||w.includes(q)||w===lq).sort((a,b)=>((b===lq)-(a===lq))||(b.startsWith(q)-a.startsWith(q))||a.length-b.length||a.localeCompare(b));
   else ws.sort((a,b)=>a.localeCompare(b));
+  /* a search in the main list also shows matches from the other words; a free user sees their meaning only */
+  const oth=q&&DSRC==='ox'?dictOther(q,ar):'';
   const tot=ws.length;ws=ws.slice(0,DN);
+  if(rd)return dictOther(q,ar)||'<div class="empty empty2 emp2"><b>لا نتائج</b><p>جرّب كلمة أخرى.</p></div>';
+  if(!tot&&oth)return oth;
   if(!tot)return '<div class="empty empty2 emp2"><span aria-hidden="true">🔎</span><b>لا نتائج</b><p>جرّب كلمة أخرى أو غيّر المستوى.</p></div>';
   return `<p class="dcount"><bdi>${tot}</bdi> كلمة · يمكنك أن تضيف اليوم <bdi>${Math.max(0,DADDMAX-dAddDay().n)}</bdi>${locked?` · <button class="linkb" data-act="paywall">🔒 <bdi>${locked}</bdi> كلمة أخرى في Premium</button>`:''}</p><ul class="dlist">${ws.map(w=>{const d=DICT[w],st=S.boxes[w];
-   return `<li class="drow"><button class="speak sm" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><button class="dmain" data-act="chip" data-w="${esc(w)}"><b dir="ltr">${esc(capN(w))}</b><span>${esc(d[0])}${d[2]?` · <small>${esc(d[2])}</small>`:''}</span></button><span class="cef c${d[3]}">${SRC[w]}</span>${st==='learn'?'<span class="dadd on" aria-label="في أتعلمها">✓</span>':st==='know'?'<span class="dadd kn" title="تعرفها">✓</span>':`<button class="dadd" data-act="dadd" data-w="${esc(w)}" aria-label="أضف إلى أتعلمها">＋</button>`}</li>`}).join('')}</ul>${tot>DN?'<button class="btn ghost dmore" data-act="dmore">اعرض المزيد</button>':''}`;
+   return `<li class="drow"><button class="speak sm" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><button class="dmain" data-act="chip" data-w="${esc(w)}"><b dir="ltr">${esc(capN(w))}</b><span>${esc(d[0])}${d[2]?` · <small>${esc(d[2])}</small>`:''}</span></button><span class="cef c${d[3]}">${SRC[w]}</span>${st==='learn'?'<span class="dadd on" aria-label="في أتعلمها">✓</span>':st==='know'?'<span class="dadd kn" title="تعرفها">✓</span>':`<button class="dadd" data-act="dadd" data-w="${esc(w)}" aria-label="أضف إلى أتعلمها">＋</button>`}</li>`}).join('')}</ul>${tot>DN?'<button class="btn ghost dmore" data-act="dmore">اعرض المزيد</button>':''}${oth}`;
+}
+function dictOther(q,ar){
+  const lq=ar?'':lemma(q),pro=isPro(),ws=Object.keys(GEN).filter(w=>DICT[w]&&(ar?DICT[w][0].includes(q):w.includes(q)||w===lq)).sort((a,b)=>((b===lq)-(a===lq))||(b.startsWith(q)-a.startsWith(q))||a.length-b.length||a.localeCompare(b)).slice(0,20);
+  if(!ws.length)return '';
+  return `<div class="lab">من «كلمات أخرى»</div><ul class="dlist">${ws.map(w=>{const d=DICT[w],st=S.boxes[w],t=`<b dir="ltr">${esc(capN(w))}</b><span>${esc(d[0])}${d[2]?` · <small>${esc(d[2])}</small>`:''}</span>`;
+   return `<li class="drow"><button class="speak sm" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button>${pro?`<button class="dmain" data-act="chip" data-w="${esc(w)}">${t}</button>`:`<div class="dmain" style="cursor:default">${t}</div>`}<span class="cef c${d[3]}">${GEN[w]}</span>${st?'<span class="dadd on" aria-label="مضافة">✓</span>':pro?`<button class="dadd" data-act="dadd" data-w="${esc(w)}" aria-label="أضف إلى أتعلمها">＋</button>`:`<button class="dadd" data-act="paywall" aria-label="الإضافة مع Premium">🔒</button>`}</li>`}).join('')}</ul>`;
 }
 function dictTab(){
   return `<section class="dhero"><div class="addhd"><span class="addic" aria-hidden="true">📖</span><div><h3>${DSRC==='gen'?'كلمات أخرى':'أهم 5000 كلمة إنجليزية'}</h3><p>${DSRC==='gen'?'كلمات يومية شائعة ليست في القائمة الأساسية: طعام ومنزل وحيوانات وأفعال وصفات.':'أهم 5000 كلمة إنجليزية مصنّفة من A1 إلى C1.'} ابحث وأضف ما تريد تعلّمه.</p></div></div>
@@ -3273,7 +3298,7 @@ function rResults(m){
     ${c.l?`<button class="nx" data-act="quiz"><i class="ic">${I.spark}</i><span><b>اختبر كلمات «أتعلمها»</b><small><bdi>${c.l}</bdi> ${c.l===1?'كلمة تنتظر':c.l<11?'كلمات تنتظر':'كلمة تنتظر'} المراجعة</small></span><i class="ch" aria-hidden="true">‹</i></button>`:''}</div>
    <div class="nxfoot">
     ${hasNext?`<button class="btn primary nxnext" data-act="open" data-i="${L.li+1}"><span>الدرس التالي</span><small>${LBL[LESSONS[L.li+1].id]} · ${LESSONS[L.li+1].ar}</small></button>`:'<div class="note">أنهيت كل الدروس 🎉</div>'}
-    <button class="btn ghost nxhome" data-act="home">العودة إلى الرئيسية</button></div></section>`;sealGo();
+    <button class="btn ghost nxhome" data-act="home">العودة إلى الرئيسية</button></div></section>`;sealGo();if(!L.partial)remAskMaybe();
 }
 
 function makeQ(w,type){
@@ -4426,14 +4451,14 @@ async function remState(){
   try{const c=await caches.open('lafzo-state');await c.put('reminder.json',new Response(JSON.stringify({on:!!S.set.remind,time:S.set.remTime||'20:00',studied:(today().sents||0)>0?dayKey():'',goal:LG(),done:today().les||0,auto:S.set.remAuto!==false,usual:usualHour(),streak:streak(),due:dueWords().length,next:(()=>{try{return LESSONS[resumePoint().li].ar}catch(e){return ''}})(),name:(ACC.user&&ACC.user.displayName||'').split(' ')[0]})))}catch(e){}
   try{if(S.set.remind&&ACC.pushSync)ACC.pushSync()}catch(e){}
 }
-async function remEnable(on){
+async function remEnable(on,quiet){
   if(on){
     if(!('Notification' in window)){FX.bad(null,'متصفحك لا يدعم التنبيهات');return false}
     const p=await Notification.requestPermission();if(p!=='granted'){FX.bad(null,'لم يُسمح بالتنبيهات');return false}
     try{const r=await navigator.serviceWorker.ready;if(r.periodicSync)await r.periodicSync.register('lafzo-reminder',{minInterval:60*60*1000})}catch(e){}
   }else{try{const r=await navigator.serviceWorker.ready;if(r.periodicSync)await r.periodicSync.unregister('lafzo-reminder')}catch(e){}try{ACC.pushOff&&ACC.pushOff()}catch(e){}}
   S.set.remind=on;save(true);remState();
-  if(on)setTimeout(()=>{const er=localStorage.getItem('lf.perr');if(!(window.ACC&&ACC.signed&&ACC.signed()))FX.bad(null,'سجّل الدخول ليصلك التذكير والتطبيق مغلق');else if(er)FX.bad(null,'تعذّر تفعيل الإشعارات: '+er)},6000);
+  if(on&&!quiet)setTimeout(()=>{const er=localStorage.getItem('lf.perr');if(!(window.ACC&&ACC.signed&&ACC.signed()))FX.bad(null,'سجّل الدخول ليصلك التذكير والتطبيق مغلق');else if(er)FX.bad(null,'تعذّر تفعيل الإشعارات: '+er)},6000);
   return true;
 }
 function remHTML(){
@@ -4457,6 +4482,7 @@ function rOnb(m){
    <div class="onbtop"><span class="ob-logo"><img src="icons/icon-192.png" alt="" width="34" height="34"><b dir="ltr">Lafzo</b></span><button class="ob-skip" data-act="onbskip">تخطّي</button></div>
    <div class="ob-art" aria-hidden="true">${p.art}</div>
    <div class="ob-txt"><h1>${p.t}</h1><p>${p.d}</p></div>
+   ${inApp()?`<div class="note" style="text-align:center"><p style="margin:0 0 8px">افتح لفظو في متصفحك أولًا، حتى يُحفظ تقدّمك ويعمل تسجيل الدخول.</p><div class="stack">${inAppBtns()}</div></div>`:''}
    <ul class="ob-f">${p.f.map(([i,t])=>`<li><span>${i}</span>${t}</li>`).join('')}</ul>
    ${pages.length>1?`<div class="onbdots" role="tablist">${pages.map((_,i)=>`<button class="${i===OB?'on':''}" data-act="onbgo" data-v="${i}" aria-label="الصفحة ${i+1}" aria-selected="${i===OB}"></button>`).join('')}</div>`:''}
    <div class="onbbtn">${last?'<button class="btn primary" data-act="onbstart">ابدأ أول درس</button><button class="btn" data-act="onbplace">لديك أساس؟ حدّد مستواك</button>':`<div class="ob-nav">${OB?'<button class="btn" data-act="onbprev" aria-label="السابق">→</button>':''}<button class="btn primary" data-act="onbnext">التالي</button></div>`}</div></section>`;
@@ -4868,6 +4894,8 @@ function act(a,el){
   case 'genlv':{const t=$('#gentopic');genTopic=t?t.value:'';genLv=el.dataset.v;render();break}
   
   case 'accin':ACC.signIn();break;
+  case 'rempick':remPick(el.dataset.v);break;
+  case 'cplink':navigator.clipboard.writeText(location.href).then(()=>FX.good(null,{msg:'نُسخ الرابط'})).catch(()=>FX.bad(null,'تعذّر نسخ الرابط'));break;
   case 'install':INST.go();break;
   case 'sup':supOpen();break;
   case 'tktype':TKSEL=el.dataset.v;document.querySelectorAll('.tkseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===TKSEL));break;
@@ -5107,7 +5135,7 @@ const FBV='11.10.0',js=u=>new Promise((ok,no)=>{const e=document.createElement('
       if(!u){doc=null;state='out';first=true;try{liveOff()}catch(e){}refresh();redraw();return}
       const ref=fb.firestore().doc('users/'+u.uid);
       doc={get:async()=>{const x=await ref.get();return{exists:x.exists,data:()=>x.data(),metadata:x.metadata}},set:o=>ref.set(o)};
-      bootHad=hasData(S);await pull();redraw();if(!S.uname&&!SBX)setTimeout(()=>{if(ACC.user&&!S.uname)unReq()},900);
+      bootHad=hasData(S);if($('#host [data-act=accin]'))closeSheet();await pull();if(REMP){S.set.remind=true;S.set.remTime=REMP;S.set.remAuto=false;S.remAsk=1;REMP='';save(true)}remState();redraw();if(!S.uname&&!SBX)setTimeout(()=>{if(ACC.user&&!S.uname)unReq()},900);
       refTick(u);ACC.pubSet();setTimeout(chTick,800);setTimeout(chLiveOn,1200);setTimeout(presOn,2000);setTimeout(famTick,2400);setTimeout(grTick,1600);if(S.dev)tkAdmTick();
       try{const lt=+localStorage.getItem('lf.tkc')||0;if(S.tkAny&&Date.now()-lt>432e5){localStorage.setItem('lf.tkc',Date.now());tkMine().then(L=>{const r=L.reduce((a,t)=>Math.max(a,t.rts||0),0);if(r>(S.tkSeen||0)){S.tkNew=1;save(true);if(V==='settings')render();FX.good(null,{msg:'💬 وصلك رد على رسالتك في صفحة الحساب'})}}).catch(()=>{})}}catch(e){}
       if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e4)pull()});addEventListener('online',()=>{if(state==='err')push()})}
@@ -5148,6 +5176,7 @@ const FBV='11.10.0',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   async function pushOff(){localStorage.removeItem('lf.pk');try{if(fb&&user)await fb.firestore().doc('push/'+user.uid).delete()}catch(e){}}
   async function usDel(){try{if(fb&&user){await fb.firestore().doc('ustats/'+user.uid).delete();localStorage.removeItem('lf.us')}}catch(e){}}
   async function signIn(){
+    if(inApp()){inAppSheet();return}
     if(!fb){FX.bad(null,'تعذّر الاتصال، تأكد من الإنترنت');return}
     const pr=new firebase.auth.GoogleAuthProvider();
     try{await fb.auth().signInWithPopup(pr)}catch(e){
