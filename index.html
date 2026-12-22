@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="لفظو تطبيق عربي لتعلّم الإنجليزية من الجمل وتحسين الإملاء: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <title>Lafzo</title><meta property="og:type" content="website"><meta property="og:site_name" content="Lafzo"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://khaledaseri1980-pixel.github.io/Kalimat/"><meta property="og:title" content="لفظو: تعلّم الإنجليزية من الجمل، وحسّن إملاءك"><meta property="og:description" content="تكتب قصصًا قصيرة جملة بجملة، فتتعلّم كلماتها وقواعدها ويتحسّن إملاؤك معها. 250 درسًا بالصوت ومعنى كل كلمة."><meta property="og:image" content="https://khaledaseri1980-pixel.github.io/Kalimat/icons/share3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bW3tYoVpWdYyi8c6GIUjimgLOQ3j1dUYrlgyfB2LuIs=' 'sha256-ZAdKq0/b73U/r11QpltuOxCGO+bdMERESvZr++xPtPk=' 'sha256-DzP6gcmJBlC2YrfCiOmRzT/91j32glAqijVxNxTw9f0=' 'sha256-+y0VDjlEIN6he3os8WkqSQ2uH0f3H8m9SkmcLHpqZPE=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bW3tYoVpWdYyi8c6GIUjimgLOQ3j1dUYrlgyfB2LuIs=' 'sha256-ZAdKq0/b73U/r11QpltuOxCGO+bdMERESvZr++xPtPk=' 'sha256-p9Wbz0+QQY5Z/pa8FwPh5NyGhQl2S0nRkEr5zr4Jigo=' 'sha256-+y0VDjlEIN6he3os8WkqSQ2uH0f3H8m9SkmcLHpqZPE=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('gfcss');if(l)l.media='all'});if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -2752,9 +2752,10 @@ function offerCheck(){if(S.pro||S.offer)return;if(Object.keys(S.done||{}).length
 const offerLeft=()=>{const ms=Math.max(0,(S.offer||0)-Date.now()),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return `${h}:${String(m).padStart(2,'0')}`};
 /* soft upsell at happy moments: queued, shown on the next home visit, at most once every 3 days */
 function joyQ(why){if(isPro()||Date.now()-(S.upAt||0)<3*DAYMS)return;S.upQ=why;save(true)}
-function joyShow(){if(!S.upQ||isPro()){S.upQ=0;return}const w=S.upQ;S.upQ=0;S.upAt=Date.now();save(true);
-  setTimeout(()=>openSheet('🎉 '+w,`<p class="hintp">مع Premium: دروس بلا حد يومي، والقاموس كاملًا، ودروع لسلسلتك.</p>
-   <div class="stack" style="margin-top:12px">${!S.trial?'<button class="btn primary" data-act="trial">🎁 جرّب Premium مجانًا 7 أيام</button>':'<button class="btn primary" data-act="paywall">⭐ اعرض الخطط</button>'}<button class="btn" data-act="sheetx">ليس الآن</button></div>`),700)}
+/* never before the third finished lesson: a newcomer already gets the reminder and sign-in questions */
+function joyShow(){if(!S.upQ||isPro()||Object.keys(S.done||{}).length<3){S.upQ=0;return}  /* another sheet is up (the tree grew, say): keep the offer for the next home visit */
+  setTimeout(()=>{const w=S.upQ;if(!w||V!=='home'||sheetOpen)return;S.upQ=0;S.upAt=Date.now();save(true);openSheet('🎉 '+w,`<p class="hintp">مع Premium: دروس بلا حد يومي، والقاموس كاملًا، ودروع لسلسلتك.</p>
+   <div class="stack" style="margin-top:12px">${!S.trial?'<button class="btn primary" data-act="trial">🎁 جرّب Premium مجانًا 7 أيام</button>':'<button class="btn primary" data-act="paywall">⭐ اعرض الخطط</button>'}<button class="btn" data-act="sheetx">ليس الآن</button></div>`)},1600)}
 /* streak shields: Premium gets 2 a month, anyone can buy one for gems; used automatically on a missed day */
 const SHCOST=25;
 function shieldTick(){const mk=dayKey().slice(0,7);if(isPro()&&S.shMon!==mk){S.shMon=mk;S.shields=(S.shields||0)+2;save(true)}
@@ -3104,6 +3105,7 @@ function loadSentence(){
   const les=LESSONS[L.li],s=les.s[L.si];
   if(!L.one){S.last={li:L.li,si:L.si,id:les.id};save()}
   T.target=s[0].replace(/[“”«»]/g,'"').replace(/[‘’ʼ`´]/g,"'").replace(/\s*[—–]\s*/g,' - ').replace(/…/g,'...').replace(/\s+/g,' ').trim();T.typed='';T.pin=null;T.done=false;T.err=0;T.k0=L.keys;T.w0=L.wrong;T.t0=Date.now();
+  if(L.si>0){const c=$('#coach');if(c)c.remove()}
   const inp=$('#inp');inp.value='';{const wm=$('#wmsg');if(wm)wm.textContent=''}
   $('#nextrow').innerHTML=nextBtn(false,L.si>=les.s.length-1);
   $('#fin').innerHTML='';
@@ -3186,11 +3188,13 @@ function sentenceDone(){
   }
   const perfect=L.wrong===T.w0,hit=false;
   if(perfect&&isPro()&&inkOf()==='gold'&&mo()){const e=$('#sentence');e.classList.add('perf');setTimeout(()=>e.classList.remove('perf'),1050)}
-  FX.good(last&&$('#fin .fin')?$('#fin .fin'):$('#sentence'),{big:last||hit,pulse:$('#count'),msg:hit?'حققت هدف اليوم! 🎯':(last?'أنهيت الدرس! 🎉':(perfect?'جملة بلا أخطاء ✨':''))});
+  FX.good(last&&$('#fin .fin')?$('#fin .fin'):$('#sentence'),{big:last||hit,pulse:$('#count'),msg:hit?'حققت هدف اليوم! 🎯':(last?'':(perfect?'جملة بلا أخطاء ✨':''))});
 }
 function nextBtn(on,last){
   if(L.one)return `<button class="btn ${on?'primary ':''}sm" data-act="nextSent">${on?'عد إلى أخطائي':'تخطّي'} <kbd>Enter</kbd></button>`;
   const d=T.done?L.si-1:L.si;
+  /* the finished card below already carries the sorting button */
+  if(on&&last)return d>0?'<button class="btn sm" data-act="prevSent">السابق</button>':'';
   return `${d>0?'<button class="btn sm" data-act="prevSent">السابق</button> ':''}<button class="btn ${on?'primary ':''}sm" data-act="nextSent">${last?'فرز الكلمات':(on?'التالي':'تخطّي')} <kbd>Enter</kbd></button>`;
 }
 function prevSent(){
