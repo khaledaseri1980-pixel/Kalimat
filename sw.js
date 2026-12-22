@@ -2,7 +2,7 @@
 const VERSION='2026-12-22.206';
 const CACHE = 'lafzo-' + VERSION;
 /* lesson data file: its name changes only when its content changes, so it is kept across app updates */
-const DATA = 'data/d-b63446f140.js', DC = 'lafzo-data';
+const DATA = 'data/d-3c63fb583d.js', DC = 'lafzo-data';
 /* fonts never change at the same path: kept across updates, next to the data file */
 const FONTS = ['space-grotesk-latin-wght', ...[400, 500, 600, 700].flatMap(w => ['arabic', 'latin'].map(s => 'ibm-plex-sans-arabic-' + s + '-' + w))].map(n => 'fonts/' + n + '-normal.woff2');
 const FILES = [
