@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="لفظو تطبيق عربي لتعلّم الإنجليزية من الجمل وتحسين الإملاء: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <title>Lafzo</title><meta property="og:type" content="website"><meta property="og:site_name" content="Lafzo"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://khaledaseri1980-pixel.github.io/Kalimat/"><meta property="og:title" content="لفظو: تعلّم الإنجليزية من الجمل، وحسّن إملاءك"><meta property="og:description" content="تكتب قصصًا قصيرة جملة بجملة، فتتعلّم كلماتها وقواعدها ويتحسّن إملاؤك معها. 250 درسًا بالصوت ومعنى كل كلمة."><meta property="og:image" content="https://khaledaseri1980-pixel.github.io/Kalimat/icons/share3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bW3tYoVpWdYyi8c6GIUjimgLOQ3j1dUYrlgyfB2LuIs=' 'sha256-ZAdKq0/b73U/r11QpltuOxCGO+bdMERESvZr++xPtPk=' 'sha256-ccXza58wQ53tG9ZhadKHE0uvyg/K1d+JX0AexVBW1jE=' 'sha256-+y0VDjlEIN6he3os8WkqSQ2uH0f3H8m9SkmcLHpqZPE=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bW3tYoVpWdYyi8c6GIUjimgLOQ3j1dUYrlgyfB2LuIs=' 'sha256-ZAdKq0/b73U/r11QpltuOxCGO+bdMERESvZr++xPtPk=' 'sha256-ap8caSeWRGbKNQtpw8YehxtOOxgopZ4cKEOGtjDS8Uc=' 'sha256-+y0VDjlEIN6he3os8WkqSQ2uH0f3H8m9SkmcLHpqZPE=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('gfcss');if(l)l.media='all'});if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -1992,7 +1992,7 @@ async function remPick(v){
 const inApp=()=>!!(window.TelegramWebview||window.TelegramWebviewProxy)||/; wv\)|Telegram|Instagram|FBAN|FBAV|Snapchat|musical_ly|BytedanceWebview/i.test(navigator.userAgent);
 const inAppBtns=()=>(/Android/i.test(navigator.userAgent)?'<a class="btn primary" href="intent://'+esc(location.host+location.pathname+location.search)+'#Intent;scheme=https;package=com.android.chrome;end" style="display:grid;place-items:center;text-decoration:none">افتح في Chrome</a>':'')+'<button class="btn" data-act="cplink">انسخ الرابط</button>';
 function inAppSheet(){openSheet('افتح لفظو في المتصفح','<p class="hintp">تسجيل الدخول بحساب Google لا يعمل داخل هذا التطبيق. افتح لفظو في متصفحك ثم سجّل الدخول.</p><div class="stack" style="margin-top:8px">'+inAppBtns()+'</div>')}
-function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';if(TOP.includes(v))signAskMaybe();stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
+function go(v){if(v==='learn'&&learnTab==='lessons')v='lessons';if(TOP.includes(v)){signAskMaybe();if(NMQ&&S.onb){NMQ=0;setTimeout(()=>{if(ACC.user&&!S.uname&&!sheetOpen)unReq()},700)}}stopRead();if(v!=='lesson'){const i=$('#inp');if(i)i.blur()}if(PR.sheet){PR.sheet=false;if(PR.on&&MIC)MIC.stop().catch(()=>{})}V=v;sheetOpen=false;$('#host').innerHTML='';window.scrollTo(0,0);render()}
 function render(){const m=$('#view');m.classList.toggle('lview',V==='lesson');({home:rHome,lessons:rLessons,learn:rLearn,stats:rStats,settings:rSettings,lesson:rLesson,cards:rCards,results:rResults,quiz:rQuiz,place:rPlace,ex:rEx,blitz:rBlitz,conf:rConf,lplay:rListen,listen:rListenTab,lvx:rLvx,onb:rOnb,fc:rFc,lb:rLb,hunt:rHunt,ord:rOrd})[V](m);drawNav();uiEnter(m);const hw=$('#heatw');if(hw)hw.scrollLeft=hw.scrollWidth}
 
 Object.assign(I,{
@@ -3450,6 +3450,8 @@ function pickSheet(w,raw){
 }
 
 /* a signed-in user must pick a username before using the app */
+/* the name question waits until the welcome pages (and a lesson started from them) are over */
+let NMQ=0;
 let UNREQ=0;function unReq(){UNREQ=1;openSheet('اختر اسم المستخدم',`<p class="hintp">يضيفك أصدقاؤك بهذا الاسم. من 3 إلى 20: حروف عربية أو إنجليزية وأرقام و _.</p><div style="display:flex;gap:6px"><input id="unin" maxlength="21" dir="auto" placeholder="username" autocapitalize="off" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line)"><button class="btn primary" data-act="unset">حفظ</button></div>`);const x=$('#host .sheet-h .icon');if(x)x.remove();const i=$('#unin');if(i)i.focus()}
 function openSheet(title,body){
   const was=!!$('#host .sheet-bg');
@@ -5101,7 +5103,7 @@ const ACC=(()=>{
     if((S.ts||0)>(+LS('lf.syt')||0)&&hasData(S)){try{localStorage.setItem('lf.st.'+o,JSON.stringify(S))}catch(e){return false}}
     const n=JSON.parse(JSON.stringify(DEF));n.onb=1;for(const k of ['theme','sound','fx','fsz'])if(k in S.set)n.set[k]=S.set[k];
     S=n;save(true);for(const k of ['pub','us','un','pk','tka','tkc','rfc','grk','famk','frr','chk','syt'])LS('lf.'+k,null);
-    setOwn('?');location.reload();return true}
+    setOwn('?');try{sessionStorage.setItem('lf.nw','1')}catch(e){}location.reload();return true}
   /* a guest's progress joins an account that already has its own: the account's copy stays, only what it lacks is added */
   function mergeG(g){
     const add=k=>{const G=g[k];if(O0(G)){S[k]=S[k]||{};for(const i of Object.keys(G))if(!(i in S[k]))S[k][i]=G[i]}};
@@ -5131,6 +5133,9 @@ const ACC=(()=>{
       const g=S,had=hasData(S);guest=false;setOwn(user.uid);
       if(rem){const was=V;load(rem);LS('lf.syt',snap.data().ts||0);if(had){mergeG(g);await push()}if(was!=='lesson'&&was!=='quiz'&&was!=='cards')render()}
       else if(had)await push();
+      /* a brand-new account after switching: it gets the welcome pages */
+      else{let nw=null;try{nw=sessionStorage.getItem('lf.nw')}catch(e){}if(nw){S.onb=0;OB=0;save(true);if(V!=='home')V='home';render()}}
+      try{sessionStorage.removeItem('lf.nw')}catch(e){}
     }else if(snap.exists){
       const d=snap.data();let remote=null;try{remote=JSON.parse(d.data)}catch(e){}
       const rt=d.ts||0,lt=S.ts||0;
@@ -5178,7 +5183,7 @@ const FBV='11.10.0',js=u=>new Promise((ok,no)=>{const e=document.createElement('
       {const st=LS('lf.st.'+u.uid);if(st){try{if(!hasData(S)){load(JSON.parse(st));guest=false;setOwn(u.uid)}}catch(e){}LS('lf.st.'+u.uid,null)}}
       const ref=fb.firestore().doc('users/'+u.uid);
       doc={get:async()=>{const x=await ref.get();return{exists:x.exists,data:()=>x.data(),metadata:x.metadata}},set:o=>ref.set(o)};
-      bootHad=hasData(S);if($('#host [data-act=accin]'))closeSheet();await pull();if(REMP){S.set.remind=true;S.set.remTime=REMP;S.set.remAuto=false;S.remAsk=1;REMP='';save(true)}remState();redraw();if(!S.uname&&!SBX)setTimeout(()=>{if(ACC.user&&!S.uname)unReq()},900);
+      bootHad=hasData(S);if($('#host [data-act=accin]'))closeSheet();await pull();if(REMP){S.set.remind=true;S.set.remTime=REMP;S.set.remAuto=false;S.remAsk=1;REMP='';save(true)}remState();redraw();if(!S.uname&&!SBX)setTimeout(()=>{if(!ACC.user||S.uname)return;if(V==='home'&&$('#onb'))NMQ=1;else unReq()},900);
       refTick(u);ACC.pubSet();setTimeout(chTick,800);setTimeout(chLiveOn,1200);setTimeout(presOn,2000);setTimeout(famTick,2400);setTimeout(grTick,1600);if(S.dev)tkAdmTick();
       try{const lt=+localStorage.getItem('lf.tkc')||0;if(S.tkAny&&Date.now()-lt>432e5){localStorage.setItem('lf.tkc',Date.now());tkMine().then(L=>{const r=L.reduce((a,t)=>Math.max(a,t.rts||0),0);if(r>(S.tkSeen||0)){S.tkNew=1;save(true);if(V==='settings')render();FX.good(null,{msg:'💬 وصلك رد على رسالتك في صفحة الحساب'})}}).catch(()=>{})}}catch(e){}
       if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e4)pull()});addEventListener('online',()=>{if(state==='err')pull()})}
