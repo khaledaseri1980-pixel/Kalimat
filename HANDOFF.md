@@ -4,7 +4,7 @@
 - **Lafzo**: تطبيق ويب (PWA) لتعلّم الإنجليزية للعرب بالكتابة، من A1 إلى C1.
 - **ملف واحد** vanilla JS: `index.html`. خادم الخدمة: `sw.js`.
 - **المستودع:** `khaledaseri1980-pixel/Kalimat`.
-- **فرع العمل:** `claude/i-can-start-directory-zjythd`.
+- **فرع العمل:** الفرع الذي ينتهي اسمه بـ `i-can-start-directory-zjythd`.
 - **النشر:** GitHub Pages من `main`. الرابط العام: https://khaledaseri1980-pixel.github.io/Kalimat/
 - **Firebase:** مشروع `lafzo-a0ebd`. فيه Google Auth، وFirestore يحفظ التقدّم في `users/{uid}`، ولوحة المتصدرين في `leaderboard/{week}/users/{uid}`، والإحصائية في `stats/all`.
 
@@ -15,8 +15,7 @@
   1. ارفع `VERSION` في `sw.js`.
   2. اعمل commit.
   3. ادفع للفرع ولـ main: `git push && git push origin HEAD:main`.
-  4. أرسل الرابط العام فقط، لا رابط Claude.
-- **نسخة Claude:** نسخة الـ artifact على Claude تبقى خاصة.
+  4. أرسل الرابط العام فقط.
 - **ممنوع:**
   - لا تقترح إنشاء بيئة سحابية جديدة.
   - لا تعِد مثال المتنبي.

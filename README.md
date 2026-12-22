@@ -1,12 +1,7 @@
-# Kalimat
-English vocabulary learning android app
+# Lafzo
+A web app (PWA) that teaches English to Arabic speakers, from A1 to C1: read a sentence, type it, learn its words and improve your spelling.
 
-The app is a single file: `index.html`.
+- **Open the app:** https://khaledaseri1980-pixel.github.io/Kalimat/
+- **Owner and developer:** [khaledaseri1980-pixel](https://github.com/khaledaseri1980-pixel)
 
-## Private use and saving progress
-The app is published as a private Claude artifact: only the owner can open it, by signing in to their Claude account.
-Progress is saved to the owner's account (db document `progress/main`, rule: read and write by the owner only)
-and loads on any device where the page is opened. Every change is saved on the device first and uploaded 1.5 seconds later;
-when the page opens or the tab comes back into view, the newer copy (device or account) wins.
-
-Opened outside Claude (e.g. as a local file), the app saves progress in that browser only.
+Progress is saved in the browser. After signing in with Google it is also saved to the user's account and loads on their other devices.

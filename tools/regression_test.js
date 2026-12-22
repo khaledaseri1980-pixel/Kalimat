@@ -5,7 +5,7 @@ await p.addInitScript(()=>{const store={};const sample=async()=>({text:''});wind
    if(x.startsWith('Turn this English text'))return{title_en:'Coffee History',title_ar:'تاريخ القهوة',level:'B1',topic:'hist',sentences:[['Coffee was first found in Ethiopia.','اكتُشفت القهوة أولًا في إثيوبيا.'],['A goat herder noticed his energetic goats.','لاحظ راعي ماعز نشاط ماعزه.'],['Later, traders carried it to Yemen.','لاحقًا، نقلها التجار إلى اليمن.']],focus:['herder','energetic','traders']};
    if(x.startsWith('For each English word')){const ws=x.match(/Words: (.*)/)[1].split(', ');const o={};ws.forEach(w=>o[w]=['معنى','نطق','اسم',2]);return o}
    return{}};
-  window.claude={use:async n=>n==='db'?{doc:k=>({get:async()=>({exists:!!store[k],data:()=>store[k],metadata:{fromCache:false}}),set:async v=>{store[k]=v}})}:n==='sample'?sample:null}});
+  window.lfHost={use:async n=>n==='db'?{doc:k=>({get:async()=>({exists:!!store[k],data:()=>store[k],metadata:{fromCache:false}}),set:async v=>{store[k]=v}})}:n==='sample'?sample:null}});
 await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(400);
 await p.evaluate(()=>{learnTab='lessons';go('learn')});await p.click('[data-act=genmode][data-v=paste]');
 await p.fill('#pastetxt','Coffee was first discovered in Ethiopia, where a goat herder noticed his goats became energetic after eating the berries. Later traders carried it to Yemen.');
