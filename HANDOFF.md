@@ -111,12 +111,13 @@ service cloud.firestore {
       allow read: if signedIn();
       allow delete: if isOwner(uid) || isAdmin();
       allow create, update: if isOwner(uid) && notBanned()
-        && request.resource.data.keys().hasOnly(['name','xp','t','pro'])
+        && request.resource.data.keys().hasOnly(['name','xp','t','pro','av'])
+        && optNum(request.resource.data, 'av')
         && request.resource.data.name is string && request.resource.data.name.size() <= 20
         && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp <= 20000
         && optNum(request.resource.data, 't')
         && (!('pro' in request.resource.data) || request.resource.data.pro in [0, 1]);
-      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']);
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','av']);
     }
 
     match /lbc/{k} {
@@ -233,7 +234,8 @@ service cloud.firestore {
       allow get: if signedIn();
       allow delete: if isOwner(uid) || isAdmin();
       allow write: if (isOwner(uid) || isAdmin())
-        && request.resource.data.keys().hasOnly(['name','u','xp','st','ls','wd','tr','fr','gd','wk','wx','t','on'])
+        && request.resource.data.keys().hasOnly(['name','u','xp','st','ls','wd','tr','fr','gd','wk','wx','t','on','av'])
+        && optNum(request.resource.data, 'av')
         && request.resource.data.name is string && request.resource.data.name.size() <= 20
         && optStr(request.resource.data, 'u', 20) && optStr(request.resource.data, 'fr', 10)
         && optStr(request.resource.data, 'wk', 12) && optStr(request.resource.data, 'gd', 400)
@@ -241,6 +243,29 @@ service cloud.firestore {
         && optNum(request.resource.data, 'ls') && optNum(request.resource.data, 'wd')
         && optNum(request.resource.data, 'tr') && optNum(request.resource.data, 'wx')
         && optNum(request.resource.data, 't') && optNum(request.resource.data, 'on');
+    }
+
+    match /pics/{uid} {
+      allow get: if isOwner(uid) || isAdmin()
+        || (signedIn() && resource.data.v == 'a')
+        || (signedIn() && resource.data.v == 'f'
+          && request.auth.uid in get(/databases/$(database)/documents/picf/$(uid)).data.fr);
+      allow delete: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid) && notBanned()
+        && request.resource.data.keys().hasAll(['v','img','t'])
+        && request.resource.data.keys().hasOnly(['v','img','t'])
+        && request.resource.data.v in ['f','a']
+        && request.resource.data.t is int
+        && request.resource.data.img is string && request.resource.data.img.size() < 60000
+        && request.resource.data.img.matches('^data:image/jpeg;base64,[A-Za-z0-9+/]+=*$');
+    }
+
+    match /picf/{uid} {
+      allow get: if isOwner(uid);
+      allow delete: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid) && notBanned()
+        && request.resource.data.keys().hasOnly(['fr'])
+        && request.resource.data.fr is list && request.resource.data.fr.size() <= 300;
     }
 
     match /gifts/{id} {
