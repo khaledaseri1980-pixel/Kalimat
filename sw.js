@@ -1,8 +1,10 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-22.196';
+const VERSION='2026-12-22.197';
 const CACHE = 'lafzo-' + VERSION;
 /* lesson data file: its name changes only when its content changes, so it is kept across app updates */
 const DATA = 'data/d-b63446f140.js', DC = 'lafzo-data';
+/* fonts never change at the same path: kept across updates, next to the data file */
+const FONTS = ['space-grotesk-latin-wght', ...[400, 500, 600, 700].flatMap(w => ['arabic', 'latin'].map(s => 'ibm-plex-sans-arabic-' + s + '-' + w))].map(n => 'fonts/' + n + '-normal.woff2');
 const FILES = [
   './', 'index.html', 'manifest.json', 'whyd.json', 'examples.json', 'audio/words.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
@@ -11,7 +13,7 @@ const FILES = [
 
 self.addEventListener('install', e => {
   e.waitUntil(Promise.all([caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, /^(vendor|icons)\//.test(f) ? {} : {cache: 'reload'})))),
-    caches.open(DC).then(c => c.match(DATA).then(r => r || c.add(DATA)))]));
+    caches.open(DC).then(c => Promise.all([DATA, ...FONTS].map(f => c.match(f).then(r => r || c.add(f)))))]));
 });
 
 /* a new version takes over only when the open page says it is idle, or once no page is open */
@@ -21,7 +23,7 @@ self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k.startsWith('lafzo-') && k !== CACHE && k !== AUD && k !== DC && k !== 'lafzo-state').map(k => caches.delete(k))))
-    .then(() => caches.open(DC)).then(c => c.keys().then(ks => Promise.all(ks.filter(r => !r.url.endsWith(DATA)).map(r => c.delete(r)))))
+    .then(() => caches.open(DC)).then(c => c.keys().then(ks => Promise.all(ks.filter(r => !r.url.endsWith(DATA) && !FONTS.some(f => r.url.endsWith(f))).map(r => c.delete(r)))))
     .then(() => self.clients.claim()));
 });
 
@@ -38,8 +40,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   const key = url.origin + url.pathname;
-  if (/\/(audio\/(us|gb)f?|icons|vendor|data)\//.test(url.pathname)) {
-    const name = /\/audio\//.test(url.pathname) ? AUD : /\/data\//.test(url.pathname) ? DC : CACHE;
+  if (/\/(audio\/(us|gb)f?|icons|vendor|data|fonts)\//.test(url.pathname)) {
+    const name = /\/audio\//.test(url.pathname) ? AUD : /\/(data|fonts)\//.test(url.pathname) ? DC : CACHE;
     e.respondWith(look(name, key).then(r => r || fetch(req).then(res => keep(name, key, res))));
     return;
   }

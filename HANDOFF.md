@@ -42,6 +42,8 @@
   - الحالة `S` محفوظة في localStorage بالمفتاح `icanstart.v1`. `save(quiet)` يزامن مع السحابة بعد دقيقتين من آخر تغيير، وفورًا عند إخفاء الصفحة.
   - `render()` يربط كل عرض `V` بدالته، والعروض: home, lessons, learn, stats, settings, lesson, cards, results, quiz, place, ex, blitz, conf, lplay, listen, lvx, onb, fc, lb.
   - `act(a,el)` هو مبدّل أوامر `data-act`.
+- **دمج جهازين:** `M3` يدمج نسختي التقدّم مقارنةً بآخر نسخة مشتركة (`lf.bs`)، و`takeRemote` يستدعيه. أي حقل جديد في `S` يُدمج تلقائيًا؛ راجع قواعده إن كان عدّادًا أو مكافأة تُؤخذ مرة واحدة.
+- **الخطوط:** في `fonts/` (رخصة OFL)، ولا يُحمَّل شيء من Google Fonts.
 - **القاموس:**
   - `DICT[word]=[meaning,pron,pos,level1..5]`.
   - كلمات أكسفورد: `OX` (من أكسفورد 3000) و`OX5` (من أكسفورد 5000).
