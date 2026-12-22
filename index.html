@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="لفظو تطبيق عربي لتعلّم الإنجليزية من الجمل وتحسين الإملاء: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <title>Lafzo</title><meta property="og:type" content="website"><meta property="og:site_name" content="Lafzo"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://khaledaseri1980-pixel.github.io/Kalimat/"><meta property="og:title" content="لفظو: تعلّم الإنجليزية من الجمل، وحسّن إملاءك"><meta property="og:description" content="تكتب قصصًا قصيرة جملة بجملة، فتتعلّم كلماتها وقواعدها ويتحسّن إملاؤك معها. 250 درسًا بالصوت ومعنى كل كلمة."><meta property="og:image" content="https://khaledaseri1980-pixel.github.io/Kalimat/icons/share3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bW3tYoVpWdYyi8c6GIUjimgLOQ3j1dUYrlgyfB2LuIs=' 'sha256-ZAdKq0/b73U/r11QpltuOxCGO+bdMERESvZr++xPtPk=' 'sha256-Nwn8xfDn1EqGzbNnpxlR5m1ts2c2OGmyWUnXR4pSbGY=' 'sha256-+y0VDjlEIN6he3os8WkqSQ2uH0f3H8m9SkmcLHpqZPE=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bW3tYoVpWdYyi8c6GIUjimgLOQ3j1dUYrlgyfB2LuIs=' 'sha256-ZAdKq0/b73U/r11QpltuOxCGO+bdMERESvZr++xPtPk=' 'sha256-ccXza58wQ53tG9ZhadKHE0uvyg/K1d+JX0AexVBW1jE=' 'sha256-+y0VDjlEIN6he3os8WkqSQ2uH0f3H8m9SkmcLHpqZPE=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('gfcss');if(l)l.media='all'});if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -5091,10 +5091,31 @@ const ACC=(()=>{
     S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},O0(p.log)?p.log:{});try{fixS()}catch(e){}
     integrateCustom();checkBadges(true);save(true);applyTheme();
   }
+  /* the progress on this device belongs to one account (lf.own); '?' = a guest's progress, not yet joined to any account */
+  let guest=false;
+  const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+  const ownIs=()=>{const o=LS('lf.own');if(o)return o;try{return JSON.parse(LS('lf.us')||'{}').uid||null}catch(e){return null}};
+  let memO=ownIs();const setOwn=o=>{memO=o;LS('lf.own',o)};
+  /* another account signs in here: put aside anything the previous one has not uploaded, start empty, reload so nothing stays in memory */
+  function switchFrom(o){
+    if((S.ts||0)>(+LS('lf.syt')||0)&&hasData(S)){try{localStorage.setItem('lf.st.'+o,JSON.stringify(S))}catch(e){return false}}
+    const n=JSON.parse(JSON.stringify(DEF));n.onb=1;for(const k of ['theme','sound','fx','fsz'])if(k in S.set)n.set[k]=S.set[k];
+    S=n;save(true);for(const k of ['pub','us','un','pk','tka','tkc','rfc','grk','famk','frr','chk','syt'])LS('lf.'+k,null);
+    setOwn('?');location.reload();return true}
+  /* a guest's progress joins an account that already has its own: the account's copy stays, only what it lacks is added */
+  function mergeG(g){
+    const add=k=>{const G=g[k];if(O0(G)){S[k]=S[k]||{};for(const i of Object.keys(G))if(!(i in S[k]))S[k][i]=G[i]}};
+    for(const i of Object.keys(g.done||{})){const a=S.done[i],b=g.done[i];if(a&&b&&(b.best||0)>(a.best||0))a.best=b.best}
+    const had=new Set(Object.keys(S.boxes));['done','mydict'].forEach(add);
+    for(const w of Object.keys(g.boxes||{}))if(!had.has(w)){S.boxes[w]=g.boxes[w];for(const k of ['srs','added'])if(g[k]&&w in g[k]){S[k]=S[k]||{};S[k][w]=g[k][w]}}
+    const D=(g.log&&g.log.days)||{};for(const d of Object.keys(D)){const a=S.log.days[d],b=D[d];if(!a)S.log.days[d]=b;else if(O0(a)&&O0(b))for(const k of Object.keys(b))if(typeof b[k]==='number')a[k]=Math.max(+a[k]||0,b[k])}
+    const names=new Set(S.groups.map(x=>x.n));(g.groups||[]).forEach(x=>{if(x&&!names.has(x.n))S.groups.push(x)});
+    if(Array.isArray(g.custom)){S.custom=S.custom||[];const c=new Set(S.custom.map(x=>JSON.stringify(x)));g.custom.forEach(x=>{if(!c.has(JSON.stringify(x)))S.custom.push(x)})}
+    try{fixS()}catch(e){}integrateCustom();save()}
   async function push(){
-    if(!doc)return;if(busy){queue();return}
+    if(!doc)return;if(guest){await pull();return}if(busy){queue();return}
     busy=true;clearTimeout(pushT);pushT=0;
-    try{await withTimeout(doc.set({data:JSON.stringify(S),ts:S.ts||Date.now()}),10000);lastSync=Date.now();state='ok';usPush()}catch(e){state='err'}
+    try{const ts=S.ts||Date.now();await withTimeout(doc.set({data:JSON.stringify(S),ts}),10000);LS('lf.syt',ts);lastSync=Date.now();state='ok';usPush()}catch(e){state='err'}
     busy=false;refresh();
   }
   function queue(){if(doc&&!first){clearTimeout(pushT);pushT=setTimeout(push,30000)}}
@@ -5103,11 +5124,18 @@ const ACC=(()=>{
     if(!doc||busy)return;lastPull=Date.now();
     let snap;
     try{snap=await withTimeout(doc.get(),10000)}catch(e){state='err';refresh();return}
-    if(snap.exists){
+    if(guest){
+      /* never decide from an offline copy: wait for the server's */
+      if(snap.metadata&&snap.metadata.fromCache){state='err';refresh();return}
+      let rem=null;if(snap.exists)try{rem=JSON.parse(snap.data().data)}catch(e){}
+      const g=S,had=hasData(S);guest=false;setOwn(user.uid);
+      if(rem){const was=V;load(rem);LS('lf.syt',snap.data().ts||0);if(had){mergeG(g);await push()}if(was!=='lesson'&&was!=='quiz'&&was!=='cards')render()}
+      else if(had)await push();
+    }else if(snap.exists){
       const d=snap.data();let remote=null;try{remote=JSON.parse(d.data)}catch(e){}
       const rt=d.ts||0,lt=S.ts||0;
       /* first load in a fresh browser: the account copy wins over anything typed before it arrived */
-      if(remote&&(rt>lt||(first&&!bootHad))){const was=V;load(remote);if(was!=='lesson'&&was!=='quiz'&&was!=='cards')render();else if(manual)go('home')}
+      if(remote&&(rt>lt||(first&&!bootHad))){const was=V;load(remote);LS('lf.syt',rt);if(was!=='lesson'&&was!=='quiz'&&was!=='cards')render();else if(manual)go('home')}
       else if(lt>rt)await push();
     }else if(!(snap.metadata&&snap.metadata.fromCache)&&hasData(S))await push();
     if(state!=='err'){state='ok';lastSync=Date.now();if(first){first=false;if((S.ts||0)>((snap.exists&&snap.data().ts)||0))queue()}}
@@ -5140,12 +5168,20 @@ const FBV='11.10.0',js=u=>new Promise((ok,no)=>{const e=document.createElement('
       user=u;/* the whole page depends on who is signed in (owner tools, friends, Premium): redraw the main tabs once sign-in is known */
       const redraw=()=>{if(TOP.includes(V)&&!sheetOpen)render()};
       if(!u){doc=null;state='out';first=true;try{liveOff()}catch(e){}refresh();redraw();return}
+      let si=null;try{si=sessionStorage.getItem('lf.si');sessionStorage.removeItem('lf.si')}catch(e){}
+      /* no owner recorded: a session restored from before this record existed is its own; a new sign-in brings a guest's progress */
+      /* another tab already changed the account: this tab still holds the previous one's progress, so start again from what is stored */
+      if(memO&&memO!=='?'&&ownIs()!==memO){try{S=JSON.parse(LS(KEY))||S}catch(e){}location.reload();return}
+      const own=ownIs()||(si?'?':u.uid);
+      if(own!=='?'&&own!==u.uid){if(!switchFrom(own)){FX.bad(null,'تعذّر تبديل الحساب، ذاكرة المتصفح ممتلئة');fb.auth().signOut()}return}
+      guest=own==='?';setOwn(own);
+      {const st=LS('lf.st.'+u.uid);if(st){try{if(!hasData(S)){load(JSON.parse(st));guest=false;setOwn(u.uid)}}catch(e){}LS('lf.st.'+u.uid,null)}}
       const ref=fb.firestore().doc('users/'+u.uid);
       doc={get:async()=>{const x=await ref.get();return{exists:x.exists,data:()=>x.data(),metadata:x.metadata}},set:o=>ref.set(o)};
       bootHad=hasData(S);if($('#host [data-act=accin]'))closeSheet();await pull();if(REMP){S.set.remind=true;S.set.remTime=REMP;S.set.remAuto=false;S.remAsk=1;REMP='';save(true)}remState();redraw();if(!S.uname&&!SBX)setTimeout(()=>{if(ACC.user&&!S.uname)unReq()},900);
       refTick(u);ACC.pubSet();setTimeout(chTick,800);setTimeout(chLiveOn,1200);setTimeout(presOn,2000);setTimeout(famTick,2400);setTimeout(grTick,1600);if(S.dev)tkAdmTick();
       try{const lt=+localStorage.getItem('lf.tkc')||0;if(S.tkAny&&Date.now()-lt>432e5){localStorage.setItem('lf.tkc',Date.now());tkMine().then(L=>{const r=L.reduce((a,t)=>Math.max(a,t.rts||0),0);if(r>(S.tkSeen||0)){S.tkNew=1;save(true);if(V==='settings')render();FX.good(null,{msg:'💬 وصلك رد على رسالتك في صفحة الحساب'})}}).catch(()=>{})}}catch(e){}
-      if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e4)pull()});addEventListener('online',()=>{if(state==='err')push()})}
+      if(!lsn){lsn=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&doc&&Date.now()-(lastPull||0)>6e4)pull()});addEventListener('online',()=>{if(state==='err')pull()})}
     });
   }
   /* a small per-user summary the owner can list (name, email, minutes, lessons): written only when it changes meaningfully */
@@ -5185,7 +5221,7 @@ const FBV='11.10.0',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   async function signIn(){
     if(inApp()){inAppSheet();return}
     if(!fb){FX.bad(null,'تعذّر الاتصال، تأكد من الإنترنت');return}
-    const pr=new firebase.auth.GoogleAuthProvider();
+    const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});try{sessionStorage.setItem('lf.si','1')}catch(e){}
     try{await fb.auth().signInWithPopup(pr)}catch(e){
       if(e&&/popup-blocked|operation-not-supported|web-storage/.test(e.code||''))fb.auth().signInWithRedirect(pr);
       else if(!(e&&/popup-closed|cancelled-popup/.test(e.code||'')))FX.bad(null,'تعذّر تسجيل الدخول')}
@@ -5200,7 +5236,7 @@ const FBV='11.10.0',js=u=>new Promise((ok,no)=>{const e=document.createElement('
     await pull();
     /* coming back to the tab (e.g. after studying on the phone) picks up the newer copy */
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
-    addEventListener('online',()=>{if(state==='err')push()});
+    addEventListener('online',()=>{if(state==='err')pull()});
   }
   function html(){
     const h='<h2><i>👤</i>الحساب والحفظ</h2>';
@@ -5260,7 +5296,7 @@ const FBV='11.10.0',js=u=>new Promise((ok,no)=>{const e=document.createElement('
         all('frq','from',d=>hard(d.data().st==='no'?d.ref.update({fromName:''}):d.ref.delete()))]);
       if(bad.length)throw bad[0]};
     try{await withTimeout(run(),25000)}catch(e){doc=keep;throw new Error('net')}
-    try{['lf.us','lf.pk','lf.un','lf.pub'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
+    try{setOwn('?');['lf.us','lf.pk','lf.un','lf.pub','lf.syt','lf.st.'+id].forEach(k=>localStorage.removeItem(k))}catch(e){}}
   async function pubSet(){try{const n=(user.displayName||'متعلّم').split(' ')[0].slice(0,20),k=user.uid+n+dayKey()+(isPro()?'p':'');if(localStorage.getItem('lf.pub')===k)return;
     await FS().doc('pub/'+user.uid).set({name:n,u:S.uname||'',xp:Math.min(1e7,xpTotal()),st:streak(),ls:LDN(),wd:counts().k,tr:treeStage(),fr:frOf(),gd:gPack(),wk:weekKey(),wx:weekXP(),t:Date.now()});localStorage.setItem('lf.pub',k)}catch(e){}}
   async function pubGet(uid){const d=await FS().doc('pub/'+uid).get();return d.exists?numz(d.data(),['xp','st','ls','wd','tr','wx','t','on']):null}
