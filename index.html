@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="لفظو تطبيق عربي لتعلّم الإنجليزية من الجمل وتحسين الإملاء: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <title>Lafzo</title><meta property="og:type" content="website"><meta property="og:site_name" content="Lafzo"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://khaledaseri1980-pixel.github.io/Kalimat/"><meta property="og:title" content="لفظو: تعلّم الإنجليزية من الجمل، وحسّن إملاءك"><meta property="og:description" content="تكتب قصصًا قصيرة جملة بجملة، فتتعلّم كلماتها وقواعدها ويتحسّن إملاؤك معها. 250 درسًا بالصوت ومعنى كل كلمة."><meta property="og:image" content="https://khaledaseri1980-pixel.github.io/Kalimat/icons/share3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bW3tYoVpWdYyi8c6GIUjimgLOQ3j1dUYrlgyfB2LuIs=' 'sha256-ZAdKq0/b73U/r11QpltuOxCGO+bdMERESvZr++xPtPk=' 'sha256-NKG3Simp8pfDqfwhEt22FrWvK1YwD3v2V48J1Em6dM0=' 'sha256-+y0VDjlEIN6he3os8WkqSQ2uH0f3H8m9SkmcLHpqZPE=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bW3tYoVpWdYyi8c6GIUjimgLOQ3j1dUYrlgyfB2LuIs=' 'sha256-ZAdKq0/b73U/r11QpltuOxCGO+bdMERESvZr++xPtPk=' 'sha256-3G3yhJrS8PzXdX5OR1SO0UQZ/wTM382kweNHbmLuyAw=' 'sha256-+y0VDjlEIN6he3os8WkqSQ2uH0f3H8m9SkmcLHpqZPE=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('gfcss');if(l)l.media='all'});if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -1870,6 +1870,7 @@ function fixS(){const O=v=>v&&typeof v==='object'&&!Array.isArray(v),N=(v,d)=>ty
   for(const k of Object.keys(S.boxes))if(S.boxes[k]!=='learn'&&S.boxes[k]!=='know')delete S.boxes[k];
   if(S.mydict)for(const k of Object.keys(S.mydict))if(!Array.isArray(S.mydict[k])||typeof S.mydict[k][0]!=='string')delete S.mydict[k];
   S.groups=S.groups.filter(g=>O(g)&&typeof g.n==='string'&&Array.isArray(g.w));
+  if('mistS' in S)S.mistS=Array.isArray(S.mistS)?S.mistS.filter(O):[];if('mistD' in S&&!O(S.mistD))delete S.mistD;
   if(typeof S.uname!=='string'&&S.uname!=null)S.uname=null;
   if(S.uname&&!/^[\p{L}\p{N}_]{3,20}$/u.test(S.uname))S.uname=null;
 }
@@ -2131,8 +2132,17 @@ function resumePoint(){
 const SRSI=[1,3,7,14,30,60,120];
 function mistAdd(w){if(!w||!DICT[w])return;S.mist=S.mist||{};const m=S.mist[w]||{n:0,ok:0};m.n++;m.ok=0;m.t=Date.now();S.mist[w]=m}
 function mistOk(w){const m=S.mist&&S.mist[w];if(!m)return;if(++m.ok>=2)delete S.mist[w]}
-const mistWords=()=>Object.entries(S.mist||{}).sort((a,b)=>b[1].t-a[1].t).map(x=>x[0]);
-function mistSent(id,si,on){S.mistS=(S.mistS||[]).filter(x=>!(x.id===id&&x.si===si));if(on){S.mistS.unshift({id,si,t:Date.now()});S.mistS=S.mistS.slice(0,60)}}
+/* a single slip is only remembered; a word is listed from its second mistake, most repeated first. A lone slip is forgotten after 30 days */
+const mistWords=()=>{const M=S.mist||{},old=Date.now()-30*864e5;for(const w of Object.keys(M))if(!O0(M[w])||(!(M[w].n>1)&&!(M[w].t>old)))delete M[w];
+  return Object.entries(M).filter(x=>x[1].n>1&&DICT[x[0]]).sort((a,b)=>b[1].n-a[1].n||b[1].t-a[1].t).map(x=>x[0])};
+/* sentences saved before this rule have no count: shown only while one of their words is still listed */
+const mistSents=()=>{const W=new Set(mistWords());return (S.mistS||[]).filter(x=>{const l=LESSONS.find(l=>l.id===x.id),s=l&&l.s[x.si];return s&&(x.e>1||s[0].split(/\s+/).some(w=>W.has(lemma(w))))})};
+/* five words a day, fixed once the first is answered */
+const MISTD=5;
+function mistDay(){const k=dayKey();let D=S.mistD;if(!D||D.d!==k||!Array.isArray(D.w)||!O0(D.a))D=S.mistD={d:k,w:[],a:{}};
+  const W=mistWords();if(!Object.keys(D.a).length)D.w=W.slice(0,MISTD);
+  return{all:D.w,left:D.w.filter(w=>!D.a[w]&&W.includes(w)),more:W.filter(w=>!D.w.includes(w)),any:Object.keys(D.a).length>0}}
+function mistSent(id,si,n){S.mistS=(S.mistS||[]).filter(x=>!(x.id===id&&x.si===si));if(n>1){S.mistS.unshift({id,si,e:n,t:Date.now()});S.mistS=S.mistS.slice(0,60)}}
 function srsGrade(w,ok){if((S.mist&&S.mist[w])||(S.srs&&S.srs[w]&&S.srs[w].d<=dayKey()))bump('rev');if(ok)mistOk(w);else mistAdd(w);S.srs=S.srs||{};const r=S.srs[w]||{l:0};r.l=ok?Math.min(r.l+1,SRSI.length):0;const d=new Date();d.setDate(d.getDate()+(ok?SRSI[r.l-1]:1));r.d=dayKey(d);S.srs[w]=r}
 const grpW=()=>{const o={};(S.groups||[]).forEach(g=>g.w.forEach(w=>o[w]=1));return o};
 const srsDue=(w,G)=>{const r=S.srs&&S.srs[w];if(r)return r.d<=dayKey();G=G||grpW();const ts=[];if(S.boxes[w]==='learn')ts.push(S.added[w]||0);if(G[w])ts.push((S.gAt||{})[w]||0);return ts.length>0&&Math.min(...ts)<=Date.now()-7*864e5};
@@ -2726,9 +2736,10 @@ function misHTML(){const L=misState(),dn=L.filter(m=>m.ok).length;
   return `<section class="card2 sec mis"><h3>🎯 مهام اليوم <small dir="ltr">${dn}/3</small></h3>${L.map(m=>`<div class="misr${m.ok?' ok':''}"><div><b>${(m.t==='أنهِ {n} درس'?(m.n===1?'أنهِ درسًا':m.n===2?'أنهِ درسين':m.t.replace('{n}','<bdi>'+m.n+'</bdi>')):m.t==='العب تحدّي الدقيقة {n} مرة'&&m.n===1?'العب تحدّي الدقيقة':m.t.replace('{n}','<bdi>'+m.n+'</bdi>'))}</b><i class="xpb"><i style="width:${m.v/m.n*100}%"></i></i></div><small>${m.ok?'تمّت':`<span dir="ltr">${m.v}/${m.n}</span>`} · عملة</small></div>`).join('')}
    <p class="hintp" style="margin:6px 0 0">${dn===3?'🎉 أنجزت كل مهام اليوم!':'أنجز الثلاث واكسب عملتين إضافيتين · تتجدد كل يوم'}</p></section>`}
 const nW=n=>n===1?'كلمة واحدة':n===2?'كلمتان':'<bdi>'+n+'</bdi> '+(n<=10?'كلمات':'كلمة'),nS=n=>n===1?'جملة واحدة':n===2?'جملتان':'<bdi>'+n+'</bdi> '+(n<=10?'جمل':'جملة');
-function mistHTML(){const W=mistWords(),SS=(S.mistS||[]).filter(x=>LESSONS.some(l=>l.id===x.id));if(!W.length&&!SS.length)return '';
-  return `<section class="card2 sec"><h3>❌ أخطائي</h3><p class="hintp">${[W.length&&nW(W.length),SS.length&&nS(SS.length)].filter(Boolean).join(' و')} أخطأت فيها. تختفي الكلمة بعد إجابتين صحيحتين متتاليتين.</p>
-   <div class="stack" style="margin-top:8px"><button class="btn primary" data-act="mistquiz" ${W.length?'':'disabled'}>🎯 تدرّب على كلمات أخطائك</button><button class="btn" data-act="mistlist">📋 عرض الأخطاء</button></div></section>`}
+function mistHTML(){const D=mistDay(),SS=mistSents(),n=D.left.length;if(!n&&!D.any&&!SS.length)return '';
+  const list=n||D.more.length||SS.length;
+  return `<section class="card2 sec"><h3>❌ أخطائي</h3><p class="hintp">${n?`أخطاء اليوم: ${nW(n)}، بدءًا بأكثر ما تكرّر.`:D.any?'انتهيت من أخطاء اليوم.':'لا توجد كلمات متكررة الخطأ اليوم.'}</p>
+   <div class="stack" style="margin-top:8px">${n?'<button class="btn primary" data-act="mistquiz">🎯 تدرّب على أخطاء اليوم</button>':''}${list?'<button class="btn" data-act="mistlist">📋 عرض الأخطاء</button>':''}</div></section>`}
 const TRIALD=7,DAYMS=864e5;
 const trialLeft=()=>S.trial?Math.max(0,Math.ceil((S.trial+TRIALD*DAYMS-Date.now())/DAYMS)):0;
 /* the owner can view the app as a free, Premium or family user: owner-only behaviour switches off while S.devAs is set */
@@ -3151,7 +3162,8 @@ function onInput(){if(V!=='lesson'||!L){const i=$('#inp');if(i){i.value='';i.blu
   if(v!==inp.value)inp.value=v;
   let bad=-1;
   for(let i=T.typed.length;i<v.length;i++){L.keys++;if(!same(v[i],T.target[i])){L.wrong++;if(bad<0)bad=i}}
-  if(bad>=0&&!T.err){T.err=1;const a=T.target.lastIndexOf(' ',bad)+1,b=T.target.indexOf(' ',bad),wd=T.target.slice(a,b<0?undefined:b).replace(/[^A-Za-z'-]/g,'');mistAdd(lemma(wd))}
+  /* one mistake = a wrong letter after correct text; the letters that follow it before it is fixed are the same mistake */
+  if(bad>=0&&firstBad()<0){const a=T.target.lastIndexOf(' ',bad)+1,b=T.target.indexOf(' ',bad),wd=T.target.slice(a,b<0?undefined:b).replace(/[^A-Za-z'-]/g,'');k=lemma(wd);if(k){T.err=T.err||{};T.err[k]=1;mistAdd(k)}}
   T.typed=v;paint();stats();
   {const wm=$('#wmsg');if(bad>=0){FX.bad($('#sentence'),'',{pulse:$('#acc')});if(wm)wm.textContent=wrongMsg(bad)}else if(wm&&firstBad()<0)wm.textContent=''}
   if(v.length===T.target.length&&[...v].every((c,i)=>same(c,T.target[i])))sentenceDone();
@@ -3159,7 +3171,7 @@ function onInput(){if(V!=='lesson'||!L){const i=$('#inp');if(i){i.value='';i.blu
 }
 function sentenceDone(){
   if(T.done)return;T.done=true;
-  {const l0=LESSONS[L.li];if(l0&&!l0.mine)mistSent(l0.id,L.si,!!T.err);T.err=0}
+  {const l0=LESSONS[L.li];E=T.err||{};if(l0&&!l0.mine)mistSent(l0.id,L.si,Object.keys(E).length);new Set(T.target.split(/\s+/).map(lemma)).forEach(w=>{if(w&&!E[w])mistOk(w)});T.err=0}
   const les=LESSONS[L.li];(L.ty=L.ty||{})[L.si]=1;L.si++;setBand(L.si/les.s.length);stats();
   bump('sents');bump('keys',L.keys-T.k0);bump('wrong',L.wrong-T.w0);bump('ms',Math.min(Date.now()-T.t0,90000));save();stats();
   if(S.set.speak)say(T.target);
@@ -3316,7 +3328,7 @@ function makeQ(w,type){
   return{w,type:'mean',opts:shuffle([d[0],...ks.map(k=>DICT[k][0])]),ks,ans:d[0],picked:null};
 }
 function applyGrade(q,ok,was){
-  bump('quiz');S.rev[q.w]=dayKey();srsGrade(q.w,ok);
+  bump('quiz');S.rev[q.w]=dayKey();srsGrade(q.w,ok);if(Q.src==='mist'&&S.mistD&&S.mistD.d===dayKey()&&S.mistD.w.includes(q.w))S.mistD.a[q.w]=1;
   if(ok){
     Q.ok++;
     if(was==='learn'){S.streak[q.w]=(S.streak[q.w]||0)+1;
@@ -4876,11 +4888,12 @@ function act(a,el){
   case 'cards':S.set.cardsMax=+el.dataset.v;save();render();break;
   case 'quiz':startQuiz();break;
   
-  case 'mistquiz':{const W=mistWords();if(!W.length)break;
+  case 'mistquiz':{const W=mistDay().left;if(!W.length)break;save(true);startQuiz({src:'mist',ws:W,n:W.length,type:'type'});break}
+  case 'mistmore':{const W=mistDay().more;if(!W.length)break;
     if(!isPro()){if(S.mistQ===dayKey()){paywall('تدرّبت على أخطائك اليوم. مع Premium تتدرّب عليها بلا حد، وتعيد كتابة كل الجمل التي أخطأت فيها.');break}S.mistQ=dayKey();save(true)}
-    startQuiz({src:'mist',ws:W.slice(0,isPro()?20:10),n:Math.min(W.length,isPro()?20:10),type:'type'});break}
-  case 'mistlist':{const W=mistWords(),SS=(S.mistS||[]).filter(x=>LESSONS.some(l=>l.id===x.id));
-    const wl=W.length?`<div class="sortchips">${W.slice(0,60).map(w=>`<button data-act="chip" data-w="${esc(w)}" dir="ltr">${esc(w)} <small>×${S.mist[w].n}</small></button>`).join('')}</div>`:'<p class="hintp">لا توجد كلمات.</p>';
+    closeSheet();const n=Math.min(W.length,isPro()?20:10);startQuiz({src:'mist',ws:W.slice(0,n),n,type:'type'});break}
+  case 'mistlist':{const W=mistWords(),SS=mistSents(),D=mistDay();
+    const wl=W.length?`<div class="sortchips">${W.slice(0,60).map(w=>`<button data-act="chip" data-w="${esc(w)}" dir="ltr">${esc(w)} <small>×${+S.mist[w].n||0}</small></button>`).join('')}</div>${!D.left.length&&D.more.length?'<button class="btn" data-act="mistmore" style="width:100%;margin-top:8px">تدرّب على المزيد</button>':''}<p class="hintp">تختفي الكلمة بعد كتابتها صحيحة مرتين متتاليتين، في الدروس أو في التدريب.</p>`:'<p class="hintp">لا توجد كلمات.</p>';
     const sl=!SS.length?'<p class="hintp">لا توجد جمل.</p>':(isPro()?'':`<p class="hintp">المتبقي اليوم: <bdi>${gLeft('m')}</bdi> من <bdi>${GLIM.m}</bdi></p>`)+SS.slice(0,30).map(x=>{const i=LESSONS.findIndex(l=>l.id===x.id),l=LESSONS[i],t=l&&l.s[x.si];return t?`<button class="wrow mistrow" data-act="mistsent" data-i="${i}" data-s="${x.si}"><span dir="ltr">${esc(t[0])}</span><small>${esc(l.ar)} · اكتبها من جديد ‹</small></button>`:''}).join('');
     openSheet('❌ أخطائي',`<div class="lab">الكلمات (<bdi>${W.length}</bdi>)</div>${wl}<div class="lab">الجمل (<bdi>${SS.length}</bdi>)</div>${sl}`);break}
   case 'mistsent':if(gLimit('m'))break;closeSheet();openLesson(+el.dataset.i,+el.dataset.s,true);break;
@@ -5108,7 +5121,7 @@ const ACC=(()=>{
   function mergeG(g){
     const add=k=>{const G=g[k];if(O0(G)){S[k]=S[k]||{};for(const i of Object.keys(G))if(!(i in S[k]))S[k][i]=G[i]}};
     for(const i of Object.keys(g.done||{})){const a=S.done[i],b=g.done[i];if(a&&b&&(b.best||0)>(a.best||0))a.best=b.best}
-    const had=new Set(Object.keys(S.boxes));['done','mydict'].forEach(add);
+    const had=new Set(Object.keys(S.boxes));['done','mydict','mist'].forEach(add);
     for(const w of Object.keys(g.boxes||{}))if(!had.has(w)){S.boxes[w]=g.boxes[w];for(const k of ['srs','added'])if(g[k]&&w in g[k]){S[k]=S[k]||{};S[k][w]=g[k][w]}}
     const D=(g.log&&g.log.days)||{};for(const d of Object.keys(D)){const a=S.log.days[d],b=D[d];if(!a)S.log.days[d]=b;else if(O0(a)&&O0(b))for(const k of Object.keys(b))if(typeof b[k]==='number')a[k]=Math.max(+a[k]||0,b[k])}
     const names=new Set(S.groups.map(x=>x.n));(g.groups||[]).forEach(x=>{if(x&&!names.has(x.n))S.groups.push(x)});
