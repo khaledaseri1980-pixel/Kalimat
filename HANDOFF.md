@@ -159,6 +159,16 @@ service cloud.firestore {
         && stInc(stKeys()[0]) && stInc(stKeys()[1]) && stInc(stKeys()[2]) && stInc(stKeys()[3]);
     }
 
+    match /stats/fun {
+      function fk() { return ['o', 's', 'f']; }
+      function fv(k) { return request.resource.data.get(k, 0) - (resource == null ? 0 : resource.data.get(k, 0)); }
+      allow create: if request.resource.data.keys().hasOnly(fk()) && request.resource.data.keys().size() == 1
+        && request.resource.data.get('o', 1) == 1 && request.resource.data.get('s', 1) == 1 && request.resource.data.get('f', 1) == 1;
+      allow update: if request.resource.data.keys().hasOnly(fk())
+        && request.resource.data.diff(resource.data).affectedKeys().size() == 1
+        && fv('o') in [0, 1] && fv('s') in [0, 1] && fv('f') in [0, 1];
+    }
+
     match /cfg/{doc} {
       allow read: if true;
       allow write: if isAdmin();
