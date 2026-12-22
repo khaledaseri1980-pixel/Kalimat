@@ -1,3 +1,5 @@
+> هذا الملف قديم. المرجع الحالي هو `HANDOFF.md`.
+
 أكمل تطوير تطبيق Lafzo (تعلّم الإنجليزية للعرب) في المستودع khaledaseri1980-pixel/Kalimat.
 
 ابدأ بقراءة: HANDOFF.md و docs/PROJECT_MAP.md و docs/LESSON_RULES.md و docs/PLAY_TODO.md.
