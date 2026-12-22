@@ -1,5 +1,5 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-22.194';
+const VERSION='2026-12-22.195';
 const CACHE = 'lafzo-' + VERSION;
 /* lesson data file: its name changes only when its content changes, so it is kept across app updates */
 const DATA = 'data/d-b63446f140.js', DC = 'lafzo-data';
@@ -28,32 +28,33 @@ self.addEventListener('activate', e => {
 /* audio, icons and libraries never change at the same path: cache first (fast and offline).
    pages and data: network first so updates arrive, with the cache after 4 seconds on slow networks or when offline */
 const AUD = 'lafzo-audio';
+/* look in the one cache that holds the file, by its exact address without the query: searching every cache with ignoreSearch
+   reads all saved audio one by one, and the page stayed blank meanwhile */
+const look = (name, key) => caches.open(name).then(c => c.match(key)).catch(() => undefined);
+const keep = (name, key, res) => { if (res.ok) { const copy = res.clone(); caches.open(name).then(c => c.put(key, copy)).catch(() => {}); } return res; };
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  const key = url.origin + url.pathname;
   if (/\/(audio\/(us|gb)f?|icons|vendor|data)\//.test(url.pathname)) {
-    e.respondWith(caches.match(req, {ignoreSearch: true}).then(r => r || fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(/\/audio\//.test(url.pathname) ? AUD : /\/data\//.test(url.pathname) ? DC : CACHE).then(c => c.put(req, copy)); }
-      return res;
-    })));
+    const name = /\/audio\//.test(url.pathname) ? AUD : /\/data\//.test(url.pathname) ? DC : CACHE;
+    e.respondWith(look(name, key).then(r => r || fetch(req).then(res => keep(name, key, res))));
     return;
   }
-  /* the app page opens from the cache at once and refreshes it in the background; the next open shows the update */
+  /* the app page opens from the cache at once and refreshes it in the background; the next open shows the update.
+     if the phone's storage does not answer within 1.5 seconds, the page comes from the network instead */
   if (req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname)) {
-    e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => {
-      const upd = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; });
-      if (hit) { e.waitUntil(upd.catch(() => {})); return hit; }
-      return upd.catch(() => caches.match('index.html'));
-    }));
+    const app = /\/(index\.html)?$/.test(url.pathname);
+    const upd = fetch(req).then(res => keep(CACHE, key, res));
+    e.waitUntil(upd.catch(() => {}));
+    const saved = look(CACHE, key), wait = new Promise(r => setTimeout(r, 1500));
+    e.respondWith(Promise.race([saved, wait]).then(hit => hit || upd.catch(() => saved.then(r => r || (app || req.mode === 'navigate' ? look(CACHE, new URL('index.html', self.registration.scope).href) : undefined)).then(r => r || Response.error()))));
     return;
   }
-  const net = fetch(req).then(res => {
-    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-    return res;
-  });
-  const fallback = () => caches.match(req, {ignoreSearch: true}).then(r => r || (req.mode === 'navigate' ? caches.match('index.html') : undefined));
+  const net = fetch(req).then(res => keep(CACHE, key, res));
+  const fallback = () => look(CACHE, key);
   e.respondWith(new Promise(resolve => {
     let done = false;
     const t = setTimeout(() => fallback().then(r => { if (r && !done) { done = true; resolve(r); } }), 4000);
