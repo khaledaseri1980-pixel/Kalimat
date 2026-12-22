@@ -39,7 +39,7 @@
 
 ## أجزاء الكود المهمة في index.html
 - **الحالة والعرض:**
-  - الحالة `S` محفوظة في localStorage بالمفتاح `icanstart.v1`. `save(quiet)` يزامن مع السحابة بعد ٣٠ ثانية، وفورًا عند إخفاء الصفحة.
+  - الحالة `S` محفوظة في localStorage بالمفتاح `icanstart.v1`. `save(quiet)` يزامن مع السحابة بعد دقيقتين من آخر تغيير، وفورًا عند إخفاء الصفحة.
   - `render()` يربط كل عرض `V` بدالته، والعروض: home, lessons, learn, stats, settings, lesson, cards, results, quiz, place, ex, blitz, conf, lplay, listen, lvx, onb, fc, lb.
   - `act(a,el)` هو مبدّل أوامر `data-act`.
 - **القاموس:**
@@ -50,6 +50,7 @@
 - **المستويات واختبار تحديد المستوى:**
   - قفل المستويات بـ `lvOpen(k)`: لا يُفتح مستوى إلا باجتياز الذي قبله، ويفتحها كلها `S.devAll`.
   - اختبار تحديد المستوى ٣٠ سؤالًا متكيّفًا: `GBANK` و`PSEC` و`placeLevel()`.
+- **أمثلة الكلمات:** `examples.json` فيه مثال لكل كلمة A1 وA2 لا ترد في الدروس (ما عدا GEN A2)، ويُحمَّل عند أول حاجة (`exLoad`). أي مثال جديد يحتاج صوتًا بالأصوات الأربعة عبر `tools/gen_voice.py`.
 - **الصوت:**
   - ملفات مولّدة بنموذج Kokoro بصوت Michael الأمريكي (`audio/us/`) وGeorge البريطاني (`audio/gb/`).
   - اسم الملف = hash djb2 للنص (`audH`). مطابقة الجمل عبر `audN` و`AUDS`، والكلمات عبر `audio/words.json` (`AUDW`).
