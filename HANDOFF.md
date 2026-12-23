@@ -115,17 +115,31 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
-      allow read, delete: if isOwner(uid);
+      allow read: if isOwner(uid);
+      /* the owner of the app cannot read anyone's progress, only delete it when the person asks */
+      allow delete: if isOwner(uid) || isAdmin();
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly(['data','ts'])
         && request.resource.data.data is string
         && request.resource.data.data.size() <= 900000;
     }
 
+    /* taken out of one league week by the owner of the app */
+    match /lbx/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    /* what the owner of the app did: seen by the owner only, never edited */
+    match /admlog/{id} {
+      allow read, create, delete: if isAdmin();
+    }
+
     match /leaderboard/{week}/users/{uid} {
+      function lbOut() { return exists(/databases/$(database)/documents/lbx/$(uid)) && get(/databases/$(database)/documents/lbx/$(uid)).data.w == week[0:10]; }
       allow read: if signedIn();
       allow delete: if isOwner(uid) || isAdmin();
-      allow create, update: if isOwner(uid) && notBanned() && lbWeek(week)
+      allow create, update: if isOwner(uid) && notBanned() && lbWeek(week) && !lbOut()
         && request.resource.data.keys().hasOnly(['name','xp','t','pro','av'])
         && optNum(request.resource.data, 'av')
         && request.resource.data.name is string && request.resource.data.name.size() <= 20
@@ -250,7 +264,7 @@ service cloud.firestore {
         && request.resource.data.by != uid;
       allow read: if signedIn() && resource.data.by == request.auth.uid;
       /* only with the whole account: otherwise one person could count as a new invitation again and again */
-      allow delete: if isOwner(uid) && !existsAfter(/databases/$(database)/documents/users/$(uid));
+      allow delete: if isAdmin() || isOwner(uid) && !existsAfter(/databases/$(database)/documents/users/$(uid));
     }
 
     match /pub/{uid} {
@@ -292,7 +306,7 @@ service cloud.firestore {
     }
 
     match /gifts/{id} {
-      allow read, delete: if signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+      allow read, delete: if isAdmin() || (signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid));
       allow create: if signedIn() && notBanned()
         && request.resource.data.keys().hasOnly(['from','fromName','to','gm','sh','w','t','wk'])
         && request.resource.data.from == request.auth.uid
@@ -311,6 +325,8 @@ service cloud.firestore {
 
     match /fam/{o} {
       allow get: if signedIn();
+      allow list: if isAdmin();
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','names']);
       allow create: if isOwner(o) && notBanned()
         && request.resource.data.keys().hasOnly(['owner','name','until','members','names','t'])
         && request.resource.data.owner == o
@@ -350,7 +366,8 @@ service cloud.firestore {
 
     match /famReq/{id} {
       allow get: if signedIn() && resource.data.by == request.auth.uid;
-      allow delete: if signedIn() && resource.data.by == request.auth.uid;
+      allow list: if isAdmin();
+      allow delete: if isAdmin() || (signedIn() && resource.data.by == request.auth.uid);
       allow create: if signedIn() && notBanned()
         && id == request.resource.data.o + '_' + request.auth.uid
         && request.resource.data.keys().hasOnly(['o','by','k','t'])
@@ -360,7 +377,7 @@ service cloud.firestore {
     }
 
     match /famInv/{id} {
-      allow read, delete: if signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+      allow read, delete: if isAdmin() || (signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid));
       allow create: if signedIn() && notBanned()
         && id == request.auth.uid + '_' + request.resource.data.to
         && request.resource.data.keys().hasOnly(['from','fromName','to','t'])
@@ -387,7 +404,7 @@ service cloud.firestore {
     match /uown/{uid} {
       function nameDoc(n) { return /databases/$(database)/documents/unames/$(n); }
       function holds(n) { return existsAfter(nameDoc(n)) && getAfter(nameDoc(n)).data.uid == uid; }
-      allow get: if isOwner(uid);
+      allow get: if isOwner(uid) || isAdmin();
       allow create: if isOwner(uid) && notBanned()
         && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n is string
         && holds(request.resource.data.n);
@@ -395,7 +412,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n is string
         && holds(request.resource.data.n)
         && (request.resource.data.n == resource.data.n || !holds(resource.data.n));
-      allow delete: if isOwner(uid) && !holds(resource.data.n);
+      allow delete: if isAdmin() || (isOwner(uid) && !holds(resource.data.n));
     }
 
     match /frq/{id} {
@@ -458,7 +475,8 @@ service cloud.firestore {
     }
 
     match /push/{uid} {
-      allow read, delete: if isOwner(uid);
+      allow read: if isOwner(uid);
+      allow delete: if isOwner(uid) || isAdmin();
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly(['t','h','o','d','s','u','n','nm'])
         && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 400

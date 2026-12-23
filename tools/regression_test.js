@@ -26,4 +26,6 @@ console.log('note',await p.evaluate(()=>S.notes));await p.click('[data-act=close
 // phrases
 await p.evaluate(()=>{learnTab='boxes';boxTab='phr';go('learn')});console.log('phrases',await p.$$eval('.phr',e=>e.length));await p.screenshot({path:SP+'f5.png'});
 await p.evaluate(()=>{boxTab='learn';render()});console.log('notemark',await p.$$eval('.nmark',e=>e.length));
+// coins and shields survive a reload
+await p.evaluate(()=>{S.shields=3;S.gems=7;save(true)});await p.reload();await p.waitForTimeout(800);{const v=await p.evaluate(()=>[S.shields,S.gems]);if(v[0]!==3||v[1]!==7)errs.push('coins or shields lost on reload '+v)}
 console.log('errors',errs);await b.close()})();
