@@ -87,6 +87,7 @@
 - **الأمر:** `node tools/regression_test.js`.
 - **النتيجة المتوقعة:** `errors []`.
 - **اختبارات أخرى:** `node tools/fuzz_test.js` (المتوقع `none`)، و`node tools/merge_test.js` عند لمس المزامنة. كلها تحتاج خادمًا من جذر المستودع: `python3 -m http.server 8765`.
+- `tools/persist_test.js`: كل ما يملكه المستخدم يبقى بعد إعادة الفتح وعلى جهاز ثانٍ، والتخزين التالف لا يوقف التطبيق (يجب `0 failed`).
 
 ## التذكير اليومي
 - جدولة GitHub تعمل كل 4 إلى 8 ساعات فقط، فيفوت أكثر المواعيد. البديل `tools/push_remind.gs` (مع `tools/push_remind.appsscript.json`) يعمل في Google Apps Script بحساب المالك كل عشر دقائق، ولا يحتاج مفتاحًا.
