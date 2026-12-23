@@ -102,6 +102,14 @@ service cloud.firestore {
     function optNum(d, k) { return !(k in d) || d[k] is number; }
     function optStr(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
 
+    function okNum(d, k, lo, hi) { return !(k in d) || (d[k] is int && d[k] >= lo && d[k] <= hi); }
+    /* a league week: starts on that date, and only the running week can be written */
+    function lbWeek(w) {
+      return w.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}(_[0-9]{1,2})?(_g[0-9]{1,7})?$')
+        && request.time > timestamp.date(int(w[0:4]), int(w[5:7]), int(w[8:10])) - duration.value(1, 'd')
+        && request.time < timestamp.date(int(w[0:4]), int(w[5:7]), int(w[8:10])) + duration.value(8, 'd');
+    }
+
     match /users/{uid} {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid)
@@ -113,7 +121,7 @@ service cloud.firestore {
     match /leaderboard/{week}/users/{uid} {
       allow read: if signedIn();
       allow delete: if isOwner(uid) || isAdmin();
-      allow create, update: if isOwner(uid) && notBanned()
+      allow create, update: if isOwner(uid) && notBanned() && lbWeek(week)
         && request.resource.data.keys().hasOnly(['name','xp','t','pro','av'])
         && optNum(request.resource.data, 'av')
         && request.resource.data.name is string && request.resource.data.name.size() <= 20
@@ -125,7 +133,7 @@ service cloud.firestore {
 
     match /lbc/{k} {
       allow read: if signedIn();
-      allow create: if signedIn() && notBanned() && k.matches('^[A-Za-z0-9_-]{1,40}$')
+      allow create: if signedIn() && notBanned() && lbWeek(k)
         && request.resource.data.keys().hasOnly(['n'])
         && request.resource.data.n == 1;
       allow update: if signedIn() && notBanned()
@@ -137,7 +145,7 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow delete: if isOwner(uid) || isAdmin();
       allow create, update: if isOwner(uid)
-        && request.resource.data.keys().hasOnly(['name','email','first','last','lessons','words','known','min','streak','xp','lv','lvl','pro','trial','pu','lg','refN','gems','plat','days','sents','acc','v','u','mw'])
+        && request.resource.data.keys().hasOnly(['name','email','first','last','lessons','words','known','min','streak','xp','lv','pro','trial','pu','lg','refN','gems','plat','days','sents','acc','u','mw'])
         && optStr(request.resource.data, 'name', 100) && optStr(request.resource.data, 'email', 120)
         && optStr(request.resource.data, 'u', 20) && optStr(request.resource.data, 'mw', 80)
         && optStr(request.resource.data, 'lv', 4) && optStr(request.resource.data, 'plat', 10)
@@ -145,7 +153,11 @@ service cloud.firestore {
         && optNum(request.resource.data, 'lessons') && optNum(request.resource.data, 'words')
         && optNum(request.resource.data, 'min') && optNum(request.resource.data, 'streak')
         && optNum(request.resource.data, 'gems') && optNum(request.resource.data, 'refN')
-        && optNum(request.resource.data, 'pro') && optNum(request.resource.data, 'lg');
+        && optNum(request.resource.data, 'pro') && optNum(request.resource.data, 'lg')
+        && optNum(request.resource.data, 'known') && optNum(request.resource.data, 'xp')
+        && optNum(request.resource.data, 'trial') && optNum(request.resource.data, 'pu')
+        && optNum(request.resource.data, 'days') && optNum(request.resource.data, 'sents')
+        && optNum(request.resource.data, 'acc');
     }
 
     match /stats/{doc} {
@@ -210,6 +222,9 @@ service cloud.firestore {
       function tkSlot(d) { return id in [request.auth.uid + '_' + d + '_0', request.auth.uid + '_' + d + '_1']; }
       allow create: if signedIn() && notBanned()
         && (tkSlot(tkDay()) || tkSlot(string(int(math.floor(request.time.toMillis() / 86400000)) - 1)))
+        && request.resource.data.keys().hasOnly(['uid','name','email','type','text','ts','reply','rts'])
+        && optStr(request.resource.data, 'name', 200) && optStr(request.resource.data, 'email', 200)
+        && request.resource.data.ts is int
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.type in ['complaint','report','question','idea']
         && request.resource.data.text is string
@@ -230,7 +245,8 @@ service cloud.firestore {
         && request.resource.data.t is int
         && request.resource.data.by != uid;
       allow read: if signedIn() && resource.data.by == request.auth.uid;
-      allow delete: if isOwner(uid);
+      /* only with the whole account: otherwise one person could count as a new invitation again and again */
+      allow delete: if isOwner(uid) && !existsAfter(/databases/$(database)/documents/users/$(uid));
     }
 
     match /pub/{uid} {
@@ -294,9 +310,13 @@ service cloud.firestore {
       allow create: if isOwner(o) && notBanned()
         && request.resource.data.keys().hasOnly(['owner','name','until','members','names','t'])
         && request.resource.data.owner == o
+        && optStr(request.resource.data, 'name', 20) && optNum(request.resource.data, 'until') && optNum(request.resource.data, 't')
+        && request.resource.data.names is map && request.resource.data.names.size() == 0
+        && request.resource.data.members is list
         && request.resource.data.members.size() == 0;
       allow update: if (isOwner(o)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['until','name']))
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['until','name'])
+          && optStr(request.resource.data, 'name', 20) && optNum(request.resource.data, 'until'))
         || (signedIn() && notBanned() && request.auth.uid != o
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','names'])
           && !(request.auth.uid in resource.data.members)
@@ -306,6 +326,7 @@ service cloud.firestore {
           && request.resource.data.members.hasAll(resource.data.members)
           && request.resource.data.members.size() == resource.data.members.size() + 1
           && request.resource.data.members.size() <= 3
+          && request.resource.data.names[request.auth.uid] is string && request.resource.data.names[request.auth.uid].size() <= 20
           && request.resource.data.names.diff(resource.data.names).affectedKeys().hasOnly([request.auth.uid]))
         || (signedIn() && request.auth.uid in resource.data.members
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','names'])
@@ -320,7 +341,7 @@ service cloud.firestore {
     match /famKey/{id} {
       allow create: if isOwner(request.resource.data.o) && notBanned()
         && id.matches(request.auth.uid + '_[A-Za-z0-9_-]{20,40}')
-        && request.resource.data.keys().hasOnly(['o','t']);
+        && request.resource.data.keys().hasOnly(['o','t']) && optNum(request.resource.data, 't');
     }
 
     match /famReq/{id} {
@@ -330,7 +351,7 @@ service cloud.firestore {
         && id == request.resource.data.o + '_' + request.auth.uid
         && request.resource.data.keys().hasOnly(['o','by','k','t'])
         && request.resource.data.by == request.auth.uid
-        && request.resource.data.k is string
+        && request.resource.data.k is string && request.resource.data.k.size() <= 40 && optNum(request.resource.data, 't')
         && exists(/databases/$(database)/documents/famKey/$(request.resource.data.o + '_' + request.resource.data.k));
     }
 
@@ -353,8 +374,24 @@ service cloud.firestore {
         && request.resource.data.d is string
         && request.resource.data.d.matches('^[a-z0-9_ء-ؿف-ي]{3,20}$')
         && name == request.resource.data.d.replace('[أإآ]', 'ا').replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
-        && request.resource.data.uid == request.auth.uid;
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/uown/$(request.auth.uid)).data.n == name;
       allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    /* the one name each person holds: a new one can be noted only when the old one is given up */
+    match /uown/{uid} {
+      function nameDoc(n) { return /databases/$(database)/documents/unames/$(n); }
+      function holds(n) { return existsAfter(nameDoc(n)) && getAfter(nameDoc(n)).data.uid == uid; }
+      allow get: if isOwner(uid);
+      allow create: if isOwner(uid) && notBanned()
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n is string
+        && holds(request.resource.data.n);
+      allow update: if isOwner(uid) && notBanned()
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n is string
+        && holds(request.resource.data.n)
+        && (request.resource.data.n == resource.data.n || !holds(resource.data.n));
+      allow delete: if isOwner(uid) && !holds(resource.data.n);
     }
 
     match /frq/{id} {
@@ -411,12 +448,12 @@ service cloud.firestore {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly(['t','h','o','d','s','u','n','nm'])
-        && request.resource.data.t is string && request.resource.data.t.size() <= 400
+        && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 400
         && request.resource.data.h is int && request.resource.data.h >= 0 && request.resource.data.h <= 23
         && request.resource.data.o is int && request.resource.data.o >= -900 && request.resource.data.o <= 900
         && optStr(request.resource.data, 'd', 10) && optStr(request.resource.data, 'n', 60)
         && optStr(request.resource.data, 'nm', 30)
-        && optNum(request.resource.data, 's') && optNum(request.resource.data, 'u');
+        && okNum(request.resource.data, 's', 0, 100000) && okNum(request.resource.data, 'u', 0, 100000);
     }
   }
 }

@@ -31,14 +31,20 @@ def pick(s, u, n, nm, day):
 q = {'structuredQuery': {'from': [{'collectionId': 'push'}],
      'where': {'fieldFilter': {'field': {'fieldPath': 'h'}, 'op': 'EQUAL', 'value': {'integerValue': str(hour)}}}}}
 r = requests.post(DB + ':runQuery', headers=H, json=q, timeout=60); r.raise_for_status()
-sent = skip = gone = 0
-for row in r.json():
-    d = row.get('document')
-    if not d: continue
+sent = skip = gone = bad = 0
+
+def num(x, lo, hi):
+    """a whole number within limits; anything else counts as 0"""
+    return max(lo, min(hi, x)) if isinstance(x, int) else 0
+
+def one(d):
+    global sent, skip, gone
     f = {k: val(v) for k, v in d['fields'].items()}
-    loc = now - datetime.timedelta(minutes=int(f.get('o') or 0))
-    if f.get('d') == loc.strftime('%Y-%m-%d'): skip += 1; continue
-    body = pick(int(f.get('s') or 0), int(f.get('u') or 0), f.get('n') or '', f.get('nm') or '', loc.day + loc.month)
+    txt = lambda k, n: f[k][:n] if isinstance(f.get(k), str) else ''
+    if not txt('t', 400): raise ValueError('no token')
+    loc = now - datetime.timedelta(minutes=num(f.get('o'), -900, 900))
+    if f.get('d') == loc.strftime('%Y-%m-%d'): skip += 1; return
+    body = pick(num(f.get('s'), 0, 10000), num(f.get('u'), 0, 10000), txt('n', 60), txt('nm', 30), loc.day + loc.month)
     m = {'message': {'token': f['t'], 'data': {'title': 'Lafzo', 'body': body},
          'webpush': {'headers': {'Urgency': 'high', 'TTL': '21600'}}}}
     s = requests.post(f'https://fcm.googleapis.com/v1/projects/{PID}/messages:send', headers=H, json=m, timeout=30)
@@ -46,7 +52,14 @@ for row in r.json():
     elif s.status_code in (404, 400) and ('UNREGISTERED' in s.text or 'INVALID_ARGUMENT' in s.text):
         requests.delete('https://firestore.googleapis.com/v1/' + d['name'], headers=H, timeout=30); gone += 1
     else: print('fcm error', s.status_code, s.text[:200], file=sys.stderr)
+
+# one damaged record or one failed request must not stop the reminders of everyone after it
+for row in r.json():
+    d = row.get('document')
+    if not d: continue
+    try: one(d)
+    except Exception as e: bad += 1; print('skipped one record:', type(e).__name__, file=sys.stderr)
 if os.environ.get('DIAG'):
     a = requests.post(DB + ':runQuery', headers=H, json={'structuredQuery': {'from': [{'collectionId': 'push'}]}}, timeout=60).json()
     print('all hours:', sorted(int(x['document']['fields']['h'].get('integerValue', -1)) for x in a if x.get('document')))
-print(f'hour {hour}: sent {sent}, studied {skip}, removed {gone}')
+print(f'hour {hour}: sent {sent}, studied {skip}, removed {gone}, damaged {bad}')
