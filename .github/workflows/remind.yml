@@ -3,16 +3,21 @@ on:
   schedule:
     - cron: '3 * * * *'
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   send:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          sparse-checkout: tools/push_remind.py
+          persist-credentials: false
+          sparse-checkout: |
+            tools/push_remind.py
+            tools/push_requirements.txt
           sparse-checkout-cone-mode: false
-      - run: pip install --quiet google-auth requests
+      - run: pip install --quiet --only-binary=:all: --require-hashes -r tools/push_requirements.txt
       - run: python tools/push_remind.py
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

@@ -1,8 +1,8 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-23.220';
+const VERSION='2026-12-23.221';
 const CACHE = 'lafzo-' + VERSION;
 /* lesson data file: its name changes only when its content changes, so it is kept across app updates */
-const DATA = 'data/d-223af9ee54.js', DC = 'lafzo-data';
+const DATA = 'data/d-79dfb4d20a.js', DC = 'lafzo-data';
 /* fonts never change at the same path: kept across updates, next to the data file */
 const FONTS = ['space-grotesk-latin-wght', ...[400, 500, 600, 700].flatMap(w => ['arabic', 'latin'].map(s => 'ibm-plex-sans-arabic-' + s + '-' + w))].map(n => 'fonts/' + n + '-normal.woff2');
 const FILES = [
