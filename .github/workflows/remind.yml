@@ -17,7 +17,8 @@ jobs:
             tools/push_remind.py
             tools/push_requirements.txt
           sparse-checkout-cone-mode: false
-      - run: pip install --quiet --only-binary=:all: --require-hashes -r tools/push_requirements.txt
+      - run: |
+          pip install --quiet --only-binary=:all: --require-hashes -r tools/push_requirements.txt
       - run: python tools/push_remind.py
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
