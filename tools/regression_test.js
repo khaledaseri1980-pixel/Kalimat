@@ -20,7 +20,7 @@ await p.click('[data-act=confstart]');for(let i=0;i<5;i++){const k=await p.evalu
 console.log('conf',await p.evaluate(()=>[CF.ok,S.conf]));
 await p.click('[data-act=confback]');await p.click('[data-act=confgo][data-v=mix]');console.log('mix',await p.evaluate(()=>CF.list.length));
 // verb forms, notes
-await p.evaluate(()=>{S.boxes.carry='learn';S.boxes.stop='learn';S.boxes.write='learn';wordSheet('write')});await p.fill('#wnote','write a letter');await p.waitForTimeout(700);await p.screenshot({path:SP+'f4.png'});
+await p.evaluate(()=>{S.boxes.carry='learn';S.boxes.stop='learn';S.boxes.write='learn';wordSheet('write')});await p.evaluate(()=>{document.querySelector('#wnote').closest('details').open=true});await p.fill('#wnote','write a letter');await p.waitForTimeout(700);await p.screenshot({path:SP+'f4.png'});
 console.log('forms',await p.evaluate(()=>['stop','carry','write','die','visit','make','begin','fix','open'].map(w=>JSON.stringify(verbForms(w))).join('\n')));
 console.log('note',await p.evaluate(()=>S.notes));await p.click('[data-act=closeSheet]');
 // phrases
