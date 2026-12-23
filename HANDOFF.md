@@ -405,8 +405,17 @@ service cloud.firestore {
         && request.resource.data.to != request.auth.uid
         && request.resource.data.st == 'pending';
       allow update: if (signedIn() && resource.data.to == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st'])
-        && request.resource.data.st in ['ok','no'])
+        && ((request.resource.data.st == 'ok' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st']))
+          || (request.resource.data.st == 'no' && resource.data.st == 'pending'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','rt'])
+            && request.resource.data.rt == request.time)))
+        /* a refused person can ask again one hour after the refusal */
+        || (signedIn() && notBanned() && resource.data.from == request.auth.uid && resource.data.st == 'no'
+        && (!('rt' in resource.data) || request.time > resource.data.rt + duration.value(1, 'h'))
+        && request.resource.data.keys().hasOnly(['from','fromName','to','st','t'])
+        && request.resource.data.from == resource.data.from && request.resource.data.to == resource.data.to
+        && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 20
+        && request.resource.data.t is int && request.resource.data.st == 'pending')
         || (signedIn() && resource.data.from == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fromName'])
         && request.resource.data.fromName == '');
