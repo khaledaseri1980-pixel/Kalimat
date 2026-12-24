@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="Lafzo تطبيق عربي لتعلّم الإنجليزية من الجمل وتحسين الإملاء: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <title>Lafzo</title><meta property="og:type" content="website"><meta property="og:site_name" content="Lafzo"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://khaledaseri1980-pixel.github.io/Kalimat/"><meta property="og:title" content="Lafzo: تعلّم الإنجليزية من الجمل، وحسّن إملاءك"><meta property="og:description" content="تكتب دروسًا قصيرة جملة بجملة، فتتعلّم كلماتها وقواعدها ويتحسّن إملاؤك معها. 250 درسًا بالصوت ومعنى كل كلمة."><meta property="og:image" content="https://khaledaseri1980-pixel.github.io/Kalimat/icons/share4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-aB5DK5RrYlW8Fhz2t0/eJdmFeoKMnET8MkD2zcS1ObM=' 'sha256-CCxdoa+M57gVltU6gRxDoVpqAHtI03bxoTplGaUDfVQ=' 'sha256-yK3GUdAgt5U8LZUUaGqq8zKzHMQBSBeNteRf55tYFsQ=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-aB5DK5RrYlW8Fhz2t0/eJdmFeoKMnET8MkD2zcS1ObM=' 'sha256-j6//VmlreHs1AJX5dKprqvWXUkVpjiN8HZHBNiC7jjc=' 'sha256-KCdcnpoTQiCDi457D3LXVoko4h956yOetd73rS9PM7U=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>try{const h=localStorage.getItem('lf.th');if(h==='light'||h==='dark')document.documentElement.dataset.theme=h}catch(e){}if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preload" as="script" href="data/d-79dfb4d20a.js">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -1078,28 +1078,31 @@ function ordTap(el){const o=GO,k=+el.dataset.k,x=o.sh[k],need=o.got.length;
     if(o.got.length===o.T.length){o.done=1;say(o.q.en);if(!o.re){GM().o++;recSet('fast',(Date.now()-o.t0)/1000,-1);bump('order');save(true)}FX.good(null,{msg:'جملة صحيحة'})}ordDraw()}
   else{o.err++;el.classList.add('bad');FX.bad&&FX.bad();setTimeout(()=>el.classList.remove('bad'),500)}}
 const HPAST={went:'go',came:'come',saw:'see',took:'take',made:'make',got:'get',ate:'eat',wrote:'write',bought:'buy',left:'leave',found:'find',told:'tell'};
+/* the changed sentence must really be wrong: «They find it» and «in the box» are good English, so such words are changed only where the rest of the sentence shows the mistake */
+const HAUX=/^(have|has|had|was|were|is|are|be|been|being|am|get|gets|got|i've|you've|we've|they've|he's|she's|it's)$/,HWHEN=/\b(yesterday|ago|last|was|were|had|did|didn't|couldn't|[12]\d{3})\b/i,
+  HMON='january|february|march|april|may|june|july|august|september|october|november|december',HIN=new RegExp('^([12]\\d{3}|'+HMON+'|the (morning|afternoon|evening|summer|winter|spring)|spring|summer|autumn|winter)\\b'),HON=new RegExp('^((mon|tues|wednes|thurs|fri|satur|sun)days?|('+HMON+') \\d)\\b'),HAT=/^(night|noon|midnight|home|\d|first|last|least|once|dawn|sunset|sunrise)\b/;
 function huntMake(en){const T=en.split(' '),R=[];
-  T.forEach((t,i)=>{const w=gNorm(t),p=i?gNorm(T[i-1]):'',pun=t.replace(/[a-z']/gi,''),cap=/^[A-Z]/.test(t),mk=x=>(cap?x[0].toUpperCase()+x.slice(1):x)+pun;
+  T.forEach((t,i)=>{const w=gNorm(t),p=i?gNorm(T[i-1]):'',pun=t.replace(/[a-z']/gi,''),cap=/^[A-Z]/.test(t),nx=T.slice(i+1).join(' ').toLowerCase(),mk=x=>(cap?x[0].toUpperCase()+x.slice(1):x)+pun;
     const add=(bad,why)=>R.push({i,bad:mk(bad),why});
     if(w==='is')add('are','الفاعل مفرد، فنستخدم is وليس are');
     if(w==='are'&&p!=='you')add('is','الفاعل جمع (أو you/we/they)، فنستخدم are');
     if(w==='was')add('were','مع المفرد (I/he/she/it) نستخدم was');
-    if(w==='were'&&p!=='you')add('was','مع الجمع نستخدم were');
+    if(w==='were'&&!['you','i','he','she','it'].includes(p))add('was','مع الجمع نستخدم were');
     if(w==='a'&&T[i+1]&&/^[bcdfghjklmnpqrstvwxyz]/i.test(T[i+1])&&!/^(uni|use|eu|one)/i.test(T[i+1]))add('an','نستخدم a قبل الكلمة التي تبدأ بصوت ساكن');
     if(w==='an')add('a','نستخدم an قبل الكلمة التي تبدأ بصوت متحرك');
-    if(w==='in')add('on','حرف الجر الصحيح هنا in');
-    if(w==='on')add('in','حرف الجر الصحيح هنا on');
-    if(w==='at')add('in','حرف الجر الصحيح هنا at');
-    if(HPAST[w])add(HPAST[w],'الجملة في الماضي، فالفعل '+w+' هو التصريف الثاني لـ '+HPAST[w]);
+    if(w==='in'&&HIN.test(nx))add('on','حرف الجر الصحيح هنا in');
+    if(w==='on'&&HON.test(nx))add('in','حرف الجر الصحيح هنا on');
+    if(w==='at'&&HAT.test(nx))add('in','حرف الجر الصحيح هنا at');
+    if(HPAST[w]&&i&&!['the','a','an','my','your','his','her','our','their','to','on','and'].includes(p)&&!T.slice(Math.max(0,i-3),i).some(x=>HAUX.test(x.toLowerCase()))&&(['he','she','it'].includes(p)||HWHEN.test(T.filter((_,k)=>k!==i).join(' '))))add(HPAST[w],'الجملة في الماضي، فالفعل '+w+' هو التصريف الثاني لـ '+HPAST[w]);
     if(['he','she','it'].includes(p)&&w==='has')add('have','مع he/she/it نستخدم has');
-    if(['he','she'].includes(p)&&/[^s]s$/.test(w)&&!['is','was','has','does'].includes(w)&&w.length>3)add(w.slice(0,-1),'مع he/she/it في المضارع يُضاف s للفعل');
+    if(['he','she'].includes(p)&&/[^s]s$/.test(w)&&/فعل/.test((DICT[lemma(w)]||[])[2]||'فعل')&&!['is','was','has','does'].includes(w)&&w.length>3)add(w.slice(0,-1),'مع he/she/it في المضارع يُضاف s للفعل');
   });
   if(!R.length)return null;const r=gPick(R),W=T.slice();W[r.i]=r.bad;return{W,i:r.i,fix:T[r.i],why:r.why}}
 let GH=null;
 /* a free round is never longer than what is left of the day's sentences */
 const gRound=k=>isPro()?10:Math.max(1,Math.min(10,gLeft(k)));
 let GHL=[],GHN=10;
-let GHR=[];function huntNew(){if(GH&&GH.ans!==null)GHL.push(GH);if(GHL.length>=GHN){GH=null;GHR=[];render();return}if(GHR.length){GH=GHR.shift();huntDraw();return}if(gLimit('h')){GH=null;if(GHL.length)render();return}let h=null,q;for(let n=0;n<40&&!h;n++){q=gPick(gSents());h=huntMake(q.en)}if(!h){FX.good(null,{msg:'لا توجد جمل مناسبة بعد'});return}GH={q,h,ans:null};if(V!=='hunt')go('hunt');else huntDraw()}
+let GHR=[];function huntNew(){if(GH&&GH.ans!==null)GHL.push(GH);if(GHL.length>=GHN){GH=null;GHR=[];render();return}if(GHR.length){GH=GHR.shift();huntDraw();return}if(gLimit('h')){GH=null;if(GHL.length)render();return}let h=null,q;/* a sentence comes once in a round; with few lessons done the round simply ends earlier */const P=gShuf(gSents().filter(x=>!GHL.some(y=>y.q.en===x.en)));for(let n=0;n<P.length&&!h;n++){q=P[n];h=huntMake(q.en)}if(!h&&GHL.length){GHN=GHL.length;GH=null;render();return}if(!h){FX.good(null,{msg:'لا توجد جمل مناسبة بعد'});return}GH={q,h,ans:null};if(V!=='hunt')go('hunt');else huntDraw()}
 function huntItem(g,cur){const h=g.h,a=g.ans;
   return `<div class="hitem${cur?' cur':''}"><div class="gpool" dir="ltr">${h.W.map((t,i)=>`<button class="gw ${a!==null?(i===h.i?'ok':i===a?'bad':''):''}" data-act="hunttap" data-i="${i}" ${a!==null||!cur?'disabled':''}>${esc(t)}</button>`).join('')}</div>
   ${a!==null?`<div class="note">${a===h.i?'صحيح.':'الخطأ كان في <b dir="ltr">'+esc(h.W[h.i])+'</b>'}<br>الصواب: <b dir="ltr">${esc(h.fix)}</b> — ${esc(h.why)}<br><span dir="ltr">${esc(g.q.en)}</span>${g.q.ar?`<br><span>${esc(g.q.ar)}</span>`:''}</div>`:''}</div>`}
@@ -2812,6 +2815,9 @@ function dictStart(){DS=0;DN=40;DLAST='';if(DQ.trim())return;const src=DSRC==='g
   let w=(S.dpos||{})[DSRC+DLV];if(!w||!S.boxes[w]||!ws.includes(w)){w='';let t=0;for(const x of ws)if(S.boxes[x]&&(S.added[x]||0)>t){t=S.added[x];w=x}}
   if(!w)return;DLAST=w;DS=Math.max(0,ws.indexOf(w)-1);if(DS<3)DS=0}
 function dictGo(){dictStart();render();const e=DLAST&&$('.drow.last');if(e)e.scrollIntoView({block:'nearest'})}
+/* Arabic search: the hamza, the marks, ة/ه, ى/ي and a leading «ال» make no difference */
+const ARN=new Map(),arC=m=>{let x=ARN.get(m);if(x===undefined)ARN.set(m,x=arNorm(m).replace(/ة/g,'ه').replace(/ى/g,'ي'));return x};
+const arQ=q=>{const n=arC(q).trim(),b=n.length>4?n.replace(/^ال/,''):n;return m=>arC(m).includes(b)};
 function dictRows(){
   const q=DQ.trim().toLowerCase(),ar=isAr(q);
   const lockH=t=>`<div class="empty emp2 prolock"><span aria-hidden="true">⭐</span><b>${t}</b><p>القاموس المجاني يشمل كلمات A1 و A2 من القائمة الأساسية.</p><button class="btn primary" data-act="paywall">اكتشف Premium</button></div>`;
@@ -2819,7 +2825,7 @@ function dictRows(){
   if(!isPro()&&['B1','B2','C1'].includes(DLV))return lockH('كلمات '+DLV+' متاحة في Premium');
   const SRC=DSRC==='gen'?GEN:OX;let ws=Object.keys(SRC).filter(w=>DICT[w]&&(DLV==='all'||SRC[w]===DLV));
   const locked=isPro()||rd?0:ws.filter(w=>!['A1','A2'].includes(SRC[w])).length;if(locked)ws=ws.filter(w=>['A1','A2'].includes(SRC[w]));
-  const lq=q&&!ar?lemma(q):'';if(q)ws=ws.filter(w=>ar?DICT[w][0].includes(q):w.startsWith(q)||w.includes(q)||w===lq).sort((a,b)=>((b===lq)-(a===lq))||(b.startsWith(q)-a.startsWith(q))||a.length-b.length||a.localeCompare(b));
+  const lq=q&&!ar?lemma(q):'';const qa=ar?arQ(q):null;if(q)ws=ws.filter(w=>ar?qa(DICT[w][0]):w.startsWith(q)||w.includes(q)||w===lq).sort((a,b)=>((b===lq)-(a===lq))||(b.startsWith(q)-a.startsWith(q))||a.length-b.length||a.localeCompare(b));
   else ws.sort((a,b)=>a.localeCompare(b));
   /* a search in the main list also shows matches from the other words; a free user sees their meaning only */
   const oth=q&&DSRC==='ox'?dictOther(q,ar):'';
@@ -2831,7 +2837,7 @@ function dictRows(){
    return `<li class="drow${la?' last':''}"><button class="speak sm" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><button class="dmain" data-act="chip" data-w="${esc(w)}"><b dir="ltr">${esc(capN(w))}</b><span>${esc(d[0])}${d[2]?` · <small>${esc(d[2])}</small>`:''}</span>${la?'<em class="dlast">آخر كلمة أضفتها</em>':''}</button><span class="cef c${d[3]}">${SRC[w]}</span>${st==='learn'?'<span class="dadd on" aria-label="في أتعلمها">✓</span>':st==='know'?`<span class="dadd kn" role="img" aria-label="في أعرفها" title="تعرفها">${I.check}</span>`:`<button class="dadd" data-act="dadd" data-w="${esc(w)}" aria-label="أضف إلى أتعلمها">＋</button>`}</li>`}).join('')}</ul>${tot>st0+DN?'<button class="btn ghost dmore" data-act="dmore">اعرض المزيد</button>':''}${oth}`;
 }
 function dictOther(q,ar){
-  const lq=ar?'':lemma(q),pro=isPro(),ws=Object.keys(GEN).filter(w=>DICT[w]&&(ar?DICT[w][0].includes(q):w.includes(q)||w===lq)).sort((a,b)=>((b===lq)-(a===lq))||(b.startsWith(q)-a.startsWith(q))||a.length-b.length||a.localeCompare(b)).slice(0,20);
+  const lq=ar?'':lemma(q),pro=isPro(),qa=ar?arQ(q):null,ws=Object.keys(GEN).filter(w=>DICT[w]&&(ar?qa(DICT[w][0]):w.includes(q)||w===lq)).sort((a,b)=>((b===lq)-(a===lq))||(b.startsWith(q)-a.startsWith(q))||a.length-b.length||a.localeCompare(b)).slice(0,20);
   if(!ws.length)return '';
   return `<div class="lab">من «كلمات أخرى»</div><ul class="dlist">${ws.map(w=>{const d=DICT[w],st=S.boxes[w],t=`<b dir="ltr">${esc(capN(w))}</b><span>${esc(d[0])}${d[2]?` · <small>${esc(d[2])}</small>`:''}</span>`;
    return `<li class="drow"><button class="speak sm" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button>${pro?`<button class="dmain" data-act="chip" data-w="${esc(w)}">${t}</button>`:`<div class="dmain" style="cursor:default">${t}</div>`}<span class="cef c${d[3]}">${GEN[w]}</span>${st?'<span class="dadd on" aria-label="مضافة">✓</span>':pro?`<button class="dadd" data-act="dadd" data-w="${esc(w)}" aria-label="أضف إلى أتعلمها">＋</button>`:`<button class="dadd" data-act="paywall" aria-label="الإضافة مع Premium">🔒</button>`}</li>`}).join('')}</ul>`;

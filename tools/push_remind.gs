@@ -84,8 +84,8 @@ function read(d) {
 
 function pick(f, i) {
   const nm = f.nm ? f.nm + '، ' : '', L = [];
-  if (f.s > 1) L.push(nm + 'سلسلتك ' + f.s + ' أيام لا تقطعها اليوم!', f.s + ' أيام متتالية! جملة واحدة تكفي لتحافظ عليها.');
-  if (f.u > 0) L.push('لديك ' + f.u + ' كلمة تنتظر المراجعة، تكفيها دقيقتان.');
+  if (f.s > 1) { const days = cnt(f.s, 'يوم', 'يومان', 'أيام', 'يومًا'); L.push(nm + 'سلسلتك ' + days + '، لا تقطعها اليوم!', days + ' على التوالي! جملة واحدة تكفي لتحافظ على سلسلتك.'); };
+  if (f.u > 0) L.push('لديك ' + cnt(f.u, 'كلمة', 'كلمتان', 'كلمات', 'كلمة') + ' للمراجعة. ابدأ بها الآن.');
   if (f.n) L.push('درسك التالي «' + f.n + '» جاهز لك.');
   L.push(nm + 'درس قصير اليوم يقرّبك من هدفك', 'الإنجليزية تتحسّن بالاستمرار، خمس دقائق فقط؟', 'Lafzo ينتظرك، هيا نُكمل.');
   return L[i % L.length];
@@ -94,3 +94,9 @@ function pick(f, i) {
 function head() { return { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'x-goog-user-project': PROJECT }; }
 function request(url, body) { return { url: url, method: 'post', contentType: 'application/json', headers: head(), payload: JSON.stringify(body), muteHttpExceptions: true }; }
 function post(url, body) { const q = request(url, body); delete q.url; return UrlFetchApp.fetch(url, q); }
+
+/* Arabic number agreement: 1, 2, 3-10, 11-99; 100-102 take the singular */
+function cnt(n, one, two, few, many) {
+  const m = n % 100;
+  return n === 1 ? one : n === 2 ? two : n + ' ' + (m >= 3 && m <= 10 ? few : m > 10 ? many : one);
+}

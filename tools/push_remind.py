@@ -19,11 +19,17 @@ def val(f):
     v = next(iter(f.values())) if f else None
     return int(v) if 'integerValue' in (f or {}) else v
 
+def cnt(n, one, two, few, many):
+    """Arabic number agreement: 1, 2, 3-10, 11-99; 100-102 take the singular"""
+    m = n % 100
+    return one if n == 1 else two if n == 2 else f'{n} {few}' if 3 <= m <= 10 else f'{n} {many if m > 10 else one}'
+
 def pick(s, u, n, nm, day):
     nm = nm + '، ' if nm else ''
     L = []
-    if s > 1: L += [f'{nm}سلسلتك {s} أيام لا تقطعها اليوم!', f'{s} أيام متتالية! جملة واحدة تكفي لتحافظ عليها.']
-    if u > 0: L.append(f'لديك {u} كلمة تنتظر المراجعة، تكفيها دقيقتان.')
+    days = cnt(s, 'يوم', 'يومان', 'أيام', 'يومًا')
+    if s > 1: L += [f'{nm}سلسلتك {days}، لا تقطعها اليوم!', f'{days} على التوالي! جملة واحدة تكفي لتحافظ على سلسلتك.']
+    if u > 0: L.append(f"لديك {cnt(u, 'كلمة', 'كلمتان', 'كلمات', 'كلمة')} للمراجعة. ابدأ بها الآن.")
     if n: L.append(f'درسك التالي «{n}» جاهز لك.')
     L += [f'{nm}درس قصير اليوم يقرّبك من هدفك', 'الإنجليزية تتحسّن بالاستمرار، خمس دقائق فقط؟', 'Lafzo ينتظرك، هيا نُكمل.']
     return L[day % len(L)]
