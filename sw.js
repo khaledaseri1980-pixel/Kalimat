@@ -1,5 +1,5 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-24.242';
+const VERSION='2026-12-24.243';
 const CACHE = 'lafzo-' + VERSION;
 /* lesson data file: its name changes only when its content changes, so it is kept across app updates */
 const DATA = 'data/d-5b67a25c86.js', DC = 'lafzo-data';
