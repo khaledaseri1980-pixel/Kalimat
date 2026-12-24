@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="Lafzo تطبيق عربي لتعلّم الإنجليزية من الجمل وتحسين الإملاء: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <title>Lafzo</title><meta property="og:type" content="website"><meta property="og:site_name" content="Lafzo"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://khaledaseri1980-pixel.github.io/Kalimat/"><meta property="og:title" content="Lafzo: تعلّم الإنجليزية من الجمل، وحسّن إملاءك"><meta property="og:description" content="تكتب دروسًا قصيرة جملة بجملة، فتتعلّم كلماتها وقواعدها ويتحسّن إملاؤك معها. 250 درسًا بالصوت ومعنى كل كلمة."><meta property="og:image" content="https://khaledaseri1980-pixel.github.io/Kalimat/icons/share4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-aB5DK5RrYlW8Fhz2t0/eJdmFeoKMnET8MkD2zcS1ObM=' 'sha256-oazUEzl/ZlK6xNE78rsNAHQF4tRHRWNMSiUYjmJS3xg=' 'sha256-JA1krZHni1x3LWmgczTI9T9FxLrobSXDscafjidtNmk=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-aB5DK5RrYlW8Fhz2t0/eJdmFeoKMnET8MkD2zcS1ObM=' 'sha256-CCxdoa+M57gVltU6gRxDoVpqAHtI03bxoTplGaUDfVQ=' 'sha256-yK3GUdAgt5U8LZUUaGqq8zKzHMQBSBeNteRf55tYFsQ=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>try{const h=localStorage.getItem('lf.th');if(h==='light'||h==='dark')document.documentElement.dataset.theme=h}catch(e){}if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preload" as="script" href="data/d-79dfb4d20a.js">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -1456,7 +1456,7 @@ let CHG='';const chSrcW=()=>{const g=CHG&&grpGet(CHG);if(CHG&&!g)CHG='';return g
 const chSrcN=()=>CHG?'«'+esc(grpGet(CHG).n)+'»':'«أتعلمها»';
 function chSrc(re){const G=S.groups||[];if(!G.length||CHT==='or')return'';return `<div class="lab">الكلمات من</div><select class="qin" style="margin-bottom:8px" data-on="chg" data-re="${esc(re)}"><option value="">أتعلمها</option>${G.map(g=>`<option value="${esc(g.id)}"${CHG===g.id?' selected':''}>${esc(g.n)} (${g.w.length})</option>`).join('')}</select>`}
 function chWords(n,fb){const L=gShuf(chSrcW()).filter(w=>!GAMEX.has(w));return (L.length||!fb?L:gShuf(blitzPool())).slice(0,n)}
-function chBuild(n,fb){const A=Object.keys(DICT).filter(w=>!GAMEX.has(w));return chWords(n,fb).map(w=>{const r=DICT[w][0],o=new Set([r]);while(o.size<4){const z=DICT[gPick(A)][0];if(z)o.add(z)}const c=gShuf([...o]);return{w,c,a:c.indexOf(r)}})}
+function chBuild(n,fb){const A=Object.keys(DICT).filter(w=>!GAMEX.has(w));return chWords(n,fb).map(w=>{const r=DICT[w][0],o=new Set([r]);while(o.size<4){const z=DICT[gPick(A)][0];if(z&&![...o].some(x=>mnNear(x,z)))o.add(z)}const c=gShuf([...o]);return{w,c,a:c.indexOf(r)}})}
 
 function chNeedLogin(){if(ACC.user)return false;openSheet('🤝 الأصدقاء','<p class="hintp">سجّل الدخول لتضيف أصدقاءك وتتحداهم وتتابع تقدّمهم.</p><button class="btn primary block" data-act="accin">سجّل الدخول بحساب Google</button><button class="btn block" data-act="botpick" style="margin-top:8px">🎯 تحدَّ منافسًا بدون حساب</button>');return true}
 async function chHome(){if(chNeedLogin())return;const F=S.friends||[];
@@ -3621,10 +3621,13 @@ function rResults(m){
     <button class="btn ghost nxhome" data-act="home">العودة إلى الرئيسية</button></div></section>`;sealGo();if(!L.partial)remAskMaybe();
 }
 
+/* two meanings that share a word («مدير» and «مدير / مخرج») are never offered together as choices: both would be right */
+const mnSet=new Map(),mnOf=m=>{let x=mnSet.get(m);if(!x)mnSet.set(m,x=String(m).replace(/\([^)]*\)/g,'').replace(/[\u064B-\u0652]/g,'').split(/[\/،,؛]/).map(t=>t.trim().replace(/^ال/,'')).filter(Boolean));return x};
+const mnNear=(a,b)=>{if(a===b)return true;const A=mnOf(a);return mnOf(b).some(x=>A.includes(x))};
 function makeQ(w,type){
   const d=DICT[w];
   if(type==='mix')type=['mean','rev','type'][Math.floor(Math.random()*3)];
-  const pool=shuffle(Object.keys(DICT).filter(k=>k!==w&&DICT[k][0]!==d[0]&&DICT[k][2]!=='اسم علم'));
+  const pool=shuffle(Object.keys(DICT).filter(k=>k!==w&&!mnNear(DICT[k][0],d[0])&&DICT[k][2]!=='اسم علم'));
   const sp=pool.filter(k=>DICT[k][2]===d[2]),rest=pool.filter(k=>DICT[k][2]!==d[2]);
   const ks=[...sp,...rest].slice(0,3);
   if(type==='rev')return{w,type,opts:shuffle([w,...ks]),ans:w,picked:null};
@@ -3921,7 +3924,7 @@ function pq(kind,li){
   if(kind==='l'){const ss=LESSONS.filter(l=>!l.ai&&!l.mine&&lvIdx(l)===li).flatMap(l=>l.s).filter(x=>{const n=x[0].split(' ').length;return n>=4&&n<=10&&!/["“”]/.test(x[0])});const pl=ss.filter(x=>!used.has(x[0]));const x=pick(pl.length?pl:ss);used.add(x[0]);const o=[];let g=0;while(o.length<3&&g++<100){const y=pick(ss);if(y[1]!==x[1]&&!o.includes(y[1]))o.push(y[1])}return{kind,lv,li,prompt:x[0],ans:x[1],opts:shuffle([x[1],...o])}}
   const pool=OXBY[lv].filter(w=>!used.has(w));const w=pick(pool);used.add(w);
   const dis=new Set();let guard=0;
-  while(dis.size<3&&guard++<200){const x=pick(OXBY[lv]);if(x===w)continue;if(kind==='v'){const m=DICT[x][0];if(m!==DICT[w][0]&&(DICT[x][2]===DICT[w][2]||guard>80))dis.add(m)}else if(x.slice(0,2)===w.slice(0,2)||(guard>100&&x[0]===w[0])||guard>170)dis.add(x)}
+  while(dis.size<3&&guard++<200){const x=pick(OXBY[lv]);if(x===w)continue;if(kind==='v'){const m=DICT[x][0];if(!mnNear(m,DICT[w][0])&&(DICT[x][2]===DICT[w][2]||guard>80))dis.add(m)}else if(x.slice(0,2)===w.slice(0,2)||(guard>100&&x[0]===w[0])||guard>170)dis.add(x)}
   return kind==='v'?{kind,lv,li,prompt:w,ans:DICT[w][0],opts:shuffle([DICT[w][0],...dis])}:{kind,lv,li,prompt:w,ans:w,opts:shuffle([w,...dis])};
 }
 function newPlace(){P={a:1,st:0,n:0,sec:0,k:0,used:new Set(),log:[],cur:null,intro:true};return P}
@@ -3994,7 +3997,7 @@ function buildEx(li){
     const c=s.ws.map((w,k)=>({w,k,l:lemma(w)})).filter(x=>DICT[x.l]&&(foc.has(x.l)||DICT[x.l][3]>=2)&&!items.some(f=>f.l===x.l)).sort((a,b)=>(foc.has(b.l)-foc.has(a.l)))[0];
     if(!c)continue;
     const pos=DICT[c.l][2],lw=c.w.toLowerCase();
-    const cand=allW.filter(w=>{const l=lemma(w);return w!==lw&&l!==c.l&&DICT[l]&&DICT[l][3]>=1&&w.length>2&&DICT[l][2]!=='اسم علم'});
+    const cand=allW.filter(w=>{const l=lemma(w);return w!==lw&&l!==c.l&&DICT[l]&&!mnNear(DICT[l][0],DICT[c.l][0])&&DICT[l][3]>=1&&w.length>2&&DICT[l][2]!=='اسم علم'});
     const ds=[...cand.filter(w=>DICT[lemma(w)][2]===pos),...shuffle(cand.filter(w=>DICT[lemma(w)][2]!==pos))].slice(0,3);
     if(ds.length<3)continue;
     used.add(s.i);
@@ -4793,11 +4796,12 @@ let LX=null;
 const lvLessons=lv=>LESSONS.filter(l=>!l.ai&&l.lv.replace('+','')===lv);
 const lvComplete=lv=>{const ls=lvLessons(lv);return ls.length>0&&ls.every(l=>S.done[l.id])};
 const LXN=15,LXPASS=11,LXSEC={d:['🎧','الاستماع والإملاء'],t:['✍️','من العربي إلى الإنجليزي'],o:['🧩','ترتيب الجملة'],w:['💬','معاني الكلمات']};
-const lxTok=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' -]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
+/* the apostrophe is optional here as it is in the lessons; 5730 is 5,730, 3 am is 3 a.m., and Arabic digits count */
+const lxTok=s=>String(s).toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/['’‘ʼ`´]/g,'').replace(/(\d)[.,:٫٬](?=\d)/g,'$1').replace(/\b([ap])\.m\b/g,'$1m').replace(/[^a-z0-9 -]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
 const swap1=(a,b)=>{if(a.length!==b.length)return false;const d=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])d.push(i);return d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]]};
 function lxLev(a,b,eq){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(eq(a[i-1],b[j-1])?0:1));return d[m][n]}
 const lxWeq=(x,y)=>x===y||(x.length>3&&y.length>3&&lxLev([...x],[...y],(p,q)=>p===q)<=1);
-function lxGrade(typed,ans,loose){const a=lxTok(typed),b=lxTok(ans);if(!a.length)return false;const d=lxLev(a,b,lxWeq);return d<=(loose?Math.max(1,Math.ceil(b.length*.25)):(b.length<=6?0:1))}
+function lxGrade(typed,ans,loose){const a=lxTok(typed),b=lxTok(ans);if(!a.length)return false;/* papermaking, paper making and paper-making are the same */if(a.join('')===b.join(''))return true;const d=lxLev(a,b,lxWeq);return d<=(loose?Math.max(1,Math.ceil(b.length*.25)):(b.length<=6?0:1))}
 function buildLvExam(lv){
   const les=lvLessons(lv),qs=[],ki=LVO.indexOf(lv);
   const ss=shuffle(les.flatMap(l=>l.s.filter(x=>!/["“”]/.test(x[0])))),used=new Set(),take=(n,f)=>{const r=[];for(const x of ss){if(r.length>=n)break;if(!used.has(x[0])&&f(x)){used.add(x[0]);r.push(x)}}return r};
@@ -4809,7 +4813,7 @@ function buildLvExam(lv){
   const pool=[...new Set(Object.keys(OX).filter(okW))];
   const words=shuffle([...new Set(les.flatMap(l=>l.focus))].filter(okW));
   const src=words.length>=3?words:shuffle(pool);
-  src.slice(0,3).forEach(w=>{const o=shuffle(pool.filter(x=>x!==w&&DICT[x][0]!==DICT[w][0])).slice(0,3);qs.push({kind:'w',prompt:w,ans:DICT[w][0],opts:shuffle([DICT[w][0],...o.map(x=>DICT[x][0])])})});
+  src.slice(0,3).forEach(w=>{const o=shuffle(pool.filter(x=>x!==w&&!mnNear(DICT[x][0],DICT[w][0]))).slice(0,3);qs.push({kind:'w',prompt:w,ans:DICT[w][0],opts:shuffle([DICT[w][0],...o.map(x=>DICT[x][0])])})});
   return qs;
 }
 function lxSecs(){const r={};LX.qs.forEach(q=>{const s=r[q.kind]=r[q.kind]||{ok:0,n:0};s.n++;if(q.ok)s.ok++});return r}
@@ -5096,6 +5100,8 @@ function lbPrize(){const p=new Date(weekStart());p.setDate(p.getDate()-7);const 
     let nl=lg;if(z==='up'&&lg<LGS.length-1)nl=lg+1;else if(z==='dn'&&lg>0&&ids.length>=8)nl=lg-1;
     /* the points already sent this week belong to the league just left: they are sent again in the new one */
     if(nl!==lg){S.league=nl;S.lgMsg=nl>lg?'up':'down';S.lbSent={};lbRefresh.c=null;save(true);LB=null;if(V==='lb')render()}return 1}).catch(()=>{S.lbChk=0;return 0})}
+/* equal points: the same order the server uses when it gives last week's prizes, so the place shown is the place rewarded */
+const lbCmp=(a,b)=>b.xp-a.xp||(a.id<b.id?1:a.id>b.id?-1:0);
 async function lbRefresh(){
   if(!ACC.user||!S.lbOn)return;
   /* last week is settled first: it decides this week's league, and sending new points would hide that it is still owed */
@@ -5104,7 +5110,7 @@ async function lbRefresh(){
   const wk=weekKey(),xp=lbXP(),id=ACC.user.uid;let c=lbRefresh.c;if(!c)try{c=JSON.parse(localStorage.getItem('lf.lbc')||'null')}catch(e){}
   try{const sent=S.lbSent||{};if(sent.w!==wk||sent.xp!==xp||!!sent.p!==!!S.pro){await ACC.lbSubmit(xp);S.lbSent={w:wk,xp,p:S.pro?1:0};save(true)}
     const k=id+'|'+lbGK();if(!c||c.k!==k||!Array.isArray(c.rows)||Date.now()-c.t>(lbRefresh.force?6e4:6e5)){const now=Date.now(),d=!lbRefresh.force&&c&&c.k===k&&Array.isArray(c.rows)&&c.t<=now&&now-(c.f||0)<72e6;c={k,t:now,f:d?c.f:now,rows:d?await ACC.lbTop(c.rows,c.t):await ACC.lbTop()}}
-    let me=c.rows.find(r=>r.id===id);if(!me&&c.rows.length<LBG)c.rows.push(me={id,name:pubNm(ACC.user,'متعلّم'),pro:S.pro?1:0});if(me)me.xp=xp;c.rows.sort((a,b)=>b.xp-a.xp);
+    let me=c.rows.find(r=>r.id===id);if(!me&&c.rows.length<LBG)c.rows.push(me={id,name:pubNm(ACC.user,'متعلّم'),pro:S.pro?1:0});if(me)me.xp=xp;c.rows.sort(lbCmp);
     LB={rows:c.rows};lbRefresh.c=c;try{localStorage.setItem('lf.lbc',JSON.stringify(c))}catch(e){}}
   catch(e){LB={rows:[],err:(e&&e.code)||'unknown'};if(LB.err==='permission-denied')try{const x=await ACC.fs.doc('lbx/'+ACC.user.uid).get();if(S.ban||x.exists&&x.data().w===wk)LB.err='out'}catch(e){}}
   lbRefresh.force=0;
@@ -5811,7 +5817,7 @@ const FBV='11.10.0',js=u=>new Promise((ok,no)=>{const e=document.createElement('
   /* with rows read earlier (at since): only those changed after that, ten minutes of margin for clocks */
   async function lbTop(rows,since){const c=fb.firestore().collection('leaderboard/'+lbGK()+'/users'),L=q=>q.docs.map(d=>Object.assign({id:d.id},numz(d.data(),['xp','t','pro','av'])));
     if(!rows)return L(await c.orderBy('xp','desc').limit(LBG).get());
-    const N=L(await c.where('t','>',since-6e5).orderBy('t','desc').limit(LBG).get()),ch=new Set(N.map(r=>r.id));return N.concat(rows.filter(r=>r&&!ch.has(r.id))).sort((a,b)=>b.xp-a.xp).slice(0,LBG)}
+    const N=L(await c.where('t','>',since-6e5).orderBy('t','desc').limit(LBG).get()),ch=new Set(N.map(r=>r.id));return N.concat(rows.filter(r=>r&&!ch.has(r.id))).sort(lbCmp).slice(0,LBG)}
   async function lbLeave(){try{if(fb&&user)await fb.firestore().doc('leaderboard/'+lbGK()+'/users/'+user.uid).delete()}catch(e){}}
   function funGo(){if(!fb)return;for(const k of ['o','s','f'])if(localStorage.getItem(FN+k)==='0'){localStorage.setItem(FN+k,'1');
     fb.firestore().doc('stats/fun').set({[k]:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(()=>localStorage.setItem(FN+k,'0'))}}
