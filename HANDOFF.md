@@ -104,6 +104,8 @@ service cloud.firestore {
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
     function isAdmin() { return signedIn() && request.auth.token.email == 'OWNER_EMAIL' && request.auth.token.email_verified == true; }
     function notBanned() { return !exists(/databases/$(database)/documents/ban/$(request.auth.uid)); }
+    /* the person written to has not blocked the writer */
+    function notBlk(to) { return !exists(/databases/$(database)/documents/blk/$(to + '_' + request.auth.uid)); }
     function optNum(d, k) { return !(k in d) || d[k] is number; }
     function optStr(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
 
@@ -306,6 +308,18 @@ service cloud.firestore {
         && request.resource.data.fr is list && request.resource.data.fr.size() <= 300;
     }
 
+    /* who blocked whom: seen and changed only by the one who blocked */
+    match /blk/{id} {
+      allow read, delete: if isAdmin() || (signedIn() && resource.data.by == request.auth.uid);
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['by','to','t'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.to is string && request.resource.data.to.size() >= 10 && request.resource.data.to.size() <= 40
+        && request.resource.data.to != request.auth.uid
+        && request.resource.data.t is int
+        && id == request.auth.uid + '_' + request.resource.data.to;
+    }
+
     match /gifts/{id} {
       allow read, delete: if isAdmin() || (signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid));
       allow create: if signedIn() && notBanned()
@@ -321,7 +335,8 @@ service cloud.firestore {
              && request.resource.data.wk == int(math.floor(request.time.toMillis() / 86400000))))
         && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 20
         && request.resource.data.gm is int && request.resource.data.gm >= 0 && request.resource.data.gm <= 30
-        && request.resource.data.sh is int && request.resource.data.sh >= 0 && request.resource.data.sh <= 1;
+        && request.resource.data.sh is int && request.resource.data.sh >= 0 && request.resource.data.sh <= 1
+        && notBlk(request.resource.data.to);
     }
 
     match /fam/{o} {
@@ -385,7 +400,8 @@ service cloud.firestore {
         && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 20
         && request.resource.data.to is string && request.resource.data.to.size() <= 40
         && request.resource.data.from == request.auth.uid
-        && request.resource.data.to != request.auth.uid;
+        && request.resource.data.to != request.auth.uid
+        && notBlk(request.resource.data.to);
     }
 
     match /unames/{name} {
@@ -425,7 +441,8 @@ service cloud.firestore {
         && request.resource.data.to is string && request.resource.data.to.size() <= 40
         && request.resource.data.from == request.auth.uid
         && request.resource.data.to != request.auth.uid
-        && request.resource.data.st == 'pending';
+        && request.resource.data.st == 'pending'
+        && notBlk(request.resource.data.to);
       allow update: if (signedIn() && resource.data.to == request.auth.uid
         && ((request.resource.data.st == 'ok' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st']))
           || (request.resource.data.st == 'no' && resource.data.st == 'pending'
@@ -437,7 +454,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['from','fromName','to','st','t'])
         && request.resource.data.from == resource.data.from && request.resource.data.to == resource.data.to
         && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 20
-        && request.resource.data.t is int && request.resource.data.st == 'pending')
+        && request.resource.data.t is int && request.resource.data.st == 'pending'
+        && notBlk(resource.data.to))
         || (signedIn() && resource.data.from == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fromName'])
         && request.resource.data.fromName == '');
@@ -460,7 +478,8 @@ service cloud.firestore {
         && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 50
         && request.resource.data.q is list && request.resource.data.q.size() == request.resource.data.n
         && request.resource.data.s1 == -1 && request.resource.data.s2 == -1
-        && request.resource.data.st == 'pending';
+        && request.resource.data.st == 'pending'
+        && notBlk(request.resource.data.to);
       allow update: if signedIn() && (
         (resource.data.to == request.auth.uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st','s2','go','p2','q2'])

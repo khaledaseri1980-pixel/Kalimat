@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="Lafzo تطبيق عربي لتعلّم الإنجليزية من الجمل وتحسين الإملاء: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <title>Lafzo</title><meta property="og:type" content="website"><meta property="og:site_name" content="Lafzo"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://khaledaseri1980-pixel.github.io/Kalimat/"><meta property="og:title" content="Lafzo: تعلّم الإنجليزية من الجمل، وحسّن إملاءك"><meta property="og:description" content="تكتب دروسًا قصيرة جملة بجملة، فتتعلّم كلماتها وقواعدها ويتحسّن إملاؤك معها. 250 درسًا بالصوت ومعنى كل كلمة."><meta property="og:image" content="https://khaledaseri1980-pixel.github.io/Kalimat/icons/share5.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-LmlIZDCCRR5M7oywS/r5qf1XGCK3kc2Z2nkja6Wglcs=' 'sha256-d8wq79nwIfcPddmvjyRQA21pQM6zn5KUthKao5Cjboc=' 'sha256-aJiFkdlwNDAL+XW6ceytkSBAJbZKOo+m5fvT15YElZ8=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-LmlIZDCCRR5M7oywS/r5qf1XGCK3kc2Z2nkja6Wglcs=' 'sha256-d8wq79nwIfcPddmvjyRQA21pQM6zn5KUthKao5Cjboc=' 'sha256-Rcg9+zyEneceUqtNsaAnwRrDVRNOf/uPISRHuIRfbmY=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>try{const h=localStorage.getItem('lf.th');if(h==='light'||h==='dark')document.documentElement.dataset.theme=h}catch(e){}if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preload" as="script" href="data/d-5b67a25c86.js">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -741,6 +741,8 @@ body.kbd .pill{margin-top:6px;padding:4px 14px}body.kbd .trans{margin-top:6px}
  #view.lview .toolbar .icon{width:40px;height:40px}#view.lview .toolbar .chip{height:40px}
  #view.lview .sentence{padding-top:2.2rem}
 }
+/* the narrowest phones: the six lesson tools and the counter line must fit */
+@media (max-width:360px){#view.lview .toolbar,#view.lview #nextrow{gap:3px}#view.lview .toolbar .chip{padding:0 5px}#view.lview #nextrow .btn{padding-inline:7px}#view.lview .toolbar .icon{width:36px}#view.lview>.pill{gap:10px;padding-inline:10px}}
 .lsctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:10px}
 .lsctl .icon{border:1px solid var(--line);background:var(--surface);font-size:1.1rem;color:var(--fg)}
 .lsplay{width:72px;height:72px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:1.8rem;display:grid;place-items:center;box-shadow:var(--shadow)}
@@ -3415,6 +3417,8 @@ function openLesson(i,si,one){setTimeout(()=>{try{prefAud(i)}catch(e){}},1500);i
   LVC=(LESSONS[i]||{lv:LVC}).lv.replace('+','');
   if(TOP.includes(V))LFROM={v:V,y:scrollY,lt:learnTab};
   L={li:i,si:si||0,keys:0,wrong:0,cards:[],ci:0,k:0,l:0,msg:'',ty:{},one:!!one};funMark('s');for(let j=0;j<(si||0);j++)L.ty[j]=1;
+  /* resuming: only the sentences really typed count, and the mistakes made stay counted */
+  {const p=S.last;if(!one&&p&&p.ty&&LESSONS[i]&&p.id===LESSONS[i].id&&p.si===(si||0)){L.ty={};p.ty.forEach(j=>L.ty[j]=1);L.keys=p.keys||0;L.wrong=p.wrong||0}}
   go('lesson');
 }
 function sentenceHTML(text){
@@ -3450,7 +3454,7 @@ function rLesson(m){
 }
 function loadSentence(){
   const les=LESSONS[L.li],s=les.s[L.si];
-  if(!L.one){S.last={li:L.li,si:L.si,id:les.id};save()}
+  if(!L.one){S.last={li:L.li,si:L.si,id:les.id};keepTyped();save()}
   T.target=s[0].replace(/[“”«»]/g,'"').replace(/[‘’ʼ`´]/g,"'").replace(/\s*[—–]\s*/g,' - ').replace(/…/g,'...').replace(/\s+/g,' ').trim();T.typed='';T.pin=null;T.done=false;T.err=0;T.k0=L.keys;T.w0=L.wrong;T.t0=Date.now();
   if(L.si>0){const c=$('#coach');if(c)c.remove()}
   const inp=$('#inp');inp.value='';{const wm=$('#wmsg');if(wm)wm.textContent=''}
@@ -3462,6 +3466,7 @@ function loadSentence(){
   try{les.s.slice(L.si,L.si+3).forEach(x=>audPre(x[0]))}catch(e){}
   if(S.set.dict||S.set.autoplay!==false){const t0=T.target;setTimeout(()=>{if(V==='lesson'&&!T.typed&&T.target===t0&&!sheetOpen)say(T.target)},60)}
 }
+function keepTyped(){const p=S.last;if(!L||L.one||!p||p.id!==LESSONS[L.li].id)return;p.ty=Object.keys(L.ty||{}).map(Number);p.keys=L.keys;p.wrong=L.wrong}
 function applyHelp(){
   const se=$('#sentence');if(se)se.classList.toggle('dict',!!S.set.dict);
   const t=$('#trans');if(t)t.textContent=S.set.trans?T.tr:'';
@@ -3525,6 +3530,7 @@ function onInput(){if(V!=='lesson'||!L){const i=$('#inp');if(i){i.value='';i.blu
   /* one mistake = a wrong letter after correct text; the letters that follow it before it is fixed are the same mistake */
   if(bad>=0&&firstBad()<0){const a=T.target.lastIndexOf(' ',bad)+1,b=T.target.indexOf(' ',bad),wd=T.target.slice(a,b<0?undefined:b).replace(/[^A-Za-z'-]/g,'');k=lemma(wd);if(k){T.err=T.err||{};T.err[k]=1;mistAdd(k)}}
   T.typed=v;paint();stats();
+  if(bad>=0){keepTyped();save()}
   {const wm=$('#wmsg');if(bad>=0){/* sound and shake once per mistake, not for every letter after it */if(bad===firstBad())FX.bad($('#sentence'),'',{pulse:$('#acc')});if(wm)wm.textContent=wrongMsg(bad)}else if(wm&&firstBad()<0)wm.textContent=''}
   if(v.length===T.target.length&&[...v].every((c,i)=>same(c,T.target[i])))sentenceDone();
   else if(nl){inp.value=T.typed;skipSent()}
@@ -3532,7 +3538,7 @@ function onInput(){if(V!=='lesson'||!L){const i=$('#inp');if(i){i.value='';i.blu
 function sentenceDone(){
   if(T.done)return;T.done=true;
   {const l0=LESSONS[L.li];E=T.err||{};if(l0&&!l0.mine)mistSent(l0.id,L.si,Object.keys(E).length);new Set(T.target.split(/\s+/).map(lemma)).forEach(w=>{if(w&&!E[w])mistOk(w)});T.err=0}
-  const les=LESSONS[L.li];(L.ty=L.ty||{})[L.si]=1;L.fix?fixNext():L.si++;setBand(L.si/les.s.length);stats();
+  const les=LESSONS[L.li];(L.ty=L.ty||{})[L.si]=1;L.fix?fixNext():L.si++;setBand(L.si/les.s.length);stats();keepTyped();
   bump('sents');bump('keys',L.keys-T.k0);bump('wrong',L.wrong-T.w0);bump('ms',Math.min(Date.now()-T.t0,90000));save();stats();
   if(S.set.speak)say(T.target);
   if(L.one&&!isPro())GM().m++;
