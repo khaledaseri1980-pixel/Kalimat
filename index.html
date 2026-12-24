@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="Lafzo تطبيق عربي لتعلّم الإنجليزية من الجمل وتحسين الإملاء: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <title>Lafzo</title><meta property="og:type" content="website"><meta property="og:site_name" content="Lafzo"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://khaledaseri1980-pixel.github.io/Kalimat/"><meta property="og:title" content="Lafzo: تعلّم الإنجليزية من الجمل، وحسّن إملاءك"><meta property="og:description" content="تكتب دروسًا قصيرة جملة بجملة، فتتعلّم كلماتها وقواعدها ويتحسّن إملاؤك معها. 250 درسًا بالصوت ومعنى كل كلمة."><meta property="og:image" content="https://khaledaseri1980-pixel.github.io/Kalimat/icons/share4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-aB5DK5RrYlW8Fhz2t0/eJdmFeoKMnET8MkD2zcS1ObM=' 'sha256-YqGzdD8dRjnvvEvkXDo2HEQxsDd+emqgBvqTrF8Y100=' 'sha256-UtV+WIAQ2lt3fNxBs8d4UkaFaCaqJq0q1YjU5KxkdoU=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-aB5DK5RrYlW8Fhz2t0/eJdmFeoKMnET8MkD2zcS1ObM=' 'sha256-d3Qrhrh21n1eWpYsI/l/E/Oyl6CKQ1Nvc7YyX5gHdA0=' 'sha256-EPoEBk5vje+6HA/fpv0tBaEZUZ/y9QUfgs2QuaMkwb0=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>try{const h=localStorage.getItem('lf.th');if(h==='light'||h==='dark')document.documentElement.dataset.theme=h}catch(e){}if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preload" as="script" href="data/d-79dfb4d20a.js">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -1493,7 +1493,9 @@ function chPick(uid){CHF=(S.friends||[]).find(f=>f.uid===uid);const L=chSrcW().l
   <button class="btn primary block" data-act="chinvite" style="margin-top:12px">📩 أرسل الدعوة</button>`)}
 function chTabs(){return `<div class="lseg lseg2" style="margin-bottom:8px">${Object.keys(CHTN).map(k=>`<button data-act="chtype" data-v="${k}" data-u="${CHF.uid}" aria-pressed="${CHT===k}">${CHTN[k][0]}</button>`).join('')}</div>`}
 async function chInvite(){if(CHF&&CHF.fake){FX.good(null,{msg:'صديق وهمي: لا يمكن إرسال دعوة حقيقية'});return}if(Object.values(CHL).filter(c=>c.mine&&c.to===CHF.uid&&!(c.s1>=0&&c.s2>=0)&&Date.now()-c.t<14*864e5).length>=5){FX.good(null,{msg:'لديك 5 تحديات مفتوحة مع '+CHF.name+'، انتظر حتى ينهيها'});return}try{const q=chMake(CHT,CHN);if(!q.length){FX.good(null,{msg:'لا يوجد محتوى كافٍ لهذا التحدي'});return}const id=await ACC.chCreate({to:CHF.uid,toName:CHF.name,q,n:q.length}).catch(e=>{throw new Error('wait')});CHL[id]={id,q,n:q.length,mine:1,to:CHF.uid,toName:CHF.name,name:CHF.name,s1:-1,s2:-1,st:'pending',t:Date.now()};chWait(id)}catch(e){FX.good(null,{msg:e.message==='wait'?'انتظر دقيقة قبل إرسال تحدٍّ آخر لهذا الصديق':'تعذّر الإرسال'})}}
-function chPlay(id){const c=CHL[id],t=chType(c.q);clearTimeout(CH&&CH.bt);clearInterval(CH&&CH.tm);CH={id,q:c.q,t,i:0,s:0,bs:0,mine:c.mine,by:c.mine?c.toName:c.name,bot:id==='bot'?BOTK:0};openSheet(CHTN[t][0]+' مع '+CH.by,'');const sh=$('#host .sheet');if(sh)sh.classList.add('chfull');
+/* the sheet this challenge is played in is still open (closing it, or opening another, leaves the challenge) */
+const chOn=c=>!!(c&&c.el&&c.el.isConnected);
+function chPlay(id){const c=CHL[id],t=chType(c.q);clearTimeout(CH&&CH.bt);clearInterval(CH&&CH.tm);CH={id,q:c.q,t,i:0,s:0,bs:0,mine:c.mine,by:c.mine?c.toName:c.name,bot:id==='bot'?BOTK:0};openSheet(CHTN[t][0]+' مع '+CH.by,'');const sh=$('#host .sheet');if(sh)sh.classList.add('chfull');CH.el=$('#sbody');
   if(t==='bz'){CH.end=Date.now()+60000;clearInterval(CH.tm);CH.tm=setInterval(()=>{const b=$('#chtime');if(!b||!CH){clearInterval(CH&&CH.tm);return}const l=Math.max(0,Math.ceil((CH.end-Date.now())/1000));b.textContent=l;if(!l){clearInterval(CH.tm);chEnd()}},250)}
   if(t==='or')CH.o=null;chDraw()}
 /* spelling and the minute: each word is heard once, the moment it appears, and the next one is fetched ahead */
@@ -1507,7 +1509,7 @@ function chLost(c,t){const L=c.lost||[];if(!L.length)return '';return `<div clas
   return `<li class="drow"><button class="speak sm" data-act="speak" data-w="${esc(w)}" aria-label="استمع">${I.vol}</button><div class="dmain" style="cursor:default"><b dir="ltr">${esc(capN(w))}</b><span>${esc(d[0])}</span></div>${S.boxes[w]==='learn'?'<span class="dadd on" aria-label="في أتعلمها">✓</span>':free?`<button class="dadd" data-act="chadd" data-w="${esc(w)}" aria-label="أضف إلى أتعلمها">＋</button>`:'<button class="dadd" data-act="paywall" aria-label="الإضافة مع Premium">🔒</button>'}</li>`}).join('')}</ul>`}
 function chAdd(el){const w=el.dataset.w;dictAdd(w);if(S.boxes[w]==='learn')el.outerHTML='<span class="dadd on" aria-label="في أتعلمها">✓</span>'}
 function chRes(c,me,o,name,btns){audStop();return `<section class="chres"><h2>${me>o?'فزت':me===o?'تعادل':'خسرت'}</h2><div class="chscore"><span${me>=o?' class="w"':''}>أنت<b><bdi>${me}</bdi></b></span><i aria-hidden="true"></i><span${o>=me?' class="w"':''}>${name}<b><bdi>${o}</bdi></b></span></div><div class="chbtn">${btns}</div>${chLost(c)}</section>`}
-function chDraw(){const c=CH;if(!c||c.done)return;if(c.i>=c.q.length)return chEnd();const q=c.q[c.i],B=$('#sbody');if(!B)return;if(c.t==='sp'||c.t==='bz')chSay(c);
+function chDraw(){const c=CH;if(!c||c.done)return;if(c.i>=c.q.length)return chEnd();const q=c.q[c.i],B=c.el;if(!chOn(c))return;if(c.t==='sp'||c.t==='bz')chSay(c);
   if(c.bot&&c.bq!==c.i)botArm(c);
   const top=c.live?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></small>`}<span>${esc(c.by)}<b id="chos">${c.os||0}</b><small id="choq">${c.t==='bz'?'':c.od?'أنهى':'سؤال '+((c.oq||0)+1)}</small></span></div>`:c.bot?`<div class="chvs"><span>أنت<b>${c.s}</b></span>${c.t==='bz'?`<span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span>`:`<small><bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></small>`}<span>المنافس<b id="chbs">${c.bs}</b></span></div>`:c.t==='bz'?`<div class="bhead"><span class="btime"><b id="chtime">${Math.max(0,Math.ceil((c.end-Date.now())/1000))}</b> ث</span><span class="bscore">✓ <b>${c.s}</b></span></div>`:`<p class="hintp">${c.t==='or'?'جملة':'سؤال'} <bdi>${c.i+1}</bdi> من <bdi>${c.q.length}</bdi></p>`;
   if(c.t==='mc'){B.innerHTML=`${top}<h2 class="chword" dir="ltr">${esc(q.w)}</h2>
@@ -1545,7 +1547,7 @@ function botHit(c){c.lk=1;chMiss(c);c.bs++;const e=$('#chbs');if(e)e.textContent
   else{const g=$('#sbody .gline');if(g)g.innerHTML=String(q.e).split(' ').map(t=>`<span class="gw cbad">${esc(t)}</span>`).join(' ')}
   setTimeout(()=>chNx(c),1100)}
 function chNx(c){if(CH!==c||c.done)return;clearTimeout(c.bt);c.i++;c.o=null;c.lk=0;chDraw()}
-function botEnd(c){$('#sbody').innerHTML=chRes(c,c.s,c.bs,'المنافس ('+BOTL[c.bot][0]+')','<button class="btn primary block" data-act="botgo">مرة أخرى</button><button class="btn block" data-act="botpick">غيّر التحدي</button>')}
+function botEnd(c){if(!chOn(c))return;c.el.innerHTML=chRes(c,c.s,c.bs,'المنافس ('+BOTL[c.bot][0]+')','<button class="btn primary block" data-act="botgo">مرة أخرى</button><button class="btn block" data-act="botpick">غيّر التحدي</button>')}
 /* another word with the very same meaning is right too: the question shows only the meaning */
 let MWM=null;function altW(m){if(!MWM){MWM=new Map();for(const w in DICT){const k=DICT[w][0];if(!k)continue;const a=MWM.get(k);a?a.push(w):MWM.set(k,[w])}}return MWM.get(m)||[]}
 const wOK=(v,w,m)=>!!v&&(v===w||altW(m).includes(v)),wPre=(v,w,m)=>w.startsWith(v)||altW(m).some(x=>x.startsWith(v));
@@ -1557,8 +1559,8 @@ function chOrd(k){const o=CH&&CH.o;if(!o)return;const x=o.sh[k],need=o.got.lengt
   if(CH.lk)return;if(o.T[x.i]===o.T[need]){o.got.push(need);if(o.got.length===o.T.length){if(!o.err||CH.live)CH.s++;if(CH.live){CH.lk=1;chLiveAns(CH,true)}else if(CH.bot){CH.lk=1;clearTimeout(CH.bt);const c=CH;setTimeout(()=>chNx(c),700)}}}else{o.err++;FX.bad&&FX.bad()}chDraw()}
 
 function chAns(k){const c=CH,q=c.q[c.i];if(!c||c.lk)return;if(c.live&&k!==q.a){const b=$(`#sbody [data-act="chans"][data-k="${k}"]`);if(b){b.classList.add('cbad');b.disabled=true;setTimeout(()=>b.classList.remove('cbad'),550)}FX.bad&&FX.bad();return}c.lk=1;clearTimeout(c.bt);const b=$(`#sbody [data-act="chans"][data-k="${k}"]`),ok=k===q.a;if(b)b.classList.add(ok?'cok':'cbad');if(ok){c.s++;FX.sound&&FX.sound('ok')}else{chMiss(c);FX.bad&&FX.bad()}if(c.live)return chLiveAns(c,ok);setTimeout(()=>chNx(c),ok?500:900)}
-async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);if(c.bot)return botEnd(c);if(c.live)return chLiveEnd(c);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
-  $('#sbody').innerHTML=`<div class="note">نتيجتك: <b><bdi>${c.s}</bdi>${c.t==='bz'?' كلمة في دقيقة':'/<bdi>'+c.q.length+'</bdi>'}</b><br>ستظهر المقارنة عندما ينهي ${esc(c.by)} التحدي.</div><button class="btn primary block" data-act="chhome">رجوع للتحديات</button>${chLost(c)}`}catch(e){$('#sbody').innerHTML='<p class="hintp">تعذّر الحفظ.</p>'}}
+async function chEnd(){const c=CH;if(!c||c.done)return;c.done=1;clearInterval(c.tm);if(c.bot)return botEnd(c);if(c.live)return chLiveEnd(c);c.el.innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s);
+  c.el.innerHTML=`<div class="note">نتيجتك: <b><bdi>${c.s}</bdi>${c.t==='bz'?' كلمة في دقيقة':'/<bdi>'+c.q.length+'</bdi>'}</b><br>ستظهر المقارنة عندما ينهي ${esc(c.by)} التحدي.</div><button class="btn primary block" data-act="chhome">رجوع للتحديات</button>${chLost(c)}`}catch(e){c.el.innerHTML='<p class="hintp">تعذّر الحفظ.</p>'}}
 /* live challenges: the friend gets an invite at once, and both enter together when it is accepted */
 let CHW=null,CHLV=null,CHSEEN={};
 function chUnwatch(){if(CHW){try{CHW()}catch(e){}CHW=null}}
@@ -1588,7 +1590,7 @@ function chLiveUpd(d){const c=CHL[d.id];if(c)Object.assign(c,d);if(!CH||CH.id!==
 function chLiveAns(c,ok){const i=c.i;c.lk=1;c.ans=i;c.aok=ok;ACC.chProg(c.id,c.mine,c.s,i+1).catch(()=>{});
   setTimeout(()=>chLiveNx(c,i),650)}
 function chLiveNx(c,i){if(CH!==c||c.done||c.i!==i)return;clearTimeout(c.lt);c.i++;c.o=null;c.lk=0;c.osb=c.os||0;chDraw()}
-function liveMiss(c){chMiss(c);const q=c.q[c.i];FX.bad&&FX.bad();
+function liveMiss(c){chMiss(c);if(!chOn(c))return;const q=c.q[c.i];FX.bad&&FX.bad();
   if(c.t==='mc'){const b=$(`#sbody [data-act="chans"][data-k="${q.a}"]`);if(b)b.classList.add('cbad')}
   else if(c.t==='sp'){const h=$('#chh');if(h)h.innerHTML=`<span class="bx">${esc(q.w)}</span>`;const x=$('#chin');if(x)x.disabled=true}
   else{const g=$('#sbody .gline');if(g)g.innerHTML=String(q.e).split(' ').map(t=>`<span class="gw cbad">${esc(t)}</span>`).join(' ')}}
@@ -1601,10 +1603,12 @@ function bzOpp(c,p,q){const i=Math.floor(q/2)-1,gave=q%2===1,O=c.op=c.op||{},m=(
   if(i>c.i||(i===c.i&&!c.lk)){c.i=i;bzShow(c,gave)}else bzNums(c)}
 function bzNums(c){const a=$('#sbody .chvs>span>b'),b=$('#chos');if(a)a.textContent=c.s;if(b)b.textContent=c.os||0}
 function bzShow(c,good){if(!good)chMiss(c);const i=c.i,w=c.q[i],h=$('#chh'),m=$('#sbody .bmean');c.lk=1;bzNums(c);if(m)m.textContent=w.m;if(h)h.innerHTML=`<span class="${good?'bwin':'bx'}">${esc(w.w)}</span>`;if(c.fld){c.fld.value='';c.fld.classList.remove('bad')}
-  if(good)FX.sound&&FX.sound('ok');else FX.bad&&FX.bad();clearTimeout(c.lt);c.lt=setTimeout(()=>chLiveNx(c,i),900)}
-async function chLiveEnd(c){clearTimeout(c.lt);$('#sbody').innerHTML='<p class="hintp">جارٍ الحفظ…</p>';try{await ACC.chScore(c.id,c.mine,c.s)}catch(e){}
-  if(c.od)return chLiveRes(c,c.s);$('#sbody').innerHTML=`<div class="chvs"><span>أنت<b>${c.s}</b></span><small>انتهيت</small><span>${esc(c.by)}<b id="chos">${c.os||0}</b><small id="choq">يلعب الآن…</small></span></div><p class="hintp" style="text-align:center">بانتظار أن ينهي ${esc(c.by)}…</p><button class="btn block" data-act="chhome" style="width:100%">رجوع للأصدقاء</button>`}
-function chLiveRes(c,me){if(c.shown)return;c.shown=1;chUnwatch();$('#sbody').innerHTML=chRes(c,c.s,c.os||0,esc(c.by),`<button class="btn primary block" data-act="chpick" data-u="${esc(c.mine?CHL[c.id].to:CHL[c.id].by)}">تحدٍّ جديد</button><button class="btn block" data-act="chhome">رجوع للأصدقاء</button>`)}
+  if(chOn(c)){if(good)FX.sound&&FX.sound('ok');else FX.bad&&FX.bad()}clearTimeout(c.lt);c.lt=setTimeout(()=>chLiveNx(c,i),900)}
+/* both finish within a moment of each other: when nothing comes from the friend for fifteen seconds (left, or lost the connection), the result so far is shown */
+async function chLiveEnd(c){clearTimeout(c.lt);const on=chOn(c);if(on)c.el.innerHTML='<p class="hintp">جارٍ الحفظ…</p>';/* the answer may come back at once: written before sending */
+  const sent=ACC.chScore(c.id,c.mine,c.s).catch(()=>{});if(!on){if(CH===c)chUnwatch();return}await Promise.race([sent,new Promise(r=>setTimeout(r,4000))]);
+  if(c.od||c.shown)return chLiveRes(c,c.s);if(!chOn(c))return;setTimeout(()=>{if(CH===c&&!c.shown)chLiveRes(c,c.s,1)},15000);c.el.innerHTML=`<div class="chvs"><span>أنت<b>${c.s}</b></span><small>انتهيت</small><span>${esc(c.by)}<b id="chos">${c.os||0}</b><small id="choq">يلعب الآن…</small></span></div><p class="hintp" style="text-align:center">بانتظار أن ينهي ${esc(c.by)}…</p><button class="btn block" data-act="chhome" style="width:100%">رجوع للأصدقاء</button>`}
+function chLiveRes(c,me,gone){if(c.shown)return;c.shown=1;chUnwatch();if(!chOn(c))return;c.el.innerHTML=(gone?`<p class="note">لم يصل شيء من ${esc(c.by)}: ربما خرج أو انقطع اتصال أحدكما. هذه النتيجة حتى الآن.</p>`:'')+chRes(c,c.s,c.os||0,esc(c.by),`<button class="btn primary block" data-act="chpick" data-u="${esc(c.mine?CHL[c.id].to:CHL[c.id].by)}">تحدٍّ جديد</button><button class="btn block" data-act="chhome">رجوع للأصدقاء</button>`)}
 const UNRE=/^[a-z0-9_\u0621-\u063F\u0641-\u064A]{3,20}$/;
 /* a name shows as typed (unD), but its key folds look-alike Arabic letters (unN), so أحمد and احمد are one name */
 const unD=u=>String(u).trim().toLowerCase().replace(/^@/,'').replace(/[\u064B-\u065F\u0670\u0640]/g,''),unN=u=>unD(u).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
@@ -1655,7 +1659,7 @@ function invHTML(){const v=S.inv||{};const L=[...(v.c||[]).map(c=>`<div class="i
   return L.length?`<section class="card2 sec invcard"><h3>📩 دعوات بانتظارك <span class="invb">${L.length}</span></h3>${L.join('')}</section>`:''}
 async function chTick(force){if(!ACC.user)return;const lt=+localStorage.getItem('lf.chk')||0;if(!force&&Date.now()-lt<36e5)return;localStorage.setItem('lf.chk',Date.now());
   try{const [I,R]=await Promise.all([!hasFr()?[]:CHLAST||ACC.chInbox(),ACC.frInbox()]);const nw=invSet(R,I);if(nw){setTimeout(()=>FX.good(null,{big:true,msg:'📩 لديك '+nw+' دعوة جديدة'}),1500);if(V==='home'||V==='settings')render()}}catch(e){}
-  try{const G=hasFr()?await ACC.giftInbox():[];for(const g of G){/* only friends can give; a stranger's gift is removed after a week, in case the friendship is still on its way */if(!isFr(g.from)){if(Date.now()-(+g.t||0)>7*864e5)await ACC.giftDel(g.id).catch(()=>{});continue}await ACC.giftDel(g.id);const gm=Math.min(30,Math.max(0,g.gm|0)),sh=Math.min(1,Math.max(0,g.sh|0));S.gems=(S.gems||0)+gm;const xs=shAdd(sh);S.msgs=(S.msgs||[]).concat({t:Date.now(),msg:g.w?'💧 سقى '+(g.fromName||'صديق')+' شجرتك، وصلتك عملة':'🎁 أهداك '+(g.fromName||'صديق')+(gm?' '+gm+' '+coinW(gm):'')+(sh?(gm?' ودرعًا':' درعًا'):'')+(xs?'. '+xs:''),r:0});setTimeout(()=>FX.good(null,{big:!g.w,msg:g.w?'💧 '+(g.fromName||'صديق')+' سقى شجرتك':'🎁 هدية من '+(g.fromName||'صديق')}),3000)}if(G.length){save(true);if(V==='home')render()}}catch(e){}
+  try{const G=hasFr()?await ACC.giftInbox():[];for(const g of G){/* only friends can give; a stranger's gift is removed after a week, in case the friendship is still on its way */if(!isFr(g.from)){if(Date.now()-(+g.t||0)>7*864e5)await ACC.giftDel(g.id).catch(()=>{});continue}await ACC.giftDel(g.id);/* one gift counts once, also when two phones of the same person read it together */const gk='g_'+String(g.from).slice(0,8)+'_'+(+g.t||0);S.gemGot=S.gemGot||{};if(S.gemGot[gk])continue;S.gemGot[gk]=1;const gm=Math.min(30,Math.max(0,g.gm|0)),sh=Math.min(1,Math.max(0,g.sh|0));S.gems=(S.gems||0)+gm;const xs=shAdd(sh);S.msgs=(S.msgs||[]).concat({t:Date.now(),msg:g.w?'💧 سقى '+(g.fromName||'صديق')+' شجرتك، وصلتك عملة':'🎁 أهداك '+(g.fromName||'صديق')+(gm?' '+gm+' '+coinW(gm):'')+(sh?(gm?' ودرعًا':' درعًا'):'')+(xs?'. '+xs:''),r:0});setTimeout(()=>FX.good(null,{big:!g.w,msg:g.w?'💧 '+(g.fromName||'صديق')+' سقى شجرتك':'🎁 هدية من '+(g.fromName||'صديق')}),3000)}if(G.length){save(true);if(V==='home')render()}}catch(e){}
   try{/* my own requests: looked up while one is waiting, otherwise once a day */
     const wt=localStorage.getItem('lf.fro')==='1',me=ACC.user.uid,od=me+dayKey();if(wt||localStorage.getItem('lf.frod')!==od){const nw=[];let O;
       do{O=await ACC.frOut();const ns=await Promise.all(O.map(r=>(S.friends||[]).some(f=>f.uid===r.to)?'':ACC.pubName(r.to).catch(()=>null).then(n=>n||'صديق')));if(!ACC.user||ACC.user.uid!==me)return;
@@ -1835,7 +1839,7 @@ function mboxReady(){const t=today();return (t.les||0)>=LG()&&S.boxD!==dayKey()}
 function mboxHTML(){return mboxReady()?`<button class="bcard mbox" data-act="mboxopen"><span class="mb-ic">🎁</span><span><b>حققت هدف اليوم! افتح صندوق المفاجأة</b><small>عملات، درع، أو يوم Premium نادر ✨</small></span></button>`:''}
 function mboxOpen(){if(!mboxReady())return;S.boxD=dayKey();const r=Math.random();let ic,t;
   if(r<.01){if(isPro()){S.gems=(S.gems||0)+15;ic='💎';t='15 عملة (جائزة نادرة!)'}else{S.proUntil=Math.max(S.proUntil||0,Date.now())+864e5;ic='⭐';t='يوم Premium مجانًا! (نادرة)'}}
-  else if(r<.21){S.shields=(S.shields||0)+1;ic='🛡️';t='درع حماية للسلسلة'}
+  else if(r<.21){const xs=shAdd(1);ic=xs?'💎':'🛡️';t=xs?cnt(SHCOST,'g')+' بدل الدرع، فلديك أقصى عدد من الدروع':'درع حماية للسلسلة'}
   else{const n=1+Math.floor(Math.random()*3);S.gems=(S.gems||0)+n;ic='💎';t=['عملة واحدة','عملتان','3 عملات'][n-1];coinFly(n,1100)}
   save(true);render();openSheet('🎁 صندوق المفاجأة',`<div class="mbx"><div class="mbx-b">🎁</div><div class="mbx-r"><div style="font-size:64px">${ic}</div><h2>${t}</h2><p class="hintp">عد غدًا بعد تحقيق هدفك لصندوق جديد</p></div></div><button class="btn primary block" data-act="closeSheet">حسنًا</button>`);setTimeout(()=>{const b=document.querySelector('.mbx');if(b)b.classList.add('open');FX.good(null,{big:true,msg:'🎉 '+t})},900)}
 function wbTick(){const now=Date.now();if(isPro()){S.proSeen=now;return}
@@ -2038,7 +2042,10 @@ function fixS(){const O=v=>v&&typeof v==='object'&&!Array.isArray(v),N=(v,d)=>ty
   if(S.uname&&!/^[\p{L}\p{N}_]{3,20}$/u.test(S.uname))S.uname=null;
 }
 
-function save(quiet){if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();checkXP();misCheck()}catch(e){}}const put=()=>localStorage.setItem(KEY,JSON.stringify(S));try{try{put()}catch(e){/* full: the copies kept only for joining two devices give way to the progress itself */localStorage.removeItem('lf.bs');localStorage.removeItem('lf.bt');put()}}catch(e){if(!save.warned){save.warned=1;setTimeout(()=>{try{FX.bad(null,'ذاكرة المتصفح ممتلئة أو مغلقة، فلن يُحفظ تقدمك على هذا الجهاز. سجّل الدخول ليُحفظ في حسابك.')}catch(x){}},500)}}if(!quiet&&window.ACCQ)window.ACCQ();if(S.set&&S.set.remind)remState()}
+/* what must reach the account soon even when it is saved quietly: coins, gifts, purchases, friends, notes. A change in any of it counts as a real change, so it is sent (two minutes later, together) and other phones see it */
+const vkOf=()=>{try{return JSON.stringify([S.gems,S.shields,S.proUntil,S.own,S.boxD,S.frame,S.fruit,S.deco,S.tree,S.uname,S.notes,S.listen,S.weekly,(S.friends||[]).map(f=>f.uid),(S.msgs||[]).length,S.grT,S.refN,S.famOf])}catch(e){return ''}};
+let VK=vkOf();
+function save(quiet){const vk=vkOf();if(quiet&&vk!==VK){S.ts=Math.max(Date.now(),(S.ts||0)+1);if(window.ACCQ)window.ACCQ()}VK=vk;if(!quiet){S.ts=Date.now();try{checkBadges();checkWeekly();checkXP();misCheck()}catch(e){}}const put=()=>localStorage.setItem(KEY,JSON.stringify(S));try{try{put()}catch(e){/* full: the copies kept only for joining two devices give way to the progress itself */localStorage.removeItem('lf.bs');localStorage.removeItem('lf.bt');put()}}catch(e){if(!save.warned){save.warned=1;setTimeout(()=>{try{FX.bad(null,'ذاكرة المتصفح ممتلئة أو مغلقة، فلن يُحفظ تقدمك على هذا الجهاز. سجّل الدخول ليُحفظ في حسابك.')}catch(x){}},500)}}if(!quiet&&window.ACCQ)window.ACCQ();if(S.set&&S.set.remind)remState()}
 function applyTheme(){const r=document.documentElement;r.style.fontSize=({m:'112.5%',l:'125%'})[S.set.fsz]||'';if(S.set.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme);try{localStorage.setItem('lf.th',S.set.theme||'system')}catch(e){}}
 applyTheme();
 
@@ -5332,7 +5339,7 @@ function act(a,el){
   case 'devtk':adminTk();break;
   case 'delacc':if(el.dataset.armed!=='1')break;/* armed by the SURE dialog */
     el.disabled=true;el.textContent='جارٍ الحذف…';try{liveOff()}catch(e){}
-    ACC.delData().then(()=>ACC.delAcc()).then(()=>{S=JSON.parse(JSON.stringify(DEF));save(true);try{localStorage.removeItem('lf.us')}catch(e){}applyTheme();FX.good(null,{msg:'تم حذف حسابك وبياناتك'});go('home')})
+    ACC.delData().then(()=>ACC.delAcc()).then(()=>{S=JSON.parse(JSON.stringify(DEF));VK=vkOf();save(true);try{localStorage.removeItem('lf.us')}catch(e){}applyTheme();FX.good(null,{msg:'تم حذف حسابك وبياناتك'});go('home')})
     .catch(e=>{el.disabled=false;el.dataset.armed='';el.textContent='🗑️ حذف حسابي نهائيًا';FX.bad(null,e&&e.message==='net'?'تعذّر إكمال الحذف. تأكد من الإنترنت ثم حاول مرة أخرى':'تعذّر الحذف، سجّل الدخول من جديد ثم حاول')});break;
   case 'accout':ACC.signOut();break;
   case 'toggleOn':{const k=el.dataset.k;S.set[k]=S.set[k]===false;save();el.setAttribute('aria-checked',S.set[k]!==false);if(V==='lesson'&&!sheetOpen)focusInp();break}
@@ -5513,7 +5520,7 @@ const ACC=(()=>{
   function load(o){
     const p=JSON.parse(JSON.stringify(o));S=Object.assign(JSON.parse(JSON.stringify(DEF)),p);
     S.boxSort=Object.assign({},DEF.boxSort,p.boxSort||{});S.added=p.added||{};S.set=Object.assign({},DEF.set,p.set||{});S.log=Object.assign({days:{},quizzes:[]},O0(p.log)?p.log:{});try{fixS()}catch(e){}
-    integrateCustom();checkBadges(true);save(true);applyTheme();
+    integrateCustom();checkBadges(true);VK=vkOf();save(true);applyTheme();
   }
   /* the progress on this device belongs to one account (lf.own); '?' = a guest's progress, not yet joined to any account */
   let guest=false;
@@ -5565,8 +5572,10 @@ const ACC=(()=>{
         return nw?l:r};
       const out=obj('',B,L,R,0);
       /* coins and shields: spending on both sides counts; earnings are added, unless the same once-only reward was taken on both */
-      if(B){const g=x=>new Set(Object.keys(O0(x.gemGot)?x.gemGot:{})),gb=g(B),gl=g(L),tw=[...g(R)].some(k=>!gb.has(k)&&gl.has(k))||['wb','xbd','wat'].some(k=>!eq(L[k],B[k])&&!eq(R[k],B[k]));
-        for(const k of ['gems','shields']){const b=+B[k]||0,l=(+L[k]||0)-b,r=(+R[k]||0)-b;out[k]=Math.max(0,b+Math.min(0,l)+Math.min(0,r)+(tw?Math.max(0,l,r):Math.max(0,l)+Math.max(0,r)))}}
+      if(B){const g=x=>new Set(Object.keys(O0(x.gemGot)?x.gemGot:{})),gb=g(B),gl=g(L),tw=[...g(R)].some(k=>!gb.has(k)&&gl.has(k))||['wb','xbd','wat','boxD','grT'].some(k=>!eq(L[k],B[k])&&!eq(R[k],B[k]));
+        let owe=0;for(const k of ['gems','shields']){const b=+B[k]||0,l=(+L[k]||0)-b,r=(+R[k]||0)-b;let v=b+Math.min(0,l)+Math.min(0,r)+(tw?Math.max(0,l,r):Math.max(0,l)+Math.max(0,r));
+          /* the same coins spent on both phones buy one shield, not two */
+          if(k==='gems')owe=Math.max(0,-v);else if(owe&&l>0&&r>0)v-=Math.min(Math.ceil(owe/SHCOST),l,r);out[k]=Math.max(0,v)}}
       out.vh=[...new Set([...(Array.isArray(L.vh)?L.vh:[]),...(Array.isArray(R.vh)?R.vh:[]),R.ts||0])].filter(num).sort((a,b)=>a-b).slice(-15);
       return out}})();
   /* lf.bs: the copy last shared with the account; lf.bt: a copy sent whose arrival was not confirmed (the page closed meanwhile) */
