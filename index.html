@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="Lafzo تطبيق عربي لتعلّم الإنجليزية من الجمل وتحسين الإملاء: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <title>Lafzo</title><meta property="og:type" content="website"><meta property="og:site_name" content="Lafzo"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://khaledaseri1980-pixel.github.io/Kalimat/"><meta property="og:title" content="Lafzo: تعلّم الإنجليزية من الجمل، وحسّن إملاءك"><meta property="og:description" content="تكتب دروسًا قصيرة جملة بجملة، فتتعلّم كلماتها وقواعدها ويتحسّن إملاؤك معها. 250 درسًا بالصوت ومعنى كل كلمة."><meta property="og:image" content="https://khaledaseri1980-pixel.github.io/Kalimat/icons/share4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-aB5DK5RrYlW8Fhz2t0/eJdmFeoKMnET8MkD2zcS1ObM=' 'sha256-d3Qrhrh21n1eWpYsI/l/E/Oyl6CKQ1Nvc7YyX5gHdA0=' 'sha256-K/ZMPflZ0eui6b/nLlVmPQ/GO36mRlQa+OAMX4/31As=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-aB5DK5RrYlW8Fhz2t0/eJdmFeoKMnET8MkD2zcS1ObM=' 'sha256-d3Qrhrh21n1eWpYsI/l/E/Oyl6CKQ1Nvc7YyX5gHdA0=' 'sha256-ydx7yk9ceXm6CXc0TU6fCitXYcAMoI7Foj0JkKCM+90=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>try{const h=localStorage.getItem('lf.th');if(h==='light'||h==='dark')document.documentElement.dataset.theme=h}catch(e){}if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preload" as="script" href="data/d-79dfb4d20a.js">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -5932,6 +5932,21 @@ render();BOOTED=1;try{sessionStorage.removeItem('lf.bt')}catch(e){}
 ACC.init();
 if(EARLY){const b=$('#onb [data-act="'+EARLY+'"]');if(b)b.click()}
 setTimeout(audTrim,25000);
+/* the phone's back button goes one step back inside the app, pressing the same close button that is on the screen: a question, then the open sheet, then the lesson or game, then the tab. It leaves the app only from the home page.
+   Each step deep is one entry in the page's history, added right after the tap that opened it */
+(()=>{const H=()=>{const n=(history.state||{}).n;return n>0?n:0};let at=H(),cut=0,t=0;
+  const inner=()=>$('#host [data-act="admback"]')||(!sheetOpen&&$('#view [data-act="gback"]'));
+  const deep=()=>document.querySelectorAll('.cfm-bg').length+(sheetOpen?1:0)+(inner()?1:0)+(V==='home'?0:TOP.includes(V)?1:2);
+  const step=()=>{const c=[...document.querySelectorAll('.cfm-bg [data-c="0"]')].pop();if(c)return c.click();const i=inner();if(i)return i.click();
+    if(sheetOpen){const x=$('#host .sheet-h [data-act="closeSheet"]');return x?x.click():closeSheet()}
+    if(TOP.includes(V)){if(V!=='home')go('home');return}
+    const x=$('#view .lhead button.icon');if(x)x.click();else go('home')};
+  const sync=()=>{t=0;if(cut)return;const d=deep();try{if(at<d)while(at<d)history.pushState({n:++at},'');else if(at>d){cut=setTimeout(()=>{cut=0;at=H();later()},600);history.go(d-at)}}catch(e){}};
+  const later=()=>{if(!t)t=setTimeout(sync,0)};
+  try{history.scrollRestoration='manual'}catch(e){}
+  addEventListener('popstate',()=>{at=H();if(cut){clearTimeout(cut);cut=0}else if(at<deep())step();later()});
+  const o=new MutationObserver(later);for(const e of [$('#view'),$('#host'),document.body])o.observe(e,{childList:true});
+  document.addEventListener('click',later);later()})();
 /* a new version is applied by itself: only on the home page, with nothing open and the page untouched for a moment; never during a lesson, a quiz or signing in */
 (()=>{const sw=navigator.serviceWorker;if(!sw||!/^https?:$/.test(location.protocol))return;
   let had=!!sw.controller,due=0,touch=Date.now(),chk=Date.now();
