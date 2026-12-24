@@ -1,5 +1,5 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-24.240';
+const VERSION='2026-12-24.241';
 const CACHE = 'lafzo-' + VERSION;
 /* lesson data file: its name changes only when its content changes, so it is kept across app updates */
 const DATA = 'data/d-79dfb4d20a.js', DC = 'lafzo-data';
@@ -7,7 +7,7 @@ const DATA = 'data/d-79dfb4d20a.js', DC = 'lafzo-data';
 const FONTS = ['space-grotesk-latin-wght', ...[400, 500, 600, 700].flatMap(w => ['arabic', 'latin'].map(s => 'ibm-plex-sans-arabic-' + s + '-' + w))].map(n => 'fonts/' + n + '-normal.woff2');
 const FILES = [
   './', 'index.html', 'manifest.json', 'whyd.json', 'examples.json', 'audio/words.json',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
+  'icons/icon-g192.png', 'icons/icon-g512.png', 'icons/maskable-g192.png', 'icons/maskable-g512.png', 'icons/apple-touch-g.png', 'icons/mark.png',
   'vendor/firebase-app-compat.js', 'vendor/firebase-auth-compat.js', 'vendor/firebase-firestore-compat.js', 'vendor/firebase-app-check-compat.js', 'vendor/firebase-messaging-compat.js'
 ];
 
@@ -89,7 +89,7 @@ async function remindCheck() {
   await c.put('reminded.txt', new Response(today));
   await self.registration.showNotification('Lafzo', {
     body: pickMsg(st, now),
-    icon: 'icons/icon-192.png', badge: 'icons/maskable-192.png', tag: 'lafzo-daily', lang: 'ar', dir: 'rtl'
+    icon: 'icons/icon-g192.png', badge: 'icons/maskable-g192.png', tag: 'lafzo-daily', lang: 'ar', dir: 'rtl'
   });
 }
 self.addEventListener('periodicsync', e => { if (e.tag === 'lafzo-reminder') e.waitUntil(remindCheck()); });
@@ -99,7 +99,7 @@ self.addEventListener('push', e => {
   try { const j = e.data.json(); d = j.data || j; } catch (er) {}
   e.waitUntil(self.registration.showNotification(d.title || 'Lafzo', {
     body: d.body || 'درس قصير اليوم يقرّبك من هدفك ✍️',
-    icon: 'icons/icon-192.png', badge: 'icons/maskable-192.png', tag: 'lafzo-daily', lang: 'ar', dir: 'rtl'
+    icon: 'icons/icon-g192.png', badge: 'icons/maskable-g192.png', tag: 'lafzo-daily', lang: 'ar', dir: 'rtl'
   }));
 });
 self.addEventListener('notificationclick', e => {
