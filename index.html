@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8>
 <meta name="description" content="Lafzo تطبيق عربي لتعلّم الإنجليزية من الجمل وتحسين الإملاء: 250 درسًا من A1 إلى C1 مع الصوت ومعنى كل كلمة، ويعمل دون إنترنت.">
 <title>Lafzo</title><meta property="og:type" content="website"><meta property="og:site_name" content="Lafzo"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://khaledaseri1980-pixel.github.io/Kalimat/"><meta property="og:title" content="Lafzo: تعلّم الإنجليزية من الجمل، وحسّن إملاءك"><meta property="og:description" content="تكتب دروسًا قصيرة جملة بجملة، فتتعلّم كلماتها وقواعدها ويتحسّن إملاؤك معها. 250 درسًا بالصوت ومعنى كل كلمة."><meta property="og:image" content="https://khaledaseri1980-pixel.github.io/Kalimat/icons/share5.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-LmlIZDCCRR5M7oywS/r5qf1XGCK3kc2Z2nkja6Wglcs=' 'sha256-Ba1NjqXvpL9BWHpPGlQ8qVe0H2t6XOV+9clnwhF8t7M=' 'sha256-c58BALMYRcIScUZukbB1rTDkrOSGT7lgd0olhY1wOBc=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1S2tDjMifaUHM5RC8OfLrCq7rlNWgQeb6LnFRlvMcxg=' 'sha256-zyPiGZg+AXOuiMNpZcKab4mjBr2kMGpVFLeZ3wZNaRQ=' 'sha256-kTahoD0hbsqXViGXfGT+97UPthn3/9R9FO2qnBL8n3E=' 'sha256-H5fUvgnOFIySezLN9bKTD/R42ZXE6L1cJ5ZBALilOw0=' 'sha256-Kgj+I7oW4CZU5OGv7tNiuKc04cKxcptpxRkyJxpscRA=' 'sha256-uvuoPcQHEi0YAdYHwSp/mYkokMWB7AXZb15hPuH0NA4=' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://audio.lafzo.app; connect-src 'self' https://audio.lafzo.app https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://lafzo-a0ebd.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style id="afc">html{display:none}</style><script>try{const h=localStorage.getItem('lf.th');if(h==='light'||h==='dark')document.documentElement.dataset.theme=h}catch(e){}if(self===top){document.getElementById('afc').remove()}else{try{top.location=self.location}catch(e){}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preload" as="script" href="data/d-5b67a25c86.js">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
@@ -1047,7 +1047,9 @@ html:not(.nomo) .res.seq>:not(.seal){animation:seqin .38s ease-out both}html:not
 /* if the app cannot start (a file did not arrive, or an update landed mid-load) it opens itself again, twice at most in a minute; progress is not touched */
 let BOOTED=0,EARLY='';
 /* the sentence on the welcome page can be heard, even before the rest of the app has arrived */
-let OBA=null;function obSay(){const b=document.getElementById('obsay');if(!b)return;if(OBA)OBA.pause();const a=OBA=new Audio('audio/us/85fa066e.mp3'),end=()=>{if(OBA===a){OBA=null;b.classList.remove('on')}};b.classList.add('on');a.onended=a.onerror=end;a.play().catch(end)}
+/* on lafzo.app the sound files live on their own address (the host limits how many files the site may hold) */
+const AUB=location.hostname==='lafzo.app'?'https://audio.lafzo.app/':'';
+let OBA=null;function obSay(){const b=document.getElementById('obsay');if(!b)return;if(OBA)OBA.pause();const a=OBA=new Audio(AUB+'audio/us/85fa066e.mp3'),end=()=>{if(OBA===a){OBA=null;b.classList.remove('on')}};b.classList.add('on');a.onended=a.onerror=end;a.play().catch(end)}
 /* the welcome page: also drawn here, before the lessons and the dictionary arrive, for someone who opens the app for the first time */
 function onbHTML(note,ic){const e=x=>ic?x:'';return `<section class="onb" id="onb">
    <div class="onbtop"><span class="ob-logo"><img src="icons/mark.png" alt="" width="34" height="34"><b dir="ltr">Lafzo</b></span><button class="ob-skip" data-act="onbskip">تخطّي</button></div>
@@ -1521,7 +1523,7 @@ function chPlay(id){const c=CHL[id],t=chType(c.q);clearTimeout(CH&&CH.bt);clearI
   if(t==='or')CH.o=null;chDraw()}
 /* spelling and the minute: each word is heard once, the moment it appears, and the next one is fetched ahead */
 function chSay(c){if(c.said===c.i)return;c.said=c.i;const w=c.q[c.i].w,n=c.q[c.i+1];if(DICT[w])say(w,.95);
-  const k=n&&audN(n.w);if(k&&AUDW&&AUDW.has(k)&&!k.includes(' '))fetch('audio/'+AVD()+'/'+audH(k)+'.mp3').catch(()=>{})}
+  const k=n&&audN(n.w);if(k&&AUDW&&AUDW.has(k)&&!k.includes(' '))fetch(AUB+'audio/'+AVD()+'/'+audH(k)+'.mp3').catch(()=>{})}
 /* words lost in a challenge, shown under the result with meaning, sound and a way to add them */
 /* words that stay in the dictionary but never come up by themselves in a game or a challenge */
 const GAMEX=new Set('beer wine pub bar alcohol alcoholic drunk whiskey casino gambling gamble bet sex sexual sexuality sexy naked bare bacon breast'.split(' '));
@@ -2025,13 +2027,13 @@ async function audTrim(){try{const k=dayKey();if(!self.caches||localStorage.getI
   const L=(await c.keys()).filter(q=>!keep.has(new URL(q.url).pathname.replace(/^.*\/audio/,'')));if(L.length<=2500)return;
   const old=L.slice(0,L.length-2000);for(let i=0;i<old.length;i+=50){await Promise.all(old.slice(i,i+50).map(q=>c.delete(q)));await new Promise(r=>setTimeout(r,30))}}catch(e){}}
 /* warm the cache for sentences about to be spoken, so playback starts at once */
-const AUDP=new Set();function audPre(t){const n=audN(t);t=AUDS.get(n);if(!t)return;const u='audio/'+AVD()+'/'+audH(t)+'.mp3';if(AUDP.has(u))return;AUDP.add(u);fetch(u).catch(()=>AUDP.delete(u))}
+const AUDP=new Set();function audPre(t){const n=audN(t);t=AUDS.get(n);if(!t)return;const u=AUB+'audio/'+AVD()+'/'+audH(t)+'.mp3';if(AUDP.has(u))return;AUDP.add(u);fetch(u).catch(()=>AUDP.delete(u))}
 /* recorded voice (Michael / George) for built-in lesson sentences; resolves false when it can't play */
 function playRec(t,rate){const n=audN(t);t=AUDS.get(n)||(AUDW&&AUDW.has(n)&&!n.includes(' ')?n:null);if(!t)return null;
   /* always settles: on end, on error, when another sound replaces it, or after a watchdog if the network stalls */
   return new Promise(res=>{let st=0,wd=0;const ok=v=>{if(st)return;st=1;clearTimeout(wd);res(v)};wd=setTimeout(()=>{ok(false);if(AEL===a)audStop()},15000);let a;const no=e=>{if(!e||e.name!=='NotSupportedError')ok(false)}; /* a missing file is handled by onerror, which tries another voice */
     try{audStop();try{speechSynthesis.cancel()}catch(e){}
-    a=AEL=new Audio('audio/'+AVD()+'/'+audH(t)+'.mp3');a._fin=ok;a.playbackRate=Math.max(.5,Math.min(2,rate/.95));
+    a=AEL=new Audio(AUB+'audio/'+AVD()+'/'+audH(t)+'.mp3');a._fin=ok;a.playbackRate=Math.max(.5,Math.min(2,rate/.95));
     a.onplaying=()=>{clearTimeout(wd);wd=setTimeout(()=>ok(true),(isFinite(a.duration)?a.duration/a.playbackRate:20)*1000+4000)};
     a.onended=()=>ok(true);a.onerror=()=>{if(AEL!==a)return;const m=a.src.match(/\/(usf|gbf|gb)\//);if(m){a.src=a.src.replace('/'+m[1]+'/',m[1]==='gbf'?'/gb/':'/us/');a.play().catch(no)}else ok(false)};a.play().catch(no)}catch(e){ok(false)}})}
 const LNUM={},LBL={};(()=>{const c={};LESSONS.forEach(l=>{const k=l.lv.replace('+','');c[k]=(c[k]||0)+1;LNUM[l.id]=c[k];LBL[l.id]=k+'-'+c[k]})})();
@@ -3321,7 +3323,7 @@ async function offAud(k){
   const me=$('#offp'),live=()=>me.isConnected&&sheetOpen,say2=t=>{if(live())me.innerHTML=t},v=AVD(),pro=isPro()?1:0;
   let L,c,have;try{L=await offList(k);c=await caches.open('lafzo-audio');have=new Set((await c.keys()).map(q=>new URL(q.url).pathname))}catch(e){return say2('تعذّر البدء. تحقّق من الاتصال ثم حاول مرة أخرى.')}
   if(!live())return;
-  const at=t=>new URL('audio/'+v+'/'+audH(t)+'.mp3',location.href),Q=L.map(at).filter(u=>!have.has(u.pathname)),all=L.length;
+  const at=t=>new URL(AUB+'audio/'+v+'/'+audH(t)+'.mp3',location.href),Q=L.map(at).filter(u=>!have.has(u.pathname)),all=L.length;
   try{const e=await navigator.storage.estimate();if(e.quota-e.usage<Q.length/all*offMB(k)*1.3e6)return say2('لا توجد مساحة كافية في جوالك لهذا التنزيل.')}catch(e){}
   if(!live())return;
   offSet(k,{v,p:pro,d:0});let i=0,n=all-Q.length,bad=0,row=0;
@@ -3406,7 +3408,7 @@ Object.assign(I,{cam:svg('<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy
 let T={target:'',typed:'',pin:null};
 function lvOpen(k){if(k<=0||(S.devAll&&ownerMode()))return true;if(S.placed&&LVO.indexOf(S.placed.lv)>=k)return true;return !!(S.certs||{})[LVO[k-1]]}
 function lockMsg(k){const p=LVO[k-1];openSheet('🔒 المستوى '+LVO[k]+' مقفل',`<p class="hintp">لتفتح هذا المستوى أنهِ كل دروس المستوى <b><bdi>${p}</bdi></b> ثم اجتز اختبار نهايته، أو أعد اختبار تحديد المستوى إن كنت تظن أن مستواك أعلى.</p><div class="stack" style="margin-top:12px"><button class="btn primary" data-act="place">اختبار تحديد المستوى</button></div>`)}
-function prefAud(i){if(!navigator.onLine||!('serviceWorker' in navigator))return;const v=AVD();[i,i+1].forEach(k=>{const l=LESSONS[k];if(!l||l.ai||l.mine)return;l.s.forEach(x=>{const t=AUDS.get(audN(x[0]));if(t)fetch('audio/'+v+'/'+audH(t)+'.mp3').catch(()=>{})})})}
+function prefAud(i){if(!navigator.onLine||!('serviceWorker' in navigator))return;const v=AVD();[i,i+1].forEach(k=>{const l=LESSONS[k];if(!l||l.ai||l.mine)return;l.s.forEach(x=>{const t=AUDS.get(audN(x[0]));if(t)fetch(AUB+'audio/'+v+'/'+audH(t)+'.mp3').catch(()=>{})})})}
 /* where the lesson was opened from, so closing it returns to the same place */
 let LFROM=null;
 function lessonBack(){const f=LFROM,li=L&&L.li;if(!f){go('home');return}if(f.lt)learnTab=f.lt;go(f.v);requestAnimationFrame(()=>{const e=li!=null&&document.querySelector('[data-act="open"][data-i="'+li+'"]');const c=e||$('#llist .lcur');if(c)c.scrollIntoView({block:'center'});else scrollTo(0,f.y||0)})}
@@ -4417,7 +4419,7 @@ function blitzTick(){
 }
 const bw=()=>B.pool[B.k%B.pool.length];
 /* heard once, the moment it appears */
-function bSay(){if(B.said===B.k)return;B.said=B.k;say(bw(),.95);const n=audN(B.pool[(B.k+1)%B.pool.length]);if(AUDW&&AUDW.has(n)&&!n.includes(' '))fetch('audio/'+AVD()+'/'+audH(n)+'.mp3').catch(()=>{})}
+function bSay(){if(B.said===B.k)return;B.said=B.k;say(bw(),.95);const n=audN(B.pool[(B.k+1)%B.pool.length]);if(AUDW&&AUDW.has(n)&&!n.includes(' '))fetch(AUB+'audio/'+AVD()+'/'+audH(n)+'.mp3').catch(()=>{})}
 const bFree=()=>isPro()?3:1,bSkipLbl=()=>B.sk<bFree()?`تخطَّ مجانًا · بقي ${bFree()-B.sk}`:'تخطَّ مقابل <bdi>3</bdi> عملات (معك <bdi>'+(S.gems||0)+'</bdi>)';
 function blitzSkip(){if(!B||B.over)return;if(B.sk>=bFree()){if((S.gems||0)<3){FX.good(null,{msg:'تحتاج 3 عملات للتخطي'});return}S.gems-=3;save(true)}B.sk++;blitzNext(true);const b=$('#bskip');if(b)b.innerHTML=bSkipLbl()}
 function blitzNext(skip){

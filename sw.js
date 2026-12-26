@@ -1,5 +1,5 @@
 /* Raise VERSION with every update so phones fetch the new files */
-const VERSION='2026-12-26.249';
+const VERSION='2026-12-26.250';
 const CACHE = 'lafzo-' + VERSION;
 /* lesson data file: its name changes only when its content changes, so it is kept across app updates */
 const DATA = 'data/d-5b67a25c86.js', DC = 'lafzo-data';
@@ -38,6 +38,12 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
+  /* lafzo.app keeps its sound files on audio.lafzo.app: ask with CORS so the saved copy is a normal, readable one */
+  if (url.origin === 'https://audio.lafzo.app') {
+    const k = url.origin + url.pathname;
+    e.respondWith(look('lafzo-audio', k).then(r => r || fetch(k, { mode: 'cors', credentials: 'omit' }).then(res => keep('lafzo-audio', k, res))));
+    return;
+  }
   if (url.origin !== location.origin) return;
   const key = url.origin + url.pathname;
   if (/\/(audio\/(us|gb)f?|icons|vendor|data|fonts)\//.test(url.pathname)) {
