@@ -5,7 +5,7 @@
 - **ملف واحد** vanilla JS: `index.html`. خادم الخدمة: `sw.js`.
 - **المستودع:** `khaledaseri1980-pixel/Kalimat`.
 - **فرع العمل:** الفرع الذي ينتهي اسمه بـ `i-can-start-directory-zjythd`.
-- **النشر:** GitHub Pages من `main`. الرابط العام: https://khaledaseri1980-pixel.github.io/Kalimat/
+- **النشر:** GitHub Pages من `main`. الرابط العام: https://lafzo.app/
 - **Firebase:** مشروع `lafzo-a0ebd`. فيه Google Auth، وFirestore يحفظ التقدّم في `users/{uid}`، ولوحة المتصدرين في `leaderboard/{week}/users/{uid}`، والإحصائية في `stats/all`.
 
 ## قواعد التعامل مع المستخدم (إلزامية)

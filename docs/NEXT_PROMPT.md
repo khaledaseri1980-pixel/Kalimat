@@ -6,7 +6,7 @@
 
 ## عن المشروع
 - تطبيق PWA ملف واحد: index.html (فانيلا JS) + sw.js + audio/ + whyd.json + tools/.
-- الرابط العام: https://khaledaseri1980-pixel.github.io/Kalimat/
+- الرابط العام: https://lafzo.app/
 - الحالة في S (localStorage) و save()، الواجهات عبر render() و act()/gAct().
 - Firebase (Auth + Firestore) للحسابات والأصدقاء والتحديات والدوري. قلّل القراءات والكتابات قدر الإمكان.
 - المالك: OWNER_EMAIL (غير منشور هنا).
