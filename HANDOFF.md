@@ -339,11 +339,24 @@ service cloud.firestore {
         && notBlk(request.resource.data.to);
     }
 
+    /* paid subscriptions: written by the payment server only (it skips these rules); the app owner may set one by hand */
+    match /ent/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow create, update: if isAdmin();
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+
     match /fam/{o} {
+      /* a family group can only run as long as its owner's paid family plan */
+      function famPaid() {
+        return !('until' in request.resource.data) || isAdmin() || (exists(/databases/$(database)/documents/ent/$(o))
+          && get(/databases/$(database)/documents/ent/$(o)).data.fam == true
+          && request.resource.data.until <= get(/databases/$(database)/documents/ent/$(o)).data.until);
+      }
       allow get: if signedIn();
       allow list: if isAdmin();
       allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','names']);
-      allow create: if isOwner(o) && notBanned()
+      allow create: if isOwner(o) && notBanned() && famPaid()
         && request.resource.data.keys().hasOnly(['owner','name','until','members','names','t'])
         && request.resource.data.owner == o
         && optStr(request.resource.data, 'name', 20) && optNum(request.resource.data, 'until') && optNum(request.resource.data, 't')
@@ -352,6 +365,7 @@ service cloud.firestore {
         && request.resource.data.members.size() == 0;
       allow update: if (isOwner(o)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['until','name'])
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['until']) || famPaid())
           && optStr(request.resource.data, 'name', 20) && optNum(request.resource.data, 'until'))
         || (signedIn() && notBanned() && request.auth.uid != o
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','names'])
