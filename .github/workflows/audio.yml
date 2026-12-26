@@ -1,0 +1,32 @@
+# Copies the sound files to the storage behind audio.lafzo.app. Only new or changed files are sent.
+name: audio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['audio/**']
+permissions:
+  contents: read
+concurrency:
+  group: audio
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: audio
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone
+      - env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: 'true'
+        run: >
+          rclone copy audio r2:lafzo-audio/audio --exclude words.json --size-only --fast-list
+          --transfers 32 --checkers 32 --header-upload "Cache-Control: public, max-age=31536000, immutable"
+          --stats 1m --stats-one-line --stats-log-level NOTICE
