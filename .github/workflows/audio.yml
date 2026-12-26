@@ -24,9 +24,14 @@ jobs:
           RCLONE_CONFIG_R2_PROVIDER: Cloudflare
           RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          ACCOUNT: ${{ secrets.R2_ACCOUNT_ID }}
           RCLONE_CONFIG_R2_NO_CHECK_BUCKET: 'true'
-        run: >
-          rclone copy audio r2:lafzo-audio/audio --exclude words.json --size-only --fast-list
-          --transfers 32 --checkers 32 --header-upload "Cache-Control: public, max-age=31536000, immutable"
-          --stats 1m --stats-one-line --stats-log-level NOTICE
+        run: |
+          # accept the account id alone or the whole S3 address pasted as it is
+          id=$(printf %s "$ACCOUNT" | tr -d '[:space:]' | grep -oiE '[0-9a-f]{32}' | head -1 || true)
+          [ -n "$id" ] || { echo "::error::R2_ACCOUNT_ID does not hold an account id"; exit 1; }
+          echo "::add-mask::$id"
+          export RCLONE_CONFIG_R2_ENDPOINT="https://$id.r2.cloudflarestorage.com"
+          rclone copy audio r2:lafzo-audio/audio --exclude words.json --size-only --fast-list \
+            --transfers 32 --checkers 32 --header-upload "Cache-Control: public, max-age=31536000, immutable" \
+            --stats 1m --stats-one-line --stats-log-level NOTICE
