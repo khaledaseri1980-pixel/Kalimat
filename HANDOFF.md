@@ -152,14 +152,38 @@ service cloud.firestore {
       allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','av']);
     }
 
+    /* league seats: n counts the seats ever opened, free holds per group the seats left by players who went out, seats/{uid} is who sits where */
     match /lbc/{k} {
+      function mine() { return /databases/$(database)/documents/lbc/$(k)/seats/$(request.auth.uid); }
+      function freeNow(d) { return d.get('free', {}); }
+      /* one seat of group g is taken from, or given back to, the free ones */
+      function moved(g, by) {
+        return request.resource.data.n == resource.data.n
+          && freeNow(request.resource.data).diff(freeNow(resource.data)).affectedKeys().hasOnly([string(g)])
+          && freeNow(request.resource.data)[string(g)] == freeNow(resource.data).get(string(g), 0) + by;
+      }
       allow read: if signedIn();
       allow create: if signedIn() && notBanned() && lbWeek(k)
         && request.resource.data.keys().hasOnly(['n'])
         && request.resource.data.n == 1;
-      allow update: if signedIn() && notBanned()
-        && request.resource.data.keys().hasOnly(['n'])
-        && request.resource.data.n == resource.data.n + 1;
+      allow update: if signedIn() && request.resource.data.keys().hasOnly(['n', 'free']) && (
+        (notBanned() && request.resource.data.n == resource.data.n + 1 && freeNow(request.resource.data) == freeNow(resource.data))
+        || (notBanned() && !exists(mine()) && existsAfter(mine()) && moved(getAfter(mine()).data.g, -1) && freeNow(request.resource.data)[string(getAfter(mine()).data.g)] >= 0)
+        || (exists(mine()) && !existsAfter(mine()) && moved(get(mine()).data.g, 1)));
+
+      match /seats/{uid} {
+        function counter() { return /databases/$(database)/documents/lbc/$(k); }
+        function seatFits(g) {
+          return !exists(counter()) ? existsAfter(counter()) && g == 0
+            : getAfter(counter()).data.n == get(counter()).data.n + 1 ? g == get(counter()).data.n / 30
+            : get(counter()).data.get('free', {}).get(string(g), 0) > 0 && getAfter(counter()).data.free[string(g)] == get(counter()).data.free[string(g)] - 1;
+        }
+        allow read, delete: if isOwner(uid) || isAdmin();
+        allow create: if isOwner(uid) && notBanned()
+          && request.resource.data.keys().hasOnly(['g'])
+          && request.resource.data.g is int
+          && seatFits(request.resource.data.g);
+      }
     }
 
     match /ustats/{uid} {
