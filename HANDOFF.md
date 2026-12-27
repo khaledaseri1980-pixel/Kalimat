@@ -103,7 +103,9 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
     function isAdmin() { return signedIn() && request.auth.token.email == 'OWNER_EMAIL' && request.auth.token.email_verified == true; }
-    function notBanned() { return !exists(/databases/$(database)/documents/ban/$(request.auth.uid)); }
+    /* a ban with an end date stops counting when it passes */
+    function notBanned() { return !exists(/databases/$(database)/documents/ban/$(request.auth.uid)) || get(/databases/$(database)/documents/ban/$(request.auth.uid)).data.get('until', 9000000000000000) < request.time.toMillis(); }
+    function banLive(u) { return existsAfter(/databases/$(database)/documents/ban/$(u)) && getAfter(/databases/$(database)/documents/ban/$(u)).data.get('until', 9000000000000000) > request.time.toMillis(); }
     /* the person written to has not blocked the writer */
     function notBlk(to) { return !exists(/databases/$(database)/documents/blk/$(to + '_' + request.auth.uid)); }
     function optNum(d, k) { return !(k in d) || d[k] is number; }
@@ -213,7 +215,7 @@ service cloud.firestore {
         && request.resource.data.o == liveNum(uid, 'o')
         && nearNow(request.resource.data.t)
         && n() == liveNum(uid, 'n') + 1
-        && (n() < 3 || existsAfter(/databases/$(database)/documents/ban/$(uid)))
+        && (n() < 3 || banLive(uid))
         && logged('warn_' + uid + '_' + string(request.resource.data.t), uid));
       allow delete: if isAdmin();
     }
@@ -373,6 +375,23 @@ service cloud.firestore {
       allow delete: if isOwner(uid) || isAdmin();
     }
 
+    /* one objection for each ban, read by the owner; a banned person cannot remove it to send another */
+    match /appeals/{uid} {
+      function ok() {
+        return isOwner(uid) && !notBanned()
+          && request.resource.data.keys().hasOnly(['name','email','text','ts','bt'])
+          && optStr(request.resource.data, 'name', 200) && optStr(request.resource.data, 'email', 200)
+          && request.resource.data.ts is int
+          && request.resource.data.text is string && request.resource.data.text.size() >= 5 && request.resource.data.text.size() <= 500
+          && request.resource.data.bt == get(/databases/$(database)/documents/ban/$(uid)).data.t;
+      }
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if ok();
+      allow update: if ok() && resource.data.bt != request.resource.data.bt;
+      allow delete: if isAdmin() || (isOwner(uid) && notBanned());
+    }
+
     match /ban/{uid} {
       allow read: if isOwner(uid) || isAdmin();
       allow write: if isAdmin();
@@ -381,11 +400,21 @@ service cloud.firestore {
       /* a cancelled third warning lifts the ban it made */
       allow delete: if isMod('warn') && target(uid) && resource.data.get('by', '') != ''
         && get(/databases/$(database)/documents/warns/$(uid)).data.n >= 3 && getAfter(/databases/$(database)/documents/warns/$(uid)).data.n < 3;
-      allow create: if isMod('ban') && target(uid) && request.resource.data.keys().hasOnly(['t','by'])
+      allow create: if isMod('ban') && target(uid) && request.resource.data.keys().hasOnly(['t','by','until'])
         && request.resource.data.by == request.auth.uid && nearNow(request.resource.data.t)
+        && (!('until' in request.resource.data) || (request.resource.data.until is int && request.resource.data.until > request.time.toMillis()
+          && request.resource.data.until < request.time.toMillis() + 691200000))
+        && spent(uid, 'ban') && logged('ban_' + uid + '_' + string(request.resource.data.t), uid);
+      allow update: if resource.data.get('until', 9000000000000000) < request.time.toMillis() && isMod('ban') && target(uid) && request.resource.data.keys().hasOnly(['t','by','until'])
+        && request.resource.data.by == request.auth.uid && nearNow(request.resource.data.t)
+        && (!('until' in request.resource.data) || (request.resource.data.until is int && request.resource.data.until > request.time.toMillis()
+          && request.resource.data.until < request.time.toMillis() + 691200000))
         && spent(uid, 'ban') && logged('ban_' + uid + '_' + string(request.resource.data.t), uid);
       /* the third warning */
       allow create: if isMod('warn') && target(uid) && spent(uid, 'warn') && request.resource.data.keys().hasOnly(['t','by'])
+        && request.resource.data.by == request.auth.uid
+        && getAfter(/databases/$(database)/documents/warns/$(uid)).data.n >= 3 && getAfter(/databases/$(database)/documents/warns/$(uid)).data.t == request.resource.data.t;
+      allow update: if resource.data.get('until', 9000000000000000) < request.time.toMillis() && isMod('warn') && target(uid) && spent(uid, 'warn') && request.resource.data.keys().hasOnly(['t','by'])
         && request.resource.data.by == request.auth.uid
         && getAfter(/databases/$(database)/documents/warns/$(uid)).data.n >= 3 && getAfter(/databases/$(database)/documents/warns/$(uid)).data.t == request.resource.data.t;
       allow delete: if isMod('ban') && resource.data.get('by', '') != ''
@@ -413,7 +442,8 @@ service cloud.firestore {
       function tkSlot(d) { return id in [request.auth.uid + '_' + d + '_0', request.auth.uid + '_' + d + '_1']; }
       allow create: if signedIn() && notBanned()
         && (tkSlot(tkDay()) || tkSlot(string(int(math.floor(request.time.toMillis() / 86400000)) - 1)))
-        && request.resource.data.keys().hasOnly(['uid','name','email','type','text','ts','reply','rts'])
+        && request.resource.data.keys().hasOnly(['uid','name','email','type','text','ts','reply','rts','about','aname'])
+        && optStr(request.resource.data, 'about', 128) && optStr(request.resource.data, 'aname', 40)
         && optStr(request.resource.data, 'name', 200) && optStr(request.resource.data, 'email', 200)
         && request.resource.data.ts is int
         && request.resource.data.uid == request.auth.uid
