@@ -238,7 +238,8 @@ service cloud.firestore {
 
     match /grants/{uid}/g/{id} {
       allow read: if isOwner(uid) || isAdmin();
-      allow create, delete: if isAdmin();
+      allow create: if isAdmin();
+      allow delete: if isOwner(uid) || isAdmin();
     }
 
     match /ban/{uid} {
