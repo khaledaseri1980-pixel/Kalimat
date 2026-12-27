@@ -117,6 +117,107 @@ service cloud.firestore {
         && request.time < timestamp.date(int(w[0:4]), int(w[5:7]), int(w[8:10])) + duration.value(8, 'd');
     }
 
+    /* helpers the owner appoints: each permission is checked here, never only in the app */
+    function me() { return request.auth.uid; }
+    function modPath() { return /databases/$(database)/documents/mods/$(request.auth.uid); }
+    function isMod(p) { return signedIn() && exists(modPath()) && get(modPath()).data.get(p, false) == true && notBanned(); }
+    /* never oneself, the owner or another helper */
+    function target(u) { return u != request.auth.uid && !exists(/databases/$(database)/documents/mods/$(u)); }
+    function nearNow(t) { return t is int && t > request.time.toMillis() - 86400000 && t < request.time.toMillis() + 86400000; }
+    /* the action is written in the owner's log in the same commit */
+    function logged(id, u) {
+      return !exists(/databases/$(database)/documents/admlog/$(id)) && existsAfter(/databases/$(database)/documents/admlog/$(id))
+        && getAfter(/databases/$(database)/documents/admlog/$(id)).data.by == request.auth.uid && getAfter(/databases/$(database)/documents/admlog/$(id)).data.u == u;
+    }
+    function today() { return string(int(math.floor(request.time.toMillis() / 86400000))); }
+    /* the counted action of this commit, or the last one of the day, was about this person */
+    function spent(u, kind) {
+      let q = /databases/$(database)/documents/modq/$(request.auth.uid + '_' + today());
+      return existsAfter(q) && getAfter(q).data.to == u && getAfter(q).data.id.matches(kind + '_.*');
+    }
+    /* a ban or a removed name: one of the day's count, then only that person can be touched */
+    function cleans(u) {
+      return target(u) && ((isMod('ct') && spent(u, 'ct')) || (isMod('ban') && spent(u, 'ban'))
+        || (isMod('warn') && spent(u, 'warn') && existsAfter(/databases/$(database)/documents/ban/$(u))));
+    }
+    /* one grant of one kind, numbered by the day's counter: 100 coins 10 times a day, 7 days 5 times a day */
+    function modGrant(uid, id) {
+      let d = request.resource.data;
+      let q = /databases/$(database)/documents/modq/$(request.auth.uid + '_' + today());
+      let kind = d.gm > 0 ? 'gm' : 'pd';
+      return isMod(kind) && target(uid) && d.keys().hasOnly(['pd','gm','t','by']) && d.by == request.auth.uid && nearNow(d.t)
+        && d.gm is int && d.pd is int
+        && ((d.gm >= 1 && d.gm <= 100 && d.pd == 0) || (d.pd >= 1 && d.pd <= 7 && d.gm == 0))
+        && getAfter(q).data.to == uid && getAfter(q).data.id == id
+        && id == request.auth.uid + '_' + today() + '_' + kind + '_' + string(getAfter(q).data[kind])
+        && logged(id, uid);
+    }
+
+    match /mods/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isAdmin();
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+
+    /* the day's count of each helper: 10 coin grants, 5 Premium grants, 5 bans, 10 name or picture removals.
+       and 10 warnings. Every step of the count needs its line in the owner's log */
+    match /modq/{id} {
+      function mine() { return id == request.auth.uid + '_' + today(); }
+      function n(d, k) { return d.get(k, 0); }
+      function step(k, old) {
+        return isMod(k) && n(request.resource.data, k) == n(old, k) + 1
+          && request.resource.data.diff(old).affectedKeys().hasOnly([k, 'to', 'id']);
+      }
+      function shape() {
+        return request.resource.data.keys().hasOnly(['gm','pd','ban','ct','warn','to','id'])
+          && n(request.resource.data, 'gm') <= 10 && n(request.resource.data, 'pd') <= 5
+          && n(request.resource.data, 'ban') <= 5 && n(request.resource.data, 'ct') <= 10 && n(request.resource.data, 'warn') <= 10
+          && request.resource.data.to is string && request.resource.data.id is string
+          && target(request.resource.data.to) && logged(request.resource.data.id, request.resource.data.to);
+      }
+      allow read: if isAdmin() || (signedIn() && id.matches(request.auth.uid + '_[0-9]+'));
+      allow create: if signedIn() && mine() && shape()
+        && (step('gm', {'to':'', 'id':''}) || step('pd', {'to':'', 'id':''}) || step('ban', {'to':'', 'id':''}) || step('ct', {'to':'', 'id':''}) || step('warn', {'to':'', 'id':''}));
+      allow update: if signedIn() && mine() && shape()
+        && (step('gm', resource.data) || step('pd', resource.data) || step('ban', resource.data) || step('ct', resource.data) || step('warn', resource.data));
+    }
+
+    /* two warnings keep a person out of the league */
+    function fresh(d) { return d.t > request.time.toMillis() - 2592000000; }
+    function warned2(u) { return exists(/databases/$(database)/documents/warns/$(u)) && get(/databases/$(database)/documents/warns/$(u)).data.n >= 2 && fresh(get(/databases/$(database)/documents/warns/$(u)).data); }
+    /* warnings still counting: they all lapse after 30 days with no new one */
+    function liveNum(u, k) { return exists(/databases/$(database)/documents/warns/$(u)) && fresh(get(/databases/$(database)/documents/warns/$(u)).data) ? get(/databases/$(database)/documents/warns/$(u)).data.get(k, 0) : 0; }
+
+    /* warnings of one person; the third bans in the same commit. o counts the owner's ones, which no helper cancels */
+    match /warns/{uid} {
+      function n() { return request.resource.data.n; }
+      allow read: if isAdmin() || isMod('warn') || isMod('rec');
+      /* the record: one line for every warning and every cancel, never edited */
+      match /h/{id} {
+        allow read: if isAdmin() || isMod('warn') || isMod('rec');
+        allow create: if isAdmin() || (isMod('warn') && target(uid) && request.resource.data.keys().hasOnly(['w','t','by','bn'])
+          && request.resource.data.by == request.auth.uid && request.resource.data.bn == get(modPath()).data.name
+          && request.resource.data.w in [-1,0,1,2,3,4] && id == string(request.resource.data.t)
+          && (getAfter(/databases/$(database)/documents/warns/$(uid)).data.t == request.resource.data.t || getAfter(/databases/$(database)/documents/warns/$(uid)).data.get('c', 0) == request.resource.data.t));
+        allow delete: if isAdmin();
+      }
+      /* cancelling one: only a warning a helper gave */
+      allow update: if isMod('warn') && target(uid)
+        && request.resource.data.keys().hasOnly(['n','o','t','by','c']) && request.resource.data.by == request.auth.uid
+        && nearNow(request.resource.data.c) && request.resource.data.t == resource.data.t && fresh(resource.data)
+        && request.resource.data.n == resource.data.n - 1 && request.resource.data.o == resource.data.get('o', 0)
+        && request.resource.data.n >= request.resource.data.o
+        && logged('unwarn_' + uid + '_' + string(request.resource.data.c), uid);
+      allow create, update: if isAdmin() || (isMod('warn') && target(uid) && spent(uid, 'warn')
+        && request.resource.data.keys().hasOnly(['n','o','t','by']) && request.resource.data.by == request.auth.uid
+        && request.resource.data.o == liveNum(uid, 'o')
+        && nearNow(request.resource.data.t)
+        && n() == liveNum(uid, 'n') + 1
+        && (n() < 3 || existsAfter(/databases/$(database)/documents/ban/$(uid)))
+        && logged('warn_' + uid + '_' + string(request.resource.data.t), uid));
+      allow delete: if isAdmin();
+    }
+
     match /users/{uid} {
       allow read: if isOwner(uid);
       /* the owner of the app cannot read anyone's progress, only delete it when the person asks */
@@ -136,13 +237,21 @@ service cloud.firestore {
     /* what the owner of the app did: seen by the owner only, never edited */
     match /admlog/{id} {
       allow read, create, delete: if isAdmin();
+      allow create: if signedIn() && exists(modPath()) && notBanned()
+        && request.resource.data.keys().hasOnly(['a','u','n','v','t','by','bn'])
+        && request.resource.data.by == request.auth.uid && request.resource.data.bn == get(modPath()).data.name
+        && request.resource.data.a is string && request.resource.data.a.size() <= 40
+        && request.resource.data.u is string && request.resource.data.u.size() <= 128
+        && request.resource.data.n is string && request.resource.data.n.size() <= 40
+        && request.resource.data.v is string && request.resource.data.v.size() <= 200
+        && nearNow(request.resource.data.t);
     }
 
     match /leaderboard/{week}/users/{uid} {
       function lbOut() { return exists(/databases/$(database)/documents/lbx/$(uid)) && get(/databases/$(database)/documents/lbx/$(uid)).data.w == week[0:10]; }
       allow read: if signedIn();
       allow delete: if isOwner(uid) || isAdmin();
-      allow create, update: if isOwner(uid) && notBanned() && lbWeek(week) && !lbOut()
+      allow create, update: if isOwner(uid) && notBanned() && lbWeek(week) && !lbOut() && !warned2(uid)
         && request.resource.data.keys().hasOnly(['name','xp','t','pro','av'])
         && optNum(request.resource.data, 'av')
         && request.resource.data.name is string && request.resource.data.name.size() <= 20
@@ -150,6 +259,13 @@ service cloud.firestore {
         && optNum(request.resource.data, 't')
         && (!('pro' in request.resource.data) || request.resource.data.pro in [0, 1]);
       allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','av']);
+      allow delete: if (isMod('ban') || isMod('warn')) && existsAfter(/databases/$(database)/documents/ban/$(uid)) && cleans(uid);
+      allow delete: if isMod('warn') && spent(uid, 'warn') && warned2(uid) && target(uid);
+      /* an offensive name or picture is replaced, nothing else */
+      allow update: if cleans(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','av'])
+        && (request.resource.data.name == resource.data.name || request.resource.data.name == 'متعلّم')
+        && (request.resource.data.get('av', 0) == 0 || request.resource.data.get('av', 0) == resource.data.get('av', 0));
     }
 
     /* league seats: n counts the seats ever opened, free holds per group the seats left by players who went out, seats/{uid} is who sits where */
@@ -179,7 +295,7 @@ service cloud.firestore {
             : get(counter()).data.get('free', {}).get(string(g), 0) > 0 && getAfter(counter()).data.free[string(g)] == get(counter()).data.free[string(g)] - 1;
         }
         allow read, delete: if isOwner(uid) || isAdmin();
-        allow create: if isOwner(uid) && notBanned()
+        allow create: if isOwner(uid) && notBanned() && !warned2(uid)
           && request.resource.data.keys().hasOnly(['g'])
           && request.resource.data.g is int
           && seatFits(request.resource.data.g);
@@ -238,13 +354,42 @@ service cloud.firestore {
 
     match /grants/{uid}/g/{id} {
       allow read: if isOwner(uid) || isAdmin();
-      allow create: if isAdmin();
+      allow create: if isAdmin() || modGrant(uid, id)
+        || (isMod('warn') && target(uid) && request.resource.data.keys().hasOnly(['warnx','t','by'])
+          && request.resource.data.by == request.auth.uid && nearNow(request.resource.data.t)
+          && id == 'unwarn_' + uid + '_' + string(request.resource.data.t)
+          && request.resource.data.warnx == getAfter(/databases/$(database)/documents/warns/$(uid)).data.n
+          && get(/databases/$(database)/documents/warns/$(uid)).data.n == getAfter(/databases/$(database)/documents/warns/$(uid)).data.n + 1
+          && logged(id, uid))
+        /* a warning reaches its person as a number and a reason from a fixed list, never free text */
+        || (isMod('warn') && target(uid) && spent(uid, 'warn') && request.resource.data.keys().hasOnly(['warn','why','t','by'])
+          && request.resource.data.by == request.auth.uid && nearNow(request.resource.data.t)
+          && request.resource.data.why in [0,1,2,3,4] && id == 'warn_' + uid + '_' + string(request.resource.data.t)
+          && request.resource.data.warn == getAfter(/databases/$(database)/documents/warns/$(uid)).data.n)
+        /* a name taken away: the app of that person drops it */
+        || (isMod('ct') && target(uid) && request.resource.data.keys().hasOnly(['nm','un','t','by'])
+          && request.resource.data.nm == 'متعلّم' && request.resource.data.un == 1 && request.resource.data.by == request.auth.uid
+          && nearNow(request.resource.data.t) && spent(uid, 'ct') && logged('ct_' + uid + '_' + string(request.resource.data.t), uid));
       allow delete: if isOwner(uid) || isAdmin();
     }
 
     match /ban/{uid} {
       allow read: if isOwner(uid) || isAdmin();
       allow write: if isAdmin();
+      /* a helper bans and lifts only the bans helpers made, never yours */
+      allow read: if isMod('ban') || isMod('warn');
+      /* a cancelled third warning lifts the ban it made */
+      allow delete: if isMod('warn') && target(uid) && resource.data.get('by', '') != ''
+        && get(/databases/$(database)/documents/warns/$(uid)).data.n >= 3 && getAfter(/databases/$(database)/documents/warns/$(uid)).data.n < 3;
+      allow create: if isMod('ban') && target(uid) && request.resource.data.keys().hasOnly(['t','by'])
+        && request.resource.data.by == request.auth.uid && nearNow(request.resource.data.t)
+        && spent(uid, 'ban') && logged('ban_' + uid + '_' + string(request.resource.data.t), uid);
+      /* the third warning */
+      allow create: if isMod('warn') && target(uid) && spent(uid, 'warn') && request.resource.data.keys().hasOnly(['t','by'])
+        && request.resource.data.by == request.auth.uid
+        && getAfter(/databases/$(database)/documents/warns/$(uid)).data.n >= 3 && getAfter(/databases/$(database)/documents/warns/$(uid)).data.t == request.resource.data.t;
+      allow delete: if isMod('ban') && resource.data.get('by', '') != ''
+        && logged('unban_' + uid + '_' + string(resource.data.t), uid);
     }
 
     match /codes/{code} {
@@ -278,6 +423,12 @@ service cloud.firestore {
         && request.resource.data.reply == ''
         && request.resource.data.rts == 0;
       allow read, delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow read: if isMod('tk') || isMod('rec');
+      allow update: if isMod('tk') && resource.data.uid != request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply','rts'])
+        && request.resource.data.reply is string && request.resource.data.reply.size() <= 1500
+        && nearNow(request.resource.data.rts)
+        && logged('tk_' + id + '_' + string(request.resource.data.rts), resource.data.uid);
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply','rts']);
     }
@@ -298,6 +449,11 @@ service cloud.firestore {
     match /pub/{uid} {
       allow get: if signedIn();
       allow delete: if isOwner(uid) || isAdmin();
+      allow update: if cleans(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','u','av'])
+        && (request.resource.data.name == resource.data.name || request.resource.data.name == 'متعلّم')
+        && (request.resource.data.get('u', '') == resource.data.get('u', '') || request.resource.data.get('u', '') == '')
+        && (request.resource.data.get('av', 0) == resource.data.get('av', 0) || request.resource.data.get('av', 0) == 0);
       allow write: if (isOwner(uid) || isAdmin())
         && request.resource.data.keys().hasOnly(['name','u','xp','st','ls','wd','tr','fr','gd','wk','wx','t','on','av'])
         && optNum(request.resource.data, 'av')
@@ -315,7 +471,7 @@ service cloud.firestore {
         || (signedIn() && resource.data.v == 'a')
         || (signedIn() && resource.data.v == 'f'
           && request.auth.uid in get(/databases/$(database)/documents/picf/$(uid)).data.fr);
-      allow delete: if isOwner(uid) || isAdmin();
+      allow delete: if isOwner(uid) || isAdmin() || cleans(uid);
       allow create, update: if isOwner(uid) && notBanned()
         && request.resource.data.keys().hasAll(['v','img','t'])
         && request.resource.data.keys().hasOnly(['v','img','t'])
@@ -327,7 +483,7 @@ service cloud.firestore {
 
     match /picf/{uid} {
       allow get: if isOwner(uid);
-      allow delete: if isOwner(uid) || isAdmin();
+      allow delete: if isOwner(uid) || isAdmin() || cleans(uid);
       allow create, update: if isOwner(uid) && notBanned()
         && request.resource.data.keys().hasOnly(['fr'])
         && request.resource.data.fr is list && request.resource.data.fr.size() <= 300;
@@ -453,7 +609,7 @@ service cloud.firestore {
         && name == request.resource.data.d.replace('[أإآ]', 'ا').replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
         && request.resource.data.uid == request.auth.uid
         && getAfter(/databases/$(database)/documents/uown/$(request.auth.uid)).data.n == name;
-      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid) || (cleans(resource.data.uid) && isMod('ct'));
     }
 
     /* the one name each person holds: a new one can be noted only when the old one is given up */
@@ -473,6 +629,7 @@ service cloud.firestore {
 
     match /frq/{id} {
       allow read: if isAdmin() || (signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid));
+      allow read: if isMod('rec');
       allow create: if signedIn() && notBanned()
         && id == request.auth.uid + '_' + request.resource.data.to
         && request.resource.data.keys().hasOnly(['from','fromName','to','st','t'])
