@@ -389,7 +389,7 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if ok();
       allow update: if ok() && resource.data.bt != request.resource.data.bt;
-      allow delete: if isAdmin() || (isOwner(uid) && notBanned());
+      allow delete: if isAdmin() || (isOwner(uid) && (notBanned() || !existsAfter(/databases/$(database)/documents/users/$(uid))));
     }
 
     match /ban/{uid} {
