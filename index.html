@@ -3259,7 +3259,7 @@ function gweek(){const w=Math.floor((Date.now()-new Date().getTimezoneOffset()*6
 function gday(){const d=dayKey();if(S.gday&&ahead(S.gday.d))S.gday.d=d;if(!S.gday||!(S.gday.d>=d))S.gday={d,n:0};return S.gday}
 /* paywall: payment is not connected yet */
 /* the same prices and limits are written in pricing.html: change both */
-const PLANS={one:[['m',21,'شهريًا',''],['q',55,'3 أشهر','وفّر 13٪'],['y',169,'سنويًا','وفّر 33٪']],fam:[['m',49,'شهريًا',''],['q',129,'3 أشهر','وفّر 12٪'],['y',399,'سنويًا','وفّر 32٪']]};let PLSEL='y',PLFAM='one';
+const PLANS={one:[['m',29,'شهريًا',''],['q',69,'3 أشهر','وفّر 21٪'],['y',199,'سنويًا','وفّر 43٪']],fam:[['m',59,'شهريًا',''],['q',149,'3 أشهر','وفّر 16٪'],['y',449,'سنويًا','وفّر 37٪']]};let PLSEL='y',PLFAM='one';
 const OFFP={m:20,q:30,y:40};
 const plPrice=(p,k)=>offerOn()?Math.round(p*(100-OFFP[k])/100):p;
 const plRef=(k,fam)=>PLANS[fam][0][1]*({m:1,q:3,y:12})[k];
@@ -3275,7 +3275,7 @@ function payBody(why){const P=PLANS[PLFAM];return `${why?`<div class="note">${wh
   <div class="pricebox">${P.map(([k,p,t,sv])=>`<button class="${PLSEL===k?'best':''}" data-act="plan" data-v="${k}" aria-pressed="${PLSEL===k}">${plTag(k,PLFAM,plPrice(p,k))}<b><bdi>${plPrice(p,k)}</bdi> ريال</b><span>${t}</span>${plMo(k,plPrice(p,k))}</button>`).join('')}</div>
   <button class="btn primary" data-act="prosoon" id="plbtn" style="width:100%;margin-top:12px">${plBtn()}</button>
   ${trOK()?'<button class="btn" data-act="trial" style="width:100%;margin-top:8px">🎁 أو جرّب Premium مجانًا 7 أيام</button><p class="hintp paynote">تحتاج طريقة دفع، ولا يُخصم شيء خلال 7 أيام، ثم يتحول لاشتراك مدفوع ما لم تلغه قبلها.</p>':''}
-  <p class="hintp paynote">يتجدد الاشتراك تلقائيًا بنفس السعر في نهاية كل مدة ما لم تلغه قبل موعد التجديد. ${offerOn()?'الخصم لأول مدة فقط (20٪ للشهري، 30٪ لثلاثة أشهر، 40٪ للسنوي)، ثم يتجدد بالسعر العادي. ':''}الإلغاء متاح في أي وقت، ويمكنك استرداد المبلغ كاملًا خلال 7 أيام من الدفع. <button class="linkb" data-act="terms">الشروط</button> · <button class="linkb" data-act="privacy">الخصوصية</button><br>الدفع يتوفر قريبًا.</p>`}
+  <p class="hintp paynote">يتجدد الاشتراك تلقائيًا بنفس السعر في نهاية كل مدة ما لم تلغه قبل موعد التجديد. ${offerOn()?'الخصم لأول مدة فقط (20٪ للشهري، 30٪ لثلاثة أشهر، 40٪ للسنوي)، ثم يتجدد بالسعر العادي. ':''}الإلغاء متاح في أي وقت، ويمكنك استرداد المبلغ كاملًا خلال 7 أيام من الدفع. <button class="linkb" data-act="terms">الشروط</button> · <button class="linkb" data-act="privacy">الخصوصية</button><br>الدفع عبر Paddle.</p>`}
 /* free trial goes through the store: a payment method is required, and it renews into the chosen plan unless cancelled */
 function trialSheet(){const P=PLANS[PLFAM],p=P.find(x=>x[0]===PLSEL)||P[0],end=new Date(Date.now()+7*864e5).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long'});
   openSheet('🎁 جرّب Premium مجانًا 7 أيام',`<div class="trsteps"><div><b>اليوم</b><span>تبدأ التجربة، كل مزايا Premium مفتوحة</span></div><div><b>اليوم 5</b><span>نذكّرك قبل انتهاء التجربة</span></div><div><b>${end}</b><span>يبدأ الاشتراك: <bdi>${p[1]}</bdi> ريال ${p[2]}</span></div></div>
@@ -5426,7 +5426,7 @@ function act(a,el){
   case 'setp':SETP=el.dataset.v;render();scrollTo(0,0);break;
   case 'gems':gemsSheet();break;
   case 'paywall':paywall();break;
-  case 'prosoon':FX.warn('الاشتراك يتوفر قريبًا');break;
+  case 'prosoon':{const PID={one:{m:'pri_01mb4qqgwemr2sdzqyrt07xsjt',q:'pri_01mb4qrejtwkrrbn9nhv0bmnsx',y:'pri_01mb4qsax2tdakxbjb08d8jmtc'},fam:{m:'pri_01mb4qt0bs816grxpdz1n7xpvq',q:'pri_01mb4qtxvhxf1ym1qbwe7g8842',y:'pri_01mb4qvqw9f4cez3nhmn1bxht6'}}[PLFAM][PLSEL];const open=()=>Paddle.Checkout.open({items:[{priceId:PID,quantity:1}],customer:ACC.user&&ACC.user.email?{email:ACC.user.email}:undefined,customData:ACC.user?{uid:ACC.user.uid,plan:PLFAM+'-'+PLSEL}:{plan:PLFAM+'-'+PLSEL}});if(window.Paddle)open();else{const s=document.createElement('script');s.src='https://cdn.paddle.com/paddle/v2/paddle.js';s.onload=()=>{Paddle.Initialize({token:'live_9528188ce4a0871e92e66e6be14'});open()};document.head.appendChild(s)}}break;
   case 'gemopen':{const i=+el.dataset.i,l=LESSONS[i];if((S.gems||0)<FREE.gemCost)break;S.gems-=FREE.gemCost;const L=lday();L.extra++;L.ids.push(l.id);save(true);closeSheet();FX.good(null,{msg:'💎 فتحت درسًا إضافيًا'});openLesson(i);break}
   case 'devpro':S.pro=S.pro?0:1;save(true);render();FX.good(null,{msg:S.pro?'⭐ فُعّل Premium (تجربة)':'أُلغي Premium'});break;
   case 'invite':{if(!ACC.user){ACC.signIn();break}const u=location.origin+location.pathname+'?ref='+ACC.user.uid,t='أتعلّم الإنجليزية مع Lafzo. سجّل من رابطي لتحصل على 3 أيام Premium مجانًا، وأكمل أول درس لأحصل عليها أنا أيضًا:';
