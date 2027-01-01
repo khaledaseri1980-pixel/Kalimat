@@ -1,0 +1,164 @@
+/* the only server code of the site: Paddle notifications. Everything else is served as plain files.
+   Secrets live in the Worker's settings, never here: PADDLE_WEBHOOK_SECRET and FIREBASE_SA (the service account JSON). */
+const PRICES = {
+  pri_01mb4qqgwemr2sdzqyrt07xsjt: 0, pri_01mb4qrejtwkrrbn9nhv0bmnsx: 0, pri_01mb4qsax2tdakxbjb08d8jmtc: 0,
+  pri_01mb4qt0bs816grxpdz1n7xpvq: 1, pri_01mb4qtxvhxf1ym1qbwe7g8842: 1, pri_01mb4qvqw9f4cez3nhmn1bxht6: 1
+};
+/* one day for the renewal notice to arrive, so a paying person is never cut off at the turn of a period */
+const GRACE = 864e5;
+const enc = new TextEncoder();
+const ms = t => t ? Date.parse(t) || 0 : 0;
+
+export async function verify(header, body, secret, now) {
+  const parts = String(header || '').split(';').map(p => p.split('='));
+  const ts = (parts.find(p => p[0] === 'ts') || [])[1];
+  if (!ts || !secret || !(Math.abs(now / 1000 - +ts) <= 300)) return false;
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+  for (const [k, v] of parts) {
+    if (k !== 'h1' || !/^[0-9a-f]{64}$/.test(v || '')) continue;
+    const sig = Uint8Array.from(v.match(/../g), h => parseInt(h, 16));
+    if (await crypto.subtle.verify('HMAC', key, sig, enc.encode(ts + ':' + body))) return true;
+  }
+  return false;
+}
+
+/* what one subscription is worth after this notice; cur is what was stored for it */
+export function next(cur, type, d, at) {
+  const s = { until: 0, fam: 0, at: 0, floor: 0, ...cur };
+  const per = d.current_billing_period || {};
+  if (at < s.at) return null;                       /* an older notice that arrived late */
+  s.at = at;
+  s.fam = (d.items || []).some(i => PRICES[i.price && i.price.id] === 1) ? 1 : 0;
+  const plan = d.scheduled_change, stop = plan && (plan.action === 'cancel' || plan.action === 'pause') ? ms(plan.effective_at) : 0;
+  if (d.status === 'active' || d.status === 'trialing') {
+    if (s.floor && !(ms(per.starts_at) > s.floor)) return s;     /* the refunded period gives nothing back */
+    const end = ms(per.ends_at) || ms(d.next_billed_at);
+    if (end) s.until = stop ? Math.min(stop, end) : end + GRACE;
+  } else if (d.status === 'past_due') {
+    /* the new period is not paid: keep only what was paid before it */
+    const paid = ms(per.starts_at);
+    if (paid) s.until = Math.min(s.until, paid + GRACE);
+  } else if (d.status === 'canceled') s.until = Math.min(s.until, ms(d.canceled_at) || at);
+  else if (d.status === 'paused') s.until = Math.min(s.until, ms(d.paused_at) || at);
+  return s;
+}
+
+/* ---------- Firestore through its REST interface ---------- */
+let TOKEN = null;
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function token(sa) {
+  if (TOKEN && TOKEN.exp > Date.now() + 6e4) return TOKEN.v;
+  const iat = Math.floor(Date.now() / 1000);
+  const head = b64(enc.encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))) + '.' + b64(enc.encode(JSON.stringify({
+    iss: sa.client_email, scope: 'https://www.googleapis.com/auth/datastore', aud: 'https://oauth2.googleapis.com/token', iat, exp: iat + 3600 })));
+  const der = Uint8Array.from(atob(sa.private_key.replace(/-----[^-]+-----|\s/g, '')), c => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const jwt = head + '.' + b64(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, enc.encode(head)));
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: 'grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=' + jwt });
+  if (!r.ok) throw Error('token ' + r.status);
+  const j = await r.json();
+  TOKEN = { v: j.access_token, exp: Date.now() + j.expires_in * 1000 };
+  return TOKEN.v;
+}
+const val = v => typeof v === 'number' ? { integerValue: String(Math.trunc(v)) } : typeof v === 'boolean' ? { booleanValue: v } : { stringValue: String(v) };
+const plain = f => Object.fromEntries(Object.entries(f || {}).map(([k, v]) => [k, 'integerValue' in v ? +v.integerValue : 'booleanValue' in v ? v.booleanValue : v.stringValue]));
+async function db(env) {
+  const sa = JSON.parse(env.FIREBASE_SA), root = `projects/${sa.project_id}/databases/(default)/documents`;
+  const api = 'https://firestore.googleapis.com/v1/', auth = { authorization: 'Bearer ' + await token(sa) };
+  return {
+    async get(path) {
+      const r = await fetch(api + root + '/' + path, { headers: auth });
+      if (r.status === 404) return null;
+      if (!r.ok) throw Error('read ' + r.status);
+      const j = await r.json();
+      return { data: plain(j.fields), updateTime: j.updateTime };
+    },
+    /* one write; old is what get() returned, so a change made in between fails the whole commit */
+    set(path, data, old) {
+      const w = { update: { name: root + '/' + path, fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, val(v)])) },
+        currentDocument: old ? { updateTime: old.updateTime } : { exists: false } };
+      if (old) w.updateMask = { fieldPaths: Object.keys(data) };
+      return w;
+    },
+    /* false when someone else wrote first */
+    async commit(writes) {
+      const r = await fetch(api + root + ':commit', { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ writes }) });
+      if (r.ok) return true;
+      const t = await r.text();
+      if (r.status === 409 || /FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED/.test(t)) return false;
+      throw Error('write ' + r.status);
+    }
+  };
+}
+
+/* one notice: the log line, the subscription and the person's entitlement are written together or not at all */
+export async function handle(store, ev, now) {
+  const id = ev.event_id, type = String(ev.event_type || ''), d = ev.data || {}, at = ms(ev.occurred_at);
+  if (!/^[A-Za-z0-9_]{5,80}$/.test(id || '') || !at) return 'bad-event';
+  const isSub = type.startsWith('subscription.'), isAdj = type.startsWith('adjustment.');
+  const sub = String((isSub ? d.id : d.subscription_id) || '');
+  for (let tries = 0; tries < 5; tries++) {
+    if (await store.get('paddle_events/' + id)) return 'duplicate';
+    const log = { type, at, got: now, sub, uid: '', result: 'logged' }, writes = [];
+    const done = async result => {
+      log.result = result;
+      return await store.commit([store.set('paddle_events/' + id, log), ...writes]) ? result : null;
+    };
+    let out;
+    const refund = isAdj && d.status === 'approved' && (d.action === 'chargeback' || d.action === 'refund' &&
+      (d.type === 'full' || (d.items || []).length > 0 && d.items.every(i => i.type === 'full')));
+    if (!(isSub || refund) || !/^sub_[a-z0-9]{10,60}$/.test(sub)) out = await done('logged');
+    else {
+      const map = await store.get('paddle_subs/' + sub);
+      /* the account is fixed by the first notice of the subscription */
+      const uid = map ? map.data.uid : String((d.custom_data && d.custom_data.uid) || '');
+      if (!/^[A-Za-z0-9]{10,128}$/.test(uid)) out = await done(isSub ? 'no-account' : 'unknown-subscription');
+      else if (isSub && !(d.items || []).some(i => i.price && i.price.id in PRICES)) { log.uid = uid; out = await done('unknown-price'); }
+      else {
+        log.uid = uid;
+        const ent = await store.get('ent/' + uid);
+        let subs = {};
+        try { subs = JSON.parse((ent && ent.data.subs) || '{}'); } catch (e) {}
+        /* what the owner set by hand before any payment stays */
+        if (ent && !ent.data.subs && ent.data.until) subs.manual = { until: ent.data.until, fam: ent.data.fam ? 1 : 0 };
+        const s = isSub ? next(subs[sub], type, d, at) : { fam: 0, at: 0, ...subs[sub], until: Math.min((subs[sub] || {}).until || 0, now), floor: at };
+        if (!s) out = await done('old');
+        else {
+          subs[sub] = s;
+          const live = Object.values(subs);
+          const until = Math.max(0, ...live.map(x => x.until));
+          const famUntil = Math.max(0, ...live.filter(x => x.fam).map(x => x.until));
+          const fam = famUntil > now;
+          writes.push(store.set('ent/' + uid, { until: fam ? famUntil : until, fam, subs: JSON.stringify(subs), t: now }, ent));
+          if (!map) writes.push(store.set('paddle_subs/' + sub, { uid }));
+          /* a family group never outlasts the family plan that pays for it */
+          const group = await store.get('fam/' + uid);
+          if (group && group.data.until > (fam ? famUntil : now)) writes.push(store.set('fam/' + uid, { until: fam ? famUntil : now }, group));
+          out = await done(s.until > now ? 'on' : 'off');
+        }
+      }
+    }
+    if (out) return out;
+  }
+  throw Error('busy');
+}
+
+export default {
+  async fetch(req, env) {
+    const path = new URL(req.url).pathname;
+    if (path !== '/paddle/webhook') return new Response('not found', { status: 404 });
+    if (req.method !== 'POST') return new Response('method not allowed', { status: 405 });
+    if (!env.PADDLE_WEBHOOK_SECRET || !env.FIREBASE_SA) return new Response('not configured', { status: 503 });
+    const body = await req.text();
+    if (body.length > 2e5) return new Response('too large', { status: 413 });
+    if (!await verify(req.headers.get('paddle-signature'), body, env.PADDLE_WEBHOOK_SECRET, Date.now())) return new Response('bad signature', { status: 401 });
+    try {
+      const result = await handle(await db(env), JSON.parse(body), Date.now());
+      return new Response(result);
+    } catch (e) {
+      console.error('paddle', e.message);          /* Paddle sends it again later */
+      return new Response('try again', { status: 500 });
+    }
+  }
+};

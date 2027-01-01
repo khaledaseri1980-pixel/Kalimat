@@ -71,7 +71,9 @@
 - التطبيق وصفحة الأسعار: «الاشتراك يتوفر قريبًا»، و`PAYLIVE=false`.
 - الأسعار بالريال (شهري/3 أشهر/سنوي): فردي 29/69/199، عائلي (حتى 4) 59/149/449. معرّفات أسعار Paddle في `index.html`.
 - التجربة 7 أيام لم تُحسم في Paddle. مدة الاسترداد 14 يومًا (`refund.html` و`terms.html` و`pricing.html` و`TERMS` داخل `index.html`).
-- الباقي: إكمال تحقق Paddle، ثم Webhooks تكتب `ent/{uid}` لتفعيل Premium وإيقافه، ثم السماح لنافذة Paddle في سياسة الحماية، ثم دفعة تجريبية، ثم `PAYLIVE=true`.
+- إشعارات Paddle: `server/worker.js` على `https://lafzo.app/paddle/webhook` يتحقق من التوقيع ويكتب `ent/{uid}` (ومعه `paddle_subs` وسجل `paddle_events`). سرّاه في إعدادات Worker: `PADDLE_WEBHOOK_SECRET` و`FIREBASE_SA`. اختباره `node tools/paddle_test.js`. فشل التجديد يوقف Premium بعد انتهاء المدة المدفوعة بيوم، ويعود إذا نجحت إعادة المحاولة.
+- الباقي: إكمال تحقق Paddle، ثم وضع السرين وإنشاء الوجهة في Paddle (`subscription.*` و`transaction.completed` و`transaction.payment_failed` و`adjustment.created/updated`)، ثم إعادة أزرار الدفع (بتسجيل دخول إلزامي حتى يصل `uid`) والسماح لـ Paddle في سياسة الحماية، ثم دفعة تجريبية، ثم `PAYLIVE=true`.
+- حذف الحساب لا يلغي الاشتراك في Paddle: يلزم معالجته قبل فتح الدفع.
 
 ## مؤجّل حتى النشر على Google Play (المستخدم فوق 18، يمكنه إنشاء حساب المطوّر الآن)
 - **قفل المتصفح:** بعد نزول التطبيق في المتجر، من يفتح الموقع في المتصفح (ليس من تطبيق TWA؛ اكشف عبر document.referrer يبدأ بـ android-app:// أو باراميتر في start_url يُحفظ في localStorage) يرى صفحة فيها الشعار وزر «حمّل التطبيق من Google Play» فقط. قبلها بفترة: تنبيه للمستخدمين غير المسجّلين ليسجّلوا الدخول حتى لا يضيع تقدّمهم. لا يُنفّذ قبل نزول التطبيق.

@@ -1,0 +1,67 @@
+/* Paddle notifications against a fake Google and Firestore. Runs the real server code; no network. */
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+(async()=>{const W=await import('data:text/javascript,'+encodeURIComponent(fs.readFileSync(path.join(__dirname,'../server/worker.js'),'utf8')));
+let n=0,bad=0;const ok=(label,c)=>{n++;if(!c){bad++;console.log('FAIL',label)}};
+const DB=new Map();let ver=0,failWrite=false;
+const res=(status,j)=>({ok:status<300,status,json:async()=>j,text:async()=>JSON.stringify(j)});
+global.fetch=async(url,o={})=>{if(url.includes('oauth2'))return res(200,{access_token:'x',expires_in:3600});
+  const p=url.split('/documents')[1];
+  if(p===':commit'){if(failWrite)return res(503,{});const {writes}=JSON.parse(o.body);
+    for(const w of writes){const cur=DB.get(w.update.name),c=w.currentDocument;if(c.exists===false?cur:!cur||cur.updateTime!==c.updateTime)return res(409,{error:'ABORTED'})}
+    for(const w of writes){const cur=DB.get(w.update.name);DB.set(w.update.name,{fields:{...(w.updateMask&&cur?cur.fields:{}),...w.update.fields},updateTime:'v'+(++ver)})}return res(200,{})}
+  const d=DB.get('projects/test/databases/(default)/documents'+p);return d?res(200,d):res(404,{})};
+const {privateKey}=crypto.generateKeyPairSync('rsa',{modulusLength:2048,privateKeyEncoding:{type:'pkcs8',format:'pem'},publicKeyEncoding:{type:'spki',format:'pem'}});
+const env={PADDLE_WEBHOOK_SECRET:'test_secret',FIREBASE_SA:JSON.stringify({project_id:'test',client_email:'a@b.c',private_key:privateKey})};
+const doc=p=>{const d=DB.get('projects/test/databases/(default)/documents/'+p);return d&&Object.fromEntries(Object.entries(d.fields).map(([k,v])=>[k,v.integerValue!==undefined?+v.integerValue:v.booleanValue!==undefined?v.booleanValue:v.stringValue]))};
+const DAY=864e5,iso=t=>new Date(t).toISOString(),T=Date.now();let e=0;
+const ONE='pri_01mb4qqgwemr2sdzqyrt07xsjt',FAM='pri_01mb4qt0bs816grxpdz1n7xpvq';
+const ev=(type,data,at=T)=>({event_id:'evt_test'+(++e),event_type:type,occurred_at:iso(at),data});
+const sub=(id,uid,status,start,end,x={},price=ONE)=>({id:'sub_'+id.padEnd(12,'0'),status,custom_data:{uid,plan:'one-m'},items:[{price:{id:price}}],current_billing_period:{starts_at:iso(start),ends_at:iso(end)},...x});
+const send=async(event,o={})=>{const body=JSON.stringify(event),ts=Math.floor((o.time||Date.now())/1000),sig=crypto.createHmac('sha256',o.secret||'test_secret').update(ts+':'+body).digest('hex');
+  const r=await W.default.fetch(new Request('https://x/paddle/webhook',{method:'POST',body:o.body||body,headers:o.nosig?{}:{'paddle-signature':'ts='+ts+';h1='+sig}}),o.env||env);return [r.status,await r.text()]};
+const on=u=>{const d=doc('ent/'+u);return !!d&&d.until>Date.now()};
+const A='userAAAAAAAAAA',B='userBBBBBBBBBB',C='userCCCCCCCCCC',D='userDDDDDDDDDD',F='userFFFFFFFFFF';
+
+/* 1: trial starts */
+let first=ev('subscription.created',sub('a',A,'trialing',T,T+7*DAY),T-1000);
+let r=await send(first);ok('trial starts',r[1]==='on'&&on(A)&&doc('ent/'+A).fam===false);
+const u1=doc('ent/'+A).until;r=await send(first);ok('same notice twice',r[1]==='duplicate'&&doc('ent/'+A).until===u1);
+/* 2: trial cancelled: stays to the end of the trial, then stops */
+r=await send(ev('subscription.updated',sub('a',A,'trialing',T,T+7*DAY,{scheduled_change:{action:'cancel',effective_at:iso(T+7*DAY)}})));ok('cancel keeps the trial days',on(A)&&doc('ent/'+A).until===Date.parse(iso(T+7*DAY)));
+r=await send(ev('subscription.canceled',sub('a',A,'canceled',T,T+7*DAY,{canceled_at:iso(T+2000)}),T+2000));ok('cancelled at once stops',doc('ent/'+A).until<=T+2000);
+r=await send(ev('subscription.updated',sub('a',A,'active',T,T+30*DAY),T-500));ok('late old notice ignored',r[1]==='old'&&doc('ent/'+A).until<=T+2000);
+/* 3: trial ends and the charge succeeds */
+await send(ev('subscription.created',sub('b',B,'trialing',T-7*DAY,T),T-7*DAY));
+r=await send(ev('transaction.completed',{subscription_id:'sub_b00000000000'}));ok('payment is logged',r[1]==='logged');
+r=await send(ev('subscription.updated',sub('b',B,'active',T,T+30*DAY)));ok('charged after trial',on(B)&&doc('ent/'+B).until===Date.parse(iso(T+30*DAY))+DAY);
+r=await send(ev('subscription.updated',sub('b',B,'active',T,T+30*DAY,{scheduled_change:{action:'cancel',effective_at:iso(T+30*DAY)}}),T+10));ok('paid then cancelled keeps the month',doc('ent/'+B).until===Date.parse(iso(T+30*DAY)));
+/* 4: the charge fails, also when "active" with the new period arrived first */
+await send(ev('subscription.created',sub('c',C,'trialing',T-9*DAY,T-2*DAY),T-9*DAY));
+await send(ev('subscription.updated',sub('c',C,'active',T-2*DAY,T+28*DAY),T-2*DAY));
+r=await send(ev('transaction.payment_failed',{subscription_id:'sub_c00000000000'}));
+r=await send(ev('subscription.past_due',sub('c',C,'past_due',T-2*DAY,T+28*DAY),T-2*DAY+1000));ok('failed charge stops',r[1]==='off'&&!on(C));
+r=await send(ev('subscription.updated',sub('c',C,'active',T-2*DAY,T+28*DAY)));ok('paid on retry comes back',on(C));
+/* failed charge while paid time remains */
+await send(ev('subscription.created',sub('d',D,'active',T-29*DAY,T+DAY),T-29*DAY));
+await send(ev('subscription.past_due',sub('d',D,'past_due',T+DAY,T+31*DAY)));ok('no cut while paid days remain',on(D)&&doc('ent/'+D).until<=Date.parse(iso(T+DAY))+DAY);
+/* family plan, then a full refund */
+await send(ev('subscription.created',sub('f',F,'active',T,T+30*DAY,{},FAM),T-100));ok('family plan',on(F)&&doc('ent/'+F).fam===true);
+DB.set('projects/test/databases/(default)/documents/fam/'+F,{fields:{until:{integerValue:String(T+30*DAY)}},updateTime:'f1'});
+r=await send(ev('adjustment.updated',{subscription_id:'sub_f00000000000',action:'refund',type:'full',status:'approved'}));ok('refund stops, family too',!on(F)&&doc('fam/'+F).until<=Date.now());
+await send(ev('subscription.updated',sub('f',F,'active',T,T+30*DAY,{},FAM),T+50));ok('refunded period stays off',!on(F));
+/* no account, unknown price */
+const before=[...DB.keys()].filter(k=>k.includes('/ent/')).length;
+r=await send(ev('subscription.created',sub('g','','active',T,T+30*DAY)));ok('no account',r[1]==='no-account');
+r=await send(ev('subscription.created',sub('h','userHHHHHHHHHH','active',T,T+30*DAY,{},'pri_other')));ok('unknown price',r[1]==='unknown-price'&&[...DB.keys()].filter(k=>k.includes('/ent/')).length===before);
+/* forged, old and unsigned notices */
+const forged=ev('subscription.created',sub('i','userIIIIIIIIII','active',T,T+30*DAY)),size=DB.size;
+ok('wrong secret',(await send(forged,{secret:'nope'}))[0]===401);ok('no signature',(await send(forged,{nosig:true}))[0]===401);
+ok('changed body',(await send(forged,{body:JSON.stringify(forged).replace('userIIIIIIIIII','userZZZZZZZZZZ')}))[0]===401);
+ok('old signature',(await send(forged,{time:Date.now()-36e5}))[0]===401);ok('nothing written by them',DB.size===size);
+ok('no secrets set',(await send(forged,{env:{}}))[0]===503);
+/* the database is down: Paddle is asked to send again, then it works */
+failWrite=true;ok('asks to resend',(await send(forged))[0]===500);failWrite=false;ok('resent works',(await send(forged))[1]==='on');
+/* the same notice arriving twice at the same moment */
+const twin=ev('subscription.created',sub('j','userJJJJJJJJJJ','active',T,T+30*DAY));
+const both=(await Promise.all([send(twin),send(twin)])).map(x=>x[1]).sort();ok('twins count once',both.join()==='duplicate,on');
+console.log(n+' checks, '+bad+' failed');process.exit(bad?1:0)})();
