@@ -68,7 +68,7 @@
   - الدوال: `lbHTML()` (بطاقة الإحصائيات)، `rLb` (صفحة كاملة)، `lbRefresh()` (كاش ١٠ دقائق، ولا تُرسل النقاط إلا إذا تغيّرت).
 
 ## الدفع (Paddle)
-- التطبيق وصفحة الأسعار: «الاشتراك يتوفر قريبًا»، و`PAYLIVE=false`.
+- أزرار الاشتراك موجودة، و`PAYLIVE=false` (لا تجربة داخل التطبيق ولا خصم أول مرة). نافذة Paddle تفتح مع سياسة الحماية، لكن Paddle ترفض إتمامها (forbidden) حتى يكتمل التحقق واعتماد الدومين.
 - الأسعار بالريال (شهري/3 أشهر/سنوي): فردي 29/69/199، عائلي (حتى 4) 59/149/449. معرّفات أسعار Paddle في `index.html`.
 - التجربة 7 أيام لم تُحسم في Paddle. مدة الاسترداد 14 يومًا (`refund.html` و`terms.html` و`pricing.html` و`TERMS` داخل `index.html`).
 - إشعارات Paddle: `server/worker.js` على `https://lafzo.app/paddle/webhook` يتحقق من التوقيع ويكتب `ent/{uid}` (ومعه `paddle_subs` وسجل `paddle_events`). سرّاه في إعدادات Worker: `PADDLE_WEBHOOK_SECRET` و`FIREBASE_SA`. اختباره `node tools/paddle_test.js`. فشل التجديد يوقف Premium بعد انتهاء المدة المدفوعة بيوم، ويعود إذا نجحت إعادة المحاولة.
