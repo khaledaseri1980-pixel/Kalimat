@@ -1,0 +1,27 @@
+name: Publish Firestore rules
+on:
+  push:
+    branches: [main]
+    paths: [firestore.rules]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: firestore-rules
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            firestore.rules
+            tools/publish_rules.js
+          sparse-checkout-cone-mode: false
+      - run: npm install --no-save --no-package-lock --ignore-scripts firebase-admin@14.7.0
+      - run: node tools/publish_rules.js
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
