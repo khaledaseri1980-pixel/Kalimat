@@ -1,5 +1,6 @@
 /* the only server code of the site: Paddle notifications. Everything else is served as plain files.
-   Secrets live in the Worker's settings, never here: PADDLE_WEBHOOK_SECRET and FIREBASE_SA (the service account JSON). */
+   Secrets live in the Worker's settings, never here: PADDLE_WEBHOOK_SECRET, FIREBASE_SA (the service account JSON),
+   PADDLE_API_KEY (to stop a subscription) and OWNER_EMAIL (so the owner can stop one when deleting an account). */
 const PRICES = {
   pri_01mb4qqgwemr2sdzqyrt07xsjt: 0, pri_01mb4qrejtwkrrbn9nhv0bmnsx: 0, pri_01mb4qsax2tdakxbjb08d8jmtc: 0,
   pri_01mb4qt0bs816grxpdz1n7xpvq: 1, pri_01mb4qtxvhxf1ym1qbwe7g8842: 1, pri_01mb4qvqw9f4cez3nhmn1bxht6: 1
@@ -74,6 +75,12 @@ async function db(env) {
       const j = await r.json();
       return { data: plain(j.fields), updateTime: j.updateTime };
     },
+    async subsOf(uid) {
+      const r = await fetch(api + root + ':runQuery', { method: 'POST', headers: { ...auth, 'content-type': 'application/json' },
+        body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'paddle_subs' }], where: { fieldFilter: { field: { fieldPath: 'uid' }, op: 'EQUAL', value: { stringValue: uid } } } } }) });
+      if (!r.ok) throw Error('query ' + r.status);
+      return (await r.json()).filter(x => x.document).map(x => x.document.name.split('/').pop());
+    },
     /* one write; old is what get() returned, so a change made in between fails the whole commit */
     set(path, data, old) {
       const w = { update: { name: root + '/' + path, fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, val(v)])) },
@@ -92,6 +99,12 @@ async function db(env) {
   };
 }
 
+const isRefund = ev => {
+  const d = ev.data || {};
+  return String(ev.event_type || '').startsWith('adjustment.') && d.status === 'approved' && (d.action === 'chargeback' || d.action === 'refund' &&
+    (d.type === 'full' || (d.items || []).length > 0 && d.items.every(i => i.type === 'full')));
+};
+
 /* one notice: the log line, the subscription and the person's entitlement are written together or not at all */
 export async function handle(store, ev, now) {
   const id = ev.event_id, type = String(ev.event_type || ''), d = ev.data || {}, at = ms(ev.occurred_at);
@@ -106,13 +119,13 @@ export async function handle(store, ev, now) {
       return await store.commit([store.set('paddle_events/' + id, log), ...writes]) ? result : null;
     };
     let out;
-    const refund = isAdj && d.status === 'approved' && (d.action === 'chargeback' || d.action === 'refund' &&
-      (d.type === 'full' || (d.items || []).length > 0 && d.items.every(i => i.type === 'full')));
+    const refund = isRefund(ev);
     if (!(isSub || refund) || !/^sub_[a-z0-9]{10,60}$/.test(sub)) out = await done('logged');
     else {
       const map = await store.get('paddle_subs/' + sub);
       /* the account is fixed by the first notice of the subscription */
       const uid = map ? map.data.uid : String((d.custom_data && d.custom_data.uid) || '');
+      const floor = (map && map.data.floor) || 0, seen = (map && map.data.at) || 0;
       if (!/^[A-Za-z0-9]{10,128}$/.test(uid)) out = await done(isSub ? 'no-account' : 'unknown-subscription');
       else if (isSub && !(d.items || []).some(i => i.price && i.price.id in PRICES)) { log.uid = uid; out = await done('unknown-price'); }
       else {
@@ -122,7 +135,9 @@ export async function handle(store, ev, now) {
         try { subs = JSON.parse((ent && ent.data.subs) || '{}'); } catch (e) {}
         /* what the owner set by hand before any payment stays */
         if (ent && !ent.data.subs && ent.data.until) subs.manual = { until: ent.data.until, fam: ent.data.fam ? 1 : 0 };
-        const s = isSub ? next(subs[sub], type, d, at) : { fam: 0, at: 0, ...subs[sub], until: Math.min((subs[sub] || {}).until || 0, now), floor: at };
+        const cur = { until: 0, fam: 0, at: 0, ...subs[sub] };
+        cur.at = Math.max(cur.at, seen); cur.floor = Math.max(cur.floor || 0, floor);
+        const s = isSub ? next(cur, type, d, at) : { ...cur, until: Math.min(cur.until, now), floor: Math.max(cur.floor, at) };
         if (!s) out = await done('old');
         else {
           subs[sub] = s;
@@ -131,7 +146,7 @@ export async function handle(store, ev, now) {
           const famUntil = Math.max(0, ...live.filter(x => x.fam).map(x => x.until));
           const fam = famUntil > now;
           writes.push(store.set('ent/' + uid, { until: fam ? famUntil : until, fam, subs: JSON.stringify(subs), t: now }, ent));
-          if (!map) writes.push(store.set('paddle_subs/' + sub, { uid }));
+          writes.push(store.set('paddle_subs/' + sub, { uid, at: Math.max(seen, s.at), floor: s.floor || 0 }, map));
           /* a family group never outlasts the family plan that pays for it */
           const group = await store.get('fam/' + uid);
           if (group && group.data.until > (fam ? famUntil : now)) writes.push(store.set('fam/' + uid, { until: fam ? famUntil : now }, group));
@@ -144,23 +159,77 @@ export async function handle(store, ev, now) {
   throw Error('busy');
 }
 
+/* stops a subscription now; true when Paddle will not charge it again */
+export async function cancel(env, sub) {
+  if (!env.PADDLE_API_KEY) return false;
+  const url = 'https://api.paddle.com/subscriptions/' + sub, headers = { authorization: 'Bearer ' + env.PADDLE_API_KEY, 'content-type': 'application/json' };
+  const r = await fetch(url + '/cancel', { method: 'POST', headers, body: JSON.stringify({ effective_from: 'immediately' }) });
+  if (r.ok) return true;
+  const g = await fetch(url, { headers });                     /* it may be stopped already */
+  return g.ok && (await g.json()).data.status === 'canceled';
+}
+
+/* ---------- who is asking: a Firebase sign-in token ---------- */
+const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+let KEYS = null;
+export async function who(header, project, now) {
+  const t = String(header || '').replace(/^Bearer /, '').split('.');
+  if (t.length !== 3) return null;
+  try {
+    const [h, p] = [0, 1].map(i => JSON.parse(new TextDecoder().decode(unb64(t[i]))));
+    const s = now / 1000;
+    if (h.alg !== 'RS256' || p.aud !== project || p.iss !== 'https://securetoken.google.com/' + project || !(p.exp > s) || !(p.iat <= s + 300) || !p.sub) return null;
+    if (!KEYS || KEYS.exp < now || !KEYS.list.some(k => k.kid === h.kid)) {
+      const r = await fetch('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com');
+      if (!r.ok) return null;
+      KEYS = { list: (await r.json()).keys, exp: now + 36e5 };
+    }
+    const jwk = KEYS.list.find(k => k.kid === h.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    return await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, unb64(t[2]), enc.encode(t[0] + '.' + t[1])) ? p : null;
+  } catch (e) { return null; }
+}
+
+/* before an account is deleted: stop whatever it pays for. Only its own, unless the owner asks */
+async function stopAll(req, env) {
+  if (!env.FIREBASE_SA) return new Response('not configured', { status: 503 });
+  const me = await who(req.headers.get('authorization'), JSON.parse(env.FIREBASE_SA).project_id, Date.now());
+  if (!me) return new Response('sign in', { status: 401 });
+  let uid = me.sub;
+  const other = new URL(req.url).searchParams.get('uid');
+  if (other && other !== uid) {
+    if (!env.OWNER_EMAIL || me.email !== env.OWNER_EMAIL || me.email_verified !== true) return new Response('forbidden', { status: 403 });
+    uid = other;
+  }
+  const store = await db(env), subs = await store.subsOf(uid);
+  for (const sub of subs) if (!await cancel(env, sub)) return new Response('cancel failed', { status: 502 });
+  return new Response(subs.length ? 'stopped' : 'none');
+}
+
 export default {
   async fetch(req, env) {
     const path = new URL(req.url).pathname;
     /* the app asks before opening the checkout: no payment is taken while Premium could not be switched on */
     if (path === '/paddle/ready') {
-      if (req.method !== 'POST' || !env.PADDLE_WEBHOOK_SECRET || !env.FIREBASE_SA) return new Response('no', { status: 503 });
+      if (req.method !== 'POST' || !env.PADDLE_WEBHOOK_SECRET || !env.FIREBASE_SA || !env.PADDLE_API_KEY) return new Response('no', { status: 503 });
       try { await (await db(env)).get('paddle_events/ready'); return new Response('ok'); } catch (e) { console.error('paddle', e.message); return new Response('no', { status: 503 }); }
     }
-    if (path !== '/paddle/webhook') return new Response('not found', { status: 404 });
+    if (path !== '/paddle/webhook' && path !== '/paddle/cancel') return new Response('not found', { status: 404 });
     if (req.method !== 'POST') return new Response('method not allowed', { status: 405 });
+    if (path === '/paddle/cancel') {
+      try { return await stopAll(req, env); } catch (e) { console.error('paddle', e.message); return new Response('try again', { status: 500 }); }
+    }
     if (!env.PADDLE_WEBHOOK_SECRET || !env.FIREBASE_SA) return new Response('not configured', { status: 503 });
     const body = await req.text();
     if (body.length > 2e5) return new Response('too large', { status: 413 });
     if (!await verify(req.headers.get('paddle-signature'), body, env.PADDLE_WEBHOOK_SECRET, Date.now())) return new Response('bad signature', { status: 401 });
     try {
-      const result = await handle(await db(env), JSON.parse(body), Date.now());
-      return new Response(result);
+      const ev = JSON.parse(body), store = await db(env), d = ev.data || {};
+      /* money given back: stop the next charges too. It runs before the notice is marked done, so a failure is tried again */
+      if (isRefund(ev) && env.PADDLE_API_KEY && /^sub_[a-z0-9]{10,60}$/.test(d.subscription_id || '') && !await cancel(env, d.subscription_id))
+        throw Error('cancel failed');
+      return new Response(await handle(store, ev, Date.now()));
     } catch (e) {
       console.error('paddle', e.message);          /* Paddle sends it again later */
       return new Response('try again', { status: 500 });

@@ -72,9 +72,9 @@
 - الأسعار بالريال (شهري/3 أشهر/سنوي): فردي 29/69/199، عائلي (حتى 4) 59/149/449. معرّفات أسعار Paddle في `index.html`.
 - التجربة 7 أيام لم تُحسم في Paddle. مدة الاسترداد 14 يومًا (`refund.html` و`terms.html` و`pricing.html` و`TERMS` داخل `index.html`).
 - إشعارات Paddle: `server/worker.js` على `https://lafzo.app/paddle/webhook` يتحقق من التوقيع ويكتب `ent/{uid}` (ومعه `paddle_subs` وسجل `paddle_events`). سرّاه في إعدادات Worker: `PADDLE_WEBHOOK_SECRET` و`FIREBASE_SA`. اختباره `node tools/paddle_test.js`. فشل التجديد يوقف Premium بعد انتهاء المدة المدفوعة بيوم، ويعود إذا نجحت إعادة المحاولة.
-- أزرار الدفع: في التطبيق (`payGo`) وصفحة الأسعار (تحوّل إلى `./?buy=one-m`)، وتسجيل الدخول شرط. لا تفتح نافذة Paddle إلا إذا أجاب `POST /paddle/ready` بنجاح، أي بعد وضع السرين. اختبارها `node tools/pay_test.js`.
+- أزرار الدفع: في التطبيق (`payGo`) وصفحة الأسعار (تحوّل إلى `./?buy=one-m`)، وتسجيل الدخول شرط. لا تفتح نافذة Paddle إلا إذا أجاب `POST /paddle/ready` بنجاح، أي بعد وضع أسرار Worker (ومنها `PADDLE_API_KEY`). اختبارها `node tools/pay_test.js`.
 - الباقي: إكمال تحقق Paddle، ثم وضع السرين وإنشاء الوجهة (`subscription.*` و`transaction.completed` و`transaction.payment_failed` و`adjustment.created/updated`)، ثم دفعة تجريبية بحساب غير حساب المالك، ثم `PAYLIVE=true`.
-- حذف الحساب لا يلغي الاشتراك في Paddle: يلزم معالجته قبل فتح الدفع.
+- حذف الحساب (من صاحبه أو من المالك) يلغي اشتراكه أولًا عبر `/paddle/cancel`، والاسترداد يلغيه أيضًا. يلزم قبل فتح الدفع سرّان إضافيان في إعدادات Worker: `PADDLE_API_KEY` (بصلاحية قراءة وكتابة الاشتراكات) و`OWNER_EMAIL`.
 
 ## مؤجّل حتى النشر على Google Play (المستخدم فوق 18، يمكنه إنشاء حساب المطوّر الآن)
 - **قفل المتصفح:** بعد نزول التطبيق في المتجر، من يفتح الموقع في المتصفح (ليس من تطبيق TWA؛ اكشف عبر document.referrer يبدأ بـ android-app:// أو باراميتر في start_url يُحفظ في localStorage) يرى صفحة فيها الشعار وزر «حمّل التطبيق من Google Play» فقط. قبلها بفترة: تنبيه للمستخدمين غير المسجّلين ليسجّلوا الدخول حتى لا يضيع تقدّمهم. لا يُنفّذ قبل نزول التطبيق.

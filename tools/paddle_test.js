@@ -65,5 +65,28 @@ failWrite=true;ok('asks to resend',(await send(forged))[0]===500);failWrite=fals
 const twin=ev('subscription.created',sub('j','userJJJJJJJJJJ','active',T,T+30*DAY));
 const both=(await Promise.all([send(twin),send(twin)])).map(x=>x[1]).sort();ok('twins count once',both.join()==='duplicate,on');
 const ready=async en=>(await W.default.fetch(new Request('https://x/paddle/ready',{method:'POST'}),en)).status;
-ok('closed without secrets',await ready({})===503);ok('open when set',await ready(env)===200);
+ok('closed without secrets',await ready({})===503);ok('closed without the stop key',await ready(env)===503);ok('open when set',await ready({...env,PADDLE_API_KEY:'k'})===200);
+/* a refund stays refunded even if the person deletes their own record */
+const R='userRRRRRRRRRR';await send(ev('subscription.created',sub('r',R,'active',T,T+30*DAY),T-100));
+let calls=[],stopOK=true;const base=global.fetch;const kp=await crypto.webcrypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+const jwk={...await crypto.webcrypto.subtle.exportKey('jwk',kp.publicKey),kid:'k1'};
+global.fetch=async(url,o={})=>{if(url.includes('securetoken@'))return res(200,{keys:[jwk]});
+  if(url.includes('api.paddle.com')){calls.push(url);return url.endsWith('/cancel')?res(stopOK?200:400,{}):res(200,{data:{status:'active'}})}
+  if(url.endsWith(':runQuery')){const u=JSON.parse(o.body).structuredQuery.where.fieldFilter.value.stringValue;return res(200,[...DB].filter(([k,v])=>k.includes('/paddle_subs/')&&v.fields.uid.stringValue===u).map(([k])=>({document:{name:k}})))}
+  return base(url,o)};
+env.PADDLE_API_KEY='key';env.OWNER_EMAIL='boss@x.y';
+const back=ev('adjustment.updated',{subscription_id:'sub_r00000000000',action:'refund',type:'full',status:'approved'});
+stopOK=false;ok('refund: stop fails, sent again',(await send(back))[0]===500);stopOK=true;r=await send(back);ok('refund stops the charges',!on(R)&&calls.some(c=>c.endsWith('sub_r00000000000/cancel')));
+DB.delete('projects/test/databases/(default)/documents/ent/'+R);await send(ev('subscription.updated',sub('r',R,'active',T,T+30*DAY),T+50));ok('refunded stays off after own record is deleted',!on(R));
+/* deleting an account */
+const b=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+const tok=async(uid,x={})=>{const s=Math.floor(Date.now()/1000),h=b({alg:'RS256',kid:'k1'})+'.'+b({aud:'test',iss:'https://securetoken.google.com/test',sub:uid,iat:s,exp:s+3600,...x});
+  return h+'.'+Buffer.from(await crypto.webcrypto.subtle.sign('RSASSA-PKCS1-v1_5',kp.privateKey,Buffer.from(h))).toString('base64url')};
+const del=async(t,q='')=>{calls=[];const x=await W.default.fetch(new Request('https://x/paddle/cancel'+q,{method:'POST',headers:t?{authorization:'Bearer '+t}:{}}),env);return [x.status,await x.text()]};
+ok('no token',(await del())[0]===401);ok('forged token',(await del((await tok(B)).slice(0,-8)+'AAAAAAAA'))[0]===401);ok('expired token',(await del(await tok(B,{exp:1})))[0]===401);
+r=await del(await tok(B));ok('own subscription stopped',r[1]==='stopped'&&calls.length===1&&calls[0].includes('sub_b'));
+r=await del(await tok(B),'?uid='+C);ok('not someone else',r[0]===403&&!calls.length);
+r=await del(await tok('ownerOOOOOOOO',{email:'boss@x.y',email_verified:true}),'?uid='+C);ok('owner may',r[1]==='stopped'&&calls[0].includes('sub_c'));
+r=await del(await tok('userNNNNNNNNNN'));ok('nothing to stop',r[1]==='none');
+stopOK=false;ok('stop fails, account kept',(await del(await tok(B)))[0]===502);delete env.PADDLE_API_KEY;ok('no key, account kept',(await del(await tok(B)))[0]===502);
 console.log(n+' checks, '+bad+' failed');process.exit(bad?1:0)})();
