@@ -89,4 +89,6 @@ r=await del(await tok(B),'?uid='+C);ok('not someone else',r[0]===403&&!calls.len
 r=await del(await tok('ownerOOOOOOOO',{email:'boss@x.y',email_verified:true}),'?uid='+C);ok('owner may',r[1]==='stopped'&&calls[0].includes('sub_c'));
 r=await del(await tok('userNNNNNNNNNN'));ok('nothing to stop',r[1]==='none');
 stopOK=false;ok('stop fails, account kept',(await del(await tok(B)))[0]===502);delete env.PADDLE_API_KEY;ok('no key, account kept',(await del(await tok(B)))[0]===502);
+const man=async h=>(await W.default.fetch(new Request('https://x/paddle/manage',{method:'POST',headers:h}),{...env,PADDLE_API_KEY:'k'})).status;
+ok('manage needs sign-in',await man({})===401&&await man({authorization:'Bearer a.b.c'})===401);
 console.log(n+' checks, '+bad+' failed');process.exit(bad?1:0)})();

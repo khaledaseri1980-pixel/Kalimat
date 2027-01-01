@@ -207,6 +207,21 @@ async function stopAll(req, env) {
   return new Response(subs.length ? 'stopped' : 'none');
 }
 
+/* the signed-in payer's own management links; Paddle makes them fresh each time */
+async function manage(req, env) {
+  if (!env.FIREBASE_SA || !env.PADDLE_API_KEY) return new Response('not configured', { status: 503 });
+  const me = await who(req.headers.get('authorization'), JSON.parse(env.FIREBASE_SA).project_id, Date.now());
+  if (!me) return new Response('sign in', { status: 401 });
+  const subs = await (await db(env)).subsOf(me.sub), list = [];
+  for (const sub of subs) {
+    const r = await fetch('https://api.paddle.com/subscriptions/' + sub, { headers: { authorization: 'Bearer ' + env.PADDLE_API_KEY } });
+    if (!r.ok) return new Response('try again', { status: 502 });
+    const d = (await r.json()).data, u = d.management_urls || {};
+    if (d.status !== 'canceled') list.push({ cancel: u.cancel || '', card: u.update_payment_method || '' });
+  }
+  return new Response(JSON.stringify({ list }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+}
+
 export default {
   async fetch(req, env) {
     const path = new URL(req.url).pathname;
@@ -215,8 +230,11 @@ export default {
       if (req.method !== 'POST' || !env.PADDLE_WEBHOOK_SECRET || !env.FIREBASE_SA || !env.PADDLE_API_KEY) return new Response('no', { status: 503 });
       try { await (await db(env)).get('paddle_events/ready'); return new Response('ok'); } catch (e) { console.error('paddle', e.message); return new Response('no', { status: 503 }); }
     }
-    if (path !== '/paddle/webhook' && path !== '/paddle/cancel') return new Response('not found', { status: 404 });
+    if (path !== '/paddle/webhook' && path !== '/paddle/cancel' && path !== '/paddle/manage') return new Response('not found', { status: 404 });
     if (req.method !== 'POST') return new Response('method not allowed', { status: 405 });
+    if (path === '/paddle/manage') {
+      try { return await manage(req, env); } catch (e) { console.error('paddle', e.message); return new Response('try again', { status: 500 }); }
+    }
     if (path === '/paddle/cancel') {
       try { return await stopAll(req, env); } catch (e) { console.error('paddle', e.message); return new Response('try again', { status: 500 }); }
     }

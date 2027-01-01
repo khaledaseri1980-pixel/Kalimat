@@ -8,6 +8,10 @@ const run=async(signed,url)=>{const c=await b.newContext({serviceWorkers:'block'
   const p=await c.newPage();p.on('pageerror',e=>er.push(e.message.slice(0,150)));p.on('console',m=>{if(/Content Security/.test(m.text())&&/paddle/.test(m.text()))er.push(m.text().slice(0,150))});
   await p.goto('http://localhost:8765/manifest.json');await p.evaluate(s=>{localStorage.clear();if(s)localStorage.setItem('lf.acc','1')},signed);
   await p.goto('http://localhost:8765/index.html'+(url||''));await p.waitForTimeout(4000);return p};
+const c0=async p=>{await p.context().route('**/paddle/manage',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({list:[{cancel:'https://customer-portal.paddle.com/c',card:'https://evil.example/x'}]})}));
+  await p.evaluate(()=>{ACC.user.getIdToken=async()=>'t';proSheet()});ok('subscriber sees manage',await p.$('[data-act=submanage]')!==null);await p.click('[data-act=submanage]');await p.waitForTimeout(600);
+  ok('only Paddle links shown',await p.$$eval('#host a.btn',e=>e.map(a=>a.href).join())==='https://customer-portal.paddle.com/c');
+  await p.evaluate(()=>{S.disc={c:'X',pct:50};paywall()});ok('no discount promised',!/كود خصم/.test(await text(p)))};
 const text=p=>p.evaluate(()=>document.body.innerText),opened=p=>p.evaluate(()=>window.OPENED||[]);
 const press=async p=>{await p.evaluate(()=>act('prosoon',{dataset:{}}));await p.waitForTimeout(600)};
 let p=await run(false,'?buy=fam-q');ok('prices page link opens the chosen plan',await p.evaluate(()=>sheetOpen&&PLFAM==='fam'&&PLSEL==='q'&&!location.search));
@@ -19,4 +23,5 @@ ok('checkout carries the account and plan',!!o&&o.items[0].priceId==='pri_01mb4q
 await p.evaluate(()=>{const d=JSON.parse(localStorage.getItem('_db')||'{}');d['ent/'+ACC.user.uid]={until:Date.now()+864e6,fam:false};localStorage.setItem('_db',JSON.stringify(d));PCB({name:'checkout.completed'})});
 await p.waitForTimeout(4500);ok('Premium appears after paying',await p.evaluate(()=>entOn()&&isPro()));
 await p.evaluate(()=>{window.OPENED.length=0;paywall()});await press(p);ok('no second purchase',!(await opened(p)).length);
+await c0(p);
 console.log(n+' checks, '+bad+' failed',er);await b.close();process.exit(bad||er.length?1:0)})().catch(e=>{console.log('CRASH',e.message.slice(0,300));process.exit(1)});

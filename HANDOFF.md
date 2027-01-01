@@ -74,6 +74,7 @@
 - إشعارات Paddle: `server/worker.js` على `https://lafzo.app/paddle/webhook` يتحقق من التوقيع ويكتب `ent/{uid}` (ومعه `paddle_subs` وسجل `paddle_events`). سرّاه في إعدادات Worker: `PADDLE_WEBHOOK_SECRET` و`FIREBASE_SA`. اختباره `node tools/paddle_test.js`. فشل التجديد يوقف Premium بعد انتهاء المدة المدفوعة بيوم، ويعود إذا نجحت إعادة المحاولة.
 - أزرار الدفع: في التطبيق (`payGo`) وصفحة الأسعار (تحوّل إلى `./?buy=one-m`)، وتسجيل الدخول شرط. لا تفتح نافذة Paddle إلا إذا أجاب `POST /paddle/ready` بنجاح، أي بعد وضع أسرار Worker (ومنها `PADDLE_API_KEY`). اختبارها `node tools/pay_test.js`.
 - الباقي: إكمال تحقق Paddle، ثم وضع السرين وإنشاء الوجهة (`subscription.*` و`transaction.completed` و`transaction.payment_failed` و`adjustment.created/updated`)، ثم دفعة تجريبية بحساب غير حساب المالك، ثم `PAYLIVE=true`.
+- «إدارة اشتراكي» تستدعي `/paddle/manage` وتفتح صفحات Paddle للإلغاء وتغيير البطاقة. أكواد الخصم وعرض العودة غير مربوطة بـ Paddle (أكواد الخصم موقوفة في التطبيق).
 - حذف الحساب (من صاحبه أو من المالك) يلغي اشتراكه أولًا عبر `/paddle/cancel`، والاسترداد يلغيه أيضًا. يلزم قبل فتح الدفع سرّان إضافيان في إعدادات Worker: `PADDLE_API_KEY` (بصلاحية قراءة وكتابة الاشتراكات) و`OWNER_EMAIL`.
 
 ## مؤجّل حتى النشر على Google Play (المستخدم فوق 18، يمكنه إنشاء حساب المطوّر الآن)
