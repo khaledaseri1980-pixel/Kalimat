@@ -147,6 +147,11 @@ export async function handle(store, ev, now) {
 export default {
   async fetch(req, env) {
     const path = new URL(req.url).pathname;
+    /* the app asks before opening the checkout: no payment is taken while Premium could not be switched on */
+    if (path === '/paddle/ready') {
+      if (req.method !== 'POST' || !env.PADDLE_WEBHOOK_SECRET || !env.FIREBASE_SA) return new Response('no', { status: 503 });
+      try { await (await db(env)).get('paddle_events/ready'); return new Response('ok'); } catch (e) { console.error('paddle', e.message); return new Response('no', { status: 503 }); }
+    }
     if (path !== '/paddle/webhook') return new Response('not found', { status: 404 });
     if (req.method !== 'POST') return new Response('method not allowed', { status: 405 });
     if (!env.PADDLE_WEBHOOK_SECRET || !env.FIREBASE_SA) return new Response('not configured', { status: 503 });

@@ -72,7 +72,8 @@
 - الأسعار بالريال (شهري/3 أشهر/سنوي): فردي 29/69/199، عائلي (حتى 4) 59/149/449. معرّفات أسعار Paddle في `index.html`.
 - التجربة 7 أيام لم تُحسم في Paddle. مدة الاسترداد 14 يومًا (`refund.html` و`terms.html` و`pricing.html` و`TERMS` داخل `index.html`).
 - إشعارات Paddle: `server/worker.js` على `https://lafzo.app/paddle/webhook` يتحقق من التوقيع ويكتب `ent/{uid}` (ومعه `paddle_subs` وسجل `paddle_events`). سرّاه في إعدادات Worker: `PADDLE_WEBHOOK_SECRET` و`FIREBASE_SA`. اختباره `node tools/paddle_test.js`. فشل التجديد يوقف Premium بعد انتهاء المدة المدفوعة بيوم، ويعود إذا نجحت إعادة المحاولة.
-- الباقي: إكمال تحقق Paddle، ثم وضع السرين وإنشاء الوجهة في Paddle (`subscription.*` و`transaction.completed` و`transaction.payment_failed` و`adjustment.created/updated`)، ثم إعادة أزرار الدفع (بتسجيل دخول إلزامي حتى يصل `uid`) والسماح لـ Paddle في سياسة الحماية، ثم دفعة تجريبية، ثم `PAYLIVE=true`.
+- أزرار الدفع: في التطبيق (`payGo`) وصفحة الأسعار (تحوّل إلى `./?buy=one-m`)، وتسجيل الدخول شرط. لا تفتح نافذة Paddle إلا إذا أجاب `POST /paddle/ready` بنجاح، أي بعد وضع السرين. اختبارها `node tools/pay_test.js`.
+- الباقي: إكمال تحقق Paddle، ثم وضع السرين وإنشاء الوجهة (`subscription.*` و`transaction.completed` و`transaction.payment_failed` و`adjustment.created/updated`)، ثم دفعة تجريبية بحساب غير حساب المالك، ثم `PAYLIVE=true`.
 - حذف الحساب لا يلغي الاشتراك في Paddle: يلزم معالجته قبل فتح الدفع.
 
 ## مؤجّل حتى النشر على Google Play (المستخدم فوق 18، يمكنه إنشاء حساب المطوّر الآن)

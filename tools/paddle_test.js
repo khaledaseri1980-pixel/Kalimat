@@ -64,4 +64,6 @@ failWrite=true;ok('asks to resend',(await send(forged))[0]===500);failWrite=fals
 /* the same notice arriving twice at the same moment */
 const twin=ev('subscription.created',sub('j','userJJJJJJJJJJ','active',T,T+30*DAY));
 const both=(await Promise.all([send(twin),send(twin)])).map(x=>x[1]).sort();ok('twins count once',both.join()==='duplicate,on');
+const ready=async en=>(await W.default.fetch(new Request('https://x/paddle/ready',{method:'POST'}),en)).status;
+ok('closed without secrets',await ready({})===503);ok('open when set',await ready(env)===200);
 console.log(n+' checks, '+bad+' failed');process.exit(bad?1:0)})();
