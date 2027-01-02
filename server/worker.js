@@ -31,6 +31,7 @@ export function next(cur, type, d, at) {
   s.at = at;
   s.fam = (d.items || []).some(i => PRICES[i.price && i.price.id] === 1) ? 1 : 0;
   const plan = d.scheduled_change, stop = plan && (plan.action === 'cancel' || plan.action === 'pause') ? ms(plan.effective_at) : 0;
+  s.ends = stop || d.status === 'canceled' || d.status === 'paused' ? 1 : 0;
   if (d.status === 'active' || d.status === 'trialing') {
     if (s.floor && !(ms(per.starts_at) > s.floor)) return s;     /* the refunded period gives nothing back */
     const end = ms(per.ends_at) || ms(d.next_billed_at);
@@ -145,11 +146,14 @@ export async function handle(store, ev, now) {
           const until = Math.max(0, ...live.map(x => x.until));
           const famUntil = Math.max(0, ...live.filter(x => x.fam).map(x => x.until));
           const fam = famUntil > now;
-          writes.push(store.set('ent/' + uid, { until: fam ? famUntil : until, fam, subs: JSON.stringify(subs), t: now }, ent));
+          /* nothing renews: every subscription still giving time has an end */
+          const alive = live.filter(x => x.until > now);
+          const ends = alive.length > 0 && alive.every(x => x.ends);
+          writes.push(store.set('ent/' + uid, { until: fam ? famUntil : until, fam, ends, subs: JSON.stringify(subs), t: now }, ent));
           writes.push(store.set('paddle_subs/' + sub, { uid, at: Math.max(seen, s.at), floor: s.floor || 0 }, map));
-          /* a family group never outlasts the family plan that pays for it */
+          /* a family group follows the family plan that pays for it: members keep it through every renewal, and never past it */
           const group = await store.get('fam/' + uid);
-          if (group && group.data.until > (fam ? famUntil : now)) writes.push(store.set('fam/' + uid, { until: fam ? famUntil : now }, group));
+          if (group && (fam ? group.data.until !== famUntil : group.data.until > now)) writes.push(store.set('fam/' + uid, { until: fam ? famUntil : now }, group));
           out = await done(s.until > now ? 'on' : 'off');
         }
       }

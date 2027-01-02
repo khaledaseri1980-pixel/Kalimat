@@ -91,4 +91,9 @@ r=await del(await tok('userNNNNNNNNNN'));ok('nothing to stop',r[1]==='none');
 stopOK=false;ok('stop fails, account kept',(await del(await tok(B)))[0]===502);delete env.PADDLE_API_KEY;ok('no key, account kept',(await del(await tok(B)))[0]===502);
 const man=async h=>(await W.default.fetch(new Request('https://x/paddle/manage',{method:'POST',headers:h}),{...env,PADDLE_API_KEY:'k'})).status;
 ok('manage needs sign-in',await man({})===401&&await man({authorization:'Bearer a.b.c'})===401);
+{const U='userRENEW00001',S1=T+DAY;
+await send(ev('subscription.created',sub('renew9',U,'active',T-29*DAY,S1,{},FAM),T-29*DAY));
+DB.set('projects/test/databases/(default)/documents/fam/'+U,{fields:{until:{integerValue:String(S1+DAY)}},updateTime:'r1'});
+await send(ev('subscription.updated',sub('renew9',U,'active',S1,S1+30*DAY,{},FAM),T+100));ok('renewal extends the family',doc('fam/'+U).until===doc('ent/'+U).until&&doc('fam/'+U).until>T+30*DAY);ok('renews',doc('ent/'+U).ends===false);
+await send(ev('subscription.updated',sub('renew9',U,'active',S1,S1+30*DAY,{scheduled_change:{action:'cancel',effective_at:iso(S1+30*DAY)}},FAM),T+200));ok('cancelled is marked ending',doc('ent/'+U).ends===true)}
 console.log(n+' checks, '+bad+' failed');process.exit(bad?1:0)})();
